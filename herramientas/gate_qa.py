@@ -38,11 +38,18 @@ from herramientas.esquemas_pbir import (
 )
 from herramientas.generar_tema_pbi import armar_temas
 from herramientas.lista_negra import buscar_lista_negra, compilar_excepciones
-from herramientas.medir_contraste import medir_reporte
+from herramientas.medir_contraste import (
+    evaluar_pares,
+    leer_colores,
+    leer_pares,
+    medir_reporte,
+)
 from herramientas.resultado import CapaFallidaError, ultimas_lineas
 
 RAIZ = Path(__file__).resolve().parents[1]
 CARPETA_REPORTES = RAIZ / "reportes"
+# Tokens base de cada nivel (estratégico, táctico y operativo), de los que parte cada reporte.
+CARPETA_NIVELES = RAIZ / "diseno"
 RUTA_REPORTE_RELATIVA = "docs/qa/gate.md"
 CARPETAS_SQL = ("transformacion/modelos", "transformacion/macros", "transformacion/pruebas")
 MODO_LOCAL = "local"
@@ -428,6 +435,28 @@ def revisar_diseno(carpeta: Path) -> list[str]:
     return [f"{carpeta.name}: {problema}" for problema in problemas]
 
 
+def revisar_nivel(carpeta: Path) -> list[str]:
+    """Revisa el contraste de los tokens base de un nivel y que de ellos salga su tema.
+
+    Args:
+        carpeta: ``diseno/<nivel>``.
+
+    Returns:
+        Un problema por par bajo su mínimo, con el nombre del nivel.
+
+    Raises:
+        KeyError: si falta un rol que el tema de Power BI necesita.
+    """
+    ruta_tokens = carpeta / "tokens.json"
+    resultados = evaluar_pares(leer_colores(ruta_tokens), leer_pares(ruta_tokens))
+    armar_temas(ruta_tokens)
+    return [
+        f"{carpeta.name}: {r.rol_frente} sobre {r.rol_fondo} da {r.razon:.2f} y pide {r.minimo}"
+        for r in resultados
+        if not r.cumple
+    ]
+
+
 # Capas
 
 
@@ -515,26 +544,28 @@ def capa_datos(_modo: str) -> str:
 
 
 def capa_diseno(_modo: str) -> str | NoAplica:
-    """Mide el contraste de cada reporte y revisa que su evidencia y sus temas estén al día.
+    """Mide el contraste de cada nivel y reporte, y revisa la evidencia y los temas del reporte.
 
     Args:
         _modo: local o ci; la capa es igual en los dos.
 
     Returns:
-        El detalle, o no aplica si ningún reporte tiene tokens.
+        El detalle, o no aplica si no hay tokens de nivel ni de reporte.
 
     Raises:
         CapaFallidaError: si hay problemas de diseño.
     """
+    niveles = listar_reportes(CARPETA_NIVELES, "tokens.json")
     reportes = listar_reportes(CARPETA_REPORTES, "diseno/tokens.json")
-    if not reportes:
-        return NoAplica("Ningún reporte tiene design system todavía")
-    problemas = [problema for carpeta in reportes for problema in revisar_diseno(carpeta)]
+    if not niveles and not reportes:
+        return NoAplica("No hay design system todavía")
+    problemas = [problema for carpeta in niveles for problema in revisar_nivel(carpeta)]
+    problemas += [problema for carpeta in reportes for problema in revisar_diseno(carpeta)]
     if problemas:
         raise CapaFallidaError(
             f"{len(problemas)} problemas de diseño", ultimas_lineas("\n".join(problemas))
         )
-    return f"Contraste AA y temas al día en {len(reportes)} reportes"
+    return f"Contraste AA en {len(niveles)} niveles y {len(reportes)} reportes, con temas al día"
 
 
 def capa_cuadre_modelo(_modo: str) -> str | NoAplica:

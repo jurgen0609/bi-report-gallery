@@ -1,0 +1,25 @@
+{
+  "plantilla": "estrategico",
+  "tema": "diseno/estrategico/chrome/tema.json",
+  "reporte": "Muestra estratégica",
+  "salidaDir": "diseno/estrategico/chrome/muestra",
+  "botonComoLeer": true,
+  "huecoCabecera": true,
+  "pie": {
+    "izquierda": "Fuente: generador sintético de banca, semilla fija. Datos de muestra."
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Resultados a setiembre de 2026",
+      "subtitulo": "Banco ficticio, informe al directorio, millones de PEN"
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Estado de resultados",
+      "subtitulo": "Real contra plan y año anterior, millones de PEN"
+    }
+  ]
+}

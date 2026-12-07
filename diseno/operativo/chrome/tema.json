@@ -1,0 +1,87 @@
+{
+  "plantilla": "operativo",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "tokens": "diseno/operativo/tokens.json",
+  "fuente": "{tipo.familia}",
+  "colores": {
+    "fondoPagina": "{color.oscuro.lienzo}",
+    "cabecera": "{color.oscuro.cabecera}",
+    "tituloTexto": "{color.oscuro.cabeceraTexto}",
+    "subtituloTexto": "{color.oscuro.cabeceraSuave}",
+    "pieTexto": "{color.oscuro.tintaSuave}",
+    "lineaPie": "{color.oscuro.borde}",
+    "lineaCabecera": "{color.oscuro.borde}"
+  },
+  "geometria": {
+    "margenContenido": "{dimension.margen}",
+    "canaleta": "{dimension.canaleta}",
+    "bandaPie": "{dimension.bandaPie}",
+    "cabecera": {
+      "h": "{dimension.cabecera}"
+    },
+    "titulo": {
+      "x": 48,
+      "baselineY": 42,
+      "fontSize": "{tipo.tamano.titulo}",
+      "fontWeight": 600
+    },
+    "subtitulo": {
+      "x": 48,
+      "baselineY": 66,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "mayusculas": false,
+      "letterSpacingEm": 0
+    },
+    "corte": {
+      "w": 360,
+      "h": 64,
+      "margenDerecho": 48,
+      "gapAntes": 24
+    },
+    "pie": {
+      "y": 1064,
+      "lineaY": 1044,
+      "fontSize": "{tipo.tamano.pie}",
+      "fontWeight": 400,
+      "izquierda": {
+        "x": 48
+      },
+      "centro": {
+        "xCentro": 960
+      },
+      "derecha": {
+        "x": 1872
+      }
+    },
+    "botonAyuda": {
+      "texto": "¿Cómo leer?",
+      "fontSize": 13,
+      "fontWeight": 600,
+      "iconoSize": 16,
+      "gapIconoTexto": 8,
+      "paddingX": 16,
+      "h": 36,
+      "radio": 18,
+      "colorFondo": "{color.oscuro.accion}",
+      "colorTexto": "{color.oscuro.sobreAccion}",
+      "icono": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"none\" stroke=\"#16191D\" stroke-width=\"1.5\"/><path d=\"M8 7v5M8 4v1.5\" stroke=\"#16191D\" stroke-width=\"1.8\"/></svg>",
+      "margenDerechoCabecera": 48
+    },
+    "huecoCabecera": {
+      "w": 180,
+      "h": 36,
+      "gapAntesDeBoton": 12,
+      "margenDerecho": 48
+    }
+  },
+  "fueraDelSvgEstatico": [
+    "titular",
+    "hora de corte",
+    "botones",
+    "fecha de corte del pie"
+  ]
+}

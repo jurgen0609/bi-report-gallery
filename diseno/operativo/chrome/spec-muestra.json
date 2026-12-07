@@ -1,0 +1,26 @@
+{
+  "plantilla": "operativo",
+  "tema": "diseno/operativo/chrome/tema.json",
+  "reporte": "Muestra operativa",
+  "salidaDir": "diseno/operativo/chrome/muestra",
+  "botonComoLeer": true,
+  "huecoCabecera": true,
+  "pie": {
+    "izquierda": "Fuente: simulación de flota con semilla fija.",
+    "derecha": "Prioridad 1: cuadrado. Prioridad 2: círculo."
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Tajo norte, turno A",
+      "subtitulo": "Mina ficticia, carguío y acarreo. Datos de muestra"
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Equipos ordenados por desvío",
+      "subtitulo": "Mina ficticia, tajo norte, turno A. Datos de muestra"
+    }
+  ]
+}

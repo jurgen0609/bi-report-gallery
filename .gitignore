@@ -34,3 +34,6 @@ logs/
 Thumbs.db
 .DS_Store
 .vscode/
+
+# Salida de las muestras de chrome por nivel: se regenera con chrome.mjs.
+diseno/*/chrome/muestra/

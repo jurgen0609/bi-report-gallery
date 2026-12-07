@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from herramientas.gate_qa import revisar_diseno
+from herramientas.gate_qa import revisar_diseno, revisar_nivel
 from herramientas.generar_tema_pbi import armar_temas, convertir_a_puntos, resolver_color_borde
 from herramientas.medir_contraste import (
     armar_reporte,
@@ -26,6 +26,7 @@ from herramientas.medir_contraste import (
 )
 
 TOKENS_PRUEBA = Path(__file__).resolve().parents[1] / "datos" / "tokens_prueba.json"
+CARPETA_NIVELES = Path(__file__).resolve().parents[2] / "diseno"
 
 
 @pytest.fixture
@@ -157,3 +158,17 @@ def test_la_capa_de_diseno_exige_evidencia_y_temas_al_dia(reporte: Path):
     for nombre, texto in armar_temas(reporte / "diseno" / "tokens.json").items():
         (reporte / "diseno" / nombre).write_text(texto, encoding="utf-8")
     assert revisar_diseno(reporte) == []
+
+
+@pytest.mark.parametrize("nivel", ["estrategico", "tactico", "operativo"])
+def test_tokens_de_cada_nivel_cumplen_contraste_y_dan_tema(nivel: str):
+    assert revisar_nivel(CARPETA_NIVELES / nivel) == []
+
+
+def test_nivel_con_un_par_bajo_el_minimo_se_reporta(tmp_path: Path):
+    original = CARPETA_NIVELES / "operativo" / "tokens.json"
+    tokens = json.loads(original.read_text(encoding="utf-8"))
+    colores = tokens["color"]["oscuro"]
+    colores["tintaSuave"]["$value"] = colores["panel"]["$value"]
+    (tmp_path / "tokens.json").write_text(json.dumps(tokens), encoding="utf-8")
+    assert any("tintaSuave sobre panel" in problema for problema in revisar_nivel(tmp_path))

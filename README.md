@@ -13,6 +13,7 @@ Estado: base común en construcción. Todavía no hay reportes publicados.
 |---|---|
 | `generadores/` | Datos sintéticos deterministas, con su manifiesto de huellas y cifras de control |
 | `transformacion/` | Proyecto de dbt sobre DuckDB, que escribe el gold en Parquet |
+| `diseno/<nivel>/` | Tokens base por nivel (estratégico, táctico y operativo) y su chrome de muestra |
 | `reportes/<reporte>/` | PBIP, diseño y evidencia de calidad de cada reporte |
 | `herramientas/` | Gate de calidad, contraste, tema, cuadre del modelo y esquemas del PBIP |
 | `docs/adr/` | [Decisiones de arquitectura](docs/adr/README.md) |
