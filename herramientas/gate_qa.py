@@ -886,6 +886,9 @@ def ejecutar_capa(capa: str, modo: str) -> ResultadoCapa:
         estado, detalle = ESTADO_FALLA, f"No se pudo correr la capa: {error}"
     resultado = ResultadoCapa(capa, estado, detalle, round(time.monotonic() - inicio, 1), salida)
     logger.info("Capa %s: %s en %.0f s, %s", capa, estado, resultado.segundos, detalle)
+    # En el CI no se escribe el reporte: sin esta línea, la causa de la falla no queda en el log.
+    if salida:
+        logger.error("Capa %s: salida de la herramienta\n%s", capa, salida)
     return resultado
 
 

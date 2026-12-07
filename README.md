@@ -27,6 +27,9 @@ py -3.13 -m venv .venv
 .venv/Scripts/python -m herramientas.gate_qa
 ```
 
+El CI corre las capas rápidas del gate en cada pull request y todas con la etiqueta `pase-a-prod`
+([ADR 0005](docs/adr/0005-ci-por-niveles.md)).
+
 ## Licencia
 
 Código con licencia [MIT](LICENSE). Los datos sintéticos no describen a ninguna empresa ni persona real.

@@ -1,6 +1,6 @@
 # Datos generados y gold: se reproducen con herramientas/construir_datos.py.
-datos/
-gold/
+/datos/
+/gold/
 *.parquet
 *.duckdb
 *.duckdb.wal
