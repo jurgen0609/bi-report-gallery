@@ -1,0 +1,8 @@
+# DuckDB local, sin credenciales. Un solo hilo: con varios, el orden de escritura del gold puede variar.
+galeria:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: datos/galeria.duckdb
+      threads: 1

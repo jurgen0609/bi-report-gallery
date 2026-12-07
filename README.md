@@ -1,0 +1,31 @@
+# bi-report-gallery
+
+Reportes de Power BI por área de negocio, cada uno diseñado para su audiencia y construido sobre datos
+reproducibles: generador con semilla fija o fuente pública, estrella en DuckDB con dbt y modelo semántico en PBIP.
+
+*Power BI reports by business area, each designed for its audience and built on reproducible data. Written in Spanish.*
+
+Estado: base común en construcción. Todavía no hay reportes publicados.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `generadores/` | Datos sintéticos deterministas, con su manifiesto de huellas y cifras de control |
+| `transformacion/` | Proyecto de dbt sobre DuckDB, que escribe el gold en Parquet |
+| `reportes/<reporte>/` | PBIP, diseño y evidencia de calidad de cada reporte |
+| `herramientas/` | Gate de calidad, contraste, tema, cuadre del modelo y esquemas del PBIP |
+| `docs/adr/` | [Decisiones de arquitectura](docs/adr/README.md) |
+
+## Desarrollo
+
+```bash
+py -3.13 -m venv .venv
+.venv/Scripts/python -m pip install --group desarrollo -c restricciones.txt
+.venv/Scripts/python -m herramientas.construir_datos
+.venv/Scripts/python -m herramientas.gate_qa
+```
+
+## Licencia
+
+Código con licencia [MIT](LICENSE). Los datos sintéticos no describen a ninguna empresa ni persona real.

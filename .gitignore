@@ -1,0 +1,36 @@
+# Datos generados y gold: se reproducen con herramientas/construir_datos.py.
+datos/
+gold/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Python: entorno virtual y caches
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# dbt
+transformacion/target/
+transformacion/dbt_packages/
+logs/
+.user.yml
+
+# Power BI: caché local y binarios
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+
+*.log
+
+# Sistema y editor
+Thumbs.db
+.DS_Store
+.vscode/

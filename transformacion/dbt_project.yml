@@ -1,0 +1,25 @@
+# Proyecto de dbt de la galería: una carpeta de modelos por sector, el gold sale en Parquet por reporte.
+# Se corre desde la raíz del repo con herramientas/construir_datos.py: las rutas son relativas a ella.
+name: galeria
+version: "1.0.0"
+profile: galeria
+model-paths: ["modelos"]
+macro-paths: ["macros"]
+test-paths: ["pruebas"]
+
+vars:
+  ruta_datos: datos
+  ruta_gold: gold
+  ruta_generadores: generadores
+
+flags:
+  send_anonymous_usage_stats: false
+  version_check: false
+
+models:
+  galeria:
+    +materialized: view
+
+data_tests:
+  galeria:
+    +severity: error

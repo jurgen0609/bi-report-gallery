@@ -1,0 +1,32 @@
+{
+  "sector": "muestra",
+  "semilla": 20261207,
+  "archivos": [
+    {
+      "nombre": "calendario.parquet",
+      "filas": 90,
+      "clave": [
+        "IdFecha"
+      ],
+      "sha256": "7c9562f9569fe3817c393367ba369a238967fbd72de184a11a5d752032aa1548"
+    },
+    {
+      "nombre": "venta.parquet",
+      "filas": 1000,
+      "clave": [
+        "IdVenta"
+      ],
+      "sha256": "9a9445272e3b253b9c65e874de6658df19b92c77139b196e6de0c1e4a7fc0ac3"
+    }
+  ],
+  "totales": {
+    "cantidad_ventas": {
+      "valor": "1000",
+      "decimales": 0
+    },
+    "monto_ventas": {
+      "valor": "258783.72",
+      "decimales": 2
+    }
+  }
+}
