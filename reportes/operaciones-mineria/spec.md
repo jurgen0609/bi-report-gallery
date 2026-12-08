@@ -1,9 +1,9 @@
 # Spec V2: Operaciones de carguío y acarreo de Minera Cuprandes
 
-Estado: **firmada por Jurgen** (2026-12-08), con la **enmienda 1** firmada el mismo día (sección 15). Es el paso R1
-de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos: salen de una
-simulación de flota con semilla fija y de los parámetros de la sección 8, sin fuente externa. Las definiciones de
-disponibilidad y uso se citan de la guía pública de GMG (sección 5).
+Estado: **firmada por Jurgen** (2026-12-08), con las **enmiendas 1 y 2** firmadas el mismo día (secciones 15 y
+16). Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos:
+salen de una simulación de flota con semilla fija y de los parámetros de la sección 8, sin fuente externa. Las
+definiciones de disponibilidad y uso se citan de la guía pública de GMG (sección 5).
 
 ## 1. Problema y alcance
 
@@ -172,6 +172,10 @@ Toneladas en toneladas métricas secas, sin decimales en el gold. Tiempos en min
   falla es su propio intervalo; al terminar, el equipo retoma la fase donde la dejó. La fase suma solo sus minutos.
 - **Las palas no paran por refrigerio**: tienen relevo. Los camiones paran 30 minutos en el lugar donde estén: los
   de número impar de 12:00 a 12:30 y los de número par de 12:30 a 13:00 (00:00 y 00:30 en el turno B).
+- **Un camión detenido cede el puesto** (enmienda 2, D16). Si se detiene mientras carga en la pala o descarga en la
+  chancadora, por cualquier parada (falla, refrigerio, detención sin causa u otra), no se mueve, pero el puesto queda
+  libre: la pala carga por el otro lado y la chancadora recibe al siguiente. El camión queda primero en la cola de ese
+  puesto y, al volver, termina la fase que dejó.
 - **La chancadora es un destino, no un equipo**: su cola aparece como «cola en destino» de los camiones.
 - **Los turnos son independientes.** Cada turno arranca con la flota vacía en el estacionamiento; un ciclo cortado
   por el fin del turno cuenta toneladas solo si descargó antes.
@@ -195,14 +199,14 @@ cobre.
 | Chancadora | un punto de descarga, una descarga a la vez, sin tope de procesamiento | Su cola sale de los camiones que llegan juntos |
 | Botaderos | descarga sin espera | Sin cola en destino |
 | Retorno vacío | de 12 a 15 min | Fase de retorno |
-| Inicio del turno | tras la inspección, cada camión va vacío del estacionamiento a su pala en 15 a 20 min | Fase de retorno; la pala espera camión |
+| Inicio del turno | tras la inspección, cada camión va vacío del estacionamiento a su pala en 17 a 22 min (calibrado en la enmienda 2; antes, 15 a 20) | Fase de retorno; la pala espera camión |
 | Asignación | cada camión vuelve a la pala con menos camiones esperando y en camino, dentro de su material; si empatan, sorteo con la semilla | Forma las colas |
 | Pala fuera de servicio | los camiones en su cola o en camino van a la otra pala de su material, con 3 min de traslado (retorno); un camión detenido no se mueve | Falla o cambio de frente de una pala |
 | Plan horario del turno | 5,200; 6,800 × 4; 5,600; 6,800 × 5; 4,800 t | Igual en cada turno; un cuarto por pala |
 | Inspección de inicio | 15 min por equipo al empezar el turno | Demora operativa |
 | Refrigerio | 30 min por camión operativo, por paridad del número (sección 7) | Espera operativa |
 | Voladura | 40 min en los turnos A de los días pares (18 a 30/09); en los turnos sin guion empieza a una hora sorteada de 09:00 a 15:00, en múltiplos de 10 min | Demora operativa de toda la flota operativa |
-| Fallas de camión | tiempo entre fallas exponencial, con media de 40 h; reparación de 2 a 6 h | Fuera de servicio en los turnos sin guion |
+| Fallas de camión | tiempo entre fallas exponencial, con media de 30 h (calibrada en la enmienda 2; antes, 40 h); reparación de 2 a 6 h | Fuera de servicio en los turnos sin guion |
 | Fallas de pala | tiempo entre fallas exponencial, con media de 120 h; reparación de 1 a 3 h | Fuera de servicio en los turnos sin guion |
 | Mantenimiento programado | en cada turno A sin guion, un camión de 07:00 a 15:00: C-01 el 17/09, C-02 el 18/09 y así hasta C-13 el 29/09 | Fuera de servicio |
 | Sin operador | en cada turno sin guion, 2 o 3 camiones sorteados, desde el inicio del turno, de 3 a 6 h; al llegar el operador hacen la inspección y salen | Espera operativa |
@@ -215,7 +219,8 @@ cortan ahí (los turnos son independientes).
 
 **Margen de calibración de R2.** Si el generador no deja C11 y C12 en su rango con estos valores, R2 puede mover solo
 dos parámetros y lo declara en su ADR: el viaje de inicio del turno, de 12 a 22 min (centra C11), y la media entre
-fallas de camión, de 30 a 60 h (centra C12). El resto queda fijo.
+fallas de camión, de 30 a 60 h (centra C12). El resto queda fijo. R2 usó los dos (enmienda 2): el viaje de inicio
+quedó en 17 a 22 min y la media entre fallas de camión en 30 h, el borde inferior del margen.
 
 El plan horario se escribe por hora del turno: 07:00 5,200; de 08:00 a 11:00 6,800; 12:00 5,600; de 13:00 a 17:00
 6,800; 18:00 4,800. El arranque y el cierre van bajos por la inspección y el cambio de turno; el mediodía, por el
@@ -333,6 +338,7 @@ estado y la cita de GMG).
 | D13 | Chancadora sin tope de procesamiento (enmienda 1) | Un tope en t/h | Con tope, C-07 a veces no cierra un acarreo en la última hora y C10 baja a 98 % o 99 % |
 | D14 | C11 de 12 % a 4 % bajo C2 (enmienda 1) | De 10 % a 6 % | Las toneladas al corte varían 583 t entre semillas: el rango firmado cubría 87.8 %; el nuevo, 99.8 % |
 | D15 | C12 en el período, como cociente de sumas (enmienda 1) | Por turno | Por turno, el cumplimiento va de 72 % a 114 % (p1 y p99) y un turno B sin fallas pasa 97 % de disponibilidad: exigirlo por turno obliga a buscar semilla |
+| D16 | Un camión detenido cede el puesto, sin excepciones (enmienda 2) | Ocuparlo siempre, u ocuparlo solo en refrigerio | Ocupándolo, C-14 se detiene mientras P-03 lo carga y la bloquea de 13:12 a 15:42: P-03 sale «sin camión» con 10 camiones en cola. Ocuparlo solo en refrigerio para la pala 30 min, contra el relevo de las palas (sección 7) |
 
 ## 13. Enmiendas a la arquitectura aprobada
 
@@ -374,7 +380,8 @@ R2 se detuvo antes de escribir código: con el guion firmado, C10 no podía ser 
 - C7 suma la limpieza de P-03; C11 pasa a de 12 % a 4 % bajo C2 (D14); C12 se mide en el período (D15).
 
 **Comprobación.** Se hizo con una simulación desechable de eventos discretos, con estos parámetros; no se versionó,
-porque R2 vuelve a medir todo con su generador.
+porque R2 vuelve a medir todo con su generador. Esa simulación dejaba al camión detenido ocupando su puesto: la
+enmienda 2 lo cambia y vuelve a medir C11, C12 y A2 (sección 16).
 
 | Prueba | Semillas | Resultado |
 |---|---|---|
@@ -388,3 +395,32 @@ porque R2 vuelve a medir todo con su generador.
 sobre el plan en sus horas llenas. En el turno de referencia, la mejor hora sale cerca de 9,000 t/h, y el ritmo
 requerido de las 14:00, cerca de 7,100 t/h: K4 dice que el plan todavía se puede cerrar si se atiende la lista de
 acción. La spec no fija la mejor hora.
+
+## 16. Enmienda 2 (2026-12-08)
+
+R2 se detuvo con el generador escrito hasta el guion: la spec no decía si un camión detenido mientras carga o
+descarga sigue ocupando la pala o la chancadora. La simulación de la enmienda 1 lo dejaba ocupando el puesto. Con la
+semilla del sector, C-14 se detiene a las 13:12 mientras P-03 lo carga: P-03 queda bloqueada hasta las 15:42 y
+figura en «Espera de camión» con 10 camiones en cola, y su cola ya no sale de la limpieza del guion (D12).
+
+**Qué cambió**
+
+- Un camión detenido cede el puesto, sin excepciones (sección 7, D16).
+- R2 usa los dos parámetros del margen de calibración (sección 8): media entre fallas de camión de 30 h (antes, 40 h)
+  y viaje de inicio de 17 a 22 min (antes, 15 a 20). Con el puesto libre la mina produce más: con 40 h, el
+  cumplimiento de C12 queda sobre 105 % en 17 % de las semillas, y C11 se acerca al tope de su rango.
+- Las cifras de control y sus rangos (sección 9) no cambian. La evidencia de la sección 15 queda como la de la
+  enmienda 1: ya no la reproduce el generador.
+
+**Comprobación.** Con el generador de R2 y una sonda desechable que no se versionó, sobre los parámetros calibrados.
+
+| Prueba | Semillas | Resultado |
+|---|---|---|
+| C11 | 30 | 42,450 t con la semilla del sector (5.2 % bajo C2); de 41,505 a 42,904 t, todas en rango |
+| C12 en el período | 30 | Con la semilla del sector: cumplimiento 102.21 %, disponibilidad física 89.31 % y uso 91.63 %. Entre semillas, de 98.96 % a 103.11 %, de 87.57 % a 90.08 % y de 90.90 % a 92.13 %: todas en rango |
+| A2 en P-03 a las 14:00 | 100 | 99 de 100. Con la semilla del sector, 7 camiones en cola y 21.4 min de espera mayor |
+| Sin calibrar, puesto libre | 30 | C12 de 102.08 % a 106.03 %: 83 % en rango |
+| Puesto ocupado, semilla del sector | 1 | C11 41,107 t y C12 97.85 %, con P-03 bloqueada por C-14 |
+
+A1 (C-14), A3 (C-07) y A4 (P-04) salen del guion y no dependen de la calibración. C10 completa se comprueba en dbt,
+en R2.
