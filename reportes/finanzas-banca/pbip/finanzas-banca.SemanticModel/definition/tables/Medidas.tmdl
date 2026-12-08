@@ -1573,6 +1573,1419 @@ table Medidas
 		displayFolder: Desembolsos
 		lineageTag: 7b99501b-c05d-539f-8301-3e671b8565ab
 
+	/// Propósito : locale de las cifras escritas, con coma de miles y punto decimal.
+	measure 'PA Locale' = "es-PE"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 7e99a339-011f-5ffb-8ccd-264b91af6dcb
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol tinta del tema estratégico, modo claro.
+	measure 'CO Tinta' = "#1C2128"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 242d7d91-e3fb-5a7d-ab8d-eb3d94f5dd58
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol tintaSuave del tema estratégico, modo claro.
+	measure 'CO Tinta Suave' = "#59616E"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 1f831318-ca45-5a25-8650-21ccdf1ea389
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol bien del tema estratégico, modo claro.
+	measure 'CO Bien' = "#1C7355"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 4e0bc883-f95b-598f-a5fd-4becc3d1ea13
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol falla del tema estratégico, modo claro.
+	measure 'CO Falla' = "#B83A28"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 824d826e-aba3-5f03-bf7d-f5d3de8c39fe
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol borde del tema estratégico, modo claro.
+	measure 'CO Borde' = "#D5D9E0"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 03b3eea1-06a5-567b-86eb-cda33c04f4ca
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol panel del tema estratégico, modo claro.
+	measure 'CO Panel' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 237616f7-b2f5-52c7-bf74-4418548a4d42
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol lienzo del tema estratégico, modo claro.
+	measure 'CO Lienzo' = "#F3F4F6"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 36c7b62a-74b4-5b4b-89eb-1b2d383734e9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol principal del tema estratégico, modo claro.
+	measure 'CO Principal' = "#33373E"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: dcf77a5b-c7a9-5838-a07e-04522232b398
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol serieSecundaria del tema estratégico, modo claro.
+	measure 'CO Serie Secundaria' = "#8A929E"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: fe99e8a1-b156-59ca-bbc9-863bb0b3c600
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol conector del tema estratégico, modo claro.
+	measure 'CO Conector' = "#848D9A"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 0effab6c-fb2f-58f4-a928-3c4550f63b63
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol accion del tema estratégico, modo claro.
+	measure 'CO Accion' = "#2952B8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: ba69862b-cb0a-57b2-8bf1-c2ff897ba97b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : color del rol sobreAccion del tema estratégico, modo claro.
+	measure 'CO Sobre Accion' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 1525aad5-ab49-566c-882a-6da96803a5ff
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol cabeceraTexto del tema estratégico, modo claro.
+	measure 'CO Cabecera Texto' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 66c630ae-36a9-5ca4-9f4d-ab9b5766f12a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol cabeceraSuave del tema estratégico, modo claro.
+	measure 'CO Cabecera Suave' = "#A9BCEB"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 06e74e45-4ae2-5194-800a-e378b3340619
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : colores de los gráficos Deneb en un texto separado por punto y coma, en el orden que leen los specs.
+	measure 'CO Paleta Deneb' =
+			VAR _Paleta =
+			    [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Bien] & ";" & [CO Falla] & ";" & [CO Principal]
+			        & ";" & [CO Serie Secundaria] & ";" & [CO Conector] & ";" & [CO Lienzo] & ";" & [CO Borde]
+			
+			RETURN _Paleta
+		isHidden
+		displayFolder: Diseño
+		lineageTag: c571c46f-4133-58b8-82ce-55028c1a5573
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : nombre del mes de cierre en minúscula, para las frases.
+	measure 'LA Mes Cierre' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Nombre =
+			    CALCULATE( MAX( MesCierre[NombreMes] ), FILTER( ALL( MesCierre ), MesCierre[PrimerDiaMes] = _Cierre ) )
+			
+			RETURN LOWER( _Nombre )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 587b516d-49d5-5164-a694-106106f68a42
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : nombre en minúscula del último mes con real, cuando se publica el forecast.
+	measure 'LA Mes Ultimo Cierre' =
+			VAR _Ultimo =
+			    CALCULATE( MAX( MesCierre[PrimerDiaMes] ), ALL( MesCierre ) )
+			
+			VAR _Nombre =
+			    CALCULATE( MAX( MesCierre[NombreMes] ), FILTER( ALL( MesCierre ), MesCierre[PrimerDiaMes] = _Ultimo ) )
+			
+			RETURN LOWER( _Nombre )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: af3744c9-3b98-58eb-aee8-a998e59dc729
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : nombre del tramo después del mes de cierre: el T4 con cierre en setiembre.
+	measure 'LA Resto del Año' =
+			VAR _Mes =
+			    MONTH( [PA Mes Cierre] )
+			
+			VAR _Siguiente =
+			    LOWER( CALCULATE( MAX( Fecha[NombreMes] ), REMOVEFILTERS( Fecha ), Fecha[NumeroMes] = _Mes + 1 ) )
+			
+			VAR _Tramo =
+			    SWITCH( TRUE(), _Mes = 9, "el T4", _Mes = 11, "diciembre", "de " & _Siguiente & " a diciembre" )
+			
+			RETURN _Tramo
+		isHidden
+		displayFolder: Soporte
+		lineageTag: b8691a79-454a-517e-b9d1-5245b32d1fd8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : meses del acumulado en texto: «enero» o «enero a <mes de cierre>».
+	measure 'LA Tramo Acumulado' = IF( [PA Numero Mes Cierre] = 1, "enero", "enero a " & [LA Mes Cierre] )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 146567ac-bf75-5e90-988f-b2ecb7ed56d6
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : número del mes de cierre, para los gráficos.
+	measure 'PA Numero Mes Cierre' = MONTH( [PA Mes Cierre] )
+		formatString: 0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 15bcc759-1737-55c0-b605-ccc05a441513
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : año del mes de cierre, para los gráficos.
+	measure 'PA Anio Cierre' = YEAR( [PA Mes Cierre] )
+		formatString: 0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: a712b22b-abd5-5bf3-a804-887357a4f4b6
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : último día con real, que el pie muestra como fecha de corte.
+	measure 'LA Fecha Corte' =
+			VAR _Ultimo =
+			    CALCULATE( MAX( MesCierre[PrimerDiaMes] ), ALL( MesCierre ) )
+			
+			RETURN FORMAT( EOMONTH( _Ultimo, 0 ), "dd/MM/yyyy" )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 9f7060e1-bf03-52e4-a6db-dc2806792851
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : utilidad real de enero al cierre más la del plan en los meses por cerrar.
+	measure 'Cierre Real más Plan del Resto' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _PlanResto =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Cierre, 0 ) + 1, DATE( YEAR( _Cierre ), 12, 31 ) )
+			    )
+			
+			RETURN [Utilidad Neta Real] + _PlanResto
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: aa33c4a7-dc56-5ad9-b8b4-aadc9311bf07
+
+	/// Propósito : utilidad del año del forecast; sin forecast publicado, el real al mes más el plan del resto.
+	measure 'Cierre Proyectado' =
+			VAR _Proyectado =
+			    IF( [PA Hay Forecast] = 1, [Cierre Forecast], [Cierre Real más Plan del Resto] )
+			
+			RETURN _Proyectado
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: ad174bb9-5437-5648-9e8c-af94d3a2cfec
+
+	/// Propósito : otros ingresos y gastos de los meses por cerrar en el cierre proyectado.
+	measure 'Otros Resto del Año Proyectado' =
+			VAR _Otros =
+			    IF( [PA Hay Forecast] = 1, [Otros Resto del Año Forecast], [Otros Resto del Año Plan] )
+			
+			RETURN _Otros
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: 9b1dabd8-73b7-56b8-8ec5-2112106e9d76
+
+	/// Propósito : cierre proyectado sin los otros ingresos y gastos de los meses por cerrar.
+	measure 'Cierre Proyectado sin Otros del Resto' = [Cierre Proyectado] - [Otros Resto del Año Proyectado]
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: 948a24b2-85f2-5d6d-b33f-95ad7cab07f6
+
+	/// Propósito : inicio del eje del puente: bajo el menor escalón, redondeado a 50 millones.
+	measure 'Puente Piso Eje' =
+			VAR _Plan =
+			    [Utilidad Neta Plan]
+			
+			VAR _Escalones =
+			    {
+			        _Plan
+			        , _Plan + [Puente Volumen]
+			        , _Plan + [Puente Volumen] + [Puente Mix]
+			        , _Plan + [Puente Volumen] + [Puente Mix] + [Puente Tasa]
+			        , _Plan + [Puente Volumen] + [Puente Mix] + [Puente Tasa] + [Puente Riesgo de Crédito]
+			        , _Plan + [Puente Volumen] + [Puente Mix] + [Puente Tasa] + [Puente Riesgo de Crédito] + [Puente Gastos]
+			        , [Utilidad Neta Real]
+			    }
+			
+			VAR _Minimo =
+			    MINX( _Escalones, [Value] )
+			
+			VAR _Maximo =
+			    MAXX( _Escalones, [Value] )
+			
+			// La mitad del rango bajo el menor escalón deja ver las palancas sin exagerarlas.
+			VAR _Piso =
+			    FLOOR( _Minimo - ( _Maximo - _Minimo ) * 0.5, 50 )
+			
+			RETURN MAX( _Piso, 0 )
+		formatString: #,0
+		isHidden
+		displayFolder: Puente
+		lineageTag: 12a88047-02c4-5b4e-ada7-77e4cd5adea2
+
+	/// Propósito : titular de la página 1: brecha de utilidad contra el plan e indicadores que van peor.
+	measure 'LA Titular Resultados' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Brecha =
+			    [Utilidad Neta Var Plan]
+			
+			VAR _Inicio =
+			    "Utilidad " & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " M "
+			        & IF( _Brecha >= 0, "sobre", "bajo" ) & " el plan a " & [LA Mes Cierre]
+			
+			// Peor que el plan: bajar en utilidad, ROE y colocaciones; subir en morosidad y eficiencia.
+			VAR _Indicadores =
+			    {
+			        ( 1, "la utilidad", IF( [Utilidad Neta Var Plan] < 0, 1, 0 ) )
+			        , ( 2, "el ROE", IF( [ROE Var Plan (pp)] < 0, 1, 0 ) )
+			        , ( 3, "las colocaciones", IF( [Colocaciones Var Plan] < 0, 1, 0 ) )
+			        , ( 4, "la mora", IF( [Morosidad Var Plan (pp)] >= 0, 1, 0 ) )
+			        , ( 5, "la eficiencia", IF( [Eficiencia Var Plan (pp)] >= 0, 1, 0 ) )
+			    }
+			
+			VAR _Peores =
+			    FILTER( _Indicadores, [Value3] = 1 )
+			
+			VAR _Cuantos =
+			    COUNTROWS( _Peores )
+			
+			VAR _UltimoOrden =
+			    MAXX( _Peores, [Value1] )
+			
+			VAR _Nombres =
+			    IF(
+			        _Cuantos > 1
+			        , CONCATENATEX( FILTER( _Peores, [Value1] < _UltimoOrden ), [Value2], ", ", [Value1], ASC )
+			            & " y " & MAXX( FILTER( _Peores, [Value1] = _UltimoOrden ), [Value2] )
+			        , CONCATENATEX( _Peores, [Value2], ", ", [Value1], ASC )
+			    )
+			
+			VAR _Titular =
+			    SWITCH(
+			        TRUE()
+			        , _Cuantos = 0, _Inicio & "; las cinco cifras van mejor que lo previsto"
+			        , _Cuantos = 1, _Inicio & "; " & _Nombres & " es la única cifra que va peor que lo previsto"
+			        , _Inicio & "; van peor que lo previsto " & _Nombres
+			    )
+			
+			RETURN _Titular
+		isHidden
+		displayFolder: Titular Resultados
+		lineageTag: fec081e6-3a73-5c61-bd49-aaf428581afc
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : titular de la página 2: palanca que más suma, mora por producto y desembolsos contra la meta.
+	measure 'LA Titular Estado' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Palancas =
+			    {
+			        ( 1, "El volumen", [Puente Volumen] )
+			        , ( 2, "El mix", [Puente Mix] )
+			        , ( 3, "La tasa", [Puente Tasa] )
+			        , ( 4, "El riesgo de crédito", [Puente Riesgo de Crédito] )
+			        , ( 5, "El gasto", [Puente Gastos] )
+			        , ( 6, "Otros", [Puente Otros] )
+			    }
+			
+			// Ante un empate gana la primera palanca, como en el prototipo.
+			VAR _Mayor =
+			    MAXX( TOPN( 1, _Palancas, [Value3], DESC, [Value1], ASC ), [Value2] )
+			
+			VAR _SobrePlan =
+			    COUNTROWS( FILTER( ALL( Producto[IdProducto] ), [Morosidad Real] > [Morosidad Plan] ) )
+			
+			VAR _Productos =
+			    SWITCH( _SobrePlan, 1, "un producto", 2, "dos productos", 3, "tres productos", "los cuatro productos" )
+			
+			VAR _Mora =
+			    IF( _SobrePlan = 0, "la mora va dentro del plan", "la mora supera el plan en " & _Productos )
+			
+			VAR _Brecha =
+			    [Desembolsos Var Plan %] * 100
+			
+			VAR _Titular =
+			    _Mayor & " sostiene la utilidad; " & _Mora & " y los desembolsos van "
+			        & FORMAT( ROUND( ABS( _Brecha ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " % " & IF( _Brecha >= 0, "sobre", "bajo" ) & " la meta"
+			
+			RETURN _Titular
+		isHidden
+		displayFolder: Titular Estado
+		lineageTag: eaaed03f-fee5-564f-8197-263d4c6655c7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : titular de hallazgo de la página, en la franja bajo la cabecera.
+	measure 'HTML Titular Resultados' =
+			VAR _Html =
+			    "<div style='font-family:Segoe UI;font-size:22px;font-weight:600;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:1824px;height:32px;color:" & [CO Tinta] & "'>" & [LA Titular Resultados] & "</div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Titular Resultados
+		lineageTag: 3078ecb7-3b52-5921-990e-438c84591360
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : titular de hallazgo de la página, en la franja bajo la cabecera.
+	measure 'HTML Titular Estado' =
+			VAR _Html =
+			    "<div style='font-family:Segoe UI;font-size:22px;font-weight:600;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:1824px;height:32px;color:" & [CO Tinta] & "'>" & [LA Titular Estado] & "</div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Titular Estado
+		lineageTag: 4c8c3a36-7118-543f-90fb-bc00833b3f53
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : rótulo del selector del mes de cierre en la cabecera.
+	measure 'HTML Etiqueta Mes' =
+			VAR _Html =
+			    "<div style='font-family:Segoe UI;font-size:13px;line-height:36px;height:36px;white-space:nowrap;color:"
+			        & [CO Cabecera Suave] & "'>Mes de cierre</div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 701e5494-905a-5eae-801f-900bc566069b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : leyenda fija de la notación: AC sólido, PL en contorno, PY en gris y FC rayado.
+	measure 'HTML Leyenda' =
+			VAR _Claro =
+			    [CO Cabecera Texto]
+			
+			VAR _Gris =
+			    [CO Serie Secundaria]
+			
+			VAR _Muestra =
+			    "<svg width='14' height='14' style='vertical-align:-2px;margin-right:6px'><rect x='0.75' y='0.75' width='12.5' height='12.5' "
+			
+			VAR _Rayado =
+			    "<svg width='14' height='14' style='vertical-align:-2px;margin-right:6px'><defs><pattern id='rayaLeyenda' width='4' height='4' "
+			        & "patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='1.6' height='4' fill='" & _Claro
+			        & "'/></pattern></defs><rect x='0.75' y='0.75' width='12.5' height='12.5' fill='url(#rayaLeyenda)' stroke='"
+			        & _Claro & "' stroke-width='1.5'/></svg>"
+			
+			VAR _Elemento =
+			    "<span style='margin-right:14px;white-space:nowrap'>"
+			
+			VAR _Html =
+			    "<div style='font-family:Segoe UI;font-size:13px;line-height:36px;height:36px;white-space:nowrap;color:"
+			        & [CO Cabecera Suave] & "'>"
+			        & _Elemento & _Muestra & "fill='" & _Claro & "' stroke='" & _Claro & "' stroke-width='1.5'/></svg>AC</span>"
+			        & _Elemento & _Muestra & "fill='none' stroke='" & _Claro & "' stroke-width='1.5'/></svg>PL</span>"
+			        & _Elemento & _Muestra & "fill='" & _Gris & "' stroke='" & _Gris & "' stroke-width='1.5'/></svg>PY</span>"
+			        & "<span style='white-space:nowrap'>" & _Rayado & "FC</span></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 5c1fac8e-e5b4-5a46-8245-cff104306a78
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : botón «¿Cómo leer?» de la cabecera; el clic lo recibe un botón transparente encima.
+	measure 'HTML Boton Como Leer' =
+			VAR _Icono =
+			    "<svg width='16' height='16' viewBox='0 0 16 16' style='vertical-align:-3px;margin-right:8px'>"
+			        & "<circle cx='8' cy='8' r='7' fill='none' stroke='" & [CO Sobre Accion] & "' stroke-width='1.5'/>"
+			        & "<path d='M8 7v5M8 4v1.5' stroke='" & [CO Sobre Accion] & "' stroke-width='1.8'/></svg>"
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:134px;height:36px;border-radius:18px;text-align:center;"
+			        & "font-family:Segoe UI;font-size:13px;font-weight:600;line-height:36px;white-space:nowrap;background:"
+			        & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>" & _Icono & "¿Cómo leer?</div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: cf37fea2-9597-5c84-8271-a0e5a68f737f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : lado derecho del pie: enlace al overlay de origen y fecha de corte.
+	measure 'HTML Pie' =
+			VAR _Html =
+			    "<div style='position:relative;width:500px;height:26px;font-family:Segoe UI;font-size:12px;line-height:26px;color:"
+			        & [CO Tinta Suave] & "'>"
+			        & "<span style='position:absolute;left:180px;top:0;font-weight:600;white-space:nowrap;color:" & [CO Accion]
+			        & "'>Origen y cifras de control</span>"
+			        & "<span style='position:absolute;right:0;top:0;white-space:nowrap'>Corte al " & [LA Fecha Corte] & "</span></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Pie
+		lineageTag: 8f357559-c3a7-51a8-b98d-ff73dbfa5283
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : tarjeta de utilidad neta acumulada: cifra al cierre con su ΔPL y su ΔPY.
+	measure 'HTML Tarjeta Utilidad' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Tinta =
+			    [CO Tinta]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Real =
+			    [Utilidad Neta Real]
+			
+			VAR _Plan =
+			    [Utilidad Neta Plan]
+			
+			VAR _Previo =
+			    [Utilidad Neta Año Anterior]
+			
+			VAR _DeltaPL =
+			    ( _Real - _Plan ) * 1
+			
+			VAR _DeltaPY =
+			    ( _Real - _Previo ) * 1
+			
+			VAR _MejorSiSube =
+			    TRUE()
+			
+			VAR _ColorPL =
+			    IF( ( _DeltaPL >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			VAR _ColorPY =
+			    IF( ( _DeltaPY >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			// Las dos barras comparten escala: la mayor varianza mide 54 px.
+			VAR _PxPorUnidad =
+			    DIVIDE( 54, MAX( ABS( _DeltaPL ), ABS( _DeltaPY ) ) )
+			
+			VAR _LargoPL =
+			    MAX( 2, ABS( _DeltaPL ) * _PxPorUnidad )
+			
+			VAR _LargoPY =
+			    MAX( 2, ABS( _DeltaPY ) * _PxPorUnidad )
+			
+			// La tarjeta que va peor que el plan lleva el borde de falla: es la que el directorio tiene que ver.
+			VAR _Borde =
+			    IF( _ColorPL = [CO Falla], "2px solid " & [CO Falla], "1px solid " & [CO Borde] )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
+			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
+			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Utilidad neta acumulada</div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " M</div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPL >= 0, 60, 60 - _LargoPL ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPL, "0.0", "en-US" ) & "px" & ";background:" & _ColorPL & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPL & "'>"
+			        & FORMAT( ROUND( _DeltaPL, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " (" & FORMAT( ROUND( DIVIDE( _DeltaPL, ABS( _Plan ) ) * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;%)" & "</div></div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPY</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPY >= 0, 60, 60 - _LargoPY ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPY, "0.0", "en-US" ) & "px" & ";background:" & _ColorPY & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPY & "'>"
+			        & FORMAT( ROUND( _DeltaPY, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " (" & FORMAT( ROUND( DIVIDE( _DeltaPY, ABS( _Previo ) ) * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;%)" & "</div></div>"
+			        & "<div style='font-size:12px;line-height:16px;margin-top:6px;color:" & _Suave & "'>Más es mejor</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Tarjetas Resultados
+		lineageTag: c94f61d0-b288-5a21-8f11-e76d17ee2b8d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : tarjeta de roe acumulado, anualizado: cifra al cierre con su ΔPL y su ΔPY.
+	measure 'HTML Tarjeta ROE' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Tinta =
+			    [CO Tinta]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Real =
+			    [ROE Real]
+			
+			VAR _Plan =
+			    [ROE Plan]
+			
+			VAR _Previo =
+			    [ROE Año Anterior]
+			
+			VAR _DeltaPL =
+			    ( _Real - _Plan ) * 100
+			
+			VAR _DeltaPY =
+			    ( _Real - _Previo ) * 100
+			
+			VAR _MejorSiSube =
+			    TRUE()
+			
+			VAR _ColorPL =
+			    IF( ( _DeltaPL >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			VAR _ColorPY =
+			    IF( ( _DeltaPY >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			// Las dos barras comparten escala: la mayor varianza mide 54 px.
+			VAR _PxPorUnidad =
+			    DIVIDE( 54, MAX( ABS( _DeltaPL ), ABS( _DeltaPY ) ) )
+			
+			VAR _LargoPL =
+			    MAX( 2, ABS( _DeltaPL ) * _PxPorUnidad )
+			
+			VAR _LargoPY =
+			    MAX( 2, ABS( _DeltaPY ) * _PxPorUnidad )
+			
+			// La tarjeta que va peor que el plan lleva el borde de falla: es la que el directorio tiene que ver.
+			VAR _Borde =
+			    IF( _ColorPL = [CO Falla], "2px solid " & [CO Falla], "1px solid " & [CO Borde] )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
+			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
+			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>ROE acumulado, anualizado</div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real * 100, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " %</div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPL >= 0, 60, 60 - _LargoPL ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPL, "0.0", "en-US" ) & "px" & ";background:" & _ColorPL & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPL & "'>"
+			        & FORMAT( ROUND( _DeltaPL, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;pp" & "</div></div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPY</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPY >= 0, 60, 60 - _LargoPY ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPY, "0.0", "en-US" ) & "px" & ";background:" & _ColorPY & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPY & "'>"
+			        & FORMAT( ROUND( _DeltaPY, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;pp" & "</div></div>"
+			        & "<div style='font-size:12px;line-height:16px;margin-top:6px;color:" & _Suave & "'>Utilidad anualizada sobre patrimonio promedio</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Tarjetas Resultados
+		lineageTag: fdadbff1-1e51-5b42-aaa3-51df228a4a77
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : tarjeta de colocaciones a fin de mes: cifra al cierre con su ΔPL y su ΔPY.
+	measure 'HTML Tarjeta Colocaciones' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Tinta =
+			    [CO Tinta]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Real =
+			    [Colocaciones Real]
+			
+			VAR _Plan =
+			    [Colocaciones Plan]
+			
+			VAR _Previo =
+			    [Colocaciones Año Anterior]
+			
+			VAR _DeltaPL =
+			    ( _Real - _Plan ) * 1
+			
+			VAR _DeltaPY =
+			    ( _Real - _Previo ) * 1
+			
+			VAR _MejorSiSube =
+			    TRUE()
+			
+			VAR _ColorPL =
+			    IF( ( _DeltaPL >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			VAR _ColorPY =
+			    IF( ( _DeltaPY >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			// Las dos barras comparten escala: la mayor varianza mide 54 px.
+			VAR _PxPorUnidad =
+			    DIVIDE( 54, MAX( ABS( _DeltaPL ), ABS( _DeltaPY ) ) )
+			
+			VAR _LargoPL =
+			    MAX( 2, ABS( _DeltaPL ) * _PxPorUnidad )
+			
+			VAR _LargoPY =
+			    MAX( 2, ABS( _DeltaPY ) * _PxPorUnidad )
+			
+			// La tarjeta que va peor que el plan lleva el borde de falla: es la que el directorio tiene que ver.
+			VAR _Borde =
+			    IF( _ColorPL = [CO Falla], "2px solid " & [CO Falla], "1px solid " & [CO Borde] )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
+			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
+			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Colocaciones a fin de mes</div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real, 0 ), "#,0;−#,0;0", _Loc ) & " M</div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPL >= 0, 60, 60 - _LargoPL ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPL, "0.0", "en-US" ) & "px" & ";background:" & _ColorPL & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPL & "'>"
+			        & FORMAT( ROUND( _DeltaPL, 0 ), "+#,0;−#,0;0", _Loc ) & " (" & FORMAT( ROUND( DIVIDE( _DeltaPL, ABS( _Plan ) ) * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;%)" & "</div></div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPY</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPY >= 0, 60, 60 - _LargoPY ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPY, "0.0", "en-US" ) & "px" & ";background:" & _ColorPY & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPY & "'>"
+			        & FORMAT( ROUND( _DeltaPY, 0 ), "+#,0;−#,0;0", _Loc ) & " (" & FORMAT( ROUND( DIVIDE( _DeltaPY, ABS( _Previo ) ) * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;%)" & "</div></div>"
+			        & "<div style='font-size:12px;line-height:16px;margin-top:6px;color:" & _Suave & "'>Saldo de créditos directos. Más es mejor</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Tarjetas Resultados
+		lineageTag: c03cfbb1-e654-5d80-8677-6c076f541f72
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : tarjeta de morosidad: cifra al cierre con su ΔPL y su ΔPY.
+	measure 'HTML Tarjeta Morosidad' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Tinta =
+			    [CO Tinta]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Real =
+			    [Morosidad Real]
+			
+			VAR _Plan =
+			    [Morosidad Plan]
+			
+			VAR _Previo =
+			    [Morosidad Año Anterior]
+			
+			VAR _DeltaPL =
+			    ( _Real - _Plan ) * 100
+			
+			VAR _DeltaPY =
+			    ( _Real - _Previo ) * 100
+			
+			VAR _MejorSiSube =
+			    FALSE()
+			
+			VAR _ColorPL =
+			    IF( ( _DeltaPL >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			VAR _ColorPY =
+			    IF( ( _DeltaPY >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			// Las dos barras comparten escala: la mayor varianza mide 54 px.
+			VAR _PxPorUnidad =
+			    DIVIDE( 54, MAX( ABS( _DeltaPL ), ABS( _DeltaPY ) ) )
+			
+			VAR _LargoPL =
+			    MAX( 2, ABS( _DeltaPL ) * _PxPorUnidad )
+			
+			VAR _LargoPY =
+			    MAX( 2, ABS( _DeltaPY ) * _PxPorUnidad )
+			
+			// La tarjeta que va peor que el plan lleva el borde de falla: es la que el directorio tiene que ver.
+			VAR _Borde =
+			    IF( _ColorPL = [CO Falla], "2px solid " & [CO Falla], "1px solid " & [CO Borde] )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
+			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
+			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Morosidad</div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real * 100, 2 ), "#,0.00;−#,0.00;0.00", _Loc ) & " %</div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPL >= 0, 60, 60 - _LargoPL ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPL, "0.0", "en-US" ) & "px" & ";background:" & _ColorPL & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPL & "'>"
+			        & FORMAT( ROUND( _DeltaPL, 2 ), "+#,0.00;−#,0.00;0.00", _Loc ) & "&nbsp;pp" & "</div></div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPY</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPY >= 0, 60, 60 - _LargoPY ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPY, "0.0", "en-US" ) & "px" & ";background:" & _ColorPY & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPY & "'>"
+			        & FORMAT( ROUND( _DeltaPY, 2 ), "+#,0.00;−#,0.00;0.00", _Loc ) & "&nbsp;pp" & "</div></div>"
+			        & "<div style='font-size:12px;line-height:16px;margin-top:6px;color:" & _Suave & "'>Menos es mejor. Por producto en la página 2</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Tarjetas Resultados
+		lineageTag: c93d47f4-65e2-59ff-9d95-832949b88182
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : tarjeta de eficiencia: cifra al cierre con su ΔPL y su ΔPY.
+	measure 'HTML Tarjeta Eficiencia' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Tinta =
+			    [CO Tinta]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Real =
+			    [Eficiencia Real]
+			
+			VAR _Plan =
+			    [Eficiencia Plan]
+			
+			VAR _Previo =
+			    [Eficiencia Año Anterior]
+			
+			VAR _DeltaPL =
+			    ( _Real - _Plan ) * 100
+			
+			VAR _DeltaPY =
+			    ( _Real - _Previo ) * 100
+			
+			VAR _MejorSiSube =
+			    FALSE()
+			
+			VAR _ColorPL =
+			    IF( ( _DeltaPL >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			VAR _ColorPY =
+			    IF( ( _DeltaPY >= 0 ) = _MejorSiSube, [CO Bien], [CO Falla] )
+			
+			// Las dos barras comparten escala: la mayor varianza mide 54 px.
+			VAR _PxPorUnidad =
+			    DIVIDE( 54, MAX( ABS( _DeltaPL ), ABS( _DeltaPY ) ) )
+			
+			VAR _LargoPL =
+			    MAX( 2, ABS( _DeltaPL ) * _PxPorUnidad )
+			
+			VAR _LargoPY =
+			    MAX( 2, ABS( _DeltaPY ) * _PxPorUnidad )
+			
+			// La tarjeta que va peor que el plan lleva el borde de falla: es la que el directorio tiene que ver.
+			VAR _Borde =
+			    IF( _ColorPL = [CO Falla], "2px solid " & [CO Falla], "1px solid " & [CO Borde] )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
+			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
+			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Eficiencia</div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real * 100, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " %</div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPL >= 0, 60, 60 - _LargoPL ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPL, "0.0", "en-US" ) & "px" & ";background:" & _ColorPL & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPL & "'>"
+			        & FORMAT( ROUND( _DeltaPL, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;pp" & "</div></div>"
+			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
+			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPY</div>"
+			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
+			        & "<div style='position:absolute;left:60px;top:0;width:1px;height:22px;background:" & _Tinta & "'></div>"
+			        & "<div style='position:absolute;top:5px;height:12px;left:" & FORMAT( IF( _DeltaPY >= 0, 60, 60 - _LargoPY ), "0.0", "en-US" ) & "px"
+			        & ";width:" & FORMAT( _LargoPY, "0.0", "en-US" ) & "px" & ";background:" & _ColorPY & "'></div></div>"
+			        & "<div style='position:absolute;left:174px;top:0;font-weight:600;white-space:nowrap;color:" & _ColorPY & "'>"
+			        & FORMAT( ROUND( _DeltaPY, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "&nbsp;pp" & "</div></div>"
+			        & "<div style='font-size:12px;line-height:16px;margin-top:6px;color:" & _Suave & "'>Gasto operativo sobre ingresos. Menos es mejor</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Tarjetas Resultados
+		lineageTag: 3fbae25c-d7b8-5499-830c-70e1173f0dbc
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : panel del puente: título, subtítulo con el inicio del eje y una línea de contexto por palanca.
+	measure 'HTML Panel Puente' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Mes =
+			    [LA Mes Cierre]
+			
+			VAR _PromedioReal =
+			    [Saldo Promedio Real]
+			
+			VAR _PromedioPlan =
+			    [Saldo Promedio Plan]
+			
+			VAR _RelPromedio =
+			    DIVIDE( _PromedioReal - _PromedioPlan, ABS( _PromedioPlan ) ) * 100
+			
+			VAR _RelCierre =
+			    [Colocaciones Var Plan %] * 100
+			
+			VAR _RealProvisiones =
+			    - CALCULATE( [Utilidad Neta Real], Rubro[CodigoRubro] = "provisiones" )
+			
+			VAR _PlanProvisiones =
+			    - CALCULATE( [Utilidad Neta Plan], Rubro[CodigoRubro] = "provisiones" )
+			
+			VAR _VariacionProvisiones =
+			    DIVIDE( _RealProvisiones - _PlanProvisiones, ABS( _PlanProvisiones ) ) * 100
+			
+			VAR _RelGasto =
+			    DIVIDE( [Gasto Operativo Real] - [Gasto Operativo Plan], ABS( [Gasto Operativo Plan] ) ) * 100
+			
+			VAR _RelIngreso =
+			    DIVIDE( [Ingreso Operativo Real] - [Ingreso Operativo Plan], ABS( [Ingreso Operativo Plan] ) ) * 100
+			
+			VAR _MejoraEficiencia =
+			    - [Eficiencia Var Plan (pp)]
+			
+			VAR _Servicios =
+			    CALCULATE( [Utilidad Neta Var Plan], Rubro[CodigoRubro] = "ingresos_servicios" )
+			
+			VAR _Impuesto =
+			    CALCULATE( [Utilidad Neta Var Plan], Rubro[CodigoRubro] = "impuesto_renta" )
+			
+			VAR _OtrosIngresos =
+			    CALCULATE( [Utilidad Neta Var Plan], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+			
+			VAR _Linea = "<div style='white-space:nowrap'><b style='font-weight:600;color:" & [CO Tinta] & "'>"
+			
+			VAR _Contexto =
+			    _Linea & "Volumen " & FORMAT( ROUND( [Puente Volumen], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & ":</b> el saldo promedio del año va "
+			        & FORMAT( ROUND( ABS( _RelPromedio ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " % " & IF( _RelPromedio >= 0, "sobre", "bajo" ) & " el plan; el de " & _Mes & ", "
+			        & FORMAT( ROUND( ABS( _RelCierre ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " % " & IF( _RelCierre >= 0, "sobre", "bajo" ) & " él.</div>"
+			        & _Linea & "Riesgo de crédito " & FORMAT( ROUND( [Puente Riesgo de Crédito], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & ":</b> el gasto en provisiones va "
+			        & FORMAT( ROUND( ABS( _VariacionProvisiones ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " % " & IF( _VariacionProvisiones >= 0, "sobre", "bajo" ) & " el plan.</div>"
+			        & _Linea & "Gastos " & FORMAT( ROUND( [Puente Gastos], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & ":</b> el gasto operativo va "
+			        & FORMAT( ROUND( ABS( _RelGasto ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " % " & IF( _RelGasto >= 0, "sobre", "bajo" ) & " el plan y los ingresos, "
+			        & FORMAT( ROUND( _RelIngreso, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " %: la eficiencia " & IF( _MejoraEficiencia >= 0, "mejora ", "empeora " )
+			        & FORMAT( ROUND( ABS( _MejoraEficiencia ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " pp.</div>"
+			        & _Linea & "Otros " & FORMAT( ROUND( [Puente Otros], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & ":</b> servicios " & FORMAT( ROUND( _Servicios, 1 ), "+#,0.0;−#,0.0;0.0", _Loc )
+			        & ", impuesto " & FORMAT( ROUND( _Impuesto, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " y otros ingresos y gastos " & FORMAT( ROUND( _OtrosIngresos, 1 ), "+#,0.0;−#,0.0;0.0", _Loc )
+			        & ".</div>"
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;position:relative;padding:20px 24px;border-radius:12px;font-family:Segoe UI;width:1208px;height:628px;background:" & [CO Panel] & ";border:1px solid " & [CO Borde] & ";color:" & [CO Tinta] & "'>"
+			        & "<div style='font-size:16px;font-weight:600;line-height:22px;'>Del plan al real: qué palanca movió la utilidad</div>"
+			        & "<div style='font-size:13px;line-height:18px;margin-top:4px;color:" & _Suave & "'>Utilidad neta acumulada de " & [LA Tramo Acumulado]
+			        & ", millones de soles. El eje empieza en " & FORMAT( ROUND( [Puente Piso Eje], 0 ), "#,0;−#,0;0", _Loc ) & " para que se vean las palancas.</div>"
+			        & "<div style='position:absolute;left:24px;top:522px;font-size:13px;line-height:20px;color:" & _Suave & "'>"
+			        & _Contexto & "</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Puente
+		lineageTag: 910030e7-bcb4-5c2c-879f-4e08980b35ca
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : panel del cierre: título con el cierre proyectado, subtítulo de la notación y la nota de riesgo.
+	measure 'HTML Panel Cierre' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _HayForecast =
+			    [PA Hay Forecast] = 1
+			
+			VAR _Proyectado =
+			    [Cierre Proyectado]
+			
+			VAR _PlanAnual =
+			    [Utilidad Plan Anual]
+			
+			VAR _Brecha =
+			    _Proyectado - _PlanAnual
+			
+			VAR _Otros =
+			    [Otros Resto del Año Proyectado]
+			
+			VAR _SinOtros =
+			    [Cierre Proyectado sin Otros del Resto] - _PlanAnual
+			
+			VAR _Resto =
+			    [LA Resto del Año]
+			
+			VAR _Titulo =
+			    IF(
+			        _HayForecast
+			        , "Cierre proyectado " & FORMAT( ROUND( _Proyectado, 0 ), "#,0;−#,0;0", _Loc ) & " M, " & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " "
+			            & IF( _Brecha >= 0, "sobre", "bajo" ) & " el plan; " & FORMAT( ROUND( _Otros, 0 ), "#,0;−#,0;0", _Loc )
+			            & " dependen de otros ingresos " & IF( _Resto = "el T4", "del T4", "de " & _Resto )
+			        , "Real a " & [LA Mes Cierre] & " más el plan del resto: " & FORMAT( ROUND( _Proyectado, 0 ), "#,0;−#,0;0", _Loc ) & " M, "
+			            & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " " & IF( _Brecha >= 0, "sobre", "bajo" ) & " el plan anual"
+			    )
+			
+			VAR _Subtitulo =
+			    IF(
+			        _HayForecast
+			        , "Utilidad neta acumulada del año: AC sólido, FC punteado, PL fino con puntos huecos"
+			        , "Utilidad neta acumulada del año: AC sólido y PL fino con puntos huecos"
+			    )
+			
+			VAR _Riesgo =
+			    IF(
+			        _HayForecast
+			        , "El plan y el forecast " & IF( _Resto = "el T4", "del T4", "de " & _Resto ) & " cuentan con " & FORMAT( ROUND( _Otros, 1 ), "#,0.0;−#,0.0;0.0", _Loc )
+			            & " M de otros ingresos y gastos, una línea que de " & [LA Tramo Acumulado] & " sumó "
+			            & FORMAT( ROUND( [Otros Acumulado Real], 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & ". Sin ellos, el cierre queda " & FORMAT( ROUND( ABS( _SinOtros ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " "
+			            & IF( _SinOtros >= 0, "sobre", "bajo" ) & " el plan anual."
+			        , "El forecast se publica al cierre de " & [LA Mes Ultimo Cierre] & ". Hasta entonces, el cierre suma el real a "
+			            & [LA Mes Cierre] & " y el plan del resto, que lleva " & FORMAT( ROUND( _Otros, 1 ), "#,0.0;−#,0.0;0.0", _Loc )
+			            & " M de otros ingresos y gastos; sin ellos, queda " & FORMAT( ROUND( ABS( _SinOtros ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " "
+			            & IF( _SinOtros >= 0, "sobre", "bajo" ) & " el plan anual."
+			    )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;position:relative;padding:20px 24px;border-radius:12px;font-family:Segoe UI;width:592px;height:628px;background:" & [CO Panel] & ";border:1px solid " & [CO Borde] & ";color:" & [CO Tinta] & "'>"
+			        & "<div style='font-size:16px;font-weight:600;line-height:22px;height:44px'>" & _Titulo & "</div>"
+			        & "<div style='font-size:13px;line-height:18px;margin-top:4px;color:" & [CO Tinta Suave] & "'>" & _Subtitulo & "</div>"
+			        & "<div style='position:absolute;left:24px;top:492px;width:544px;box-sizing:border-box;padding:10px 12px;"
+			        & "font-size:13px;line-height:19px;border-left:3px solid " & [CO Falla] & ";background:" & [CO Lienzo] & "'>"
+			        & _Riesgo & "</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Cierre del año
+		lineageTag: f9409cb1-4d24-5cae-8815-a51c460c5ca1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : rótulo de la barra del cierre proyectado.
+	measure 'LA Rotulo Proyectado' = IF( [PA Hay Forecast] = 1, "Forecast (FC)", "Real + PL del resto" )
+		isHidden
+		displayFolder: Cierre del año
+		lineageTag: 908ae54f-5b9f-5414-ab72-497cc955702b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : rótulo de la barra del cierre sin otros ingresos de los meses por cerrar.
+	measure 'LA Rotulo sin Otros' = IF( [PA Hay Forecast] = 1, "FC sin otros " & IF( [LA Resto del Año] = "el T4", "del T4", "del resto" ), "Sin otros del resto" )
+		isHidden
+		displayFolder: Cierre del año
+		lineageTag: 441a1d78-33fd-56e0-9b04-e4d4f3c172da
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : rótulo de la barra del cierre del año anterior.
+	measure 'LA Rotulo Previo' = "Cierre " & ( [PA Anio Cierre] - 1 ) & " (PY)"
+		isHidden
+		displayFolder: Cierre del año
+		lineageTag: 35038844-4086-58d9-bc5e-8fd236e29768
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : rótulo de la franja de los meses por cerrar en el acumulado.
+	measure 'LA Rotulo Resto' = IF( [LA Resto del Año] = "el T4", "T4", "Resto" )
+		isHidden
+		displayFolder: Cierre del año
+		lineageTag: a6abf21e-eb47-532c-87b3-5e670b59e856
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : panel de la utilidad por mes: título con los meses cerrados bajo el plan y subtítulo de la notación.
+	measure 'HTML Panel Meses' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Meses =
+			    FILTER(
+			        ADDCOLUMNS(
+			            CALCULATETABLE(
+			                VALUES( Fecha[NumeroMes] )
+			                , REMOVEFILTERS( Fecha )
+			                , Fecha[Anio] = YEAR( _Cierre )
+			                , Fecha[NumeroMes] <= MONTH( _Cierre )
+			            )
+			            , "@Real", CALCULATE( [Resultado Real], Fecha[Anio] = YEAR( _Cierre ) )
+			            , "@Plan", CALCULATE( [Resultado Plan], Fecha[Anio] = YEAR( _Cierre ) )
+			            , "@Nombre", LOWER( CALCULATE( MAX( Fecha[NombreMes] ) ) )
+			        )
+			        , [@Real] < [@Plan]
+			    )
+			
+			VAR _Cuantos =
+			    COUNTROWS( _Meses )
+			
+			VAR _Primero =
+			    MINX( _Meses, Fecha[NumeroMes] )
+			
+			VAR _Ultimo =
+			    MAXX( _Meses, Fecha[NumeroMes] )
+			
+			VAR _Seguidos =
+			    _Cuantos > 1 && _Ultimo - _Primero = _Cuantos - 1
+			
+			VAR _Tramo =
+			    IF(
+			        _Seguidos
+			        , "de " & MINX( FILTER( _Meses, Fecha[NumeroMes] = _Primero ), [@Nombre] ) & " a "
+			            & MINX( FILTER( _Meses, Fecha[NumeroMes] = _Ultimo ), [@Nombre] )
+			        , "en " & IF(
+			            _Cuantos > 1
+			            , CONCATENATEX( FILTER( _Meses, Fecha[NumeroMes] < _Ultimo ), [@Nombre], ", ", Fecha[NumeroMes], ASC )
+			                & " y " & MINX( FILTER( _Meses, Fecha[NumeroMes] = _Ultimo ), [@Nombre] )
+			            , MINX( _Meses, [@Nombre] )
+			        )
+			    )
+			
+			VAR _Titulo =
+			    IF(
+			        _Cuantos = 0
+			        , "Utilidad neta por mes: sobre el plan en todos los meses cerrados"
+			        , "Utilidad neta por mes: bajo el plan " & _Tramo
+			    )
+			
+			VAR _Subtitulo =
+			    IF(
+			        [PA Hay Forecast] = 1
+			        , "Millones de soles. AC de " & [LA Tramo Acumulado] & ", FC rayado "
+			            & IF( LEFT( [LA Resto del Año], 3 ) = "de ", "", "en " ) & [LA Resto del Año] & ", PL en contorno"
+			        , "Millones de soles. AC de " & [LA Tramo Acumulado] & " y PL en contorno; el forecast se publica al cierre de "
+			            & [LA Mes Ultimo Cierre]
+			    )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;position:relative;padding:20px 24px;border-radius:12px;font-family:Segoe UI;width:592px;height:422px;background:" & [CO Panel] & ";border:1px solid " & [CO Borde] & ";color:" & [CO Tinta] & "'>"
+			        & "<div style='font-size:16px;font-weight:600;line-height:22px;'>" & _Titulo & "</div>"
+			        & "<div style='font-size:13px;line-height:18px;margin-top:4px;color:" & [CO Tinta Suave] & "'>" & _Subtitulo & "</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Utilidad por mes
+		lineageTag: 6e15e65b-dfe2-5f61-a573-b96c65922917
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : panel de cartera y actividad: cobertura, desembolsos contra la meta y rótulo de la mora por producto.
+	measure 'HTML Panel Cartera' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Cobertura =
+			    [Cobertura Real]
+			
+			VAR _CoberturaPY =
+			    [Cobertura Var Año Anterior (pp)]
+			
+			VAR _Desembolsos =
+			    [Desembolsos Real]
+			
+			VAR _DesembolsosPL =
+			    [Desembolsos Var Plan]
+			
+			VAR _DesembolsosPY =
+			    [Desembolsos Var Año Anterior]
+			
+			VAR _Etiqueta = "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>"
+			
+			VAR _Valor = "<div style='font-size:32px;font-weight:600;line-height:38px;white-space:nowrap'>"
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;position:relative;padding:20px 24px;border-radius:12px;font-family:Segoe UI;width:592px;height:422px;background:" & [CO Panel] & ";border:1px solid " & [CO Borde] & ";color:" & [CO Tinta] & "'>"
+			        & "<div style='font-size:16px;font-weight:600;line-height:22px;'>Cartera y actividad a " & [LA Mes Cierre] & "</div>"
+			        & "<div style='position:absolute;left:24px;top:54px;width:256px'>"
+			        & _Etiqueta & "Cobertura de la cartera atrasada</div>"
+			        & _Valor & FORMAT( ROUND( _Cobertura * 100, 0 ), "#,0;−#,0;0", _Loc ) & " %</div>"
+			        & "<div style='font-size:13px;line-height:20px;color:" & _Suave & "'>ΔPY " & "<span style='font-weight:600;color:" & IF( _CoberturaPY >= 0, [CO Bien], [CO Falla] ) & "'>" & FORMAT( ROUND( _CoberturaPY, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " pp" & "</span></div>"
+			        & "<div style='font-size:13px;line-height:20px;color:" & _Suave & "'>El plan no fija meta de cobertura</div></div>"
+			        & "<div style='position:absolute;left:304px;top:54px;width:264px'>"
+			        & _Etiqueta & "Desembolsos de " & [LA Tramo Acumulado] & "</div>"
+			        & _Valor & FORMAT( ROUND( _Desembolsos, 0 ), "#,0;−#,0;0", _Loc ) & " M</div>"
+			        & "<div style='font-size:13px;line-height:20px;color:" & _Suave & "'>ΔPL " & "<span style='font-weight:600;color:" & IF( _DesembolsosPL >= 0, [CO Bien], [CO Falla] ) & "'>" & FORMAT( ROUND( _DesembolsosPL, 0 ), "+#,0;−#,0;0", _Loc ) & " (" & FORMAT( ROUND( [Desembolsos Var Plan %] * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " %)" & "</span></div>"
+			        & "<div style='font-size:13px;line-height:20px;color:" & _Suave & "'>ΔPY " & "<span style='font-weight:600;color:" & IF( _DesembolsosPY >= 0, [CO Bien], [CO Falla] ) & "'>" & FORMAT( ROUND( _DesembolsosPY, 0 ), "+#,0;−#,0;0", _Loc ) & " (" & FORMAT( ROUND( [Desembolsos Var Año Anterior %] * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " %)" & "</span></div>"
+			        & "</div>"
+			        & "<div style='position:absolute;left:24px;top:168px;font-size:14px;font-weight:600;line-height:20px'>"
+			        & "Morosidad por producto: AC sólido sobre PL en contorno</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Cartera
+		lineageTag: 22ec03f3-3e24-573a-965f-66cc39c93bdc
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : estado de resultados de enero al cierre con PY, PL, AC y sus varianzas en barras y alfileres.
+	measure 'HTML Tabla Estado de Resultados' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Tinta =
+			    [CO Tinta]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Bien =
+			    [CO Bien]
+			
+			VAR _Falla =
+			    [CO Falla]
+			
+			VAR _Borde =
+			    [CO Borde]
+			
+			VAR _Lineas =
+			    ADDCOLUMNS(
+			        CALCULATETABLE(
+			            SUMMARIZE( Rubro, Rubro[IdRubro], Rubro[NombreRubro], Rubro[EsTotal] )
+			            , Rubro[Tipo] = "Resultado"
+			        )
+			        , "@Real", [Línea Real]
+			        , "@Plan", [Línea Plan]
+			        , "@Previo", [Línea Año Anterior]
+			    )
+			
+			// Con el signo del estado de resultados, una varianza positiva siempre es mejora.
+			VAR _Varianzas =
+			    ADDCOLUMNS(
+			        _Lineas
+			        , "@DPL", [@Real] - [@Plan]
+			        , "@PPL", DIVIDE( [@Real] - [@Plan], ABS( [@Plan] ) ) * 100
+			        , "@DPY", [@Real] - [@Previo]
+			        , "@PPY", DIVIDE( [@Real] - [@Previo], ABS( [@Previo] ) ) * 100
+			    )
+			
+			// Cada columna tiene su escala: la mayor varianza de la columna mide 38 px.
+			VAR _EscalaDPL =
+			    DIVIDE( 38, MAXX( _Varianzas, ABS( [@DPL] ) ) )
+			
+			VAR _EscalaPPL =
+			    DIVIDE( 38, MAXX( _Varianzas, ABS( [@PPL] ) ) )
+			
+			VAR _EscalaDPY =
+			    DIVIDE( 38, MAXX( _Varianzas, ABS( [@DPY] ) ) )
+			
+			VAR _EscalaPPY =
+			    DIVIDE( 38, MAXX( _Varianzas, ABS( [@PPY] ) ) )
+			
+			VAR _Cifra = "<div style='position:absolute;top:16px;width:80px;text-align:right;"
+			
+			VAR _Filas =
+			    CONCATENATEX(
+			        _Varianzas
+			        , "<div style='position:relative;height:53px;font-size:15px;border-top:1px solid "
+			            & IF( Rubro[EsTotal], _Tinta & ";font-weight:600", _Borde ) & "'>"
+			            & "<div style='position:absolute;left:0;top:16px;white-space:nowrap'>" & Rubro[NombreRubro] & "</div>"
+			            & _Cifra & "left:260px;color:" & _Suave & "'>" & FORMAT( ROUND( [@Previo], 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & "</div>"
+			            & _Cifra & "left:340px;color:" & _Suave & "'>" & FORMAT( ROUND( [@Plan], 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & "</div>"
+			            & _Cifra & "left:420px;width:90px'>" & FORMAT( ROUND( [@Real], 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & "</div>"
+			            & "<div style='position:absolute;left:610px;top:0;width:1px;height:54px;background:" & _Tinta & "'></div>"
+			                & "<div style='position:absolute;top:15px;height:24px;left:" & FORMAT( IF( [@DPL] >= 0, 610, 610 - MAX( 2, ABS( [@DPL] ) * _EscalaDPL ) ), "0.0", "en-US" ) & "px" & ";width:" & FORMAT( MAX( 2, ABS( [@DPL] ) * _EscalaDPL ), "0.0", "en-US" ) & "px" & ";background:" & IF( [@DPL] >= 0, _Bien, _Falla ) & "'></div>"
+			                & "<div style='position:absolute;top:17px;width:60px;font-size:13px;font-weight:400;color:" & _Tinta & ";" & IF( [@DPL] >= 0, "text-align:left;left:" & FORMAT( 610 + MAX( 2, ABS( [@DPL] ) * _EscalaDPL ) + 6, "0.0", "en-US" ) & "px", "text-align:right;left:" & FORMAT( 610 - MAX( 2, ABS( [@DPL] ) * _EscalaDPL ) - 66, "0.0", "en-US" ) & "px" ) & "'>" & FORMAT( ROUND( [@DPL], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "</div>"
+			                & "<div style='position:absolute;left:770px;top:0;width:1px;height:54px;background:" & _Tinta & "'></div>"
+			                & "<div style='position:absolute;top:26px;height:2px;left:" & FORMAT( IF( [@PPL] >= 0, 770, 770 - MAX( 2, ABS( [@PPL] ) * _EscalaPPL ) ), "0.0", "en-US" ) & "px" & ";width:" & FORMAT( MAX( 2, ABS( [@PPL] ) * _EscalaPPL ), "0.0", "en-US" ) & "px" & ";background:" & IF( [@PPL] >= 0, _Bien, _Falla ) & "'></div>" & "<div style='position:absolute;top:23px;width:8px;height:8px;background:" & _Tinta & ";left:" & FORMAT( IF( [@PPL] >= 0, 770 + MAX( 2, ABS( [@PPL] ) * _EscalaPPL ), 770 - MAX( 2, ABS( [@PPL] ) * _EscalaPPL ) ) - 4, "0.0", "en-US" ) & "px" & "'></div>"
+			                & "<div style='position:absolute;top:17px;width:60px;font-size:13px;font-weight:400;color:" & _Tinta & ";" & IF( [@PPL] >= 0, "text-align:left;left:" & FORMAT( 770 + MAX( 2, ABS( [@PPL] ) * _EscalaPPL ) + 6, "0.0", "en-US" ) & "px", "text-align:right;left:" & FORMAT( 770 - MAX( 2, ABS( [@PPL] ) * _EscalaPPL ) - 66, "0.0", "en-US" ) & "px" ) & "'>" & FORMAT( ROUND( [@PPL], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " %" & "</div>"
+			                & "<div style='position:absolute;left:930px;top:0;width:1px;height:54px;background:" & _Tinta & "'></div>"
+			                & "<div style='position:absolute;top:15px;height:24px;left:" & FORMAT( IF( [@DPY] >= 0, 930, 930 - MAX( 2, ABS( [@DPY] ) * _EscalaDPY ) ), "0.0", "en-US" ) & "px" & ";width:" & FORMAT( MAX( 2, ABS( [@DPY] ) * _EscalaDPY ), "0.0", "en-US" ) & "px" & ";background:" & IF( [@DPY] >= 0, _Bien, _Falla ) & "'></div>"
+			                & "<div style='position:absolute;top:17px;width:60px;font-size:13px;font-weight:400;color:" & _Tinta & ";" & IF( [@DPY] >= 0, "text-align:left;left:" & FORMAT( 930 + MAX( 2, ABS( [@DPY] ) * _EscalaDPY ) + 6, "0.0", "en-US" ) & "px", "text-align:right;left:" & FORMAT( 930 - MAX( 2, ABS( [@DPY] ) * _EscalaDPY ) - 66, "0.0", "en-US" ) & "px" ) & "'>" & FORMAT( ROUND( [@DPY], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & "</div>"
+			                & "<div style='position:absolute;left:1070px;top:0;width:1px;height:54px;background:" & _Tinta & "'></div>"
+			                & "<div style='position:absolute;top:26px;height:2px;left:" & FORMAT( IF( [@PPY] >= 0, 1070, 1070 - MAX( 2, ABS( [@PPY] ) * _EscalaPPY ) ), "0.0", "en-US" ) & "px" & ";width:" & FORMAT( MAX( 2, ABS( [@PPY] ) * _EscalaPPY ), "0.0", "en-US" ) & "px" & ";background:" & IF( [@PPY] >= 0, _Bien, _Falla ) & "'></div>" & "<div style='position:absolute;top:23px;width:8px;height:8px;background:" & _Tinta & ";left:" & FORMAT( IF( [@PPY] >= 0, 1070 + MAX( 2, ABS( [@PPY] ) * _EscalaPPY ), 1070 - MAX( 2, ABS( [@PPY] ) * _EscalaPPY ) ) - 4, "0.0", "en-US" ) & "px" & "'></div>"
+			                & "<div style='position:absolute;top:17px;width:60px;font-size:13px;font-weight:400;color:" & _Tinta & ";" & IF( [@PPY] >= 0, "text-align:left;left:" & FORMAT( 1070 + MAX( 2, ABS( [@PPY] ) * _EscalaPPY ) + 6, "0.0", "en-US" ) & "px", "text-align:right;left:" & FORMAT( 1070 - MAX( 2, ABS( [@PPY] ) * _EscalaPPY ) - 66, "0.0", "en-US" ) & "px" ) & "'>" & FORMAT( ROUND( [@PPY], 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " %" & "</div>"
+			            & "</div>"
+			        , ""
+			        , Rubro[IdRubro], ASC
+			    )
+			
+			VAR _Encabezado =
+			    "<div style='position:relative;height:36px;font-size:13px;color:" & _Suave & ";border-bottom:1px solid " & _Borde & "'>"
+			        & "<div style='position:absolute;left:0;top:8px'>Línea, " & [LA Tramo Acumulado] & "</div>"
+			        & "<div style='position:absolute;left:260px;top:8px;width:80px;text-align:right'>PY</div>"
+			        & "<div style='position:absolute;left:340px;top:8px;width:80px;text-align:right'>PL</div>"
+			        & "<div style='position:absolute;left:430px;top:8px;width:80px;text-align:right;font-weight:600;color:" & _Tinta & "'>AC</div>"
+			        & "<div style='position:absolute;left:550px;top:8px;width:120px;text-align:center'>ΔPL</div><div style='position:absolute;left:710px;top:8px;width:120px;text-align:center'>ΔPL %</div><div style='position:absolute;left:870px;top:8px;width:120px;text-align:center'>ΔPY</div><div style='position:absolute;left:1010px;top:8px;width:120px;text-align:center'>ΔPY %</div></div>"
+			
+			VAR _Nota =
+			    "<div style='margin-top:14px;max-width:1100px;font-size:13px;line-height:19px;color:" & _Suave & "'>"
+			        & "A la derecha del eje, el resultado mejora; a la izquierda, empeora. Los gastos van con signo negativo: una barra "
+			        & "roja en un gasto es un gasto mayor que el del plan. Barras para el monto y alfileres para el porcentaje. "
+			        & "Totales en negrita.</div>"
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;position:relative;padding:20px 24px;border-radius:12px;font-family:Segoe UI;width:1208px;height:868px;background:" & [CO Panel] & ";border:1px solid " & [CO Borde] & ";color:" & [CO Tinta] & "'>" & _Encabezado & _Filas & _Nota & "</div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Estado de resultados
+		lineageTag: 70069b6c-f919-547a-bd30-73244ac83ebc
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : contenido del overlay «¿Cómo leer?»: notación y lecturas que confunden, sin cifras.
+	measure 'HTML Ayuda Como Leer' =
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:600px;height:1008px;padding:28px 36px;font-family:Segoe UI;overflow:hidden;"
+			        & "background:" & [CO Panel] & ";border-left:1px solid " & [CO Borde] & ";color:" & [CO Tinta] & "'>"
+			        & "<div style='position:relative;height:30px;margin-bottom:8px'><div style='font-size:22px;font-weight:600;line-height:30px'>Cómo leer este reporte</div><div style='position:absolute;right:0;top:4px;font-size:14px;font-weight:600;line-height:22px;color:" & [CO Accion] & "'>Cerrar</div></div>"
+			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Notación</div><div style='font-size:14px;line-height:21px'>AC es el real, en sólido. PL es el plan aprobado, en contorno. PY es el año anterior, en gris. FC es el forecast de cierre, rayado o punteado. La notación está inspirada en IBCS; no está certificada.</div><div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Verde y rojo</div><div style='font-size:14px;line-height:21px'>El color dice si la cifra mejora o empeora, no su signo: en la morosidad y la eficiencia, bajar es mejorar. El signo y el lado de la barra dicen lo mismo, así que la página se lee también sin color.</div><div style='font-size:15px;font-weight:600;margin:18px 0 4px'>El puente</div><div style='font-size:14px;line-height:21px'>Arranca en la utilidad del plan, suma cada palanca y termina en el real. El eje no empieza en cero, y la marca de corte a la izquierda lo avisa: desde cero, palancas de pocos millones sobre una utilidad de más de mil no se verían. El subtítulo dice dónde empieza.</div><div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Una barra roja junto a una tarjeta en verde</div><div style='font-size:14px;line-height:21px'>Gastos resta porque el gasto operativo va sobre el plan; la eficiencia mejora porque los ingresos crecieron más que el gasto. Volumen resta porque mide el saldo promedio del año, y la tarjeta de colocaciones mira solo el saldo del mes de cierre: un saldo que empezó bajo el plan y lo pasó después da las dos lecturas.</div><div style='font-size:15px;font-weight:600;margin:18px 0 4px'>El forecast y el T4</div><div style='font-size:14px;line-height:21px'>De enero a setiembre, el forecast es el real. De octubre a diciembre, es el plan de cada línea por la razón entre real y plan acumulada del año. Finanzas lo publica al cierre de setiembre: con un mes de cierre anterior, el cierre muestra el real al mes y el plan del resto. El plan del T4 lleva otros ingresos que el año no ha tenido: el panel de cierre muestra cuánto pesan.</div><div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Hasta dónde baja el plan</div><div style='font-size:14px;line-height:21px'>El plan es mensual, por agencia y producto. No baja a segmento ni a ejecutivo: a ese nivel el reporte muestra el real y dice que no hay plan, nunca lo reparte en silencio.</div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Ayuda
+		lineageTag: 60ba8ba5-a213-516e-b7b6-acd02ecff41f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : contenido del overlay «Origen y cifras de control»: semilla, series del BCRP y C1 a C12 en Python, SQL y DAX.
+	measure 'HTML Origen' =
+			VAR _Loc =
+			    [PA Locale]
+			
+			VAR _Tinta =
+			    [CO Tinta]
+			
+			VAR _Suave =
+			    [CO Tinta Suave]
+			
+			VAR _Borde =
+			    [CO Borde]
+			
+			// Python y SQL son los valores del manifiesto y de dbt al corte; DAX se calcula en vivo al último mes de cierre.
+			VAR _Cifras =
+			    {
+			        ( 1, "C1 Utilidad AC, ene. a set. 2026", 1237.61, 1237.61, CALCULATE( [Utilidad Neta Real], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 2, "C2 Utilidad AC, ene. a set. 2025", 1067.41, 1067.41, CALCULATE( [Utilidad Neta Año Anterior], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 3, "C3 Utilidad AC de 2025", 1414.71, 1414.71, CALCULATE( [Utilidad Real Año Anterior Completo], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 4, "C4 Colocaciones AC, set. 2026", 39716.97, 39716.97, CALCULATE( [Colocaciones Real], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 5, "C5 Cartera atrasada AC, set. 2026", 1096.19, 1096.19, CALCULATE( [Cartera Atrasada Real], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 6, "C6 Eficiencia AC (%)", 41.27, 41.27, CALCULATE( [Eficiencia Real] * 100, REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 7, "C7 Colocaciones PL, set. 2026", 39200.00, 39200.0, CALCULATE( [Colocaciones Plan], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 8, "C7 Eficiencia PL (%)", 42.00, 42.0, CALCULATE( [Eficiencia Plan] * 100, REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 9, "C7 Morosidad PL (%)", 2.50, 2.5, CALCULATE( [Morosidad Plan] * 100, REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 10, "C7 Utilidad PL de 2025", 1380.00, 1380.0, CALCULATE( [Utilidad Plan Anual Año Anterior], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 11, "C7 Utilidad PL de 2026", 1620.00, 1620.0, CALCULATE( [Utilidad Plan Anual], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 12, "C7 Utilidad PL, ene. a set. 2026", 1190.00, 1190.0, CALCULATE( [Utilidad Neta Plan], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 13, "C8 Patrimonio AC, set. 2026", 9230.25, 9230.25, CALCULATE( [Patrimonio Real], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 14, "C9 Plan prorrateado por día", 1190.00, 1190.0, CALCULATE( CALCULATE( [Utilidad Plan Prorrateada], DATESBETWEEN( Fecha[Fecha], DATE( 2026, 1, 1 ), DATE( 2026, 9, 30 ) ) ), REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 15, "C10 Brecha de utilidad", 47.61, 47.61, CALCULATE( [Utilidad Neta Var Plan], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 16, "C10 Palanca gastos", -42.27, -42.27, CALCULATE( [Puente Gastos], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 17, "C10 Palanca mix", 4.42, 4.42, CALCULATE( [Puente Mix], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 18, "C10 Palanca otros", 33.16, 33.16, CALCULATE( [Puente Otros], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 19, "C10 Palanca riesgo de crédito", -60.05, -60.05, CALCULATE( [Puente Riesgo de Crédito], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 20, "C10 Palanca tasa", 126.86, 126.86, CALCULATE( [Puente Tasa], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 21, "C10 Palanca volumen", -14.50, -14.5, CALCULATE( [Puente Volumen], REMOVEFILTERS( MesCierre ) ), 2 )
+			        , ( 22, "C11 Desembolsos, filas", 502712, 502712.0, CALCULATE( [Desembolsos Operaciones Real], REMOVEFILTERS( MesCierre ) ), 0 )
+			        , ( 23, "C11 Desembolsos, monto", 14755.3222, 14755.3222, CALCULATE( [Desembolsos Real], REMOVEFILTERS( MesCierre ) ), 4 )
+			        , ( 24, "C12 Utilidad FC, ene. a set. 2026", 1237.61, 1237.61, CALCULATE( [Utilidad Neta Forecast], REMOVEFILTERS( MesCierre ) ), 2 )
+			    }
+			
+			VAR _Filas =
+			    CONCATENATEX(
+			        _Cifras
+			        , VAR _Decimales = [Value6]
+			        VAR _Base = "#,0" & IF( _Decimales > 0, "." & REPT( "0", _Decimales ) )
+			        VAR _Patron = _Base & ";−" & _Base
+			        VAR _Cuadra = ROUND( [Value5], _Decimales ) = [Value3] && [Value4] = [Value3]
+			        RETURN
+			            "<tr><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & "'>" & [Value2] & "</td>"
+			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right;white-space:nowrap'>" & FORMAT( [Value3], _Patron, _Loc ) & "</td>"
+			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right;white-space:nowrap'>" & FORMAT( [Value4], _Patron, _Loc ) & "</td>"
+			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right;white-space:nowrap'>" & FORMAT( ROUND( [Value5], _Decimales ), _Patron, _Loc ) & "</td>"
+			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";font-weight:600;color:"
+			                & IF( _Cuadra, [CO Bien] & "'>Cuadra", [CO Falla] & "'>No cuadra" ) & "</td></tr>"
+			        , ""
+			        , [Value1], ASC
+			    )
+			
+			VAR _Html =
+			    "<div style='box-sizing:border-box;position:relative;width:1400px;height:880px;padding:28px 36px;border-radius:12px;overflow:hidden;"
+			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:1px solid " & _Borde & ";color:" & _Tinta & "'>"
+			        & "<div style='position:relative;height:30px;margin-bottom:8px'><div style='font-size:22px;font-weight:600;line-height:30px'>Origen y cifras de control</div><div style='position:absolute;right:0;top:4px;font-size:14px;font-weight:600;line-height:22px;color:" & [CO Accion] & "'>Cerrar</div></div>"
+			        & "<div style='position:absolute;left:36px;top:76px;width:440px'>"
+			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>De dónde sale cada cifra</div><div style='font-size:14px;line-height:21px'>Plenabank es un banco ficticio. "
+			        & "Sus datos salen de un generador sintético con semilla 20260930: dos corridas dan los mismos bytes. Las "
+			        & "magnitudes se calibran con el agregado «Empresas Bancarias» de BCRPData (Fuente: BCRP), escaladas al 10 %. "
+			        & "Ninguna cifra es de un banco real.</div>"
+			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Series del BCRP</div><div style='font-size:14px;line-height:21px'><b>PN07782EM</b> Utilidad acumulada</div><div style='font-size:14px;line-height:21px'><b>PN00552MM, PN00573MM</b> Crédito al sector privado, MN y ME</div><div style='font-size:14px;line-height:21px'><b>PN01210PM</b> Tipo de cambio bancario</div><div style='font-size:14px;line-height:21px'><b>PN07746EM</b> Cartera atrasada sobre colocaciones</div><div style='font-size:14px;line-height:21px'><b>PN07764EM</b> Gastos operativos sobre margen e ingresos por servicios</div><div style='font-size:14px;line-height:21px'><b>PN07728EM</b> Crecimiento mensual de colocaciones</div><div style='font-size:14px;line-height:21px'><b>PN07807NM, PN07816NM</b> TAMN y TIPMN</div><div style='font-size:14px;line-height:21px'><b>PN07841NM a PN07848NM</b> Tasas por tipo de crédito</div><div style='font-size:14px;line-height:21px'><b>PN00533MM, PN00534MM</b> Saldos de consumo e hipotecario</div><div style='font-size:14px;line-height:21px'><b>PM06279MA, PM06276MA</b> ROE y cobertura, anuales</div>"
+			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Corte</div><div style='font-size:14px;line-height:21px'>Real de enero de 2025 a setiembre de 2026, con corte "
+			        & "al " & [LA Fecha Corte] & ". El DAX se mide siempre al último mes de cierre.</div></div>"
+			        & "<div style='position:absolute;left:516px;top:76px;width:848px'>"
+			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Cifras de control: tres cálculos que tienen que coincidir</div>"
+			        & "<table style='border-collapse:collapse;width:100%;font-size:13px'><thead><tr>"
+			        & "<th style='text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>Cifra</th><th style='text-align:right;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>Python</th><th style='text-align:right;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>SQL (dbt)</th>"
+			        & "<th style='text-align:right;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>DAX</th><th style='text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>Estado</th></tr></thead><tbody>"
+			        & _Filas & "</tbody></table></div></div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Origen
+		lineageTag: 1067a9a9-0a12-5cfa-b34e-c2f6f901a937
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
 	column Columna1
 		dataType: string
 		isHidden

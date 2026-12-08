@@ -13,13 +13,13 @@ ROE, que necesita el patrimonio de cada cierre desde diciembre del año anterior
 ## Decisión
 
 - `hecho_cartera` tiene una fila por mes, agencia, ejecutivo, producto, segmento y estado, con saldo, número de
-  créditos y saldo de provisiones. Son 312.480 filas de enero de 2025 a setiembre de 2026.
+  créditos y saldo de provisiones. Son 312,480 filas de enero de 2025 a setiembre de 2026.
 - `hecho_patrimonio` tiene una fila por mes y escenario, con el patrimonio de cierre y el dividendo del mes. Son 58
   filas. Empieza en diciembre de 2024, así que `dim_fecha` empieza el 2024-12-01.
 - Los hechos mensuales usan en `IdFecha` el primer día del mes.
 - Los montos van en millones de soles como `DECIMAL(18,4)`: la unidad mínima son 100 soles y las sumas son exactas.
 
-Filas medidas de los demás hechos: 1.191.776 desembolsos, 78.225 filas de resultado y 185.580 de plan. La prueba
+Filas medidas de los demás hechos: 1,191,776 desembolsos, 78,225 filas de resultado y 185,580 de plan. La prueba
 `banca_conteos_esperados` avisa si el volumen se aleja de estas cifras.
 
 ## Alternativas

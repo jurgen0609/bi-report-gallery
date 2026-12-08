@@ -15,3 +15,4 @@ agrega un ADR que la reemplaza.
 | [0007](0007-cartera-agregada-y-patrimonio.md) | La cartera es una foto mensual agregada y el patrimonio, un hecho aparte | V1 Finanzas, R2 | 2026-12-07 | aceptada |
 | [0008](0008-totales-primero-y-huella-del-gold.md) | El generador fija los totales y después reparte, y el gold lleva huella | V1 Finanzas, R2 | 2026-12-07 | aceptada |
 | [0009](0009-mes-de-cierre-y-cuadre-con-el-prototipo.md) | El mes de cierre es una tabla desconectada y el modelo se cuadra contra el prototipo | V1 Finanzas, R4 | 2026-12-07 | aceptada |
+| [0010](0010-paginas-con-html-content-y-deneb-en-vega.md) | Las páginas se dibujan con HTML Content y Deneb en Vega, sobre el chrome del nivel | V1 Finanzas, R5 | 2026-12-08 | aceptada |

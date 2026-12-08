@@ -23,7 +23,7 @@ const SECCIONES_LEER = [
   {
     titulo: "El puente",
     texto:
-      "Arranca en la utilidad del plan, suma cada palanca y termina en el real. El eje empieza en 1.100, con la marca " +
+      "Arranca en la utilidad del plan, suma cada palanca y termina en el real. El eje empieza en 1,100, con la marca " +
       "de corte a la izquierda: desde cero, palancas de pocos millones sobre una utilidad de más de mil no se verían.",
   },
   {

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "ComoLeerAbrirP1"
+    },
+    {
+      "name": "ComoLeerCerrarP1"
+    },
+    {
+      "name": "OrigenAbrirP1"
+    },
+    {
+      "name": "OrigenCerrarP1"
+    },
+    {
+      "name": "ComoLeerAbrirP2"
+    },
+    {
+      "name": "ComoLeerCerrarP2"
+    },
+    {
+      "name": "OrigenAbrirP2"
+    },
+    {
+      "name": "OrigenCerrarP2"
+    }
+  ]
+}

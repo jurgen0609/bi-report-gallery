@@ -112,8 +112,8 @@ estado de resultados: + ingreso, − gasto.
 
 | Hecho | Grano | Calendario | Agencia | Producto | Segmento | Ejecutivo | Rubro | Escenario | Filas esperadas | Lo usa |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `hecho_desembolso` | Una fila por operación desembolsada | día | ✓ | ✓ | ✓ | ✓ | | | ~1,2 millones | los dos |
-| `hecho_cartera` | Una fila por mes, agencia, ejecutivo, producto, segmento y estado | mes | ✓ | ✓ | ✓ | ✓ | | | hasta ~1,5 millones | los dos |
+| `hecho_desembolso` | Una fila por operación desembolsada | día | ✓ | ✓ | ✓ | ✓ | | | ~1.2 millones | los dos |
+| `hecho_cartera` | Una fila por mes, agencia, ejecutivo, producto, segmento y estado | mes | ✓ | ✓ | ✓ | ✓ | | | hasta ~1.5 millones | los dos |
 | `hecho_resultado` | Una fila por mes, agencia, producto y rubro | mes | ✓ | ✓ | | | ✓ | | ~140 000 | Finanzas |
 | `hecho_plan` | Una fila por mes, agencia, producto, rubro o meta y escenario | mes | ✓ | ✓ | | | ✓ | ✓ | ~300 000 | los dos |
 | `hecho_patrimonio` | Una fila por mes y escenario | mes | | | | | | ✓ | ~60 | Finanzas |
@@ -138,7 +138,7 @@ estado de resultados: + ingreso, − gasto.
 | `dim_agencia` | 120 agencias en 6 zonas (Lima Centro, Lima Norte, Lima Sur y Este, Norte, Centro, Sur), más «Sede central» para lo que no es de una agencia |
 | `dim_producto` | Empresas (corporativo, grandes y medianas), MYPE, Consumo, Hipotecario y «Sin producto» |
 | `dim_segmento` | Banca Empresa, Pequeña Empresa, Personas Masivo, Personas Preferente |
-| `dim_ejecutivo` | ~1.200 códigos sintéticos, cada uno en una agencia |
+| `dim_ejecutivo` | ~1,200 códigos sintéticos, cada uno en una agencia |
 | `dim_rubro` | Líneas del estado de resultados y metas, con orden, signo, tipo (resultado o meta) y nivel de total |
 | `dim_escenario` | AC, PL, FC |
 
@@ -164,25 +164,25 @@ declarado. Esta tabla es la base de `generadores/banca/calibracion.toml`. Cada c
 
 | Código | Serie | Período | Valor | Uso |
 |---|---|---|---|---|
-| PN07782EM | Utilidad acumulada (millones S/) | dic. 2024; set. 2025; dic. 2025; set. 2026 | 10.475,86; 10.674,13; 14.147,09; 12.376,09 | × 10 %: utilidad AC por año (C1 a C3) |
-| PN00552MM | Crédito al sector privado en MN, fin de periodo (millones S/) | set. 2026 | 292.227,59 | Colocaciones (C4) |
-| PN00573MM | Crédito al sector privado en ME, fin de periodo (millones US$) | set. 2026 | 31.058,39 | Colocaciones (C4) |
-| PN01210PM | Tipo de cambio bancario, promedio del periodo (S/ por US$) | set. 2026 | 3,3789 | ME a soles (C4) |
-| PN07746EM | Cartera atrasada neta / colocaciones netas (%) | set. 2025; set. 2026 | 3,42; 2,76 | Morosidad AC (C5) |
-| PN07764EM | Gastos operativos / margen financiero e ingreso neto por servicios (%) | set. 2026 | 41,27 | Eficiencia AC (C6) |
-| PN07728EM | Colocaciones, tasa mensual de crecimiento (%) | ene. 2025 a set. 2026 | −0,62 a 0,93 | Rango del crecimiento mensual del saldo |
-| PN07807NM, PN07816NM | TAMN y TIPMN (%) | set. 2026 | 16,89; 2,01 | Tasa activa promedio y costo del fondeo |
-| PN07841NM, PN07842NM | Corporativo, grandes y medianas, hasta y más de 360 días (%) | set. 2026 | 6,31; 7,27 | Tasa de Empresas |
-| PN07843NM, PN07844NM | Pequeña y microempresa, hasta y más de 360 días (%) | set. 2026 | 52,77; 19,26 | Tasa de MYPE |
-| PN07846NM, PN07847NM | Consumo, préstamos hasta y más de 360 días (%) | set. 2026 | 66,78; 18,46 | Tasa de Consumo |
-| PN07848NM | Hipotecario (%) | set. 2026 | 7,47 | Tasa de Hipotecario |
-| PN00533MM, PN00534MM | Saldos de consumo e hipotecario de las sociedades creadoras de depósito (millones S/) | set. 2026 | 119.447,26; 79.037,68 | Mix de la cartera: 25,4 % y 16,8 % del crédito de esas sociedades |
-| PM06279MA | ROE (%), anual | 2019 a 2022 | 4,0 a 18,3 | Rango de ROE |
+| PN07782EM | Utilidad acumulada (millones S/) | dic. 2024; set. 2025; dic. 2025; set. 2026 | 10,475.86; 10,674.13; 14,147.09; 12,376.09 | × 10 %: utilidad AC por año (C1 a C3) |
+| PN00552MM | Crédito al sector privado en MN, fin de periodo (millones S/) | set. 2026 | 292,227.59 | Colocaciones (C4) |
+| PN00573MM | Crédito al sector privado en ME, fin de periodo (millones US$) | set. 2026 | 31,058.39 | Colocaciones (C4) |
+| PN01210PM | Tipo de cambio bancario, promedio del periodo (S/ por US$) | set. 2026 | 3.3789 | ME a soles (C4) |
+| PN07746EM | Cartera atrasada neta / colocaciones netas (%) | set. 2025; set. 2026 | 3.42; 2.76 | Morosidad AC (C5) |
+| PN07764EM | Gastos operativos / margen financiero e ingreso neto por servicios (%) | set. 2026 | 41.27 | Eficiencia AC (C6) |
+| PN07728EM | Colocaciones, tasa mensual de crecimiento (%) | ene. 2025 a set. 2026 | −0.62 a 0.93 | Rango del crecimiento mensual del saldo |
+| PN07807NM, PN07816NM | TAMN y TIPMN (%) | set. 2026 | 16.89; 2.01 | Tasa activa promedio y costo del fondeo |
+| PN07841NM, PN07842NM | Corporativo, grandes y medianas, hasta y más de 360 días (%) | set. 2026 | 6.31; 7.27 | Tasa de Empresas |
+| PN07843NM, PN07844NM | Pequeña y microempresa, hasta y más de 360 días (%) | set. 2026 | 52.77; 19.26 | Tasa de MYPE |
+| PN07846NM, PN07847NM | Consumo, préstamos hasta y más de 360 días (%) | set. 2026 | 66.78; 18.46 | Tasa de Consumo |
+| PN07848NM | Hipotecario (%) | set. 2026 | 7.47 | Tasa de Hipotecario |
+| PN00533MM, PN00534MM | Saldos de consumo e hipotecario de las sociedades creadoras de depósito (millones S/) | set. 2026 | 119,447.26; 79,037.68 | Mix de la cartera: 25.4 % y 16.8 % del crédito de esas sociedades |
+| PM06279MA | ROE (%), anual | 2019 a 2022 | 4.0 a 18.3 | Rango de ROE |
 | PM06276MA | Provisiones / cartera atrasada (%), anual | 2019 a 2022 | 148 a 178 | Rango de cobertura |
 
 - La serie PN07746EM se llama «neta», pero mide lo mismo que la definición de K4: en diciembre de 2022 da 3,96,
-  y la serie anual PM06272MA, 3,946.
-- Mix de Empresas y MYPE: el resto del saldo (57,8 %) se reparte 48 % y 9,8 %. Es un parámetro propio, sin serie
+  y la serie anual PM06272MA, 3.946.
+- Mix de Empresas y MYPE: el resto del saldo (57.8 %) se reparte 48 % y 9.8 %. Es un parámetro propio, sin serie
   pública del agregado que lo fije.
 - Se cita «Fuente: BCRP» en el README, en el pie de cada página y en el overlay de origen. Las condiciones de
   BCRPData permiten reproducir citando la fuente. No se versiona ningún archivo de la fuente ni se usan series por
@@ -197,21 +197,21 @@ grande). Montos en millones de soles.
 
 | # | Cifra | Valor | Derivación |
 |---|---|---|---|
-| C1 | Utilidad neta AC, enero a setiembre de 2026 | 1.237,61 | 10 % de PN07782EM, set. 2026 |
-| C2 | Utilidad neta AC, enero a setiembre de 2025 (el PY de C1) | 1.067,41 | 10 % de PN07782EM, set. 2025 |
-| C3 | Utilidad neta AC de 2025 | 1.414,71 | 10 % de PN07782EM, dic. 2025 |
-| C4 | Colocaciones AC a setiembre de 2026 | 39.716,97 | 10 % de (PN00552MM + PN00573MM × PN01210PM) |
-| C5 | Cartera atrasada AC a setiembre de 2026 | 1.096,19 | 2,76 % de C4 (PN07746EM) |
-| C6 | Eficiencia AC, enero a setiembre de 2026 | 41,27 % | PN07764EM, set. 2026 |
-| C7 | Plan de 2026, enero a setiembre: utilidad 1.190,00; colocaciones a setiembre 39.200,00; morosidad 2,50 %; eficiencia 42,00 %. Plan anual de utilidad: 1.620,00. Plan de 2025: utilidad 1.380,00 | parámetros | La historia del mes: la utilidad va 4,0 % sobre el plan y la mora, peor que lo previsto |
-| C8 | Patrimonio AC a setiembre de 2026 | 9.230,25 | 8.700,00 a dic. 2025 (parámetro) + C1 − dividendo de marzo de 707,36 (50 % de C3). ROE acumulado cerca de 18 % |
+| C1 | Utilidad neta AC, enero a setiembre de 2026 | 1,237.61 | 10 % de PN07782EM, set. 2026 |
+| C2 | Utilidad neta AC, enero a setiembre de 2025 (el PY de C1) | 1,067.41 | 10 % de PN07782EM, set. 2025 |
+| C3 | Utilidad neta AC de 2025 | 1,414.71 | 10 % de PN07782EM, dic. 2025 |
+| C4 | Colocaciones AC a setiembre de 2026 | 39,716.97 | 10 % de (PN00552MM + PN00573MM × PN01210PM) |
+| C5 | Cartera atrasada AC a setiembre de 2026 | 1,096.19 | 2.76 % de C4 (PN07746EM) |
+| C6 | Eficiencia AC, enero a setiembre de 2026 | 41.27 % | PN07764EM, set. 2026 |
+| C7 | Plan de 2026, enero a setiembre: utilidad 1,190.00; colocaciones a setiembre 39,200.00; morosidad 2.50 %; eficiencia 42.00 %. Plan anual de utilidad: 1,620.00. Plan de 2025: utilidad 1,380.00 | parámetros | La historia del mes: la utilidad va 4.0 % sobre el plan y la mora, peor que lo previsto |
+| C8 | Patrimonio AC a setiembre de 2026 | 9,230.25 | 8,700.00 a dic. 2025 (parámetro) + C1 − dividendo de marzo de 707.36 (50 % de C3). ROE acumulado cerca de 18 % |
 | C9 | Prorrateo del plan | igualdad | En cada mes cerrado, la suma del plan prorrateado por día es igual al plan del mes |
 | C10 | Palancas del puente | igualdad | Volumen + Mix + Tasa + Riesgo + Gastos + Otros = C1 − utilidad PL de enero a setiembre |
 | C11 | Desembolsos | igualdad | Filas y monto de enero a setiembre de 2026, iguales en el manifiesto, en dbt y en DAX |
 | C12 | FC | igualdad | FC de enero a setiembre igual a AC en cada rubro |
 
-El patrimonio de diciembre de 2024 se deduce: 8.700,00 − C3 + dividendo de marzo de 2025 (523,79, el 50 % del 10 %
-de la utilidad de 2024) = 7.809,08.
+El patrimonio de diciembre de 2024 se deduce: 8,700.00 − C3 + dividendo de marzo de 2025 (523.79, el 50 % del 10 %
+de la utilidad de 2024) = 7,809.08.
 
 Además, una prueba de rangos: la tasa de cada producto, el crecimiento mensual del saldo, la cobertura y el ROE del
 gold caen dentro de los rangos de la sección 8.
@@ -224,7 +224,7 @@ fija, calibrado con el agregado «Empresas Bancarias» de BCRPData. Datos sinté
 
 **Página 1. Tablero de directorio (dirección E2).**
 
-- Título de hallazgo dinámico, por ejemplo: «Utilidad 48 millones sobre el plan; la mora es la única cifra que va
+- Título de hallazgo dinámico, por ejemplo: «Utilidad 48 M sobre el plan; la mora es la única cifra que va
   peor que lo previsto».
 - Cinco cifras grandes: utilidad acumulada (K1), ROE (K2), colocaciones (K3), morosidad (K4) y eficiencia (K5),
   cada una con su ΔPL y su ΔPY con signo.
@@ -280,8 +280,8 @@ La arquitectura del pitch (2026-12-07) se cambia en tres puntos, con D2 a D4:
 **Enmiendas de R2 (datos), 2026-12-07.** Las enmiendas 4 a 9 se aprobaron con el plan de R2; la 10 registra lo medido
 al construir. Ninguna cifra de la sección 9 cambia.
 
-4. Prueba de rangos del ROE: compara el año completo 2025 (17,4 %) con la serie anual PM06279MA. El acumulado de
-   2026 (18,7 %) queda sobre el máximo de la serie y no se acota.
+4. Prueba de rangos del ROE: compara el año completo 2025 (17.4 %) con la serie anual PM06279MA. El acumulado de
+   2026 (18.7 %) queda sobre el máximo de la serie y no se acota.
 5. `dim_fecha` empieza el 2024-12-01, por el patrimonio de diciembre de 2024 que usa el ROE de 2025.
 6. Montos del gold en millones de soles como `DECIMAL(18,4)`; los hechos mensuales usan en `IdFecha` el primer día
    del mes ([ADR 0007](../../docs/adr/0007-cartera-agregada-y-patrimonio.md)).
@@ -292,16 +292,16 @@ al construir. Ninguna cifra de la sección 9 cambia.
    `gold/banca/`, que después comparte Comercial.
 9. Trayectoria mensual: el saldo retrocede desde C4 con PN07728EM, la morosidad de cada mes es PN07746EM y la
    eficiencia de 2025 es PN07764EM de setiembre y diciembre. C4 usa el tipo de cambio con todos sus decimales
-   (3,37886363636364); la tabla de la sección 8 lo muestra redondeado.
-10. Filas medidas, distintas de las estimadas en la sección 7: cartera 312.480, resultado 78.225 y plan 185.580.
+   (3.37886363636364); la tabla de la sección 8 lo muestra redondeado.
+10. Filas medidas, distintas de las estimadas en la sección 7: cartera 312,480, resultado 78,225 y plan 185,580.
 
 **Enmienda de R3 (diseño), 2026-12-07.** Decidida por Jurgen con el diseño; ninguna cifra de la sección 9 cambia.
 El detalle vive en el [wireframe](diseno/wireframe.md).
 
 11. La cabecera lleva el selector del mes de cierre y, en lugar de un selector de escenario, la leyenda fija de la
     notación (AC, PL, PY y FC): las tarjetas ya muestran ΔPL y ΔPY, y el FC es igual al AC de enero a setiembre.
-    El panel de cierre declara cuánto del forecast depende de otros ingresos y gastos del T4 (63,6 en el FC, contra
-    −23,0 de enero a setiembre), y las palancas de volumen, riesgo de crédito, gastos y otros llevan su línea de
+    El panel de cierre declara cuánto del forecast depende de otros ingresos y gastos del T4 (63.6 en el FC, contra
+    −23.0 de enero a setiembre), y las palancas de volumen, riesgo de crédito, gastos y otros llevan su línea de
     contexto bajo el puente. K8 y C10 no cambian. Las páginas se titulan «Resultados frente al plan» y «Estado de
     resultados y cartera».
 
