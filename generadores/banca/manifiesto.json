@@ -1,0 +1,248 @@
+{
+  "sector": "banca",
+  "semilla": 20260930,
+  "archivos": [
+    {
+      "nombre": "agencia.parquet",
+      "filas": 121,
+      "clave": [
+        "IdAgencia"
+      ],
+      "sha256": "bb8a56b5952d28109018c9dba98ba1537798a3ce93578f6e0a853d7a5af0938e"
+    },
+    {
+      "nombre": "calendario.parquet",
+      "filas": 761,
+      "clave": [
+        "IdFecha"
+      ],
+      "sha256": "115f27ba4a4a96d81a2e1c70c6dc9d0119ce29a361e1d58373af6cb5c958f45c"
+    },
+    {
+      "nombre": "cartera.parquet",
+      "filas": 312480,
+      "clave": [
+        "IdFecha",
+        "IdEjecutivo",
+        "IdProducto",
+        "IdSegmento",
+        "Estado"
+      ],
+      "sha256": "93a12baf6ec5280fa25dd161f28143405fb458cc86db7d8a8a89b2b5865365a6"
+    },
+    {
+      "nombre": "desembolso.parquet",
+      "filas": 1191776,
+      "clave": [
+        "IdDesembolso"
+      ],
+      "sha256": "66f9c2f95410dd3562b092297db4d00c41f18a23a507407f5e1e6e84fc840e0a"
+    },
+    {
+      "nombre": "ejecutivo.parquet",
+      "filas": 1200,
+      "clave": [
+        "IdEjecutivo"
+      ],
+      "sha256": "fd3869a4d0976f8f8eb9d99f28ca71a109b6db0f8e541a4626243cc0d5829bda"
+    },
+    {
+      "nombre": "escenario.parquet",
+      "filas": 3,
+      "clave": [
+        "IdEscenario"
+      ],
+      "sha256": "b889ae5edf8e742144b3bb7c47d9d56e62a75db9327717a9372c52c208a9370c"
+    },
+    {
+      "nombre": "patrimonio.parquet",
+      "filas": 58,
+      "clave": [
+        "IdFecha",
+        "IdEscenario"
+      ],
+      "sha256": "1803a9599acf3b40e068816e7bd2bb772ff9341720ce2d049c5d6167957f9f70"
+    },
+    {
+      "nombre": "plan.parquet",
+      "filas": 185580,
+      "clave": [
+        "IdFecha",
+        "IdEscenario",
+        "IdAgencia",
+        "IdProducto",
+        "IdRubro"
+      ],
+      "sha256": "f40f87aa2b1773e7eb570b89edcd22f97d0b60ac69d4f40d066d2b2f0bc5efc2"
+    },
+    {
+      "nombre": "producto.parquet",
+      "filas": 5,
+      "clave": [
+        "IdProducto"
+      ],
+      "sha256": "55e8115617ea7b536c0fec2b277d0ff1e1cee026033db1f5a20c502898983ab6"
+    },
+    {
+      "nombre": "resultado.parquet",
+      "filas": 78225,
+      "clave": [
+        "IdFecha",
+        "IdAgencia",
+        "IdProducto",
+        "IdRubro"
+      ],
+      "sha256": "df5a3bc9757e4dd5dc1805e721c1551f8863eb83e53df29699c9b3b0185b70a4"
+    },
+    {
+      "nombre": "rubro.parquet",
+      "filas": 16,
+      "clave": [
+        "IdRubro"
+      ],
+      "sha256": "e1bb89b017de920e0163a95f909adfe5d267fe18c03715804ff9b8193971b105"
+    },
+    {
+      "nombre": "segmento.parquet",
+      "filas": 4,
+      "clave": [
+        "IdSegmento"
+      ],
+      "sha256": "532cc598ec7203e5d3cf9b2c49ad10bb52d831d6c05445bdf0dc761fefeba518"
+    }
+  ],
+  "totales": {
+    "c01_utilidad_ac_ene_set_2026": {
+      "valor": "1237.61",
+      "decimales": 2
+    },
+    "c02_utilidad_ac_ene_set_2025": {
+      "valor": "1067.41",
+      "decimales": 2
+    },
+    "c03_utilidad_ac_2025": {
+      "valor": "1414.71",
+      "decimales": 2
+    },
+    "c04_colocaciones_set_2026": {
+      "valor": "39716.97",
+      "decimales": 2
+    },
+    "c05_cartera_atrasada_set_2026": {
+      "valor": "1096.19",
+      "decimales": 2
+    },
+    "c06_eficiencia_ac_pct": {
+      "valor": "41.27",
+      "decimales": 2
+    },
+    "c07_colocaciones_pl_set_2026": {
+      "valor": "39200.00",
+      "decimales": 2
+    },
+    "c07_eficiencia_pl_pct": {
+      "valor": "42.00",
+      "decimales": 2
+    },
+    "c07_morosidad_pl_pct": {
+      "valor": "2.50",
+      "decimales": 2
+    },
+    "c07_utilidad_pl_2025": {
+      "valor": "1380.00",
+      "decimales": 2
+    },
+    "c07_utilidad_pl_2026": {
+      "valor": "1620.00",
+      "decimales": 2
+    },
+    "c07_utilidad_pl_ene_set_2026": {
+      "valor": "1190.00",
+      "decimales": 2
+    },
+    "c08_patrimonio_ac_set_2026": {
+      "valor": "9230.25",
+      "decimales": 2
+    },
+    "c09_plan_prorrateado_ene_set_2026": {
+      "valor": "1190.00",
+      "decimales": 2
+    },
+    "c10_brecha_utilidad": {
+      "valor": "47.61",
+      "decimales": 2
+    },
+    "c10_gastos": {
+      "valor": "-42.27",
+      "decimales": 2
+    },
+    "c10_mix": {
+      "valor": "4.42",
+      "decimales": 2
+    },
+    "c10_otros": {
+      "valor": "33.16",
+      "decimales": 2
+    },
+    "c10_riesgo": {
+      "valor": "-60.05",
+      "decimales": 2
+    },
+    "c10_tasa": {
+      "valor": "126.86",
+      "decimales": 2
+    },
+    "c10_volumen": {
+      "valor": "-14.50",
+      "decimales": 2
+    },
+    "c11_desembolsos_filas_ene_set_2026": {
+      "valor": "502712",
+      "decimales": 0
+    },
+    "c11_desembolsos_monto_ene_set_2026": {
+      "valor": "14755.3222",
+      "decimales": 4
+    },
+    "c12_utilidad_fc_ene_set_2026": {
+      "valor": "1237.61",
+      "decimales": 2
+    }
+  },
+  "rangos": {
+    "tasa_producto": [
+      {
+        "IdProducto": 1,
+        "minimo": "6.31181342632904",
+        "maximo": "7.26534091779415"
+      },
+      {
+        "IdProducto": 2,
+        "minimo": "19.2574399129298",
+        "maximo": "52.7726635268744"
+      },
+      {
+        "IdProducto": 3,
+        "minimo": "18.4587436828506",
+        "maximo": "66.7833389835951"
+      },
+      {
+        "IdProducto": 4,
+        "minimo": "6.97361681271011",
+        "maximo": "7.97361681271011"
+      }
+    ],
+    "crecimiento_mensual": {
+      "minimo": "-0.62",
+      "maximo": "0.93"
+    },
+    "cobertura": {
+      "minimo": "148.46",
+      "maximo": "177.68"
+    },
+    "roe_anual": {
+      "minimo": "3.95794729934796",
+      "maximo": "18.3418422170748"
+    }
+  }
+}

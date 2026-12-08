@@ -37,6 +37,12 @@ Cada modelo lee los Parquet del gold que genera `construir_datos`. La carpeta va
 que trae la ruta de la máquina del autor: antes de actualizar, cambiarla en Power BI Desktop, en Transformar datos,
 Editar parámetros, por la carpeta del clon (en los reportes cero, `<clon>\gold\muestra`).
 
+## Fuentes
+
+El banco sintético Plenabank (`generadores/banca/`) se calibra con series del agregado «Empresas Bancarias» de
+BCRPData. Fuente: BCRP. Cada serie, con su código, período, valor y URL, está en
+[calibracion.toml](generadores/banca/calibracion.toml). No se versiona ningún archivo de la fuente.
+
 ## Licencia
 
 Código con licencia [MIT](LICENSE). Los datos sintéticos no describen a ninguna empresa ni persona real.

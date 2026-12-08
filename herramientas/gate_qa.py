@@ -26,7 +26,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, NamedTuple
 from urllib.parse import unquote
 
-from herramientas.construir_datos import listar_sectores
+from herramientas.construir_datos import CARPETA_HUELLAS, listar_carpetas_gold, listar_sectores
 from herramientas.cuadre_modelo import CuadreInvalidoError, evaluar_reporte
 from herramientas.entorno import cargar_entorno
 from herramientas.esquemas_pbir import (
@@ -507,22 +507,28 @@ def capa_unitarias(_modo: str) -> str:
     return correr_pytest("pruebas/unitarias")
 
 
-def leer_manifiestos() -> dict[str, bytes]:
-    """Lee los manifiestos de los generadores, con los saltos de línea normalizados.
+def leer_reproducibles(raiz: Path) -> dict[str, bytes]:
+    """Lee los archivos versionados que una reconstrucción tiene que dejar iguales.
+
+    Args:
+        raiz: raíz del repo.
 
     Returns:
-        El contenido de cada manifiesto, por sector; vacío si todavía no existe.
+        El contenido de cada manifiesto y cada huella, por ruta y con los saltos de línea
+        normalizados; vacío si el archivo todavía no existe.
     """
-    manifiestos = {}
-    for sector in listar_sectores(RAIZ):
-        ruta = RAIZ / "generadores" / sector / "manifiesto.json"
+    rutas = [f"generadores/{sector}/manifiesto.json" for sector in listar_sectores(raiz)]
+    rutas += [f"{CARPETA_HUELLAS}/{carpeta}.json" for carpeta in listar_carpetas_gold(raiz)]
+    contenidos = {}
+    for relativa in rutas:
+        ruta = raiz / relativa
         contenido = ruta.read_bytes() if ruta.is_file() else b""
-        manifiestos[sector] = contenido.replace(b"\r\n", b"\n")
-    return manifiestos
+        contenidos[relativa] = contenido.replace(b"\r\n", b"\n")
+    return contenidos
 
 
 def capa_datos(_modo: str) -> str:
-    """Reconstruye datos y gold, exige los mismos manifiestos y corre las pruebas de integración.
+    """Reconstruye datos y gold, exige iguales manifiestos y huellas y corre la integración.
 
     Args:
         _modo: local o ci; la capa es igual en los dos.
@@ -531,16 +537,16 @@ def capa_datos(_modo: str) -> str:
         El detalle.
 
     Raises:
-        CapaFallidaError: si falla la construcción o un manifiesto versionado cambia.
+        CapaFallidaError: si falla la construcción o un manifiesto o una huella cambia.
     """
-    antes = leer_manifiestos()
+    antes = leer_reproducibles(RAIZ)
     exigir(python_modulo("herramientas.construir_datos"), "construir_datos")
-    despues = leer_manifiestos()
-    cambiados = sorted(sector for sector, texto in despues.items() if antes[sector] != texto)
+    despues = leer_reproducibles(RAIZ)
+    cambiados = sorted(ruta for ruta, texto in despues.items() if antes[ruta] != texto)
     if cambiados:
-        raise CapaFallidaError(f"Manifiestos que no se reproducen: {', '.join(cambiados)}")
+        raise CapaFallidaError(f"Archivos que no se reproducen: {', '.join(cambiados)}")
     resumen = correr_pytest("pruebas/integracion")
-    return f"{len(antes)} sectores reproducidos y dbt build en verde; {resumen}"
+    return f"{len(antes)} manifiestos y huellas reproducidos y dbt build en verde; {resumen}"
 
 
 def capa_diseno(_modo: str) -> str | NoAplica:

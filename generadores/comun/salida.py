@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 
+import numpy as np
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
@@ -35,6 +36,39 @@ class Tabla:
     nombre: str
     datos: pa.Table
     clave: Sequence[str]
+
+
+def armar_decimal(unidades: np.ndarray, precision: int, escala: int) -> pa.Array:
+    """Arma una columna decimal a partir de sus enteros sin escala, sin pasar por ``Decimal``.
+
+    Args:
+        unidades: el valor de cada fila multiplicado por ``10 ** escala``.
+        precision: dígitos totales del tipo.
+        escala: decimales del tipo.
+
+    Returns:
+        El arreglo ``decimal128(precision, escala)``.
+    """
+    enteros = np.ascontiguousarray(unidades, dtype="<i8")
+    # decimal128 ocupa 16 bytes en orden little-endian: la mitad alta repite el signo.
+    mitades = np.column_stack([enteros, enteros >> 63]).astype("<i8")
+    return pa.Array.from_buffers(
+        pa.decimal128(precision, escala), len(enteros), [None, pa.py_buffer(mitades.tobytes())]
+    )
+
+
+def leer_unidades(columna: pa.ChunkedArray | pa.Array) -> np.ndarray:
+    """Devuelve los enteros sin escala de una columna ``decimal128`` sin nulos.
+
+    Args:
+        columna: la columna.
+
+    Returns:
+        Un entero de 64 bits por fila.
+    """
+    arreglo = columna.combine_chunks() if isinstance(columna, pa.ChunkedArray) else columna
+    mitades = np.frombuffer(arreglo.buffers()[1], dtype="<i8")
+    return mitades[2 * arreglo.offset : 2 * (arreglo.offset + len(arreglo)) : 2].copy()
 
 
 def ordenar_por_clave(tabla: Tabla) -> pa.Table:
@@ -77,6 +111,7 @@ def escribir_sector(
     totales: Mapping[str, int | Decimal],
     carpeta: Path,
     ruta_manifiesto: Path,
+    extras: Mapping[str, object] | None = None,
 ) -> dict:
     """Escribe las tablas y el manifiesto de un sector.
 
@@ -87,6 +122,7 @@ def escribir_sector(
         totales: cifras de control que el generador calcula por su cuenta, por código.
         carpeta: destino de los Parquet.
         ruta_manifiesto: destino del manifiesto, que se versiona.
+        extras: secciones propias del sector que se suman al manifiesto.
 
     Returns:
         El manifiesto escrito.
@@ -120,6 +156,7 @@ def escribir_sector(
             codigo: {"valor": str(valor), "decimales": max(-Decimal(valor).as_tuple().exponent, 0)}
             for codigo, valor in sorted(totales.items())
         },
+        **(extras or {}),
     }
     ruta_manifiesto.parent.mkdir(parents=True, exist_ok=True)
     texto = json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n"

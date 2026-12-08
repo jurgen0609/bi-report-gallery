@@ -1,0 +1,174 @@
+version: 2
+
+models:
+  - name: banca_dim_fecha
+    columns:
+      - name: IdFecha
+        data_tests: [unique, not_null]
+      - name: EsDiaHabil
+        data_tests: [not_null]
+  - name: banca_dim_agencia
+    columns:
+      - name: IdAgencia
+        data_tests: [unique, not_null]
+  - name: banca_dim_producto
+    columns:
+      - name: IdProducto
+        data_tests: [unique, not_null]
+  - name: banca_dim_segmento
+    columns:
+      - name: IdSegmento
+        data_tests: [unique, not_null]
+  - name: banca_dim_ejecutivo
+    columns:
+      - name: IdEjecutivo
+        data_tests: [unique, not_null]
+      - name: IdAgencia
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_agencia'), field: IdAgencia}}
+  - name: banca_dim_rubro
+    columns:
+      - name: IdRubro
+        data_tests: [unique, not_null]
+      - name: CodigoRubro
+        data_tests: [unique, not_null]
+      - name: Tipo
+        data_tests:
+          - accepted_values: {arguments: {values: [Resultado, Meta]}}
+  - name: banca_dim_escenario
+    columns:
+      - name: IdEscenario
+        data_tests: [unique, not_null]
+
+  - name: banca_hecho_desembolso
+    columns:
+      - name: IdDesembolso
+        data_tests: [unique, not_null]
+      - name: CodigoOperacion
+        data_tests: [unique, not_null]
+      - name: IdFecha
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdAgencia
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_agencia'), field: IdAgencia}}
+      - name: IdEjecutivo
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_ejecutivo'), field: IdEjecutivo}}
+      - name: IdProducto
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_producto'), field: IdProducto}}
+      - name: IdSegmento
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_segmento'), field: IdSegmento}}
+      - name: Monto
+        data_tests: [not_null]
+  - name: banca_hecho_cartera
+    columns:
+      - name: IdFecha
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdAgencia
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_agencia'), field: IdAgencia}}
+      - name: IdEjecutivo
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_ejecutivo'), field: IdEjecutivo}}
+      - name: IdProducto
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_producto'), field: IdProducto}}
+      - name: IdSegmento
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_segmento'), field: IdSegmento}}
+      - name: Estado
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [Vigente, Refinanciado, Vencido, Judicial]}}
+      - name: Saldo
+        data_tests: [not_null]
+      - name: SaldoProvisiones
+        data_tests: [not_null]
+  - name: banca_hecho_resultado
+    columns:
+      - name: IdFecha
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdAgencia
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_agencia'), field: IdAgencia}}
+      - name: IdProducto
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_producto'), field: IdProducto}}
+      - name: IdRubro
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_rubro'), field: IdRubro}}
+      - name: Monto
+        data_tests: [not_null]
+  - name: banca_hecho_plan
+    columns:
+      - name: IdFecha
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdAgencia
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_agencia'), field: IdAgencia}}
+      - name: IdProducto
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_producto'), field: IdProducto}}
+      - name: IdRubro
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_rubro'), field: IdRubro}}
+      - name: IdEscenario
+        data_tests:
+          - accepted_values: {arguments: {values: [2, 3], quote: false}}
+      - name: Monto
+        data_tests: [not_null]
+  - name: banca_hecho_patrimonio
+    columns:
+      - name: IdFecha
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdEscenario
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_escenario'), field: IdEscenario}}
+      - name: PatrimonioCierre
+        data_tests: [not_null]
+
+  - name: banca_cifras
+    columns:
+      - name: Codigo
+        data_tests: [unique, not_null]
+    data_tests:
+      - cifras_igual_al_manifiesto:
+          arguments:
+            sector: banca
+
+exposures:
+  - name: reporte_finanzas_banca
+    type: dashboard
+    owner:
+      name: Jurgen Maldonado
+    description: Planeamiento financiero de Plenabank, banco ficticio. Fuente de calibración, BCRP.
+    depends_on:
+      - ref('banca_dim_fecha')
+      - ref('banca_dim_agencia')
+      - ref('banca_dim_producto')
+      - ref('banca_dim_segmento')
+      - ref('banca_dim_ejecutivo')
+      - ref('banca_dim_rubro')
+      - ref('banca_dim_escenario')
+      - ref('banca_hecho_desembolso')
+      - ref('banca_hecho_cartera')
+      - ref('banca_hecho_resultado')
+      - ref('banca_hecho_plan')
+      - ref('banca_hecho_patrimonio')

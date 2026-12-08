@@ -277,6 +277,24 @@ La arquitectura del pitch (2026-12-07) se cambia en tres puntos, con D2 a D4:
 2. `hecho_patrimonio`: hecho nuevo, solo para Finanzas (D4).
 3. `hecho_solicitud`: se define y se construye en V3, no en V1.
 
+**Enmiendas de R2 (datos), 2026-12-07.** Las enmiendas 4 a 9 se aprobaron con el plan de R2; la 10 registra lo medido
+al construir. Ninguna cifra de la sección 9 cambia.
+
+4. Prueba de rangos del ROE: compara el año completo 2025 (17,4 %) con la serie anual PM06279MA. El acumulado de
+   2026 (18,7 %) queda sobre el máximo de la serie y no se acota.
+5. `dim_fecha` empieza el 2024-12-01, por el patrimonio de diciembre de 2024 que usa el ROE de 2025.
+6. Montos del gold en millones de soles como `DECIMAL(18,4)`; los hechos mensuales usan en `IdFecha` el primer día
+   del mes ([ADR 0007](../../docs/adr/0007-cartera-agregada-y-patrimonio.md)).
+7. «Otros ingresos y gastos» es la línea de cierre de cada bloque, con un tope del 10 % del margen bruto; el
+   forecast de las metas de saldo usa la razón del corte, y el saldo promedio del puente es el promedio simple de
+   fines de mes ([ADR 0008](../../docs/adr/0008-totales-primero-y-huella-del-gold.md)).
+8. `dim_rubro` tiene 9 líneas, 4 totales sin filas en los hechos y 3 metas. El gold del sector va en
+   `gold/banca/`, que después comparte Comercial.
+9. Trayectoria mensual: el saldo retrocede desde C4 con PN07728EM, la morosidad de cada mes es PN07746EM y la
+   eficiencia de 2025 es PN07764EM de setiembre y diciembre. C4 usa el tipo de cambio con todos sus decimales
+   (3,37886363636364); la tabla de la sección 8 lo muestra redondeado.
+10. Filas medidas, distintas de las estimadas en la sección 7: cartera 312.480, resultado 78.225 y plan 185.580.
+
 ## 14. Fuentes consultadas el 2026-12-07
 
 - BCRPData, condiciones de uso: https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso

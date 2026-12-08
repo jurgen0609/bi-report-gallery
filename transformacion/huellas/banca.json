@@ -1,0 +1,65 @@
+{
+  "carpeta": "banca",
+  "archivos": [
+    {
+      "nombre": "dim_agencia.parquet",
+      "filas": 121,
+      "sha256": "b0ff0cb4770cc8a65f58493132e1bd77c99e9b123aa7951206af632cb13d0216"
+    },
+    {
+      "nombre": "dim_ejecutivo.parquet",
+      "filas": 1200,
+      "sha256": "69ab2bbfb5313523606d182a87eb6921dce63c74a054d12941a37b7b4fe46f52"
+    },
+    {
+      "nombre": "dim_escenario.parquet",
+      "filas": 3,
+      "sha256": "56834e700cdd4a55b7ccb7ec907d40adffa4078c996f9d2abca7c30b6dcf94ac"
+    },
+    {
+      "nombre": "dim_fecha.parquet",
+      "filas": 761,
+      "sha256": "1720b16cc239a40b04b05115618ec786ff384e138b1ff4610518510cf494c0ff"
+    },
+    {
+      "nombre": "dim_producto.parquet",
+      "filas": 5,
+      "sha256": "5d81897bd0f532993e0e715f88cf8f7a372fd44b209058937f2e6732e3e7839f"
+    },
+    {
+      "nombre": "dim_rubro.parquet",
+      "filas": 16,
+      "sha256": "3c6fdfe42712c5336e46a82cbf071ba8834c288777fefe82a0eb7e46b32c0b3d"
+    },
+    {
+      "nombre": "dim_segmento.parquet",
+      "filas": 4,
+      "sha256": "ca93e897b58843f20756c82efb8c67968617d2a8f46d6a0ff3098da89236cd54"
+    },
+    {
+      "nombre": "hecho_cartera.parquet",
+      "filas": 312480,
+      "sha256": "b1368b844095c83f0df62b0c14f214ce7df9cb6c6ad966f8477497aa85a85d6f"
+    },
+    {
+      "nombre": "hecho_desembolso.parquet",
+      "filas": 1191776,
+      "sha256": "851d3296860cefb03ae5a31886ceca3214f1f669002bea00cc54673f2f54e599"
+    },
+    {
+      "nombre": "hecho_patrimonio.parquet",
+      "filas": 58,
+      "sha256": "806d656c18411fbd0509358dca2487fef02dce9e1a2f38bfa538cc3313bd0c7b"
+    },
+    {
+      "nombre": "hecho_plan.parquet",
+      "filas": 185580,
+      "sha256": "68f19b3c415f908352ee17f0d7c03758a4dd78f632d3f4b4ea6bf34848557bf0"
+    },
+    {
+      "nombre": "hecho_resultado.parquet",
+      "filas": 78225,
+      "sha256": "505f6994460951aa63378625221b4261075cd521fc0cc54b042e0c7895e956ac"
+    }
+  ]
+}

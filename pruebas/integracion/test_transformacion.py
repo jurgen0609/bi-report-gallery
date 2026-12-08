@@ -19,7 +19,8 @@ def copia(tmp_path: Path) -> Path:
     shutil.copytree(
         RAIZ / "transformacion",
         tmp_path / "transformacion",
-        ignore=shutil.ignore_patterns("target", "logs"),
+        # Solo se genera la muestra: los modelos de los demás sectores no tendrían sus fuentes.
+        ignore=shutil.ignore_patterns("target", "logs", "banca"),
     )
     generar(
         SEMILLA, tmp_path / "datos" / "muestra", tmp_path / "generadores/muestra/manifiesto.json"

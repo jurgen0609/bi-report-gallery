@@ -12,3 +12,5 @@ agrega un ADR que la reemplaza.
 | [0004](0004-herramientas-y-gate.md) | Un gate con veredicto recorre cada reporte | V0 paso 4 | 2026-12-07 | aceptada |
 | [0005](0005-ci-por-niveles.md) | Lo crucial en cada PR y la suite completa en el pase a producción | V0 paso 6 | 2026-12-07 | aceptada |
 | [0006](0006-pbip-cero-por-nivel.md) | Un PBIP cero por nivel prueba la cadena completa antes del primer reporte | V0 paso 6 | 2026-12-07 | aceptada |
+| [0007](0007-cartera-agregada-y-patrimonio.md) | La cartera es una foto mensual agregada y el patrimonio, un hecho aparte | V1 Finanzas, R2 | 2026-12-07 | aceptada |
+| [0008](0008-totales-primero-y-huella-del-gold.md) | El generador fija los totales y después reparte, y el gold lleva huella | V1 Finanzas, R2 | 2026-12-07 | aceptada |
