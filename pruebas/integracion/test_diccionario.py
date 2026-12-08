@@ -1,18 +1,20 @@
-"""Prueba el diccionario del gold de banca contra los Parquet y las medidas del modelo.
+"""Prueba el diccionario de cada sector contra su gold y, en banca, contra las medidas.
 
-Entradas  : ``docs/diccionario/banca.md``, ``gold/banca/*.parquet`` y el ``Medidas.tmdl`` de
-            Finanzas.
+Entradas  : ``docs/diccionario/<sector>.md``, ``gold/<sector>/*.parquet`` y el ``Medidas.tmdl``
+            de Finanzas.
 Salidas   : falla si el diccionario omite una columna o nombra una columna o medida que no existe.
 """
 
 import re
 from pathlib import Path
 
+import pytest
+
 from herramientas.introspectar_gold import introspectar
 
 RAIZ = Path(__file__).resolve().parents[2]
+SECTORES = ("banca", "mineria")
 RUTA_DICCIONARIO = RAIZ / "docs/diccionario/banca.md"
-CARPETA_GOLD = RAIZ / "gold/banca"
 RUTA_MEDIDAS = (
     RAIZ
     / "reportes/finanzas-banca/pbip/finanzas-banca.SemanticModel/definition/tables/Medidas.tmdl"
@@ -50,22 +52,24 @@ def comparar(diccionario: dict[str, list[str]], gold: dict[str, list[str]]) -> l
     return problemas
 
 
-def leer_gold() -> dict[str, list[str]]:
-    tablas = introspectar(CARPETA_GOLD)["tablas"]
+def leer_gold(sector: str) -> dict[str, list[str]]:
+    tablas = introspectar(RAIZ / "gold" / sector)["tablas"]
     return {
         tabla: [columna["nombre"] for columna in columnas] for tabla, columnas in tablas.items()
     }
 
 
-def test_el_diccionario_nombra_exactamente_las_columnas_del_gold():
-    diccionario = leer_tablas(RUTA_DICCIONARIO.read_text(encoding="utf-8"))
-    assert comparar(diccionario, leer_gold()) == []
+@pytest.mark.parametrize("sector", SECTORES)
+def test_el_diccionario_nombra_exactamente_las_columnas_del_gold(sector):
+    ruta = RAIZ / "docs/diccionario" / f"{sector}.md"
+    diccionario = leer_tablas(ruta.read_text(encoding="utf-8"))
+    assert comparar(diccionario, leer_gold(sector)) == []
 
 
 def test_una_fila_borrada_del_diccionario_se_reporta():
     texto = RUTA_DICCIONARIO.read_text(encoding="utf-8")
     sin_fila = "\n".join(li for li in texto.splitlines() if not li.startswith("| `PlazoMeses` |"))
-    assert comparar(leer_tablas(sin_fila), leer_gold()) == [
+    assert comparar(leer_tablas(sin_fila), leer_gold("banca")) == [
         "Falta en el diccionario: hecho_desembolso.PlazoMeses"
     ]
 

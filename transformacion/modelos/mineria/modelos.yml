@@ -1,0 +1,131 @@
+version: 2
+
+models:
+  - name: mineria_dim_turno
+    columns:
+      - name: IdTurno
+        data_tests: [unique, not_null]
+      - name: Letra
+        data_tests:
+          - accepted_values: {arguments: {values: [A, B]}}
+  - name: mineria_dim_hora
+    columns:
+      - name: IdHora
+        data_tests: [unique, not_null]
+  - name: mineria_dim_equipo
+    columns:
+      - name: IdEquipo
+        data_tests: [unique, not_null]
+      - name: CodigoEquipo
+        data_tests: [unique, not_null]
+      - name: Tipo
+        data_tests:
+          - accepted_values: {arguments: {values: [Pala, Camión]}}
+  - name: mineria_dim_categoria
+    columns:
+      - name: IdCategoria
+        data_tests: [unique, not_null]
+  - name: mineria_dim_causa
+    columns:
+      - name: IdCausa
+        data_tests: [unique, not_null]
+      - name: IdCategoria
+        data_tests:
+          - relationships: {arguments: {to: ref('mineria_dim_categoria'), field: IdCategoria}}
+  - name: mineria_dim_destino
+    columns:
+      - name: IdDestino
+        data_tests: [unique, not_null]
+  - name: mineria_dim_regla
+    columns:
+      - name: IdRegla
+        data_tests: [unique, not_null]
+
+  - name: mineria_hecho_ciclo
+    columns:
+      - name: IdTurno
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_turno'), field: IdTurno}}
+      - name: IdEquipo
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_equipo'), field: IdEquipo}}
+      - name: IdPala
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_equipo'), field: IdEquipo}}
+      - name: IdDestino
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_destino'), field: IdDestino}}
+      - name: IdHora
+        data_tests:
+          - relationships: {arguments: {to: ref('mineria_dim_hora'), field: IdHora}}
+      - name: Toneladas
+        data_tests: [not_null]
+  - name: mineria_hecho_estado
+    columns:
+      - name: IdTurno
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_turno'), field: IdTurno}}
+      - name: IdEquipo
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_equipo'), field: IdEquipo}}
+      - name: IdCategoria
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_categoria'), field: IdCategoria}}
+      - name: IdCausa
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_causa'), field: IdCausa}}
+      - name: Minutos
+        data_tests: [not_null]
+  - name: mineria_hecho_tiempo_hora
+    columns:
+      - name: IdHora
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_hora'), field: IdHora}}
+      - name: Minutos
+        data_tests: [not_null]
+  - name: mineria_hecho_plan_hora
+    columns:
+      - name: IdPala
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_equipo'), field: IdEquipo}}
+      - name: Toneladas
+        data_tests: [not_null]
+  - name: mineria_hecho_estado_corte
+    columns:
+      - name: IdEquipo
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_equipo'), field: IdEquipo}}
+      - name: IdCausa
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_causa'), field: IdCausa}}
+  - name: mineria_hecho_accion
+    columns:
+      - name: IdEquipo
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_equipo'), field: IdEquipo}}
+      - name: IdRegla
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('mineria_dim_regla'), field: IdRegla}}
+
+  - name: mineria_cifras
+    columns:
+      - name: Codigo
+        data_tests: [unique, not_null]
+    data_tests:
+      - cifras_igual_al_manifiesto:
+          arguments:
+            sector: mineria

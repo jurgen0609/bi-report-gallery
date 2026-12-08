@@ -59,7 +59,7 @@ plan, prior year and year-end forecast) on synthetic data calibrated with public
 | `reportes/cero-<nivel>/` | Plantilla de arranque de cada nivel y prueba de humo del gate, no un reporte de la vitrina ([ADR 0006](docs/adr/0006-pbip-cero-por-nivel.md)) |
 | `herramientas/` | Gate de calidad, contraste, tema, cuadre del modelo y esquemas del PBIP |
 | `docs/adr/` | [Decisiones de arquitectura](docs/adr/README.md) |
-| `docs/diccionario/` | [Diccionario del gold de banca](docs/diccionario/banca.md) |
+| `docs/diccionario/` | Diccionarios del gold de [banca](docs/diccionario/banca.md) y de [minería](docs/diccionario/mineria.md) |
 
 ## Desarrollo
 
