@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: banca
+    description: Parquet del generador de banca.
+    config:
+      meta:
+        external_location: "read_parquet('{{ var('ruta_datos') }}/banca/{name}.parquet')"
+    tables:
+      - name: calendario
+      - name: agencia
+      - name: producto
+      - name: segmento
+      - name: ejecutivo
+      - name: rubro
+      - name: escenario
+      - name: desembolso
+      - name: cartera
+      - name: resultado
+      - name: plan
+      - name: patrimonio
