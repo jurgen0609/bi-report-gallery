@@ -1,0 +1,335 @@
+# Propósito : fija las magnitudes del banco ficticio Plenabank, calibradas o declaradas.
+# Entradas  : series del agregado «Empresas Bancarias» de BCRPData, consultadas el 2026-12-07 cada
+#             código por separado, y parámetros propios de la spec reportes/finanzas-banca/spec.md.
+# Salidas   : las lee generadores/banca/calibracion.py; los montos van en millones de soles y los
+#             porcentajes en puntos (2.5 es 2,5 %).
+
+[sector]
+semilla = 20260930
+# Participación de Plenabank en el agregado «Empresas Bancarias».
+escala = "0.10"
+
+# Series del BCRP. El valor va como texto, con todos los decimales que devuelve la API.
+
+[serie.PN07782EM]
+nombre = "Utilidad acumulada (millones S/)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07782EM/json/2024-12/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2024-12" = "10475.85708423", "2025-09" = "10674.1283134", "2025-12" = "14147.08861599", "2026-09" = "12376.09293471" }
+
+[serie.PN00552MM]
+nombre = "Crédito al sector privado en MN, fin de periodo (millones S/)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN00552MM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "292227.586" }
+
+[serie.PN00573MM]
+nombre = "Crédito al sector privado en ME, fin de periodo (millones US$)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN00573MM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "31058.391" }
+
+[serie.PN01210PM]
+nombre = "Tipo de cambio bancario, promedio del periodo (S/ por US$)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01210PM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "3.37886363636364" }
+
+[serie.PN07746EM]
+nombre = "Cartera atrasada neta / colocaciones netas (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07746EM/json/2024-12/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2024-12" = "3.8", "2025-01" = "3.78", "2025-02" = "3.69", "2025-03" = "3.73", "2025-04" = "3.66", "2025-05" = "3.62", "2025-06" = "3.51", "2025-07" = "3.53", "2025-08" = "3.47", "2025-09" = "3.42", "2025-10" = "3.4", "2025-11" = "3.27", "2025-12" = "3.27", "2026-01" = "3.2", "2026-02" = "3.12", "2026-03" = "3", "2026-04" = "2.9", "2026-05" = "2.84", "2026-06" = "2.85", "2026-07" = "2.86", "2026-08" = "2.82", "2026-09" = "2.76" }
+
+[serie.PN07728EM]
+nombre = "Colocaciones, tasa mensual de crecimiento (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07728EM/json/2025-1/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2025-01" = "-0.62", "2025-02" = "0.04", "2025-03" = "0.1", "2025-04" = "0.33", "2025-05" = "0.43", "2025-06" = "0.52", "2025-07" = "0.54", "2025-08" = "0.53", "2025-09" = "0.52", "2025-10" = "0.52", "2025-11" = "0.54", "2025-12" = "0.5", "2026-01" = "-0.5", "2026-02" = "-0.04", "2026-03" = "0.2", "2026-04" = "0.64", "2026-05" = "0.78", "2026-06" = "0.75", "2026-07" = "0.85", "2026-08" = "0.93", "2026-09" = "0.91" }
+
+[serie.PN07764EM]
+nombre = "Gastos operativos / margen financiero e ingreso neto por servicios (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07764EM/json/2025-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2025-09" = "40.42", "2025-12" = "41.25", "2026-09" = "41.27" }
+
+[serie.PN07807NM]
+nombre = "TAMN (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07807NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "16.893" }
+
+[serie.PN07816NM]
+nombre = "TIPMN (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07816NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "2.0083" }
+
+[serie.PN07841NM]
+nombre = "Corporativo, grandes y medianas, préstamos hasta 360 días (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07841NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "6.31181342632904" }
+
+[serie.PN07842NM]
+nombre = "Corporativo, grandes y medianas, préstamos de más de 360 días (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07842NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "7.26534091779415" }
+
+[serie.PN07843NM]
+nombre = "Pequeña y microempresa, préstamos hasta 360 días (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07843NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "52.7726635268744" }
+
+[serie.PN07844NM]
+nombre = "Pequeña y microempresa, préstamos de más de 360 días (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07844NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "19.2574399129298" }
+
+[serie.PN07846NM]
+nombre = "Consumo, préstamos hasta 360 días (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07846NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "66.7833389835951" }
+
+[serie.PN07847NM]
+nombre = "Consumo, préstamos de más de 360 días (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07847NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "18.4587436828506" }
+
+[serie.PN07848NM]
+nombre = "Hipotecario (%)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07848NM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "7.47361681271011" }
+
+[serie.PN00533MM]
+nombre = "Saldo de consumo de las sociedades creadoras de depósito (millones S/)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN00533MM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "119447.2608" }
+
+[serie.PN00534MM]
+nombre = "Saldo hipotecario de las sociedades creadoras de depósito (millones S/)"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN00534MM/json/2026-9/2026-9"
+fuente = "Fuente: BCRP"
+valores = { "2026-09" = "79037.6752" }
+
+[serie.PM06279MA]
+nombre = "Utilidad neta / patrimonio promedio, ROE (%), anual"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM06279MA/json/2019/2026"
+fuente = "Fuente: BCRP"
+valores = { "2019" = "18.3418422170748", "2020" = "3.95794729934796", "2021" = "13.2881546705097", "2022" = "17.2682885854341" }
+
+[serie.PM06276MA]
+nombre = "Provisiones / cartera atrasada (%), anual"
+url = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM06276MA/json/2019/2026"
+fuente = "Fuente: BCRP"
+valores = { "2019" = "152.14", "2020" = "177.68", "2021" = "155.54", "2022" = "148.46" }
+
+# Parámetros propios del banco ficticio.
+
+[plan]
+utilidad_2025 = "1380.00"
+utilidad_9m_2026 = "1190.00"
+utilidad_2026 = "1620.00"
+colocaciones_set_2026 = "39200.00"
+morosidad_set_2026 = "2.50"
+eficiencia_2025 = "41.00"
+eficiencia_2026 = "42.00"
+# Crecimiento mensual del saldo planeado para 2025; el de 2026 sale de la meta de setiembre.
+crecimiento_mensual_2025 = "0.35"
+# Morosidad planeada al inicio de cada año; se mueve en línea recta hasta la meta.
+morosidad_inicio_2025 = "3.70"
+morosidad_fin_2025 = "2.90"
+morosidad_inicio_2026 = "2.86"
+# Cobertura planeada al corte; sube en línea recta desde la de apertura.
+cobertura_set_2026 = 1.75
+# Castigos planeados de cada mes, como fracción de la cartera atrasada del mes anterior.
+castigo_2025 = 0.078
+castigo_2026 = 0.062
+tasa_fondeo = 2.05
+crecimiento_desembolsos = 0.06
+
+[patrimonio]
+cierre_2025 = "8700.00"
+# Fracción de la utilidad del año anterior que se paga como dividendo, en marzo.
+dividendo = "0.50"
+mes_dividendo = 3
+
+[resultado]
+impuesto = "29.5"
+# Reparto del gasto operativo: personal, generales y depreciación.
+gasto_personal = 0.55
+gasto_generales = 0.37
+gasto_depreciacion = 0.08
+# Fracción del gasto operativo que no es de un producto y, de ella, la que es de la sede.
+gasto_sin_producto = 0.40
+gasto_sede = 0.30
+
+[cartera]
+# Peso de cada zona en el saldo: Lima concentra el 60 %.
+zonas = ["Lima Centro", "Lima Norte", "Lima Sur y Este", "Norte", "Centro", "Sur"]
+siglas = ["LC", "LN", "LSE", "NOR", "CEN", "SUR"]
+agencias_por_zona = [26, 22, 24, 20, 12, 16]
+peso_zona = [0.28, 0.15, 0.17, 0.17, 0.09, 0.14]
+# Ejecutivos de cada agencia según su cartera.
+ejecutivos_empresa = 1
+ejecutivos_pyme = 2
+ejecutivos_personas = 7
+# Dispersión del tamaño de las agencias (sigma de una lognormal).
+dispersion_agencia = 0.45
+refinanciado = 0.025
+cobertura_inicial = 1.52
+cobertura_final = 1.60
+# Fracción judicial de la cartera atrasada en diciembre de 2024.
+judicial_inicial = 0.44
+
+[[producto]]
+nombre = "Empresas"
+# Segmentos que atiende (claves de dim_segmento) y su peso; la cartera de ejecutivos que lo coloca.
+segmentos = [1]
+peso_segmento = [1.0]
+cartera_ejecutivo = "empresa"
+descripcion = "Corporativo, grandes y medianas empresas"
+series_tasa = ["PN07841NM", "PN07842NM"]
+rendimiento = 6.80
+rendimiento_plan = 6.55
+mix_inicial = 49.0
+# Parámetro propio: sin serie pública del agregado que separe Empresas de MYPE.
+mix_final = 48.0
+mix_plan = 48.6
+morosidad_relativa = 1.4
+servicios_sobre_margen = 0.30
+servicios_plan = 0.29
+a_judicial = 0.120
+castigo = 0.140
+ticket_cartera = 800000
+operaciones_mes = 600
+ticket_mediano = 700000
+ticket_dispersion = 0.90
+ticket_minimo = 50000
+ticket_maximo = 8000000
+plazo_mediano = 12
+plazo_dispersion = 0.70
+plazo_minimo = 3
+plazo_maximo = 84
+
+[[producto]]
+nombre = "MYPE"
+segmentos = [2]
+peso_segmento = [1.0]
+cartera_ejecutivo = "pyme"
+descripcion = "Pequeña y microempresa"
+series_tasa = ["PN07843NM", "PN07844NM"]
+rendimiento = 22.00
+rendimiento_plan = 21.34
+mix_inicial = 9.6
+mix_final = 9.8
+mix_plan = 9.9
+morosidad_relativa = 6.8
+servicios_sobre_margen = 0.10
+servicios_plan = 0.10
+a_judicial = 0.125
+castigo = 0.160
+ticket_cartera = 15000
+operaciones_mes = 17000
+ticket_mediano = 16000
+ticket_dispersion = 0.80
+ticket_minimo = 1000
+ticket_maximo = 350000
+plazo_mediano = 18
+plazo_dispersion = 0.50
+plazo_minimo = 3
+plazo_maximo = 60
+
+[[producto]]
+nombre = "Consumo"
+segmentos = [3, 4]
+peso_segmento = [0.74, 0.26]
+cartera_ejecutivo = "personas"
+descripcion = "Préstamos de consumo, sin tarjeta de crédito"
+series_tasa = ["PN07846NM", "PN07847NM"]
+rendimiento = 25.00
+rendimiento_plan = 24.23
+# 25,4 % es la participación del consumo en el crédito (PN00533MM).
+mix_inicial = 24.8
+mix_final = 25.4
+mix_plan = 25.1
+morosidad_relativa = 4.2
+servicios_sobre_margen = 0.30
+servicios_plan = 0.29
+a_judicial = 0.130
+castigo = 0.170
+ticket_cartera = 12000
+operaciones_mes = 39000
+ticket_mediano = 9000
+ticket_dispersion = 0.80
+ticket_minimo = 1000
+ticket_maximo = 150000
+plazo_mediano = 24
+plazo_dispersion = 0.55
+plazo_minimo = 3
+plazo_maximo = 72
+
+[[producto]]
+nombre = "Hipotecario"
+segmentos = [3, 4]
+peso_segmento = [0.52, 0.48]
+cartera_ejecutivo = "personas"
+descripcion = "Créditos hipotecarios para vivienda"
+series_tasa = ["PN07848NM"]
+rendimiento = 7.47
+rendimiento_plan = 7.28
+# 16,8 % es la participación del hipotecario en el crédito (PN00534MM).
+mix_inicial = 16.6
+mix_final = 16.8
+mix_plan = 16.4
+morosidad_relativa = 2.9
+servicios_sobre_margen = 0.08
+servicios_plan = 0.08
+a_judicial = 0.110
+castigo = 0.100
+ticket_cartera = 200000
+operaciones_mes = 700
+ticket_mediano = 260000
+ticket_dispersion = 0.50
+ticket_minimo = 80000
+ticket_maximo = 1500000
+plazo_mediano = 240
+plazo_dispersion = 0.20
+plazo_minimo = 60
+plazo_maximo = 300
+
+[desembolso]
+# Ruido relativo de la tasa de cada operación alrededor de la serie de su plazo.
+ruido_tasa = 0.08
+# El hipotecario tiene una sola serie: su ruido es en puntos y fija el ancho del rango.
+banda_hipotecario = 0.50
+# Peso de cada mes, de enero a diciembre, en el número de operaciones.
+estacionalidad_consumo = [0.80, 0.90, 1.00, 0.97, 1.02, 0.98, 1.10, 1.00, 0.98, 1.02, 1.03, 1.30]
+estacionalidad_resto = [0.88, 0.92, 1.02, 0.98, 1.03, 1.00, 0.97, 1.01, 1.00, 1.04, 1.04, 1.11]
+
+[estacionalidad]
+# Peso de cada mes en el gasto: personal sube por las gratificaciones de julio y diciembre.
+personal = [0.95, 0.95, 0.97, 0.96, 0.97, 0.97, 1.30, 0.97, 0.97, 0.99, 1.00, 1.40]
+generales = [0.90, 0.93, 1.00, 0.98, 1.00, 1.01, 1.02, 1.00, 1.01, 1.03, 1.04, 1.20]
+
+[feriados]
+# Feriados nacionales (artículo 6 del Decreto Legislativo 713 y sus modificatorias).
+# 2025: https://www.garrigues.com/es_ES/noticia/peru-publicado-calendario-dias-feriados-2025
+# 2026: https://www.garrigues.com/es_ES/noticia/peru-publicado-calendario-dias-feriados-2026
+# Diciembre de 2024 solo aporta los tres feriados fijos del mes.
+fechas = [
+    2024-12-08, 2024-12-09, 2024-12-25,
+    2025-01-01, 2025-04-17, 2025-04-18, 2025-05-01, 2025-06-07, 2025-06-29, 2025-07-23,
+    2025-07-28, 2025-07-29, 2025-08-06, 2025-08-30, 2025-10-08, 2025-11-01, 2025-12-08,
+    2025-12-09, 2025-12-25,
+    2026-01-01, 2026-04-02, 2026-04-03, 2026-05-01, 2026-06-07, 2026-06-29, 2026-07-23,
+    2026-07-28, 2026-07-29, 2026-08-06, 2026-08-30, 2026-10-08, 2026-11-01, 2026-12-08,
+    2026-12-09, 2026-12-25,
+]
