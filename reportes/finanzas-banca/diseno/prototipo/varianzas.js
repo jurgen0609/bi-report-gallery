@@ -267,7 +267,7 @@ function dibujarCartera(datos, colores) {
       varianza(cobertura.Ejecutado, cobertura.AnioAnterior, "ΔPY", 1, true),
       `<span class="suave">El plan no fija meta de cobertura</span>`,
     ]) +
-    cifraCartera("Desembolsos de enero a setiembre", `${formatear(desembolsos.Ejecutado, 0)} mill.`, [
+    cifraCartera("Desembolsos de enero a setiembre", `${formatear(desembolsos.Ejecutado, 0)} M`, [
       varianza(desembolsos.Ejecutado, desembolsos.Plan, "ΔPL", 0, false),
       varianza(desembolsos.Ejecutado, desembolsos.AnioAnterior, "ΔPY", 0, false),
     ]) +

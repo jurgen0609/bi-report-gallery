@@ -26,6 +26,10 @@ control, el mes de cierre. La tecnología de cada bloque quedó como propuesta h
   con un clic en el fondo y conservan el mes elegido.
 - **Overlay de origen**: las columnas Python y SQL son literales del manifiesto y del prototipo; la columna DAX se
   calcula en vivo con `REMOVEFILTERS( MesCierre )`, así que no cambia con el mes elegido.
+- **Una sola convención de cifras** (wireframe, «Formato de las cifras»): coma de miles, punto decimal, **M** para
+  millones y **K** para miles. Las medidas escriben con la locale `es-PE` y los specs declaran los mismos
+  separadores. `es-ES` se descartó: da coma decimal en el servicio y, en Power BI Desktop, toma los ajustes
+  regionales de la PC. `pruebas/unitarias/test_formato_cifras.py` protege la convención.
 - **Excepciones del BPA como anotación en la medida**: formato de entero en las medidas de texto y en los parámetros de
   año y mes, y medidas duplicadas en los tres colores del token que valen blanco.
 
@@ -40,5 +44,5 @@ control, el mes de cierre. La tecnología de cada bloque quedó como propuesta h
 
 El reporte depende de dos visuales de AppSource, declarados en `publicCustomVisuals`: una organización que los bloquee
 no ve las páginas. El cuadre de cifras no revisa los textos HTML ni los specs, que se comprueban en el servicio: cambio
-de mes, overlays, tooltips y separadores es-ES (probados el 2026-12-08). Un cambio del manifiesto o del prototipo
+de mes, overlays y tooltips (probados el 2026-12-08). Un cambio del manifiesto o del prototipo
 obliga a actualizar los literales del overlay de origen, y `pruebas/unitarias/test_overlay_origen.py` falla si no.

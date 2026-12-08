@@ -22,7 +22,7 @@ const TARJETAS = [
   {
     indicador: "utilidad",
     nombre: "Utilidad neta acumulada",
-    unidad: "mill.",
+    unidad: "M",
     decimales: 1,
     esRazon: false,
     esMejorSiSube: true,
@@ -40,7 +40,7 @@ const TARJETAS = [
   {
     indicador: "colocaciones",
     nombre: "Colocaciones a fin de mes",
-    unidad: "mill.",
+    unidad: "M",
     decimales: 0,
     esRazon: false,
     esMejorSiSube: true,
@@ -69,7 +69,7 @@ const FILA_TARJETAS = { y: 152, h: 216, ancho: 345.6, canaleta: 24, x: 48 };
 const PANEL_PUENTE = { x: 48, y: 392, w: 1208, h: 628 };
 const PANEL_CIERRE = { x: 1280, y: 392, w: 592, h: 628 };
 const RELLENO_PANEL = 24;
-// El eje del puente empieza en 1.100: con cero, palancas de 4 millones sobre 1.190 no se verían.
+// El eje del puente empieza en 1,100: con cero, palancas de 4 millones sobre 1,190 no se verían.
 const PISO_PUENTE = 1100;
 const TECHO_PUENTE = 1320;
 const ALTO_PUENTE = 440;
@@ -155,7 +155,7 @@ function dibujarTarjeta(tarjeta, cifras, indice, colores) {
   };
   const contenido =
     `<p class="etiqueta">${escapar(tarjeta.nombre)}</p>` +
-    `<p class="valor">${formatear(cifras.Ejecutado, tarjeta.decimales)}<span class="unidad"> ${tarjeta.unidad}</span></p>` +
+    `<p class="valor">${formatear(cifras.Ejecutado, tarjeta.decimales)} ${tarjeta.unidad}</p>` +
     filaVarianza("ΔPL", deltaPlan, escala, colorPlan, textoVarianza(tarjeta, cifras.Ejecutado, cifras.Plan)) +
     filaVarianza(
       "ΔPY",
@@ -274,7 +274,7 @@ function dibujarPuente(datos, colores) {
     .join("");
   const contenido =
     `<p class="titulo-panel">Del plan al real: qué palanca movió la utilidad</p>` +
-    `<p class="sub-panel">Utilidad neta acumulada de enero a setiembre, millones de soles. El eje empieza en 1.100 para que se vean las palancas.</p>` +
+    `<p class="sub-panel">Utilidad neta acumulada de enero a setiembre, millones de soles. El eje empieza en 1,100 para que se vean las palancas.</p>` +
     `<div class="grafico">${dibujarBarrasPuente(pasos, anchoUtil, colores)}</div>` +
     `<ul class="contexto">${contexto}</ul>`;
   return caja(PANEL_PUENTE, contenido, "panel");
@@ -320,9 +320,9 @@ function dibujarAcumulado(meses, colores) {
     `<path d="${linea(meses, "PlanAcumulado")}" fill="none" stroke="${colores.principal}" stroke-width="1.2"/>${puntos}` +
     `<path d="${linea(reales, "EjecutadoAcumulado")}" fill="none" stroke="${colores.principal}" stroke-width="3"/>` +
     `<path d="${linea(proyectados, "ForecastAcumulado")}" fill="none" stroke="${colores.principal}" stroke-width="3" stroke-dasharray="6 5"/>` +
-    `<text x="${x(12) + 10}" y="${y(ultimo.ForecastAcumulado) - 4}" font-size="13" font-weight="600" fill="${colores.tinta}">FC ${formatear(ultimo.ForecastAcumulado, 0)}</text>` +
-    `<text x="${x(12) + 10}" y="${y(ultimo.PlanAcumulado) + 14}" font-size="13" fill="${colores.tintaSuave}">PL ${formatear(ultimo.PlanAcumulado, 0)}</text>` +
-    `<text x="${x(MES_CIERRE) - 8}" y="${y(reales[reales.length - 1].EjecutadoAcumulado) - 12}" text-anchor="end" font-size="13" font-weight="600" fill="${colores.tinta}">Set ${formatear(reales[reales.length - 1].EjecutadoAcumulado, 0)}</text>` +
+    `<text x="${x(12) + 10}" y="${y(ultimo.ForecastAcumulado) - 4}" font-size="13" font-weight="600" fill="${colores.tinta}">FC ${formatear(ultimo.ForecastAcumulado, 1)}</text>` +
+    `<text x="${x(12) + 10}" y="${y(ultimo.PlanAcumulado) + 14}" font-size="13" fill="${colores.tintaSuave}">PL ${formatear(ultimo.PlanAcumulado, 1)}</text>` +
+    `<text x="${x(MES_CIERRE) - 8}" y="${y(reales[reales.length - 1].EjecutadoAcumulado) - 12}" text-anchor="end" font-size="13" font-weight="600" fill="${colores.tinta}">Set ${formatear(reales[reales.length - 1].EjecutadoAcumulado, 1)}</text>` +
     `${etiquetas}</svg>`
   );
 }
@@ -390,9 +390,9 @@ function dibujarCierre(datos, colores) {
   const otrosT4 = valor("otros_t4_forecast");
   const lado = forecast >= plan ? "sobre" : "bajo";
   const sinOtros = valor("cierre_sin_otros_t4") - plan;
-  const titulo = `Cierre proyectado ${formatear(forecast, 0)} millones, ${formatear(Math.abs(forecast - plan), 0)} ${lado} el plan; ${formatear(otrosT4, 0)} dependen de otros ingresos del T4`;
+  const titulo = `Cierre proyectado ${formatear(forecast, 0)} M, ${formatear(Math.abs(forecast - plan), 0)} ${lado} el plan; ${formatear(otrosT4, 0)} dependen de otros ingresos del T4`;
   const riesgo =
-    `El plan y el forecast del T4 cuentan con ${formatear(otrosT4, 0)} millones de otros ingresos y gastos, una línea que de enero a setiembre sumó ${formatear(valor("otros_ene_set_real"), 0)}. ` +
+    `El plan y el forecast del T4 cuentan con ${formatear(otrosT4, 1)} M de otros ingresos y gastos, una línea que de enero a setiembre sumó ${formatear(valor("otros_ene_set_real"), 1)}. ` +
     `Sin ellos, el cierre queda ${formatear(Math.abs(sinOtros), 1)} ${sinOtros >= 0 ? "sobre" : "bajo"} el plan anual.`;
   const contenido =
     `<p class="titulo-panel">${escapar(titulo)}</p>` +
@@ -417,7 +417,7 @@ export function armarTitularTablero(datos) {
     const cifras = fila(datos, "indicadores", "Indicador", tarjeta.indicador);
     return cifras.Ejecutado - cifras.Plan >= 0 !== tarjeta.esMejorSiSube;
   }).map((tarjeta) => NOMBRES_INDICADOR[tarjeta.indicador]);
-  const inicio = `Utilidad ${formatear(Math.abs(brecha), 0)} millones ${brecha >= 0 ? "sobre" : "bajo"} el plan a setiembre`;
+  const inicio = `Utilidad ${formatear(Math.abs(brecha), 0)} M ${brecha >= 0 ? "sobre" : "bajo"} el plan a setiembre`;
   if (peores.length === 0) {
     return `${inicio}; las cinco cifras van mejor que lo previsto`;
   }

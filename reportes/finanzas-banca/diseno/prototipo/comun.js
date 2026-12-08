@@ -3,8 +3,8 @@
 // Entradas  : las filas de datos.json y los colores de los tokens del nivel estratégico.
 // Salidas   : funciones puras que devuelven valores, textos o marcado.
 
-// Las cifras usan punto de miles y coma decimal, como la spec; el signo menos es U+2212.
-const FORMATO = "de-DE";
+// Las cifras usan coma de miles y punto decimal, como la spec; el signo menos es U+2212.
+const FORMATO = "es-PE";
 const MENOS = "−";
 export const MESES_CORTOS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Dic"];
 export const MES_CIERRE = 9;
@@ -40,14 +40,14 @@ export function fila(datos, consulta, columna, valor) {
  * Formatea un número sin signo forzado.
  * @param {number} valor - la cifra.
  * @param {number} decimales - decimales a mostrar.
- * @returns {string} la cifra con punto de miles, coma decimal y menos tipográfico.
+ * @returns {string} la cifra con coma de miles, punto decimal y menos tipográfico.
  */
 export function formatear(valor, decimales) {
   const texto = Math.abs(valor).toLocaleString(FORMATO, {
     minimumFractionDigits: decimales,
     maximumFractionDigits: decimales,
   });
-  return valor < 0 && Number(texto.replace(/\./g, "").replace(",", ".")) !== 0 ? MENOS + texto : texto;
+  return valor < 0 && Number(texto.replace(/,/g, "")) !== 0 ? MENOS + texto : texto;
 }
 
 /**

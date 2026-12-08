@@ -1573,8 +1573,8 @@ table Medidas
 		displayFolder: Desembolsos
 		lineageTag: 7b99501b-c05d-539f-8301-3e671b8565ab
 
-	/// Propósito : configuración regional de las cifras escritas, con coma decimal.
-	measure 'PA Locale' = "es-ES"
+	/// Propósito : locale de las cifras escritas, con coma de miles y punto decimal.
+	measure 'PA Locale' = "es-PE"
 		isHidden
 		displayFolder: Diseño
 		lineageTag: 7e99a339-011f-5ffb-8ccd-264b91af6dcb
@@ -1875,7 +1875,7 @@ table Medidas
 			    [Utilidad Neta Var Plan]
 			
 			VAR _Inicio =
-			    "Utilidad " & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " millones "
+			    "Utilidad " & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " M "
 			        & IF( _Brecha >= 0, "sobre", "bajo" ) & " el plan a " & [LA Mes Cierre]
 			
 			// Peor que el plan: bajar en utilidad, ROE y colocaciones; subir en morosidad y eficiencia.
@@ -2122,8 +2122,8 @@ table Medidas
 			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
 			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
 			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Utilidad neta acumulada</div>"
-			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin-top:4px;white-space:nowrap'>"
-			        & FORMAT( ROUND( _Real, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & "<span style='font-size:22px;font-weight:400;color:" & _Suave & "'> mill.</span></div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " M</div>"
 			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
 			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
 			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
@@ -2202,8 +2202,8 @@ table Medidas
 			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
 			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
 			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>ROE acumulado, anualizado</div>"
-			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin-top:4px;white-space:nowrap'>"
-			        & FORMAT( ROUND( _Real * 100, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & "<span style='font-size:22px;font-weight:400;color:" & _Suave & "'> %</span></div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real * 100, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " %</div>"
 			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
 			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
 			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
@@ -2282,8 +2282,8 @@ table Medidas
 			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
 			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
 			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Colocaciones a fin de mes</div>"
-			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin-top:4px;white-space:nowrap'>"
-			        & FORMAT( ROUND( _Real, 0 ), "#,0;−#,0;0", _Loc ) & "<span style='font-size:22px;font-weight:400;color:" & _Suave & "'> mill.</span></div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real, 0 ), "#,0;−#,0;0", _Loc ) & " M</div>"
 			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
 			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
 			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
@@ -2362,8 +2362,8 @@ table Medidas
 			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
 			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
 			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Morosidad</div>"
-			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin-top:4px;white-space:nowrap'>"
-			        & FORMAT( ROUND( _Real * 100, 2 ), "#,0.00;−#,0.00;0.00", _Loc ) & "<span style='font-size:22px;font-weight:400;color:" & _Suave & "'> %</span></div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real * 100, 2 ), "#,0.00;−#,0.00;0.00", _Loc ) & " %</div>"
 			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
 			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
 			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
@@ -2442,8 +2442,8 @@ table Medidas
 			    "<div style='box-sizing:border-box;width:345px;height:216px;padding:18px 22px;border-radius:12px;"
 			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:" & _Borde & ";color:" & _Tinta & "'>"
 			        & "<div style='font-size:14px;line-height:19px;color:" & _Suave & "'>Eficiencia</div>"
-			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin-top:4px;white-space:nowrap'>"
-			        & FORMAT( ROUND( _Real * 100, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & "<span style='font-size:22px;font-weight:400;color:" & _Suave & "'> %</span></div>"
+			        & "<div style='font-size:52px;font-weight:600;line-height:57px;margin:4px 0 12px;white-space:nowrap'>"
+			        & FORMAT( ROUND( _Real * 100, 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " %</div>"
 			        & "<div style='position:relative;height:24px;margin-top:4px;font-size:14px;line-height:24px'>"
 			        & "<div style='position:absolute;left:0;top:0;width:34px;font-size:13px;color:" & _Suave & "'>ΔPL</div>"
 			        & "<div style='position:absolute;left:44px;top:1px;width:120px;height:22px'>"
@@ -2579,10 +2579,10 @@ table Medidas
 			VAR _Titulo =
 			    IF(
 			        _HayForecast
-			        , "Cierre proyectado " & FORMAT( ROUND( _Proyectado, 0 ), "#,0;−#,0;0", _Loc ) & " millones, " & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " "
+			        , "Cierre proyectado " & FORMAT( ROUND( _Proyectado, 0 ), "#,0;−#,0;0", _Loc ) & " M, " & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " "
 			            & IF( _Brecha >= 0, "sobre", "bajo" ) & " el plan; " & FORMAT( ROUND( _Otros, 0 ), "#,0;−#,0;0", _Loc )
 			            & " dependen de otros ingresos " & IF( _Resto = "el T4", "del T4", "de " & _Resto )
-			        , "Real a " & [LA Mes Cierre] & " más el plan del resto: " & FORMAT( ROUND( _Proyectado, 0 ), "#,0;−#,0;0", _Loc ) & " millones, "
+			        , "Real a " & [LA Mes Cierre] & " más el plan del resto: " & FORMAT( ROUND( _Proyectado, 0 ), "#,0;−#,0;0", _Loc ) & " M, "
 			            & FORMAT( ROUND( ABS( _Brecha ), 0 ), "#,0;−#,0;0", _Loc ) & " " & IF( _Brecha >= 0, "sobre", "bajo" ) & " el plan anual"
 			    )
 			
@@ -2596,13 +2596,13 @@ table Medidas
 			VAR _Riesgo =
 			    IF(
 			        _HayForecast
-			        , "El plan y el forecast " & IF( _Resto = "el T4", "del T4", "de " & _Resto ) & " cuentan con " & FORMAT( ROUND( _Otros, 0 ), "#,0;−#,0;0", _Loc )
-			            & " millones de otros ingresos y gastos, una línea que de " & [LA Tramo Acumulado] & " sumó "
-			            & FORMAT( ROUND( [Otros Acumulado Real], 0 ), "#,0;−#,0;0", _Loc ) & ". Sin ellos, el cierre queda " & FORMAT( ROUND( ABS( _SinOtros ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " "
+			        , "El plan y el forecast " & IF( _Resto = "el T4", "del T4", "de " & _Resto ) & " cuentan con " & FORMAT( ROUND( _Otros, 1 ), "#,0.0;−#,0.0;0.0", _Loc )
+			            & " M de otros ingresos y gastos, una línea que de " & [LA Tramo Acumulado] & " sumó "
+			            & FORMAT( ROUND( [Otros Acumulado Real], 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & ". Sin ellos, el cierre queda " & FORMAT( ROUND( ABS( _SinOtros ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " "
 			            & IF( _SinOtros >= 0, "sobre", "bajo" ) & " el plan anual."
 			        , "El forecast se publica al cierre de " & [LA Mes Ultimo Cierre] & ". Hasta entonces, el cierre suma el real a "
-			            & [LA Mes Cierre] & " y el plan del resto, que lleva " & FORMAT( ROUND( _Otros, 0 ), "#,0;−#,0;0", _Loc )
-			            & " millones de otros ingresos y gastos; sin ellos, queda " & FORMAT( ROUND( ABS( _SinOtros ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " "
+			            & [LA Mes Cierre] & " y el plan del resto, que lleva " & FORMAT( ROUND( _Otros, 1 ), "#,0.0;−#,0.0;0.0", _Loc )
+			            & " M de otros ingresos y gastos; sin ellos, queda " & FORMAT( ROUND( ABS( _SinOtros ), 1 ), "#,0.0;−#,0.0;0.0", _Loc ) & " "
 			            & IF( _SinOtros >= 0, "sobre", "bajo" ) & " el plan anual."
 			    )
 			
@@ -2764,7 +2764,7 @@ table Medidas
 			        & "<div style='font-size:13px;line-height:20px;color:" & _Suave & "'>El plan no fija meta de cobertura</div></div>"
 			        & "<div style='position:absolute;left:304px;top:54px;width:264px'>"
 			        & _Etiqueta & "Desembolsos de " & [LA Tramo Acumulado] & "</div>"
-			        & _Valor & FORMAT( ROUND( _Desembolsos, 0 ), "#,0;−#,0;0", _Loc ) & " mill.</div>"
+			        & _Valor & FORMAT( ROUND( _Desembolsos, 0 ), "#,0;−#,0;0", _Loc ) & " M</div>"
 			        & "<div style='font-size:13px;line-height:20px;color:" & _Suave & "'>ΔPL " & "<span style='font-weight:600;color:" & IF( _DesembolsosPL >= 0, [CO Bien], [CO Falla] ) & "'>" & FORMAT( ROUND( _DesembolsosPL, 0 ), "+#,0;−#,0;0", _Loc ) & " (" & FORMAT( ROUND( [Desembolsos Var Plan %] * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " %)" & "</span></div>"
 			        & "<div style='font-size:13px;line-height:20px;color:" & _Suave & "'>ΔPY " & "<span style='font-weight:600;color:" & IF( _DesembolsosPY >= 0, [CO Bien], [CO Falla] ) & "'>" & FORMAT( ROUND( _DesembolsosPY, 0 ), "+#,0;−#,0;0", _Loc ) & " (" & FORMAT( ROUND( [Desembolsos Var Año Anterior %] * 100, 1 ), "+#,0.0;−#,0.0;0.0", _Loc ) & " %)" & "</span></div>"
 			        & "</div>"

@@ -20,7 +20,7 @@ Convenciones propias del banco sintético:
 - El gasto en provisiones es el cambio del saldo de provisiones más los castigos del mes.
 - «Otros ingresos y gastos» es la línea de cierre: lleva cada bloque (enero a setiembre de 2025, el cuarto
   trimestre de 2025, enero a setiembre de 2026 y los del plan) a su utilidad exacta. Una prueba exige que no pase
-  del 10 % del margen bruto; hoy el máximo es 6,3 %, en el cuarto trimestre del plan de 2026, que tiene que llegar
+  del 10 % del margen bruto; hoy el máximo es 6.3 %, en el cuarto trimestre del plan de 2026, que tiene que llegar
   a la utilidad anual planeada.
 - El rendimiento planeado de cada producto deja la línea de cierre del plan de enero a setiembre de 2026 junto a la
   real: el puente se explica con tasa, riesgo de crédito, gastos, volumen y mix, no con esa línea. Una prueba exige
