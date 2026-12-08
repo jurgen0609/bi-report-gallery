@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+Propósito : prototipo del reporte de planeamiento financiero de Plenabank, en la plantilla estratégica, para
+            firmar el diseño y las cifras antes del PBIP.
+Entradas  : prototipo/datos.json (herramientas/extraer_prototipo.py), diseno/estrategico/tokens.json del
+            nivel, chrome/salida/ (SVG y zonas.json) y los módulos de prototipo/.
+Salidas   : las 2 páginas en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?ayuda=leer,
+            ?ayuda=origen y ?captura=1.
+Ejecución : python -m http.server 8765 desde la raíz del repo y abrir
+            http://localhost:8765/reportes/finanzas-banca/diseno/prototipo.html.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo: planeamiento financiero de Plenabank</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #2A2F36; font-family: "Segoe UI", system-ui, sans-serif; color: var(--tinta); overflow: hidden; }
+body.captura { background: var(--lienzo); }
+p { margin: 0; }
+a { color: inherit; }
+.lienzo { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: top left; overflow: hidden; background: var(--lienzo); }
+.fondo { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.abs { position: absolute; }
+.rel { position: relative; }
+.suave { color: var(--tintaSuave); }
+.tinta { color: var(--tinta); }
+.fuerte { font-weight: 600; }
+.error-carga { padding: 40px; font-size: 20px; }
+
+/* Chrome que pinta el BI */
+.titular p { font-size: 22px; font-weight: 600; line-height: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hueco { display: flex; align-items: center; justify-content: space-between; height: 36px; gap: 16px; }
+.selector-mes { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border: 1px solid var(--cabeceraSuave); border-radius: 6px; color: var(--cabeceraSuave); font-size: 13px; }
+.valor-selector { color: var(--cabeceraTexto); font-weight: 600; font-size: 14px; }
+.leyenda { display: flex; gap: 14px; font-size: 13px; color: var(--cabeceraSuave); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.boton-ayuda { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 18px; background: var(--accion); color: var(--sobreAccion); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pie-derecho { display: flex; justify-content: flex-end; align-items: center; gap: 24px; font-size: 12px; color: var(--tintaSuave); }
+.enlace-pie { color: var(--accion); font-weight: 600; }
+
+/* Paneles */
+.panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 20px 24px; }
+.titulo-panel { font-size: 16px; font-weight: 600; line-height: 22px; }
+.sub-panel { font-size: 13px; line-height: 18px; color: var(--tintaSuave); margin-top: 4px; }
+.grafico { margin-top: 14px; }
+
+/* Tarjetas */
+.tarjeta { display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; }
+.etiqueta { font-size: 14px; color: var(--tintaSuave); }
+.valor { font-size: 52px; font-weight: 600; line-height: 1.1; }
+.unidad { font-size: 22px; font-weight: 400; color: var(--tintaSuave); }
+.varianza { display: flex; align-items: center; gap: 10px; height: 24px; font-size: 14px; }
+.varianza .ref { width: 34px; font-size: 13px; color: var(--tintaSuave); }
+.pista { position: relative; width: 120px; height: 22px; }
+.pista .eje { position: absolute; left: 60px; top: 0; width: 1px; height: 22px; background: var(--tinta); }
+.pista .barra { position: absolute; top: 5px; height: 12px; }
+.nota { font-size: 12px; color: var(--tintaSuave); margin-top: 2px; }
+
+/* Puente y cierre */
+.contexto { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 20px; color: var(--tintaSuave); }
+.contexto b { color: var(--tinta); font-weight: 600; }
+.barras-cierre { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.fila-cierre { display: flex; align-items: center; gap: 10px; font-size: 13px; height: 22px; }
+.nombre-cierre { width: 150px; color: var(--tintaSuave); }
+.cifra-cierre { width: 58px; text-align: right; font-weight: 600; }
+.riesgo { margin-top: 14px; padding: 10px 12px; border-left: 3px solid var(--falla); background: var(--lienzo); font-size: 13px; line-height: 19px; }
+
+/* Tabla de varianzas */
+.tabla { padding: 20px 24px; }
+.encabezado-tabla { height: 36px; font-size: 13px; color: var(--tintaSuave); border-bottom: 1px solid var(--borde); }
+.encabezado-tabla span { top: 8px; }
+.fila-tabla { font-size: 15px; border-top: 1px solid var(--borde); }
+.fila-tabla.total { border-top: 1px solid var(--tinta); font-weight: 600; }
+.fila-tabla .linea { left: 0; top: 16px; }
+.fila-tabla .cifra { top: 16px; width: 80px; text-align: right; }
+.eje-varianza { top: 0; width: 1px; height: 100%; background: var(--tinta); }
+.rotulo-varianza { top: 17px; width: 60px; font-size: 13px; font-weight: 400; color: var(--tinta); }
+.nota-tabla { margin-top: 14px; font-size: 13px; line-height: 19px; color: var(--tintaSuave); max-width: 1100px; }
+
+/* Cartera */
+.cifras-cartera { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; }
+.valor-medio { font-size: 32px; font-weight: 600; line-height: 1.2; }
+.varianza-texto { font-size: 13px; line-height: 20px; color: var(--tintaSuave); }
+.subtitulo-bloque { margin-top: 18px; font-size: 14px; font-weight: 600; }
+.fila-mora { display: flex; align-items: center; gap: 12px; height: 36px; font-size: 13px; }
+.nombre-mora { width: 92px; color: var(--tintaSuave); }
+.cifra-mora { width: 64px; text-align: right; font-weight: 600; }
+
+/* Overlays */
+.velo { position: absolute; inset: 72px 0 0 0; background: rgba(28, 33, 40, 0.35); }
+.overlay { background: var(--panel); border: 1px solid var(--borde); box-shadow: 0 12px 32px rgba(28, 33, 40, 0.25); overflow: hidden; }
+.overlay.lateral { padding: 28px 36px; }
+.overlay.modal { border-radius: 12px; padding: 28px 36px; }
+.cabeza-overlay { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.overlay .titulo-overlay { font-size: 22px; font-weight: 600; }
+.cerrar { font-size: 14px; color: var(--accion); font-weight: 600; }
+.overlay h3 { font-size: 15px; margin: 18px 0 4px; }
+.overlay p, .overlay li { font-size: 14px; line-height: 21px; }
+.overlay ul { margin: 0; padding-left: 18px; }
+.origen { display: grid; grid-template-columns: 440px 1fr; gap: 40px; }
+.origen table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.origen th { text-align: left; font-weight: 600; color: var(--tintaSuave); border-bottom: 1px solid var(--tinta); padding: 4px 6px; }
+.origen td { padding: 3px 6px; border-bottom: 1px solid var(--borde); }
+.origen td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Navegación del prototipo, fuera del lienzo */
+.navegacion { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 2; }
+.navegacion a { padding: 8px 14px; border-radius: 8px; background: rgba(28, 33, 40, 0.85); color: #FFFFFF; font-size: 14px; text-decoration: none; }
+.navegacion a.activa { background: var(--accion); }
+body.captura .navegacion, body.enmarcado .navegacion { display: none; }
+</style>
+</head>
+<body>
+<div id="lienzo" class="lienzo"></div>
+<nav class="navegacion" aria-label="Páginas del prototipo">
+  <a href="#p1" data-pagina="p1">1. Tablero</a>
+  <a href="#p2" data-pagina="p2">2. Varianzas</a>
+  <a href="?ayuda=leer">¿Cómo leer?</a>
+  <a href="?ayuda=origen">Origen</a>
+</nav>
+<script type="module" src="prototipo/principal.js"></script>
+</body>
+</html>

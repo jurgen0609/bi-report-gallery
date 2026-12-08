@@ -1,0 +1,174 @@
+{
+  "$comment": "Dónde lee el prototipo cada cifra de control que muestra; extraer_prototipo la compara con el manifiesto.",
+  "manifiesto": "generadores/banca/manifiesto.json",
+  "cifras": [
+    {
+      "cifra": "c01_utilidad_ac_ene_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "utilidad"
+      },
+      "columna": "Ejecutado"
+    },
+    {
+      "cifra": "c02_utilidad_ac_ene_set_2025",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "utilidad"
+      },
+      "columna": "AnioAnterior"
+    },
+    {
+      "cifra": "c03_utilidad_ac_2025",
+      "consulta": "cierre",
+      "donde": {
+        "Concepto": "anio_anterior"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_colocaciones_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "colocaciones"
+      },
+      "columna": "Ejecutado"
+    },
+    {
+      "cifra": "c05_cartera_atrasada_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "cartera_atrasada"
+      },
+      "columna": "Ejecutado"
+    },
+    {
+      "cifra": "c06_eficiencia_ac_pct",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "eficiencia"
+      },
+      "columna": "Ejecutado"
+    },
+    {
+      "cifra": "c07_utilidad_pl_ene_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "utilidad"
+      },
+      "columna": "Plan"
+    },
+    {
+      "cifra": "c07_colocaciones_pl_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "colocaciones"
+      },
+      "columna": "Plan"
+    },
+    {
+      "cifra": "c07_morosidad_pl_pct",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "morosidad"
+      },
+      "columna": "Plan"
+    },
+    {
+      "cifra": "c07_eficiencia_pl_pct",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "eficiencia"
+      },
+      "columna": "Plan"
+    },
+    {
+      "cifra": "c07_utilidad_pl_2026",
+      "consulta": "cierre",
+      "donde": {
+        "Concepto": "plan_anual"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c08_patrimonio_ac_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "patrimonio"
+      },
+      "columna": "Ejecutado"
+    },
+    {
+      "cifra": "c10_volumen",
+      "consulta": "puente",
+      "donde": {
+        "Paso": "volumen"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c10_mix",
+      "consulta": "puente",
+      "donde": {
+        "Paso": "mix"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c10_tasa",
+      "consulta": "puente",
+      "donde": {
+        "Paso": "tasa"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c10_riesgo",
+      "consulta": "puente",
+      "donde": {
+        "Paso": "riesgo"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c10_gastos",
+      "consulta": "puente",
+      "donde": {
+        "Paso": "gastos"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c10_otros",
+      "consulta": "puente",
+      "donde": {
+        "Paso": "otros"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_desembolsos_monto_ene_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "desembolsos_monto"
+      },
+      "columna": "Ejecutado"
+    },
+    {
+      "cifra": "c11_desembolsos_filas_ene_set_2026",
+      "consulta": "indicadores",
+      "donde": {
+        "Indicador": "desembolsos_filas"
+      },
+      "columna": "Ejecutado"
+    },
+    {
+      "cifra": "c12_utilidad_fc_ene_set_2026",
+      "consulta": "utilidad_mensual",
+      "donde": {
+        "Mes": 9
+      },
+      "columna": "ForecastAcumulado"
+    }
+  ]
+}

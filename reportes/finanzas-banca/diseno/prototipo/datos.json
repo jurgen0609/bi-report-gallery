@@ -1,0 +1,791 @@
+{
+  "consultas": {
+    "cierre": [
+      {
+        "Concepto": "cierre_forecast",
+        "Valor": 1676.661
+      },
+      {
+        "Concepto": "plan_anual",
+        "Valor": 1620.0
+      },
+      {
+        "Concepto": "anio_anterior",
+        "Valor": 1414.71
+      },
+      {
+        "Concepto": "otros_t4_forecast",
+        "Valor": 63.5957
+      },
+      {
+        "Concepto": "otros_t4_plan",
+        "Valor": 65.3999
+      },
+      {
+        "Concepto": "otros_ene_set_real",
+        "Valor": -22.9729
+      },
+      {
+        "Concepto": "cierre_sin_otros_t4",
+        "Valor": 1613.0653
+      }
+    ],
+    "cifras": [
+      {
+        "Codigo": "c01_utilidad_ac_ene_set_2026",
+        "Valor": 1237.61
+      },
+      {
+        "Codigo": "c02_utilidad_ac_ene_set_2025",
+        "Valor": 1067.41
+      },
+      {
+        "Codigo": "c03_utilidad_ac_2025",
+        "Valor": 1414.71
+      },
+      {
+        "Codigo": "c04_colocaciones_set_2026",
+        "Valor": 39716.97
+      },
+      {
+        "Codigo": "c05_cartera_atrasada_set_2026",
+        "Valor": 1096.19
+      },
+      {
+        "Codigo": "c06_eficiencia_ac_pct",
+        "Valor": 41.27
+      },
+      {
+        "Codigo": "c07_colocaciones_pl_set_2026",
+        "Valor": 39200.0
+      },
+      {
+        "Codigo": "c07_eficiencia_pl_pct",
+        "Valor": 42.0
+      },
+      {
+        "Codigo": "c07_morosidad_pl_pct",
+        "Valor": 2.5
+      },
+      {
+        "Codigo": "c07_utilidad_pl_2025",
+        "Valor": 1380.0
+      },
+      {
+        "Codigo": "c07_utilidad_pl_2026",
+        "Valor": 1620.0
+      },
+      {
+        "Codigo": "c07_utilidad_pl_ene_set_2026",
+        "Valor": 1190.0
+      },
+      {
+        "Codigo": "c08_patrimonio_ac_set_2026",
+        "Valor": 9230.25
+      },
+      {
+        "Codigo": "c09_plan_prorrateado_ene_set_2026",
+        "Valor": 1190.0
+      },
+      {
+        "Codigo": "c10_brecha_utilidad",
+        "Valor": 47.61
+      },
+      {
+        "Codigo": "c10_gastos",
+        "Valor": -42.27
+      },
+      {
+        "Codigo": "c10_mix",
+        "Valor": 4.42
+      },
+      {
+        "Codigo": "c10_otros",
+        "Valor": 33.16
+      },
+      {
+        "Codigo": "c10_riesgo",
+        "Valor": -60.05
+      },
+      {
+        "Codigo": "c10_tasa",
+        "Valor": 126.86
+      },
+      {
+        "Codigo": "c10_volumen",
+        "Valor": -14.5
+      },
+      {
+        "Codigo": "c11_desembolsos_filas_ene_set_2026",
+        "Valor": 502712.0
+      },
+      {
+        "Codigo": "c11_desembolsos_monto_ene_set_2026",
+        "Valor": 14755.3222
+      },
+      {
+        "Codigo": "c12_utilidad_fc_ene_set_2026",
+        "Valor": 1237.61
+      }
+    ],
+    "contexto_puente": [
+      {
+        "Concepto": "gasto_operativo",
+        "Ejecutado": 1627.843,
+        "Plan": 1585.5706
+      },
+      {
+        "Concepto": "ingreso_operativo",
+        "Ejecutado": 3944.3736,
+        "Plan": 3775.1681
+      },
+      {
+        "Concepto": "servicios",
+        "Ejecutado": 779.1588,
+        "Plan": 726.7325
+      },
+      {
+        "Concepto": "otros_ingresos_gastos",
+        "Ejecutado": -22.9729,
+        "Plan": -23.6246
+      },
+      {
+        "Concepto": "impuesto",
+        "Ejecutado": -517.8652,
+        "Plan": -497.9433
+      },
+      {
+        "Concepto": "saldo_promedio",
+        "Ejecutado": 38509.647133,
+        "Plan": 38693.730656
+      },
+      {
+        "Concepto": "saldo_cierre",
+        "Ejecutado": 39716.97,
+        "Plan": 39200.0
+      }
+    ],
+    "desembolsos_mensual": [
+      {
+        "Mes": 1,
+        "Ejecutado": 1413.935,
+        "Meta": 1488.1585,
+        "EjecutadoAcumulado": 1413.935,
+        "MetaAcumulada": 1488.1585
+      },
+      {
+        "Mes": 2,
+        "Ejecutado": 1559.6061,
+        "Meta": 1626.4151,
+        "EjecutadoAcumulado": 2973.5411,
+        "MetaAcumulada": 3114.5736
+      },
+      {
+        "Mes": 3,
+        "Ejecutado": 1656.8737,
+        "Meta": 1808.9106,
+        "EjecutadoAcumulado": 4630.4148,
+        "MetaAcumulada": 4923.4842
+      },
+      {
+        "Mes": 4,
+        "Ejecutado": 1649.8314,
+        "Meta": 1791.0547,
+        "EjecutadoAcumulado": 6280.2462,
+        "MetaAcumulada": 6714.5389
+      },
+      {
+        "Mes": 5,
+        "Ejecutado": 1810.2578,
+        "Meta": 1859.8503,
+        "EjecutadoAcumulado": 8090.504,
+        "MetaAcumulada": 8574.3892
+      },
+      {
+        "Mes": 6,
+        "Ejecutado": 1664.0665,
+        "Meta": 1820.2689,
+        "EjecutadoAcumulado": 9754.5705,
+        "MetaAcumulada": 10394.6581
+      },
+      {
+        "Mes": 7,
+        "Ejecutado": 1688.3186,
+        "Meta": 1844.5797,
+        "EjecutadoAcumulado": 11442.8891,
+        "MetaAcumulada": 12239.2378
+      },
+      {
+        "Mes": 8,
+        "Ejecutado": 1652.3317,
+        "Meta": 1802.949,
+        "EjecutadoAcumulado": 13095.2208,
+        "MetaAcumulada": 14042.1868
+      },
+      {
+        "Mes": 9,
+        "Ejecutado": 1660.1014,
+        "Meta": 1748.5733,
+        "EjecutadoAcumulado": 14755.3222,
+        "MetaAcumulada": 15790.7601
+      }
+    ],
+    "indicadores": [
+      {
+        "Indicador": "utilidad",
+        "Ejecutado": 1237.61,
+        "Plan": 1190.0,
+        "AnioAnterior": 1067.41
+      },
+      {
+        "Indicador": "roe",
+        "Ejecutado": 18.648314,
+        "Plan": 18.044761,
+        "AnioAnterior": 17.831867
+      },
+      {
+        "Indicador": "colocaciones",
+        "Ejecutado": 39716.97,
+        "Plan": 39200.0,
+        "AnioAnterior": 37383.6083
+      },
+      {
+        "Indicador": "morosidad",
+        "Ejecutado": 2.760004,
+        "Plan": 2.5,
+        "AnioAnterior": 3.42
+      },
+      {
+        "Indicador": "eficiencia",
+        "Ejecutado": 41.27,
+        "Plan": 42.0,
+        "AnioAnterior": 40.42
+      },
+      {
+        "Indicador": "cartera_atrasada",
+        "Ejecutado": 1096.19,
+        "Plan": 980.0,
+        "AnioAnterior": 1278.5194
+      },
+      {
+        "Indicador": "cobertura",
+        "Ejecutado": 160.0,
+        "Plan": null,
+        "AnioAnterior": 155.428568
+      },
+      {
+        "Indicador": "patrimonio",
+        "Ejecutado": 9230.25,
+        "Plan": 9182.64,
+        "AnioAnterior": 8352.7
+      },
+      {
+        "Indicador": "desembolsos_monto",
+        "Ejecutado": 14755.3222,
+        "Plan": 15790.7601,
+        "AnioAnterior": 14896.9447
+      },
+      {
+        "Indicador": "desembolsos_filas",
+        "Ejecutado": 502712.0,
+        "Plan": null,
+        "AnioAnterior": 500347.0
+      }
+    ],
+    "mora_producto": [
+      {
+        "Orden": 1,
+        "Producto": "Empresas",
+        "Ejecutado": 1.335917,
+        "Plan": 1.213844,
+        "AnioAnterior": 1.665441
+      },
+      {
+        "Orden": 2,
+        "Producto": "MYPE",
+        "Ejecutado": 6.488737,
+        "Plan": 5.895815,
+        "AnioAnterior": 8.089284
+      },
+      {
+        "Orden": 3,
+        "Producto": "Consumo",
+        "Ejecutado": 4.007752,
+        "Plan": 3.641537,
+        "AnioAnterior": 4.996324
+      },
+      {
+        "Orden": 4,
+        "Producto": "Hipotecario",
+        "Ejecutado": 2.767256,
+        "Plan": 2.514391,
+        "AnioAnterior": 3.449841
+      }
+    ],
+    "puente": [
+      {
+        "Orden": 1,
+        "Paso": "plan",
+        "Valor": 1190.0
+      },
+      {
+        "Orden": 2,
+        "Paso": "volumen",
+        "Valor": -14.502783
+      },
+      {
+        "Orden": 3,
+        "Paso": "mix",
+        "Valor": 4.424053
+      },
+      {
+        "Orden": 4,
+        "Paso": "tasa",
+        "Valor": 126.85793
+      },
+      {
+        "Orden": 5,
+        "Paso": "riesgo",
+        "Valor": -60.0529
+      },
+      {
+        "Orden": 6,
+        "Paso": "gastos",
+        "Valor": -42.2724
+      },
+      {
+        "Orden": 7,
+        "Paso": "otros",
+        "Valor": 33.1561
+      },
+      {
+        "Orden": 8,
+        "Paso": "real",
+        "Valor": 1237.61
+      }
+    ],
+    "resultado": [
+      {
+        "Orden": 1,
+        "Rubro": "Ingresos financieros",
+        "EsTotal": false,
+        "Signo": 1,
+        "AnioAnterior": 3550.114,
+        "Plan": 3642.384,
+        "Ejecutado": 3743.7947
+      },
+      {
+        "Orden": 2,
+        "Rubro": "Gastos financieros",
+        "EsTotal": false,
+        "Signo": -1,
+        "AnioAnterior": -552.0741,
+        "Plan": -593.9484,
+        "Ejecutado": -578.5799
+      },
+      {
+        "Orden": 3,
+        "Rubro": "Margen financiero bruto",
+        "EsTotal": true,
+        "Signo": 1,
+        "AnioAnterior": 2998.0399,
+        "Plan": 3048.4356,
+        "Ejecutado": 3165.2148
+      },
+      {
+        "Orden": 4,
+        "Rubro": "Provisiones para créditos directos",
+        "EsTotal": false,
+        "Signo": -1,
+        "AnioAnterior": -691.9327,
+        "Plan": -478.0296,
+        "Ejecutado": -538.0825
+      },
+      {
+        "Orden": 5,
+        "Rubro": "Margen financiero neto",
+        "EsTotal": true,
+        "Signo": 1,
+        "AnioAnterior": 2306.1072,
+        "Plan": 2570.406,
+        "Ejecutado": 2627.1323
+      },
+      {
+        "Orden": 6,
+        "Rubro": "Ingresos netos por servicios",
+        "EsTotal": false,
+        "Signo": 1,
+        "AnioAnterior": 738.4485,
+        "Plan": 726.7325,
+        "Ejecutado": 779.1588
+      },
+      {
+        "Orden": 7,
+        "Rubro": "Gastos de personal",
+        "EsTotal": false,
+        "Signo": -1,
+        "AnioAnterior": -836.2286,
+        "Plan": -877.9112,
+        "Ejecutado": -901.3166
+      },
+      {
+        "Orden": 8,
+        "Rubro": "Gastos generales",
+        "EsTotal": false,
+        "Signo": -1,
+        "AnioAnterior": -552.5627,
+        "Plan": -580.106,
+        "Ejecutado": -595.5719
+      },
+      {
+        "Orden": 9,
+        "Rubro": "Depreciación y amortización",
+        "EsTotal": false,
+        "Signo": -1,
+        "AnioAnterior": -121.4973,
+        "Plan": -127.5534,
+        "Ejecutado": -130.9545
+      },
+      {
+        "Orden": 10,
+        "Rubro": "Resultado de operación",
+        "EsTotal": true,
+        "Signo": 1,
+        "AnioAnterior": 1534.2671,
+        "Plan": 1711.5679,
+        "Ejecutado": 1778.4481
+      },
+      {
+        "Orden": 11,
+        "Rubro": "Otros ingresos y gastos",
+        "EsTotal": false,
+        "Signo": 1,
+        "AnioAnterior": -20.2104,
+        "Plan": -23.6246,
+        "Ejecutado": -22.9729
+      },
+      {
+        "Orden": 12,
+        "Rubro": "Impuesto a la renta",
+        "EsTotal": false,
+        "Signo": -1,
+        "AnioAnterior": -446.6467,
+        "Plan": -497.9433,
+        "Ejecutado": -517.8652
+      },
+      {
+        "Orden": 13,
+        "Rubro": "Utilidad neta",
+        "EsTotal": true,
+        "Signo": 1,
+        "AnioAnterior": 1067.41,
+        "Plan": 1190.0,
+        "Ejecutado": 1237.61
+      }
+    ],
+    "utilidad_mensual": [
+      {
+        "Mes": 1,
+        "Ejecutado": 154.4008,
+        "Plan": 130.0933,
+        "Forecast": 154.4008,
+        "OtrosEjecutado": -2.5529,
+        "OtrosPlan": -2.6254,
+        "OtrosForecast": -2.5529,
+        "EjecutadoAcumulado": 154.4008,
+        "PlanAcumulado": 130.0933,
+        "ForecastAcumulado": 154.4008
+      },
+      {
+        "Mes": 2,
+        "Ejecutado": 150.826,
+        "Plan": 132.7143,
+        "Forecast": 150.826,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 305.2268,
+        "PlanAcumulado": 262.8076,
+        "ForecastAcumulado": 305.2268
+      },
+      {
+        "Mes": 3,
+        "Ejecutado": 161.1984,
+        "Plan": 129.9901,
+        "Forecast": 161.1984,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 466.4252,
+        "PlanAcumulado": 392.7977,
+        "ForecastAcumulado": 466.4252
+      },
+      {
+        "Mes": 4,
+        "Ejecutado": 151.8674,
+        "Plan": 133.4966,
+        "Forecast": 151.8674,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 618.2926,
+        "PlanAcumulado": 526.2943,
+        "ForecastAcumulado": 618.2926
+      },
+      {
+        "Mes": 5,
+        "Ejecutado": 135.6579,
+        "Plan": 133.791,
+        "Forecast": 135.6579,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 753.9505,
+        "PlanAcumulado": 660.0853,
+        "ForecastAcumulado": 753.9505
+      },
+      {
+        "Mes": 6,
+        "Ejecutado": 109.4792,
+        "Plan": 135.2452,
+        "Forecast": 109.4792,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 863.4297,
+        "PlanAcumulado": 795.3305,
+        "ForecastAcumulado": 863.4297
+      },
+      {
+        "Mes": 7,
+        "Ejecutado": 88.0918,
+        "Plan": 114.04,
+        "Forecast": 88.0918,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 951.5215,
+        "PlanAcumulado": 909.3705,
+        "ForecastAcumulado": 951.5215
+      },
+      {
+        "Mes": 8,
+        "Ejecutado": 136.8527,
+        "Plan": 139.5721,
+        "Forecast": 136.8527,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 1088.3742,
+        "PlanAcumulado": 1048.9426,
+        "ForecastAcumulado": 1088.3742
+      },
+      {
+        "Mes": 9,
+        "Ejecutado": 149.2358,
+        "Plan": 141.0574,
+        "Forecast": 149.2358,
+        "OtrosEjecutado": -2.5525,
+        "OtrosPlan": -2.6249,
+        "OtrosForecast": -2.5525,
+        "EjecutadoAcumulado": 1237.61,
+        "PlanAcumulado": 1190.0,
+        "ForecastAcumulado": 1237.61
+      },
+      {
+        "Mes": 10,
+        "Ejecutado": null,
+        "Plan": 153.8762,
+        "Forecast": 157.1135,
+        "OtrosEjecutado": null,
+        "OtrosPlan": 21.8001,
+        "OtrosForecast": 21.1987,
+        "EjecutadoAcumulado": null,
+        "PlanAcumulado": 1343.8762,
+        "ForecastAcumulado": 1394.7235
+      },
+      {
+        "Mes": 11,
+        "Ejecutado": null,
+        "Plan": 153.65,
+        "Forecast": 156.8822,
+        "OtrosEjecutado": null,
+        "OtrosPlan": 21.7999,
+        "OtrosForecast": 21.1985,
+        "EjecutadoAcumulado": null,
+        "PlanAcumulado": 1497.5262,
+        "ForecastAcumulado": 1551.6057
+      },
+      {
+        "Mes": 12,
+        "Ejecutado": null,
+        "Plan": 122.4738,
+        "Forecast": 125.0553,
+        "OtrosEjecutado": null,
+        "OtrosPlan": 21.7999,
+        "OtrosForecast": 21.1985,
+        "EjecutadoAcumulado": null,
+        "PlanAcumulado": 1620.0,
+        "ForecastAcumulado": 1676.661
+      }
+    ]
+  },
+  "cuadre": [
+    {
+      "cifra": "c01_utilidad_ac_ene_set_2026",
+      "esperado": "1237.61",
+      "obtenido": "1237.61",
+      "cuadra": true
+    },
+    {
+      "cifra": "c02_utilidad_ac_ene_set_2025",
+      "esperado": "1067.41",
+      "obtenido": "1067.41",
+      "cuadra": true
+    },
+    {
+      "cifra": "c03_utilidad_ac_2025",
+      "esperado": "1414.71",
+      "obtenido": "1414.71",
+      "cuadra": true
+    },
+    {
+      "cifra": "c04_colocaciones_set_2026",
+      "esperado": "39716.97",
+      "obtenido": "39716.97",
+      "cuadra": true
+    },
+    {
+      "cifra": "c05_cartera_atrasada_set_2026",
+      "esperado": "1096.19",
+      "obtenido": "1096.19",
+      "cuadra": true
+    },
+    {
+      "cifra": "c06_eficiencia_ac_pct",
+      "esperado": "41.27",
+      "obtenido": "41.27",
+      "cuadra": true
+    },
+    {
+      "cifra": "c07_utilidad_pl_ene_set_2026",
+      "esperado": "1190.00",
+      "obtenido": "1190.00",
+      "cuadra": true
+    },
+    {
+      "cifra": "c07_colocaciones_pl_set_2026",
+      "esperado": "39200.00",
+      "obtenido": "39200.00",
+      "cuadra": true
+    },
+    {
+      "cifra": "c07_morosidad_pl_pct",
+      "esperado": "2.50",
+      "obtenido": "2.50",
+      "cuadra": true
+    },
+    {
+      "cifra": "c07_eficiencia_pl_pct",
+      "esperado": "42.00",
+      "obtenido": "42.00",
+      "cuadra": true
+    },
+    {
+      "cifra": "c07_utilidad_pl_2026",
+      "esperado": "1620.00",
+      "obtenido": "1620.00",
+      "cuadra": true
+    },
+    {
+      "cifra": "c08_patrimonio_ac_set_2026",
+      "esperado": "9230.25",
+      "obtenido": "9230.25",
+      "cuadra": true
+    },
+    {
+      "cifra": "c10_volumen",
+      "esperado": "-14.50",
+      "obtenido": "-14.50",
+      "cuadra": true
+    },
+    {
+      "cifra": "c10_mix",
+      "esperado": "4.42",
+      "obtenido": "4.42",
+      "cuadra": true
+    },
+    {
+      "cifra": "c10_tasa",
+      "esperado": "126.86",
+      "obtenido": "126.86",
+      "cuadra": true
+    },
+    {
+      "cifra": "c10_riesgo",
+      "esperado": "-60.05",
+      "obtenido": "-60.05",
+      "cuadra": true
+    },
+    {
+      "cifra": "c10_gastos",
+      "esperado": "-42.27",
+      "obtenido": "-42.27",
+      "cuadra": true
+    },
+    {
+      "cifra": "c10_otros",
+      "esperado": "33.16",
+      "obtenido": "33.16",
+      "cuadra": true
+    },
+    {
+      "cifra": "c11_desembolsos_monto_ene_set_2026",
+      "esperado": "14755.3222",
+      "obtenido": "14755.3222",
+      "cuadra": true
+    },
+    {
+      "cifra": "c11_desembolsos_filas_ene_set_2026",
+      "esperado": "502712",
+      "obtenido": "502712",
+      "cuadra": true
+    },
+    {
+      "cifra": "c12_utilidad_fc_ene_set_2026",
+      "esperado": "1237.61",
+      "obtenido": "1237.61",
+      "cuadra": true
+    }
+  ],
+  "origen": {
+    "manifiesto": "generadores/banca/manifiesto.json",
+    "semilla": 20260930,
+    "totales": {
+      "c01_utilidad_ac_ene_set_2026": "1237.61",
+      "c02_utilidad_ac_ene_set_2025": "1067.41",
+      "c03_utilidad_ac_2025": "1414.71",
+      "c04_colocaciones_set_2026": "39716.97",
+      "c05_cartera_atrasada_set_2026": "1096.19",
+      "c06_eficiencia_ac_pct": "41.27",
+      "c07_colocaciones_pl_set_2026": "39200.00",
+      "c07_eficiencia_pl_pct": "42.00",
+      "c07_morosidad_pl_pct": "2.50",
+      "c07_utilidad_pl_2025": "1380.00",
+      "c07_utilidad_pl_2026": "1620.00",
+      "c07_utilidad_pl_ene_set_2026": "1190.00",
+      "c08_patrimonio_ac_set_2026": "9230.25",
+      "c09_plan_prorrateado_ene_set_2026": "1190.00",
+      "c10_brecha_utilidad": "47.61",
+      "c10_gastos": "-42.27",
+      "c10_mix": "4.42",
+      "c10_otros": "33.16",
+      "c10_riesgo": "-60.05",
+      "c10_tasa": "126.86",
+      "c10_volumen": "-14.50",
+      "c11_desembolsos_filas_ene_set_2026": "502712",
+      "c11_desembolsos_monto_ene_set_2026": "14755.3222",
+      "c12_utilidad_fc_ene_set_2026": "1237.61"
+    }
+  }
+}

@@ -295,6 +295,16 @@ al construir. Ninguna cifra de la sección 9 cambia.
    (3,37886363636364); la tabla de la sección 8 lo muestra redondeado.
 10. Filas medidas, distintas de las estimadas en la sección 7: cartera 312.480, resultado 78.225 y plan 185.580.
 
+**Enmienda de R3 (diseño), 2026-12-07.** Decidida por Jurgen con el diseño; ninguna cifra de la sección 9 cambia.
+El detalle vive en el [wireframe](diseno/wireframe.md).
+
+11. La cabecera lleva el selector del mes de cierre y, en lugar de un selector de escenario, la leyenda fija de la
+    notación (AC, PL, PY y FC): las tarjetas ya muestran ΔPL y ΔPY, y el FC es igual al AC de enero a setiembre.
+    El panel de cierre declara cuánto del forecast depende de otros ingresos y gastos del T4 (63,6 en el FC, contra
+    −23,0 de enero a setiembre), y las palancas de volumen, riesgo de crédito, gastos y otros llevan su línea de
+    contexto bajo el puente. K8 y C10 no cambian. Las páginas se titulan «Resultados frente al plan» y «Estado de
+    resultados y cartera».
+
 ## 14. Fuentes consultadas el 2026-12-07
 
 - BCRPData, condiciones de uso: https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso

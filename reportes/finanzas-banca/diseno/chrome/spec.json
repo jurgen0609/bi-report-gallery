@@ -1,0 +1,26 @@
+{
+  "plantilla": "estrategico",
+  "tema": "diseno/estrategico/chrome/tema.json",
+  "reporte": "Planeamiento financiero de Plenabank",
+  "salidaDir": "reportes/finanzas-banca/diseno/chrome/salida",
+  "fileteFijo": true,
+  "botonComoLeer": true,
+  "huecoCabecera": true,
+  "pie": {
+    "izquierda": "Fuente: generador sintético de banca, semilla fija, calibrado con el agregado «Empresas Bancarias» de BCRPData. Datos sintéticos."
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Resultados frente al plan",
+      "subtitulo": "Plenabank, acumulado del año contra plan y año anterior, millones de soles"
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Estado de resultados y cartera",
+      "subtitulo": "Plenabank, de enero al mes de cierre, millones de soles"
+    }
+  ]
+}
