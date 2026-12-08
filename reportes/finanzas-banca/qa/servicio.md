@@ -7,7 +7,7 @@ Prueba del reporte publicado, en la vista de lectura de Power BI.
 | Dato | Valor |
 |---|---|
 | Fecha | 2026-12-08 |
-| Commit publicado | `e0ba563` |
+| Commit publicado | `becf030`, republicado tras R7; la primera publicación, en R6, fue `e0ba563` |
 | Destino | Mi área de trabajo, reemplazando el informe `finanzas-banca` |
 | Vía | `.pbix` generado desde el PBIP del commit y cargado con «Importar» |
 | Cuadre previo | 278 de 278 cifras |
