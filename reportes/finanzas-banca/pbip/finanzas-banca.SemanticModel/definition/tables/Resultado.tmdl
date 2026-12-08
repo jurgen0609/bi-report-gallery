@@ -1,0 +1,64 @@
+/// Propósito : resultado real, una fila por mes, agencia, producto y rubro, en millones de soles
+table Resultado
+	lineageTag: 45dec131-d238-465c-8880-1eb826144bad
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 9c2c6888-8427-429a-a05b-2725c068b7f3
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 650a88fc-7360-4482-8ded-eb163b04bc48
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdRubro
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 50c48dbf-9700-45b4-8f44-2c3abf5b0f66
+		summarizeBy: none
+		sourceColumn: IdRubro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: 515a4d59-a01c-4ad6-a5de-e2eec71ff216
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resultado = m
+		mode: import
+		source =
+				// Propósito : importa hecho_resultado a la tabla Resultado del modelo.
+				// Entradas  : hecho_resultado.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Resultado del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_resultado.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdAgencia"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"Monto", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

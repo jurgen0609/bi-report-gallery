@@ -14,3 +14,4 @@ agrega un ADR que la reemplaza.
 | [0006](0006-pbip-cero-por-nivel.md) | Un PBIP cero por nivel prueba la cadena completa antes del primer reporte | V0 paso 6 | 2026-12-07 | aceptada |
 | [0007](0007-cartera-agregada-y-patrimonio.md) | La cartera es una foto mensual agregada y el patrimonio, un hecho aparte | V1 Finanzas, R2 | 2026-12-07 | aceptada |
 | [0008](0008-totales-primero-y-huella-del-gold.md) | El generador fija los totales y después reparte, y el gold lleva huella | V1 Finanzas, R2 | 2026-12-07 | aceptada |
+| [0009](0009-mes-de-cierre-y-cuadre-con-el-prototipo.md) | El mes de cierre es una tabla desconectada y el modelo se cuadra contra el prototipo | V1 Finanzas, R4 | 2026-12-07 | aceptada |

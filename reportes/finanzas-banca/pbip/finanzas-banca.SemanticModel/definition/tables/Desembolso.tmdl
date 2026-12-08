@@ -1,0 +1,53 @@
+/// Propósito : créditos desembolsados, una fila por operación, en millones de soles
+table Desembolso
+	lineageTag: 21877bd2-2164-46e2-9bc1-fd88d8a92234
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 36e50282-1930-433c-981c-a129cd4ff659
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: dc58f582-7f36-4c14-ba03-46db532b462b
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: 430ebd72-a54f-4f28-8584-2ebd9322de50
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Desembolso = m
+		mode: import
+		source =
+				// Propósito : importa hecho_desembolso a la tabla Desembolso del modelo.
+				// Entradas  : hecho_desembolso.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Desembolso del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_desembolso.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdDesembolso", "CodigoOperacion", "IdAgencia", "IdEjecutivo", "IdSegmento", "TasaEfectivaAnual", "PlazoMeses"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"Monto", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

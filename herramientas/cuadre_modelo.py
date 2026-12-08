@@ -1,7 +1,8 @@
-"""Cuadra las cifras de control del generador con las que calcula el modelo semántico.
+"""Cuadra las cifras de control del generador y del prototipo con las que calcula el modelo.
 
-Entradas  : ``reportes/<reporte>/qa/cuadre.json`` (manifiesto del sector y códigos de cifra), el
-            TMDL del PBIP y, para escribir la evidencia, la medición de ``cuadrar_modelo.ps1``.
+Entradas  : ``reportes/<reporte>/qa/cuadre.json`` (manifiesto del sector, códigos de cifra y, si
+            el reporte tiene prototipo, su ``datos.json``), el TMDL del PBIP y, para escribir la
+            evidencia, la medición de ``cuadrar_modelo.ps1``.
 Salidas   : ``reportes/<reporte>/qa/cuadre-modelo.json``: esperado, obtenido y si cuadra por cifra,
             más la huella del TMDL medido. La capa ``cuadre_modelo`` del gate la vuelve a evaluar.
 Ejecución : lo llama ``herramientas/cuadrar_modelo.ps1``; sale con 0 si todo cuadra y con 1 si no.
@@ -19,6 +20,8 @@ from typing import Any, NamedTuple
 RAIZ = Path(__file__).resolve().parents[1]
 PATRON_DEFINICION = "*.SemanticModel/definition"
 CODIGO_SALIDA_NO_CUADRA = 1
+# Las medidas son de coma flotante y el prototipo suma decimales: se comparan a 4 decimales.
+DECIMALES_PROTOTIPO = 4
 
 logger = logging.getLogger(__name__)
 
@@ -27,13 +30,13 @@ class CifraEsperada(NamedTuple):
     """Cifra de control con la precisión con que la entrega el generador.
 
     Attributes:
-        codigo: código de la cifra en el manifiesto.
-        valor: valor calculado por el generador.
+        codigo: código de la cifra en el manifiesto, o ``consulta/clave/columna`` del prototipo.
+        valor: valor esperado; None si el prototipo deja la celda vacía.
         decimales: decimales significativos; 0 exige igualdad exacta.
     """
 
     codigo: str
-    valor: Decimal
+    valor: Decimal | None
     decimales: int
 
 
@@ -52,18 +55,76 @@ class CuadreInvalidoError(Exception):
         self.salida = salida
 
 
+def leer_consulta(
+    consulta: str, filas: Sequence[Mapping[str, Any]], clave: str | None, omitir: set[str]
+) -> list[CifraEsperada]:
+    """Convierte cada celda de una consulta del prototipo en una cifra esperada.
+
+    Args:
+        consulta: nombre de la consulta en ``datos.json``.
+        filas: sus filas.
+        clave: columna que identifica cada fila.
+        omitir: columnas que no son un valor del modelo.
+
+    Returns:
+        Una cifra por celda, con el código ``consulta/clave/columna``.
+
+    Raises:
+        CuadreInvalidoError: si no hay filas o la clave no las identifica una a una.
+    """
+    claves = [fila.get(clave) for fila in filas]
+    if not claves or None in claves or len(set(claves)) != len(claves):
+        raise CuadreInvalidoError(
+            f"Prototipo inválido: {consulta} no tiene filas o una clave única por fila"
+        )
+    paso = Decimal(1).scaleb(-DECIMALES_PROTOTIPO)
+    return [
+        CifraEsperada(
+            f"{consulta}/{fila[clave]}/{columna}",
+            None if valor is None else Decimal(valor).quantize(paso, ROUND_HALF_UP),
+            DECIMALES_PROTOTIPO,
+        )
+        for fila in filas
+        for columna, valor in fila.items()
+        if columna != clave and columna not in omitir
+    ]
+
+
+def leer_prototipo(raiz: Path, seccion: Mapping[str, Any]) -> list[CifraEsperada]:
+    """Lee las cifras del prototipo aprobado que el modelo tiene que reproducir.
+
+    Args:
+        raiz: raíz del repo.
+        seccion: ``datos`` (ruta de ``datos.json``), ``claves`` (columna clave por consulta) y
+            ``omitir`` (consultas y columnas que no se comparan).
+
+    Returns:
+        Una cifra por celda de cada consulta no omitida.
+    """
+    texto = (raiz / seccion["datos"]).read_text(encoding="utf-8")
+    consultas = json.loads(texto, parse_float=Decimal)["consultas"]
+    omitir = set(seccion["omitir"])
+    return [
+        cifra
+        for consulta, filas in consultas.items()
+        if consulta not in omitir
+        for cifra in leer_consulta(consulta, filas, seccion["claves"].get(consulta), omitir)
+    ]
+
+
 def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
-    """Lee del manifiesto del sector las cifras que el reporte tiene que cuadrar.
+    """Lee las cifras que el reporte tiene que cuadrar: del manifiesto y del prototipo.
 
     Args:
         raiz: raíz del repo.
         carpeta: ``reportes/<reporte>``.
 
     Returns:
-        Cada cifra por su código, en el orden de ``cuadre.json``.
+        Cada cifra por su código: las de ``cuadre.json`` en su orden y después las del prototipo.
 
     Raises:
-        CuadreInvalidoError: si falta la configuración o el manifiesto no trae una cifra.
+        CuadreInvalidoError: si falta la configuración, el manifiesto no trae una cifra o una
+            consulta del prototipo no se puede identificar.
     """
     ruta = carpeta / "qa" / "cuadre.json"
     if not ruta.is_file():
@@ -75,12 +136,13 @@ def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
     if faltantes or not configuracion["cifras"]:
         causa = ", ".join(faltantes) or "la lista está vacía"
         raise CuadreInvalidoError(f"Cifra inválida en {carpeta.name}: {causa}")
-    return {
-        codigo: CifraEsperada(
-            codigo, Decimal(totales[codigo]["valor"]), totales[codigo]["decimales"]
-        )
+    esperadas = [
+        CifraEsperada(codigo, Decimal(totales[codigo]["valor"]), totales[codigo]["decimales"])
         for codigo in configuracion["cifras"]
-    }
+    ]
+    if "prototipo" in configuracion:
+        esperadas += leer_prototipo(raiz, configuracion["prototipo"])
+    return {cifra.codigo: cifra for cifra in esperadas}
 
 
 def buscar_definicion(carpeta_pbip: Path) -> Path:
@@ -131,12 +193,16 @@ def comparar(esperada: CifraEsperada, obtenido: float | None) -> str | None:
     """Compara una cifra del modelo con la del generador.
 
     Args:
-        esperada: la cifra del manifiesto.
+        esperada: la cifra del manifiesto o del prototipo.
         obtenido: el valor que calcula el modelo; None si lo deja en blanco.
 
     Returns:
         None si cuadra; si no, el motivo en una línea.
     """
+    if esperada.valor is None:
+        if obtenido is None:
+            return None
+        return f"{esperada.codigo}: el prototipo la deja vacía y el modelo da {obtenido}"
     if obtenido is None:
         return f"{esperada.codigo}: el modelo no la calcula"
     # str evita el ruido binario del float.
@@ -145,7 +211,7 @@ def comparar(esperada: CifraEsperada, obtenido: float | None) -> str | None:
     if esperada.decimales:
         valor = valor.quantize(Decimal(1).scaleb(-esperada.decimales), ROUND_HALF_UP)
     if valor != esperada.valor:
-        return f"{esperada.codigo}: el modelo da {obtenido} y el generador {esperada.valor}"
+        return f"{esperada.codigo}: el modelo da {obtenido} y se espera {esperada.valor}"
     return None
 
 
@@ -155,7 +221,7 @@ def armar_evidencia(
     """Arma la evidencia del cuadre a partir de la medición del modelo.
 
     Args:
-        esperadas: las cifras del manifiesto, por código.
+        esperadas: las cifras esperadas, por código.
         medicion: ``medido``, ``desktop`` y ``cifras`` con ``codigo`` y ``obtenido``.
         huella: la huella del TMDL que Desktop tenía abierto.
 
@@ -166,7 +232,7 @@ def armar_evidencia(
     cifras = [
         {
             "codigo": codigo,
-            "esperado": str(esperada.valor),
+            "esperado": None if esperada.valor is None else str(esperada.valor),
             "obtenido": medidas.get(codigo),
             "cuadra": comparar(esperada, medidas.get(codigo)) is None,
         }
@@ -183,10 +249,10 @@ def armar_evidencia(
 def evaluar_cuadre(
     esperadas: Mapping[str, CifraEsperada], evidencia: Mapping[str, Any] | None, huella: str
 ) -> str:
-    """Vuelve a evaluar la evidencia contra el manifiesto y el TMDL del momento.
+    """Vuelve a evaluar la evidencia contra lo esperado y el TMDL del momento.
 
     Args:
-        esperadas: las cifras del manifiesto actual, por código.
+        esperadas: las cifras esperadas de hoy, por código.
         evidencia: el contenido de ``cuadre-modelo.json``; None si no existe.
         huella: la huella del TMDL actual.
 

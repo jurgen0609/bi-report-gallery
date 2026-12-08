@@ -42,6 +42,54 @@ def armar_repo(raiz: Path, cifras: list[str]) -> Path:
     return carpeta
 
 
+def armar_prototipo(raiz: Path, filas: list[dict], clave: str = "Indicador") -> Path:
+    carpeta = armar_repo(raiz, ["monto"])
+    datos = {"consultas": {"indicadores": filas}}
+    (raiz / "datos.json").write_text(json.dumps(datos), encoding="utf-8")
+    ruta = carpeta / "qa" / "cuadre.json"
+    configuracion = json.loads(ruta.read_text(encoding="utf-8"))
+    configuracion["prototipo"] = {
+        "datos": "datos.json",
+        "claves": {"indicadores": clave},
+        "omitir": ["Orden"],
+    }
+    ruta.write_text(json.dumps(configuracion), encoding="utf-8")
+    return carpeta
+
+
+def test_el_prototipo_suma_una_cifra_por_celda(tmp_path: Path):
+    filas = [{"Orden": 1, "Indicador": "roe", "Ejecutado": 18.648314, "Plan": None}]
+    esperadas = leer_esperadas(tmp_path, armar_prototipo(tmp_path, filas))
+    assert list(esperadas) == ["monto", "indicadores/roe/Ejecutado", "indicadores/roe/Plan"]
+    assert esperadas["indicadores/roe/Ejecutado"].valor == Decimal("18.6483")
+    assert esperadas["indicadores/roe/Plan"].valor is None
+
+
+def test_una_celda_vacia_exige_que_el_modelo_tambien_la_deje_vacia():
+    vacia = CifraEsperada("indicadores/cobertura/Plan", None, 4)
+    assert comparar(vacia, None) is None
+    assert "el prototipo la deja vacía" in comparar(vacia, 0.0)
+    evidencia = armar_evidencia(
+        {vacia.codigo: vacia},
+        {"medido": "2026-12-07 10:00", "desktop": "2.160", "cifras": []},
+        HUELLA,
+    )
+    assert evidencia["cifras"][0]["esperado"] is None
+
+
+@pytest.mark.parametrize(
+    ("filas", "clave"),
+    [
+        ([{"Indicador": "roe", "Plan": 1}, {"Indicador": "roe", "Plan": 2}], "Indicador"),
+        ([{"Indicador": "roe", "Plan": 1}], "Concepto"),
+        ([], "Indicador"),
+    ],
+)
+def test_un_prototipo_con_clave_repetida_ausente_o_sin_filas_falla(tmp_path: Path, filas, clave):
+    with pytest.raises(CuadreInvalidoError, match="Prototipo inválido"):
+        leer_esperadas(tmp_path, armar_prototipo(tmp_path, filas, clave))
+
+
 def test_las_esperadas_salen_del_manifiesto(tmp_path: Path):
     carpeta = armar_repo(tmp_path, ["monto"])
     assert leer_esperadas(tmp_path, carpeta) == {"monto": ESPERADAS["monto"]}

@@ -1,0 +1,52 @@
+relationship ffb8626c-c24c-4a43-b737-a0e4449e8e01
+	fromColumn: Resultado.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship b711978b-089a-4209-9e71-c137b11e878d
+	fromColumn: Resultado.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 41a080dd-e41f-4689-9304-b30a40fdcd65
+	fromColumn: Resultado.IdRubro
+	toColumn: Rubro.IdRubro
+
+relationship e0a417bf-cced-46d0-98b8-0eb10f1d991b
+	fromColumn: Plan.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship e8cdea72-6109-48e7-896f-494a1b0b04be
+	fromColumn: Plan.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 068ba2d4-d559-4f66-a61e-df6775c40c70
+	fromColumn: Plan.IdRubro
+	toColumn: Rubro.IdRubro
+
+relationship 6134bc81-4c6d-478f-b4f4-e55816405a2e
+	fromColumn: Plan.IdEscenario
+	toColumn: Escenario.IdEscenario
+
+relationship c9465ed1-d25b-42f1-af66-b826f011485d
+	fromColumn: Cartera.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 0be88cef-412f-46fa-b371-407d94a902cf
+	fromColumn: Cartera.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 1099714e-6ccf-43c7-94b1-57fb5a5b048d
+	fromColumn: Desembolso.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 07c92caf-3450-49fd-b796-2da91aa91f41
+	fromColumn: Desembolso.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 69723a12-4782-401e-b027-e12abb7751c2
+	fromColumn: Patrimonio.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 685d636e-be7b-4aa2-aa41-58ef855eeef7
+	fromColumn: Patrimonio.IdEscenario
+	toColumn: Escenario.IdEscenario
+
