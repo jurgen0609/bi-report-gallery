@@ -61,7 +61,13 @@ utilidad por mes, cartera, panel de cifras de control y tooltips.
 
 El reporte no tiene visuales nativos con cifras: usa HTML Content, Deneb, botones y segmentadores.
 
-## Observaciones para el cierre
+## Resueltas en R7
 
-- Con mes de cierre en enero, el acumulado real es un solo punto y no se dibuja ninguna marca: queda el rótulo.
-- En el gráfico acumulado, los meses de forecast no tienen tooltip propio.
+Las dos observaciones de la prueba son del gráfico acumulado. Se corrigieron en su spec y se verificaron el 2026-12-08
+en Power BI Desktop; el informe publicado las recibe al republicar desde `main`
+([ADR 0011](../../../docs/adr/0011-lo-publicado-sale-de-main.md)).
+
+| Observación | Corrección | Cómo se verificó |
+|---|---|---|
+| Con mes de cierre en enero, el acumulado real es un solo punto y no se dibujaba ninguna marca | Punto relleno en el cierre del real, en todos los meses | Mes de cierre en enero: el punto se ve junto a «Ene 154.4» y su tooltip responde |
+| Los meses de forecast no tenían tooltip propio | Tooltip con el forecast y el plan acumulados | Puntero sobre noviembre: «FC acumulado 1,551.6 M» y «PL acumulado 1,497.5 M» |
