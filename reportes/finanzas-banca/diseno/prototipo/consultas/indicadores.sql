@@ -82,7 +82,7 @@ WITH Ejecutado AS (
         , SUM(Saldo) FILTER (WHERE IdFecha = 20260901 AND Estado IN ('Vencido', 'Judicial')) AS Atrasada
         , SUM(Saldo) FILTER (WHERE IdFecha = 20250901 AND Estado IN ('Vencido', 'Judicial')) AS AtrasadaPrevia
         , SUM(SaldoProvisiones) FILTER (WHERE IdFecha = 20260901) AS Provisiones
-        , SUM(SaldoProvisiones) FILTER (WHERE IdFecha = 20250901) AS ProvisionesPrevias
+        , SUM(SaldoProvisiones) FILTER (WHERE IdFecha = 20250901) AS SaldoPrevioProvisiones
     FROM banca_hecho_cartera
 )
 
@@ -167,7 +167,7 @@ SELECT
     'cobertura' AS Indicador
     , 100 * car.Provisiones / car.Atrasada AS Ejecutado
     , NULL AS Plan
-    , 100 * car.ProvisionesPrevias / car.AtrasadaPrevia AS AnioAnterior
+    , 100 * car.SaldoPrevioProvisiones / car.AtrasadaPrevia AS AnioAnterior
 FROM Cartera AS car
 UNION ALL
 SELECT
