@@ -1,0 +1,1603 @@
+/// Propósito : aloja las medidas del modelo.
+table Medidas
+	lineageTag: e5423eb8-b7da-4dd2-9e89-4c17813240ec
+
+	/// Propósito : primer día del mes de cierre elegido; sin selección, el último con resultado real.
+	measure 'PA Mes Cierre' =
+			VAR _UltimoMes =
+			    CALCULATE( MAX( MesCierre[PrimerDiaMes] ), ALL( MesCierre ) )
+			
+			VAR _Mes =
+			    SELECTEDVALUE( MesCierre[PrimerDiaMes], _UltimoMes )
+			
+			RETURN _Mes
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 47fbb6ec-28ba-5154-b416-9a8301ca3642
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : indica si el mes de cierre tiene forecast publicado, que es el del último mes con real.
+	measure 'PA Hay Forecast' =
+			VAR _UltimoMes =
+			    CALCULATE( MAX( MesCierre[PrimerDiaMes] ), ALL( MesCierre ) )
+			
+			VAR _EsUltimo =
+			    IF( [PA Mes Cierre] = _UltimoMes, 1, 0 )
+			
+			RETURN _EsUltimo
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 17b76201-88d2-5b48-b485-318833d0856b
+
+	/// Propósito : resultado real del período filtrado; sin filtro de rubro es la utilidad neta.
+	measure 'Resultado Real' = SUM( Resultado[Monto] )
+		formatString: #,0.0
+		displayFolder: Base
+		lineageTag: cda3979c-0a35-5316-b6fd-3400bc3265fc
+
+	/// Propósito : resultado del plan en el período filtrado, sin las metas.
+	measure 'Resultado Plan' =
+			CALCULATE(
+			    SUM( 'Plan'[Monto] )
+			    , Escenario[CodigoEscenario] = "PL"
+			    , KEEPFILTERS( Rubro[Tipo] = "Resultado" )
+			)
+		formatString: #,0.0
+		displayFolder: Base
+		lineageTag: d36b39bf-336a-5b6d-aae1-34b2a1daed67
+
+	/// Propósito : resultado del forecast en el período filtrado, sin las metas.
+	measure 'Resultado Forecast' =
+			CALCULATE(
+			    SUM( 'Plan'[Monto] )
+			    , Escenario[CodigoEscenario] = "FC"
+			    , KEEPFILTERS( Rubro[Tipo] = "Resultado" )
+			)
+		formatString: #,0.0
+		displayFolder: Base
+		lineageTag: 41806968-cd80-5bac-9bf0-a13a49b7ba38
+
+	/// Propósito : saldo de colocaciones del plan en el período filtrado.
+	measure 'Meta Saldo Colocaciones' =
+			CALCULATE(
+			    SUM( 'Plan'[Monto] )
+			    , Escenario[CodigoEscenario] = "PL"
+			    , Rubro[CodigoRubro] = "meta_saldo_colocaciones"
+			)
+		formatString: #,0.0
+		isHidden
+		displayFolder: Base
+		lineageTag: adb75bea-e8df-53cf-90ce-3c3bee64125c
+
+	/// Propósito : saldo de cartera atrasada del plan en el período filtrado.
+	measure 'Meta Saldo Atrasada' =
+			CALCULATE(
+			    SUM( 'Plan'[Monto] )
+			    , Escenario[CodigoEscenario] = "PL"
+			    , Rubro[CodigoRubro] = "meta_saldo_atrasada"
+			)
+		formatString: #,0.0
+		isHidden
+		displayFolder: Base
+		lineageTag: a7b3fe76-cf9b-5f5b-bf8a-daa9aab7e98b
+
+	/// Propósito : monto desembolsado del plan en el período filtrado.
+	measure 'Meta Desembolsos' =
+			CALCULATE(
+			    SUM( 'Plan'[Monto] )
+			    , Escenario[CodigoEscenario] = "PL"
+			    , Rubro[CodigoRubro] = "meta_desembolsos"
+			)
+		formatString: #,0.0
+		displayFolder: Base
+		lineageTag: 4a43daa8-7591-5c41-93b0-1205eef2ac34
+
+	/// Propósito : suma de saldos de la cartera; solo tiene sentido para un fin de mes.
+	measure 'Saldo Cartera' = SUM( Cartera[Saldo] )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Base
+		lineageTag: 03f7ac04-3a12-5eda-b6ac-5b5b11ed90f2
+
+	/// Propósito : saldo vencido y en cobranza judicial; solo tiene sentido para un fin de mes.
+	measure 'Saldo Atrasado' = CALCULATE( [Saldo Cartera], Cartera[Estado] IN { "Vencido", "Judicial" } )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Base
+		lineageTag: c2aa7e81-e3a3-50df-9d39-9558200fbd16
+
+	/// Propósito : saldo de provisiones de la cartera; solo tiene sentido para un fin de mes.
+	measure 'Saldo de Provisiones' = SUM( Cartera[SaldoProvisiones] )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Base
+		lineageTag: 2e383059-4d8b-5579-a92f-57af1fb140e6
+
+	/// Propósito : monto desembolsado en el período filtrado.
+	measure 'Desembolsos Monto' = SUM( Desembolso[Monto] )
+		formatString: #,0.0
+		displayFolder: Base
+		lineageTag: 823bb277-dd6e-5715-874a-863d838d6868
+
+	/// Propósito : operaciones desembolsadas en el período filtrado.
+	measure 'Desembolsos Cantidad' = COUNTROWS( Desembolso )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: ca86c35d-34c1-5c23-8a32-c3a0ada65d17
+
+	/// Propósito : utilidad neta real de enero al mes de cierre (K1).
+	measure 'Utilidad Neta Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Utilidad
+		lineageTag: ce5a8e9c-873d-5c5e-aafa-fd103f1d8fe7
+
+	/// Propósito : utilidad neta del plan de enero al mes de cierre.
+	measure 'Utilidad Neta Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Utilidad
+		lineageTag: 3cda2a8a-9c06-5f7d-b3a5-82ffaef6acdb
+
+	/// Propósito : utilidad neta real de los mismos meses del año anterior.
+	measure 'Utilidad Neta Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 1, 1 ), EOMONTH( _Cierre, -12 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Utilidad
+		lineageTag: c88066fa-adf8-54be-9a24-6661bf524730
+
+	/// Propósito : utilidad neta del forecast de enero al mes de cierre; vacía sin forecast publicado.
+	measure 'Utilidad Neta Forecast' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Forecast]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			VAR _Publicado =
+			    IF( [PA Hay Forecast] = 1, _Valor )
+			
+			RETURN _Publicado
+		formatString: #,0.0
+		displayFolder: Utilidad
+		lineageTag: 89ed5c29-b39d-58ce-b622-a4d07f4c226c
+
+	/// Propósito : utilidad neta real menos la de plan.
+	measure 'Utilidad Neta Var Plan' =
+			VAR _Real =
+			    [Utilidad Neta Real]
+			
+			VAR _Comparado =
+			    [Utilidad Neta Plan]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Utilidad
+		lineageTag: 29e53c32-12f2-5449-9a18-50a794aec065
+
+	/// Propósito : variación porcentual de la utilidad neta contra plan.
+	measure 'Utilidad Neta Var Plan %' =
+			VAR _Real =
+			    [Utilidad Neta Real]
+			
+			VAR _Comparado =
+			    [Utilidad Neta Plan]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Utilidad
+		lineageTag: b0d5e8ec-c589-55c9-b82c-8ecefa1c3aa0
+
+	/// Propósito : utilidad neta real menos la de año anterior.
+	measure 'Utilidad Neta Var Año Anterior' =
+			VAR _Real =
+			    [Utilidad Neta Real]
+			
+			VAR _Comparado =
+			    [Utilidad Neta Año Anterior]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Utilidad
+		lineageTag: 3b0f8ea6-b041-56b5-bf7d-c80bca343698
+
+	/// Propósito : variación porcentual de la utilidad neta contra año anterior.
+	measure 'Utilidad Neta Var Año Anterior %' =
+			VAR _Real =
+			    [Utilidad Neta Real]
+			
+			VAR _Comparado =
+			    [Utilidad Neta Año Anterior]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Utilidad
+		lineageTag: c31bd350-d0c8-5d1a-b1ee-a1d843b55a3b
+
+	/// Propósito : patrimonio de cierre, real, al mes de cierre.
+	measure 'Patrimonio Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        SUM( Patrimonio[PatrimonioCierre] )
+			        , DATESBETWEEN( Fecha[Fecha], _Cierre, _Cierre )
+			        , Escenario[CodigoEscenario] = "AC"
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Rentabilidad
+		lineageTag: b72cd9a0-807a-5af9-b78f-da95959ffd62
+
+	/// Propósito : patrimonio de cierre, plan, al mes de cierre.
+	measure 'Patrimonio Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        SUM( Patrimonio[PatrimonioCierre] )
+			        , DATESBETWEEN( Fecha[Fecha], _Cierre, _Cierre )
+			        , Escenario[CodigoEscenario] = "PL"
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Rentabilidad
+		lineageTag: 4186c626-f27d-59b7-abb2-55f79ed4d8eb
+
+	/// Propósito : patrimonio de cierre, año anterior, al mes de cierre.
+	measure 'Patrimonio Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        SUM( Patrimonio[PatrimonioCierre] )
+			        , DATESBETWEEN( Fecha[Fecha], EDATE( _Cierre, -12 ), EDATE( _Cierre, -12 ) )
+			        , Escenario[CodigoEscenario] = "AC"
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Rentabilidad
+		lineageTag: bbb0f86c-9005-5a7d-a8c7-e9e65920cc0a
+
+	/// Propósito : utilidad anualizada sobre el patrimonio promedio, real (K2).
+	measure 'ROE Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			// El promedio simple parte del patrimonio de diciembre del año previo al medido.
+			VAR _PatrimonioPromedio =
+			    CALCULATE(
+			        AVERAGE( Patrimonio[PatrimonioCierre] )
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 12, 1 ), _Cierre )
+			        , Escenario[CodigoEscenario] = "AC"
+			    )
+			
+			VAR _UtilidadAnualizada =
+			    [Utilidad Neta Real] * 12 / MONTH( _Cierre )
+			
+			VAR _Roe =
+			    DIVIDE( _UtilidadAnualizada, _PatrimonioPromedio )
+			
+			RETURN _Roe
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Rentabilidad
+		lineageTag: 81b6df13-b6ac-5a9c-b8cf-ddecad2dbf81
+
+	/// Propósito : utilidad anualizada sobre el patrimonio promedio, plan (K2).
+	measure 'ROE Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			// El promedio simple parte del patrimonio de diciembre del año previo al medido.
+			VAR _PatrimonioPromedio =
+			    CALCULATE(
+			        AVERAGE( Patrimonio[PatrimonioCierre] )
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 12, 1 ), _Cierre )
+			        , Escenario[CodigoEscenario] = "PL"
+			    )
+			
+			VAR _UtilidadAnualizada =
+			    [Utilidad Neta Plan] * 12 / MONTH( _Cierre )
+			
+			VAR _Roe =
+			    DIVIDE( _UtilidadAnualizada, _PatrimonioPromedio )
+			
+			RETURN _Roe
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Rentabilidad
+		lineageTag: 3729d405-1b59-5189-a5e5-5a53f6c387df
+
+	/// Propósito : utilidad anualizada sobre el patrimonio promedio, año anterior (K2).
+	measure 'ROE Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			// El promedio simple parte del patrimonio de diciembre del año previo al medido.
+			VAR _PatrimonioPromedio =
+			    CALCULATE(
+			        AVERAGE( Patrimonio[PatrimonioCierre] )
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 2, 12, 1 ), EDATE( _Cierre, -12 ) )
+			        , Escenario[CodigoEscenario] = "AC"
+			    )
+			
+			VAR _UtilidadAnualizada =
+			    [Utilidad Neta Año Anterior] * 12 / MONTH( _Cierre )
+			
+			VAR _Roe =
+			    DIVIDE( _UtilidadAnualizada, _PatrimonioPromedio )
+			
+			RETURN _Roe
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Rentabilidad
+		lineageTag: 00d80bcf-f2be-55f0-b302-42c33eb1c6cd
+
+	/// Propósito : ROE real menos el de plan, en puntos porcentuales.
+	measure 'ROE Var Plan (pp)' =
+			VAR _Real =
+			    [ROE Real]
+			
+			VAR _Comparado =
+			    [ROE Plan]
+			
+			VAR _Puntos =
+			    IF( NOT ISBLANK( _Comparado ), ( _Real - _Comparado ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Rentabilidad
+		lineageTag: 6eaa2e5c-6af3-5edb-857c-6908c8eb40fe
+
+	/// Propósito : ROE real menos el de año anterior, en puntos porcentuales.
+	measure 'ROE Var Año Anterior (pp)' =
+			VAR _Real =
+			    [ROE Real]
+			
+			VAR _Comparado =
+			    [ROE Año Anterior]
+			
+			VAR _Puntos =
+			    IF( NOT ISBLANK( _Comparado ), ( _Real - _Comparado ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Rentabilidad
+		lineageTag: 11a66a92-fcff-5d06-a10d-7d03b69636b6
+
+	/// Propósito : créditos directos (K3), real al fin del mes de cierre.
+	measure 'Colocaciones Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Saldo Cartera]
+			        , DATESBETWEEN( Fecha[Fecha], _Cierre, _Cierre )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: e6f5d05d-28d3-565c-acda-ee902e40fe7b
+
+	/// Propósito : créditos directos (K3), plan al fin del mes de cierre.
+	measure 'Colocaciones Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Meta Saldo Colocaciones]
+			        , DATESBETWEEN( Fecha[Fecha], _Cierre, _Cierre )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: a87570cf-dbe6-5844-ac5f-b6b20c1f8de5
+
+	/// Propósito : créditos directos (K3), real doce meses antes del cierre.
+	measure 'Colocaciones Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Saldo Cartera]
+			        , DATESBETWEEN( Fecha[Fecha], EDATE( _Cierre, -12 ), EDATE( _Cierre, -12 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: fd59d796-6b23-5cfd-b12c-6c4c7a425a21
+
+	/// Propósito : créditos atrasados, real al fin del mes de cierre.
+	measure 'Cartera Atrasada Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Saldo Atrasado]
+			        , DATESBETWEEN( Fecha[Fecha], _Cierre, _Cierre )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: 8cf1ae84-1ca3-5f0a-968b-94305b19921a
+
+	/// Propósito : créditos atrasados, plan al fin del mes de cierre.
+	measure 'Cartera Atrasada Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Meta Saldo Atrasada]
+			        , DATESBETWEEN( Fecha[Fecha], _Cierre, _Cierre )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: 8f61e394-7b35-5977-b4ff-2341758c88cd
+
+	/// Propósito : créditos atrasados, real doce meses antes del cierre.
+	measure 'Cartera Atrasada Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Saldo Atrasado]
+			        , DATESBETWEEN( Fecha[Fecha], EDATE( _Cierre, -12 ), EDATE( _Cierre, -12 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: 3d0419cb-7ec7-5f20-8d31-5b6f31785f46
+
+	/// Propósito : colocaciones reales menos las de plan.
+	measure 'Colocaciones Var Plan' =
+			VAR _Real =
+			    [Colocaciones Real]
+			
+			VAR _Comparado =
+			    [Colocaciones Plan]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: 620d7f99-a809-525c-822f-850e05af8b8e
+
+	/// Propósito : variación porcentual de las colocaciones contra plan.
+	measure 'Colocaciones Var Plan %' =
+			VAR _Real =
+			    [Colocaciones Real]
+			
+			VAR _Comparado =
+			    [Colocaciones Plan]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cartera
+		lineageTag: 3a4ff42d-e5e8-5ef6-8214-9df72a8712b0
+
+	/// Propósito : colocaciones reales menos las de año anterior.
+	measure 'Colocaciones Var Año Anterior' =
+			VAR _Real =
+			    [Colocaciones Real]
+			
+			VAR _Comparado =
+			    [Colocaciones Año Anterior]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: e0637b6d-a342-5d41-a840-175c51843572
+
+	/// Propósito : variación porcentual de las colocaciones contra año anterior.
+	measure 'Colocaciones Var Año Anterior %' =
+			VAR _Real =
+			    [Colocaciones Real]
+			
+			VAR _Comparado =
+			    [Colocaciones Año Anterior]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cartera
+		lineageTag: 58329dc8-2c86-5ea8-8ee3-6b4864663cbe
+
+	/// Propósito : cartera atrasada sobre créditos directos, real (K4).
+	measure 'Morosidad Real' = DIVIDE( [Cartera Atrasada Real], [Colocaciones Real] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cartera
+		lineageTag: 78268fae-5162-50a9-9d49-345cc0752f12
+
+	/// Propósito : cartera atrasada sobre créditos directos, plan (K4).
+	measure 'Morosidad Plan' = DIVIDE( [Cartera Atrasada Plan], [Colocaciones Plan] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cartera
+		lineageTag: 47555a28-fdfe-549f-a738-7ec1e1268f0d
+
+	/// Propósito : cartera atrasada sobre créditos directos, año anterior (K4).
+	measure 'Morosidad Año Anterior' = DIVIDE( [Cartera Atrasada Año Anterior], [Colocaciones Año Anterior] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cartera
+		lineageTag: 65d0acc4-f463-5759-9e66-53c99ec39724
+
+	/// Propósito : saldo de provisiones sobre cartera atrasada, real (K6).
+	measure 'Cobertura Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Provisiones =
+			    CALCULATE(
+			        [Saldo de Provisiones]
+			        , DATESBETWEEN( Fecha[Fecha], _Cierre, _Cierre )
+			    )
+			
+			VAR _Cobertura =
+			    DIVIDE( _Provisiones, [Cartera Atrasada Real] )
+			
+			RETURN _Cobertura
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cartera
+		lineageTag: e43ead99-861c-59e9-a662-cb7d5dc74478
+
+	/// Propósito : saldo de provisiones sobre cartera atrasada, año anterior (K6).
+	measure 'Cobertura Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Provisiones =
+			    CALCULATE(
+			        [Saldo de Provisiones]
+			        , DATESBETWEEN( Fecha[Fecha], EDATE( _Cierre, -12 ), EDATE( _Cierre, -12 ) )
+			    )
+			
+			VAR _Cobertura =
+			    DIVIDE( _Provisiones, [Cartera Atrasada Año Anterior] )
+			
+			RETURN _Cobertura
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cartera
+		lineageTag: db8bb414-530a-56cb-b816-437dc6659afb
+
+	/// Propósito : morosidad real menos la de plan, en puntos porcentuales.
+	measure 'Morosidad Var Plan (pp)' =
+			VAR _Real =
+			    [Morosidad Real]
+			
+			VAR _Comparado =
+			    [Morosidad Plan]
+			
+			VAR _Puntos =
+			    IF( NOT ISBLANK( _Comparado ), ( _Real - _Comparado ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: ec8481d6-fc09-5b01-b6a9-6afd355976ff
+
+	/// Propósito : morosidad real menos la de año anterior, en puntos porcentuales.
+	measure 'Morosidad Var Año Anterior (pp)' =
+			VAR _Real =
+			    [Morosidad Real]
+			
+			VAR _Comparado =
+			    [Morosidad Año Anterior]
+			
+			VAR _Puntos =
+			    IF( NOT ISBLANK( _Comparado ), ( _Real - _Comparado ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: 06ada3bf-b733-5cd1-abb3-46bb5d013f8c
+
+	/// Propósito : cobertura real menos la del año anterior, en puntos porcentuales.
+	measure 'Cobertura Var Año Anterior (pp)' =
+			VAR _Real =
+			    [Cobertura Real]
+			
+			VAR _Comparado =
+			    [Cobertura Año Anterior]
+			
+			VAR _Puntos =
+			    IF( NOT ISBLANK( _Comparado ), ( _Real - _Comparado ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: ec15f591-2d00-5ca7-b9c9-98bbb742f1cc
+
+	/// Propósito : promedio simple de los saldos de fin de mes de enero al cierre, real.
+	measure 'Saldo Promedio Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Promedio =
+			    CALCULATE(
+			        DIVIDE(
+			            [Saldo Cartera]
+			            , DISTINCTCOUNT( Cartera[IdFecha] )
+			        )
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			RETURN _Promedio
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: 6118e89d-35a6-56ca-9cff-0ce53bf636ac
+
+	/// Propósito : promedio simple de los saldos de fin de mes de enero al cierre, plan.
+	measure 'Saldo Promedio Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Promedio =
+			    CALCULATE(
+			        DIVIDE(
+			            [Meta Saldo Colocaciones]
+			            , CALCULATE(
+			            DISTINCTCOUNT( 'Plan'[IdFecha] )
+			            , Escenario[CodigoEscenario] = "PL"
+			            , Rubro[CodigoRubro] = "meta_saldo_colocaciones"
+			        )
+			        )
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			RETURN _Promedio
+		formatString: #,0.0
+		displayFolder: Cartera
+		lineageTag: 45608327-cfea-58db-8829-2ba3206c4bfb
+
+	/// Propósito : gastos de personal, generales y depreciación, en positivo, real.
+	measure 'Gasto Operativo Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        - [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			        , Rubro[CodigoRubro] IN { "gastos_personal", "gastos_generales", "depreciacion" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: ee46acc9-3bd5-51d6-87dc-b43c3733eb50
+
+	/// Propósito : margen financiero bruto más ingresos por servicios, real.
+	measure 'Ingreso Operativo Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			        , Rubro[CodigoRubro] IN { "ingresos_financieros", "gastos_financieros", "ingresos_servicios" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: 22a5d1f5-5bb0-5293-8c91-5e87969b859d
+
+	/// Propósito : gasto operativo sobre ingreso operativo; menor es mejor, real (K5).
+	measure 'Eficiencia Real' = DIVIDE( [Gasto Operativo Real], [Ingreso Operativo Real] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Eficiencia
+		lineageTag: dcce79cd-8772-5f5c-890d-2b5280d46c0b
+
+	/// Propósito : gastos de personal, generales y depreciación, en positivo, plan.
+	measure 'Gasto Operativo Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        - [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			        , Rubro[CodigoRubro] IN { "gastos_personal", "gastos_generales", "depreciacion" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: ec7d6e90-3341-5176-8e82-85ed515d256c
+
+	/// Propósito : margen financiero bruto más ingresos por servicios, plan.
+	measure 'Ingreso Operativo Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			        , Rubro[CodigoRubro] IN { "ingresos_financieros", "gastos_financieros", "ingresos_servicios" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: 0758272b-f6d8-55a0-9b48-894f7e9d801a
+
+	/// Propósito : gasto operativo sobre ingreso operativo; menor es mejor, plan (K5).
+	measure 'Eficiencia Plan' = DIVIDE( [Gasto Operativo Plan], [Ingreso Operativo Plan] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Eficiencia
+		lineageTag: bb866236-42b2-550b-bce4-c637429733dd
+
+	/// Propósito : gastos de personal, generales y depreciación, en positivo, año anterior.
+	measure 'Gasto Operativo Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        - [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 1, 1 ), EOMONTH( _Cierre, -12 ) )
+			        , Rubro[CodigoRubro] IN { "gastos_personal", "gastos_generales", "depreciacion" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: 2724cead-7a28-5a4c-ae67-fe5851b580c8
+
+	/// Propósito : margen financiero bruto más ingresos por servicios, año anterior.
+	measure 'Ingreso Operativo Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 1, 1 ), EOMONTH( _Cierre, -12 ) )
+			        , Rubro[CodigoRubro] IN { "ingresos_financieros", "gastos_financieros", "ingresos_servicios" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: ff0f5092-311e-5970-8858-07102efa046e
+
+	/// Propósito : gasto operativo sobre ingreso operativo; menor es mejor, año anterior (K5).
+	measure 'Eficiencia Año Anterior' = DIVIDE( [Gasto Operativo Año Anterior], [Ingreso Operativo Año Anterior] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Eficiencia
+		lineageTag: b57756cd-7bb0-5518-be09-a32950f2a677
+
+	/// Propósito : eficiencia real menos la de plan, en puntos porcentuales.
+	measure 'Eficiencia Var Plan (pp)' =
+			VAR _Real =
+			    [Eficiencia Real]
+			
+			VAR _Comparado =
+			    [Eficiencia Plan]
+			
+			VAR _Puntos =
+			    IF( NOT ISBLANK( _Comparado ), ( _Real - _Comparado ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: 2df36217-0a48-5c32-ad7d-6c1c9362a780
+
+	/// Propósito : eficiencia real menos la de año anterior, en puntos porcentuales.
+	measure 'Eficiencia Var Año Anterior (pp)' =
+			VAR _Real =
+			    [Eficiencia Real]
+			
+			VAR _Comparado =
+			    [Eficiencia Año Anterior]
+			
+			VAR _Puntos =
+			    IF( NOT ISBLANK( _Comparado ), ( _Real - _Comparado ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: ce29ca2b-fbbb-5b29-90d8-61ec98a5f464
+
+	/// Propósito : ingresos menos gastos financieros de enero al cierre, real (K7).
+	measure 'Margen Financiero Bruto Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			        , Rubro[CodigoRubro] IN { "ingresos_financieros", "gastos_financieros" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: deca6e5c-9bc9-533e-9de0-8fa2d3cc8e38
+
+	/// Propósito : ingresos menos gastos financieros de enero al cierre, plan (K7).
+	measure 'Margen Financiero Bruto Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			        , Rubro[CodigoRubro] IN { "ingresos_financieros", "gastos_financieros" }
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Eficiencia
+		lineageTag: 44d7274f-428b-5cc4-b954-6008c42be940
+
+	/// Propósito : diferencia de saldo promedio al margen unitario del plan (K8).
+	measure 'Puente Volumen' =
+			// En double: en punto fijo el motor recorta a 4 decimales cada producto intermedio.
+			VAR _Productos =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES( Producto[IdProducto] )
+			            , "@SaldoReal", CONVERT( [Saldo Promedio Real], DOUBLE )
+			            , "@SaldoPlan", CONVERT( [Saldo Promedio Plan], DOUBLE )
+			            , "@MargenReal", CONVERT( [Margen Financiero Bruto Real], DOUBLE )
+			            , "@MargenPlan", CONVERT( [Margen Financiero Bruto Plan], DOUBLE )
+			        )
+			        // «Sin producto» no tiene saldo y queda fuera del precio, volumen y mix.
+			        , NOT ISBLANK( [@SaldoReal] ) && NOT ISBLANK( [@SaldoPlan] )
+			    )
+			
+			VAR _SaldoRealTotal =
+			    SUMX( _Productos, [@SaldoReal] )
+			
+			VAR _SaldoPlanTotal =
+			    SUMX( _Productos, [@SaldoPlan] )
+			
+			VAR _MargenUnitarioPlan =
+			    DIVIDE( SUMX( _Productos, [@MargenPlan] ), _SaldoPlanTotal )
+			
+			VAR _Volumen =
+			    ( _SaldoRealTotal - _SaldoPlanTotal ) * _MargenUnitarioPlan
+			
+			RETURN _Volumen
+		formatString: #,0.0
+		displayFolder: Puente
+		lineageTag: a169ed87-8214-536e-89ca-9915fc5d72c6
+
+	/// Propósito : cambio de composición por producto al margen unitario del plan (K8).
+	measure 'Puente Mix' =
+			// En double: en punto fijo el motor recorta a 4 decimales cada producto intermedio.
+			VAR _Productos =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES( Producto[IdProducto] )
+			            , "@SaldoReal", CONVERT( [Saldo Promedio Real], DOUBLE )
+			            , "@SaldoPlan", CONVERT( [Saldo Promedio Plan], DOUBLE )
+			            , "@MargenReal", CONVERT( [Margen Financiero Bruto Real], DOUBLE )
+			            , "@MargenPlan", CONVERT( [Margen Financiero Bruto Plan], DOUBLE )
+			        )
+			        // «Sin producto» no tiene saldo y queda fuera del precio, volumen y mix.
+			        , NOT ISBLANK( [@SaldoReal] ) && NOT ISBLANK( [@SaldoPlan] )
+			    )
+			
+			VAR _SaldoRealTotal =
+			    SUMX( _Productos, [@SaldoReal] )
+			
+			VAR _SaldoPlanTotal =
+			    SUMX( _Productos, [@SaldoPlan] )
+			
+			VAR _Mix =
+			    SUMX(
+			        _Productos
+			        , ( [@SaldoReal] - _SaldoRealTotal * DIVIDE( [@SaldoPlan], _SaldoPlanTotal ) )
+			            * DIVIDE( [@MargenPlan], [@SaldoPlan] )
+			    )
+			
+			RETURN _Mix
+		formatString: #,0.0
+		displayFolder: Puente
+		lineageTag: 1775680e-3a18-51c4-a90e-f933be89923e
+
+	/// Propósito : diferencia de margen unitario sobre el saldo real de cada producto (K8).
+	measure 'Puente Tasa' =
+			// En double: en punto fijo el motor recorta a 4 decimales cada producto intermedio.
+			VAR _Productos =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES( Producto[IdProducto] )
+			            , "@SaldoReal", CONVERT( [Saldo Promedio Real], DOUBLE )
+			            , "@SaldoPlan", CONVERT( [Saldo Promedio Plan], DOUBLE )
+			            , "@MargenReal", CONVERT( [Margen Financiero Bruto Real], DOUBLE )
+			            , "@MargenPlan", CONVERT( [Margen Financiero Bruto Plan], DOUBLE )
+			        )
+			        // «Sin producto» no tiene saldo y queda fuera del precio, volumen y mix.
+			        , NOT ISBLANK( [@SaldoReal] ) && NOT ISBLANK( [@SaldoPlan] )
+			    )
+			
+			VAR _SaldoRealTotal =
+			    SUMX( _Productos, [@SaldoReal] )
+			
+			VAR _SaldoPlanTotal =
+			    SUMX( _Productos, [@SaldoPlan] )
+			
+			VAR _Tasa =
+			    SUMX(
+			        _Productos
+			        , [@SaldoReal]
+			            * ( DIVIDE( [@MargenReal], [@SaldoReal] ) - DIVIDE( [@MargenPlan], [@SaldoPlan] ) )
+			    )
+			
+			RETURN _Tasa
+		formatString: #,0.0
+		displayFolder: Puente
+		lineageTag: 918033e0-4f67-5387-8a83-92238ed3890d
+
+	/// Propósito : real menos plan del gasto en provisiones, con el signo del estado de resultados (K8).
+	measure 'Puente Riesgo de Crédito' = CALCULATE( [Utilidad Neta Var Plan], Rubro[CodigoRubro] = "provisiones" )
+		formatString: #,0.0
+		displayFolder: Puente
+		lineageTag: 6608bdd2-1afc-54f5-9612-697d077df5eb
+
+	/// Propósito : real menos plan de los gastos operativos, con el signo del estado de resultados (K8).
+	measure 'Puente Gastos' = CALCULATE( [Utilidad Neta Var Plan], Rubro[CodigoRubro] IN { "gastos_personal", "gastos_generales", "depreciacion" } )
+		formatString: #,0.0
+		displayFolder: Puente
+		lineageTag: 9a1d7018-1be2-53fe-8ad9-ce80b515b579
+
+	/// Propósito : real menos plan de servicios, otros ingresos y gastos e impuesto, con el signo del estado de resultados (K8).
+	measure 'Puente Otros' = CALCULATE( [Utilidad Neta Var Plan], Rubro[CodigoRubro] IN { "ingresos_servicios", "otros_ingresos_gastos", "impuesto_renta" } )
+		formatString: #,0.0
+		displayFolder: Puente
+		lineageTag: 95ff4148-e8c4-5e8b-8566-796592a6cca1
+
+	/// Propósito : línea o total del estado de resultados de enero al cierre, real.
+	measure 'Línea Real' =
+			VAR _Rubro =
+			    SELECTEDVALUE( Rubro[IdRubro] )
+			
+			// Un total no tiene filas propias: suma las líneas que lo preceden.
+			VAR _Valor =
+			    IF(
+			        SELECTEDVALUE( Rubro[EsTotal] )
+			        , CALCULATE(
+			            [Utilidad Neta Real]
+			            , FILTER( ALL( Rubro ), Rubro[IdRubro] < _Rubro && NOT Rubro[EsTotal] )
+			        )
+			        , [Utilidad Neta Real]
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Estado de resultados
+		lineageTag: b89d4ac0-dfb2-56c6-ab65-d222cd6edab0
+
+	/// Propósito : línea o total del estado de resultados de enero al cierre, plan.
+	measure 'Línea Plan' =
+			VAR _Rubro =
+			    SELECTEDVALUE( Rubro[IdRubro] )
+			
+			// Un total no tiene filas propias: suma las líneas que lo preceden.
+			VAR _Valor =
+			    IF(
+			        SELECTEDVALUE( Rubro[EsTotal] )
+			        , CALCULATE(
+			            [Utilidad Neta Plan]
+			            , FILTER( ALL( Rubro ), Rubro[IdRubro] < _Rubro && NOT Rubro[EsTotal] )
+			        )
+			        , [Utilidad Neta Plan]
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Estado de resultados
+		lineageTag: e5275899-3d70-5a31-a7d4-5a635062d0c1
+
+	/// Propósito : línea o total del estado de resultados de enero al cierre, año anterior.
+	measure 'Línea Año Anterior' =
+			VAR _Rubro =
+			    SELECTEDVALUE( Rubro[IdRubro] )
+			
+			// Un total no tiene filas propias: suma las líneas que lo preceden.
+			VAR _Valor =
+			    IF(
+			        SELECTEDVALUE( Rubro[EsTotal] )
+			        , CALCULATE(
+			            [Utilidad Neta Año Anterior]
+			            , FILTER( ALL( Rubro ), Rubro[IdRubro] < _Rubro && NOT Rubro[EsTotal] )
+			        )
+			        , [Utilidad Neta Año Anterior]
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Estado de resultados
+		lineageTag: 2c6a5069-c3a3-5392-8ea7-ffed560f6dcf
+
+	/// Propósito : línea real menos la de plan; positivo es favorable.
+	measure 'Línea Var Plan' =
+			VAR _Real =
+			    [Línea Real]
+			
+			VAR _Comparado =
+			    [Línea Plan]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Estado de resultados
+		lineageTag: 141cf1c5-ea0f-530e-8f5f-2b7d8ef877ff
+
+	/// Propósito : variación porcentual de la línea contra plan.
+	measure 'Línea Var Plan %' =
+			VAR _Real =
+			    [Línea Real]
+			
+			VAR _Comparado =
+			    [Línea Plan]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Estado de resultados
+		lineageTag: d1f863a2-66be-5c62-9555-8e6b12c74286
+
+	/// Propósito : línea real menos la de año anterior; positivo es favorable.
+	measure 'Línea Var Año Anterior' =
+			VAR _Real =
+			    [Línea Real]
+			
+			VAR _Comparado =
+			    [Línea Año Anterior]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Estado de resultados
+		lineageTag: 200fa0d1-9ddf-5bac-b6de-5f53eaa598f0
+
+	/// Propósito : variación porcentual de la línea contra año anterior.
+	measure 'Línea Var Año Anterior %' =
+			VAR _Real =
+			    [Línea Real]
+			
+			VAR _Comparado =
+			    [Línea Año Anterior]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Estado de resultados
+		lineageTag: 6309df33-b7d0-5d1a-9cb3-082cdecfc973
+
+	/// Propósito : utilidad neta real de cada mes; vacía después del cierre.
+	measure 'Utilidad Mes Real' =
+			VAR _Valor =
+			    IF( MIN( Fecha[Fecha] ) <= [PA Mes Cierre], [Resultado Real] )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: 47c51060-5b63-5da0-8c82-3b761b96c501
+
+	/// Propósito : utilidad neta del forecast de cada mes; vacía sin forecast publicado.
+	measure 'Utilidad Mes Forecast' =
+			VAR _Valor =
+			    IF( [PA Hay Forecast] = 1, [Resultado Forecast] )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: aadc3cae-67b0-5e10-bea8-53419351f82f
+
+	/// Propósito : utilidad neta acumulada desde enero hasta cada mes, real; vacía después del cierre.
+	measure 'Utilidad Acumulada Real' =
+			VAR _Hasta =
+			    MAX( Fecha[Fecha] )
+			
+			VAR _Suma =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Hasta ), 1, 1 ), _Hasta )
+			    )
+			
+			VAR _Valor =
+			    IF( MIN( Fecha[Fecha] ) <= [PA Mes Cierre], _Suma )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: 2d4aac90-eeea-5404-b610-e5ad4bb5f78c
+
+	/// Propósito : utilidad neta acumulada desde enero hasta cada mes, del plan.
+	measure 'Utilidad Acumulada Plan' =
+			VAR _Hasta =
+			    MAX( Fecha[Fecha] )
+			
+			VAR _Suma =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Hasta ), 1, 1 ), _Hasta )
+			    )
+			
+			RETURN _Suma
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: bdccf1dd-63db-5143-b3c9-8f0b379eb375
+
+	/// Propósito : utilidad neta acumulada desde enero hasta cada mes, del forecast; vacía sin forecast publicado.
+	measure 'Utilidad Acumulada Forecast' =
+			VAR _Hasta =
+			    MAX( Fecha[Fecha] )
+			
+			VAR _Suma =
+			    CALCULATE(
+			        [Resultado Forecast]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Hasta ), 1, 1 ), _Hasta )
+			    )
+			
+			VAR _Valor =
+			    IF( [PA Hay Forecast] = 1, _Suma )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: 074e2e10-7bf7-5cef-9b69-4239adb76c03
+
+	/// Propósito : monto desembolsado acumulado desde enero hasta cada mes.
+	measure 'Desembolsos Acumulado al Mes' =
+			VAR _Hasta =
+			    MAX( Fecha[Fecha] )
+			
+			VAR _Suma =
+			    CALCULATE( [Desembolsos Monto], DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Hasta ), 1, 1 ), _Hasta ) )
+			
+			VAR _Valor =
+			    IF( MIN( Fecha[Fecha] ) <= [PA Mes Cierre], _Suma )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: d8585cc9-7913-51f3-a584-3443323a3ca5
+
+	/// Propósito : meta de desembolsos acumulado desde enero hasta cada mes.
+	measure 'Meta Desembolsos Acumulada al Mes' =
+			VAR _Hasta =
+			    MAX( Fecha[Fecha] )
+			
+			VAR _Suma =
+			    CALCULATE( [Meta Desembolsos], DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Hasta ), 1, 1 ), _Hasta ) )
+			
+			VAR _Valor =
+			    IF( MIN( Fecha[Fecha] ) <= [PA Mes Cierre], _Suma )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: 1535eaf6-04e2-53ec-8091-fce7dd597bd1
+
+	/// Propósito : plan del mes repartido por días hábiles, para comparar a mitad de mes.
+	measure 'Utilidad Plan Prorrateada' =
+			VAR _Prorrateo =
+			    SUMX(
+			        VALUES( Fecha[PrimerDiaMes] )
+			        , VAR _Mes =
+			            Fecha[PrimerDiaMes]
+			        VAR _HabilesFiltrados =
+			            CALCULATE( COUNTROWS( Fecha ), KEEPFILTERS( Fecha[EsDiaHabil] = TRUE() ) )
+			        VAR _HabilesDelMes =
+			            CALCULATE(
+			                COUNTROWS( Fecha )
+			                , REMOVEFILTERS( Fecha )
+			                , Fecha[PrimerDiaMes] = _Mes
+			                , Fecha[EsDiaHabil] = TRUE()
+			            )
+			        // El plan mensual vive en el primer día del mes.
+			        VAR _PlanDelMes =
+			            CALCULATE( [Resultado Plan], REMOVEFILTERS( Fecha ), Fecha[Fecha] = _Mes )
+			        VAR _Parte =
+			            _PlanDelMes * DIVIDE( _HabilesFiltrados, _HabilesDelMes )
+			        RETURN _Parte
+			    )
+			
+			RETURN _Prorrateo
+		formatString: #,0.0
+		displayFolder: Series mensuales
+		lineageTag: c14443b9-ce1b-54b2-8502-9273a4a6b03c
+
+	/// Propósito : utilidad del año según el forecast; vacía sin forecast publicado.
+	measure 'Cierre Forecast' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Forecast]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), DATE( YEAR( _Cierre ), 12, 31 ) )
+			    )
+			
+			VAR _Publicado =
+			    IF( [PA Hay Forecast] = 1, _Valor )
+			
+			RETURN _Publicado
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: a60c9022-61ce-5519-99b5-214132a06099
+
+	/// Propósito : utilidad del plan del año completo.
+	measure 'Utilidad Plan Anual' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), DATE( YEAR( _Cierre ), 12, 31 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: 77403917-42a4-5a81-acfa-0001f103828a
+
+	/// Propósito : utilidad real del año anterior completo.
+	measure 'Utilidad Real Año Anterior Completo' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 1, 1 ), DATE( YEAR( _Cierre ) - 1, 12, 31 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: 0e69f210-833f-59ef-8351-8a3e9d18365d
+
+	/// Propósito : utilidad del plan del año anterior completo.
+	measure 'Utilidad Plan Anual Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 1, 1 ), DATE( YEAR( _Cierre ) - 1, 12, 31 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: f8d24b84-5528-53d4-b171-2ba5282db36b
+
+	/// Propósito : otros ingresos y gastos del forecast en los meses por cerrar.
+	measure 'Otros Resto del Año Forecast' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Forecast]
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Cierre, 0 ) + 1, DATE( YEAR( _Cierre ), 12, 31 ) )
+			        , Rubro[CodigoRubro] = "otros_ingresos_gastos"
+			    )
+			
+			VAR _Publicado =
+			    IF( [PA Hay Forecast] = 1, _Valor )
+			
+			RETURN _Publicado
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: 27fd1f34-1064-5784-bb99-d473a2ea0ff0
+
+	/// Propósito : otros ingresos y gastos del plan en los meses por cerrar.
+	measure 'Otros Resto del Año Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Plan]
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Cierre, 0 ) + 1, DATE( YEAR( _Cierre ), 12, 31 ) )
+			        , Rubro[CodigoRubro] = "otros_ingresos_gastos"
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: b8f20ee3-c42e-5afc-a455-e59e22a2944f
+
+	/// Propósito : otros ingresos y gastos reales de enero al cierre.
+	measure 'Otros Acumulado Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Resultado Real]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			        , Rubro[CodigoRubro] = "otros_ingresos_gastos"
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: 3c302a94-6e69-5513-95f6-ee6ba22a2ae0
+
+	/// Propósito : forecast del año sin los otros ingresos y gastos de los meses por cerrar.
+	measure 'Cierre Forecast sin Otros del Resto' =
+			VAR _Cierre =
+			    [Cierre Forecast]
+			
+			VAR _SinOtros =
+			    IF( NOT ISBLANK( _Cierre ), _Cierre - [Otros Resto del Año Forecast] )
+			
+			RETURN _SinOtros
+		formatString: #,0.0
+		displayFolder: Cierre del año
+		lineageTag: be2a0ee7-4465-58a8-8761-0114b90084af
+
+	/// Propósito : monto desembolsado de enero al cierre.
+	measure 'Desembolsos Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Desembolsos Monto]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: e67fcd04-0295-5f03-acb6-b18dec81dc5c
+
+	/// Propósito : meta de desembolsos de enero al cierre.
+	measure 'Desembolsos Plan' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Meta Desembolsos]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: d4f45325-8c3e-595f-8f6c-df865c77dcf6
+
+	/// Propósito : monto desembolsado en los mismos meses del año anterior.
+	measure 'Desembolsos Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Desembolsos Monto]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 1, 1 ), EOMONTH( _Cierre, -12 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: d14d0cfd-f880-531a-b9c0-b99036963007
+
+	/// Propósito : operaciones desembolsadas de enero al cierre.
+	measure 'Desembolsos Operaciones Real' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Desembolsos Cantidad]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Desembolsos
+		lineageTag: 4ee83cd9-6fd3-56b9-9675-6fad58256424
+
+	/// Propósito : operaciones de los mismos meses del año anterior.
+	measure 'Desembolsos Operaciones Año Anterior' =
+			VAR _Cierre =
+			    [PA Mes Cierre]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        [Desembolsos Cantidad]
+			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ) - 1, 1, 1 ), EOMONTH( _Cierre, -12 ) )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Desembolsos
+		lineageTag: 8fe774d7-3b4d-5d52-bc3d-1860311b7f15
+
+	/// Propósito : desembolsos reales menos los de plan.
+	measure 'Desembolsos Var Plan' =
+			VAR _Real =
+			    [Desembolsos Real]
+			
+			VAR _Comparado =
+			    [Desembolsos Plan]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: 3b76c57d-38ca-51e4-b81f-291ce3baf82d
+
+	/// Propósito : variación porcentual de los desembolsos contra plan.
+	measure 'Desembolsos Var Plan %' =
+			VAR _Real =
+			    [Desembolsos Real]
+			
+			VAR _Comparado =
+			    [Desembolsos Plan]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Desembolsos
+		lineageTag: 4fb94def-f8ab-5cc3-a784-bd1cdc30967f
+
+	/// Propósito : desembolsos reales menos los de año anterior.
+	measure 'Desembolsos Var Año Anterior' =
+			VAR _Real =
+			    [Desembolsos Real]
+			
+			VAR _Comparado =
+			    [Desembolsos Año Anterior]
+			
+			VAR _Varianza =
+			    IF( NOT ISBLANK( _Comparado ), _Real - _Comparado )
+			
+			RETURN _Varianza
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: 931f4a53-2d24-5cb9-8212-6a18501fd45a
+
+	/// Propósito : variación porcentual de los desembolsos contra año anterior.
+	measure 'Desembolsos Var Año Anterior %' =
+			VAR _Real =
+			    [Desembolsos Real]
+			
+			VAR _Comparado =
+			    [Desembolsos Año Anterior]
+			
+			// El valor absoluto conserva el signo de la mejora: los gastos van en negativo.
+			VAR _Varianza =
+			    DIVIDE( _Real - _Comparado, ABS( _Comparado ) )
+			
+			RETURN _Varianza
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Desembolsos
+		lineageTag: 7b99501b-c05d-539f-8301-3e671b8565ab
+
+	column Columna1
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 540f455a-0ac5-4544-96dc-c7d3ed66e250
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Medidas = m
+		mode: import
+		source =
+				// Propósito : aloja las medidas del modelo; no trae datos.
+				// Entradas  : ninguna.
+				// Salidas   : una tabla vacía con la columna oculta Columna1.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Table.FromRows({}, type table [Columna1 = text])
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

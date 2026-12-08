@@ -1,0 +1,300 @@
+{
+  "tablas": {
+    "dim_agencia": [
+      {
+        "nombre": "IdAgencia",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoAgencia",
+        "dataType": "string"
+      },
+      {
+        "nombre": "NombreAgencia",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Zona",
+        "dataType": "string"
+      },
+      {
+        "nombre": "OrdenZona",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "EsSede",
+        "dataType": "boolean"
+      }
+    ],
+    "dim_ejecutivo": [
+      {
+        "nombre": "IdEjecutivo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoEjecutivo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdAgencia",
+        "dataType": "int64"
+      }
+    ],
+    "dim_escenario": [
+      {
+        "nombre": "IdEscenario",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoEscenario",
+        "dataType": "string"
+      },
+      {
+        "nombre": "NombreEscenario",
+        "dataType": "string"
+      }
+    ],
+    "dim_fecha": [
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Fecha",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "Anio",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NumeroMes",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreMes",
+        "dataType": "string"
+      },
+      {
+        "nombre": "NumeroDiaSemana",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreDia",
+        "dataType": "string"
+      },
+      {
+        "nombre": "PrimerDiaMes",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "EsDiaHabil",
+        "dataType": "boolean"
+      }
+    ],
+    "dim_producto": [
+      {
+        "nombre": "IdProducto",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreProducto",
+        "dataType": "string"
+      },
+      {
+        "nombre": "DescripcionProducto",
+        "dataType": "string"
+      }
+    ],
+    "dim_rubro": [
+      {
+        "nombre": "IdRubro",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoRubro",
+        "dataType": "string"
+      },
+      {
+        "nombre": "NombreRubro",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Signo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Tipo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "EsTotal",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "NivelTotal",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "EsSaldo",
+        "dataType": "boolean"
+      }
+    ],
+    "dim_segmento": [
+      {
+        "nombre": "IdSegmento",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreSegmento",
+        "dataType": "string"
+      }
+    ],
+    "hecho_cartera": [
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdAgencia",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEjecutivo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdProducto",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdSegmento",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Estado",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Saldo",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "NumeroCreditos",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "SaldoProvisiones",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_desembolso": [
+      {
+        "nombre": "IdDesembolso",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoOperacion",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdAgencia",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEjecutivo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdProducto",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdSegmento",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Monto",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "TasaEfectivaAnual",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "PlazoMeses",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_patrimonio": [
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEscenario",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "PatrimonioCierre",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "Dividendo",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_plan": [
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdAgencia",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdProducto",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdRubro",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEscenario",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Monto",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_resultado": [
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdAgencia",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdProducto",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdRubro",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Monto",
+        "dataType": "decimal"
+      }
+    ]
+  }
+}

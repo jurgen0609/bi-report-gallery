@@ -1,0 +1,43 @@
+{
+  "manifiesto": "generadores/banca/manifiesto.json",
+  "cifras": [
+    "c01_utilidad_ac_ene_set_2026",
+    "c02_utilidad_ac_ene_set_2025",
+    "c03_utilidad_ac_2025",
+    "c04_colocaciones_set_2026",
+    "c05_cartera_atrasada_set_2026",
+    "c06_eficiencia_ac_pct",
+    "c07_utilidad_pl_ene_set_2026",
+    "c07_colocaciones_pl_set_2026",
+    "c07_morosidad_pl_pct",
+    "c07_eficiencia_pl_pct",
+    "c07_utilidad_pl_2026",
+    "c07_utilidad_pl_2025",
+    "c08_patrimonio_ac_set_2026",
+    "c09_plan_prorrateado_ene_set_2026",
+    "c10_volumen",
+    "c10_mix",
+    "c10_tasa",
+    "c10_riesgo",
+    "c10_gastos",
+    "c10_otros",
+    "c10_brecha_utilidad",
+    "c11_desembolsos_monto_ene_set_2026",
+    "c11_desembolsos_filas_ene_set_2026",
+    "c12_utilidad_fc_ene_set_2026"
+  ],
+  "prototipo": {
+    "datos": "reportes/finanzas-banca/diseno/prototipo/datos.json",
+    "claves": {
+      "cierre": "Concepto",
+      "contexto_puente": "Concepto",
+      "desembolsos_mensual": "Mes",
+      "indicadores": "Indicador",
+      "mora_producto": "Producto",
+      "puente": "Paso",
+      "resultado": "Rubro",
+      "utilidad_mensual": "Mes"
+    },
+    "omitir": ["cifras", "Orden", "EsTotal", "Signo"]
+  }
+}

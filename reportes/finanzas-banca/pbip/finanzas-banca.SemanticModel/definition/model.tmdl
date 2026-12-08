@@ -1,0 +1,26 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Fecha", "Producto", "Rubro", "Escenario", "Resultado", "Plan", "Cartera", "Desembolso", "Patrimonio", "MesCierre", "Medidas", "CarpetaGold"]
+
+ref table Fecha
+ref table Producto
+ref table Rubro
+ref table Escenario
+ref table Resultado
+ref table Plan
+ref table Cartera
+ref table Desembolso
+ref table Patrimonio
+ref table MesCierre
+ref table Medidas
+

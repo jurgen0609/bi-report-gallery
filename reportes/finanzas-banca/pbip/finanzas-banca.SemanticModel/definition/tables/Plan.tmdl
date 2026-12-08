@@ -1,0 +1,75 @@
+/// Propósito : plan y forecast, una fila por mes, escenario, agencia, producto y rubro o meta, en millones de soles
+table Plan
+	lineageTag: cc52fd99-144d-47e7-8742-00034146acc1
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 5e051398-11f2-4b73-94c3-885f1398bbb5
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 1d935287-1531-427a-b927-731aac2f78e1
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdRubro
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 060414fa-0368-4d4d-9fac-b8a2a56353a0
+		summarizeBy: none
+		sourceColumn: IdRubro
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEscenario
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: b21860c9-825a-460b-8149-e202a59643bc
+		summarizeBy: none
+		sourceColumn: IdEscenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: 458e22eb-1498-4ca0-ac58-66ca92c26adf
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Plan = m
+		mode: import
+		source =
+				// Propósito : importa hecho_plan a la tabla Plan del modelo.
+				// Entradas  : hecho_plan.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Plan del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_plan.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdAgencia"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"Monto", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1303.1892237744137,
+            "y": 381.3084447911541
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "e5423eb8-b7da-4dd2-9e89-4c17813240ec",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 638.24123427802078
+          },
+          "nodeIndex": "Cartera",
+          "nodeLineageTag": "afe651fd-beab-4fba-a891-51cfa1c93817",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 387.39443106821847,
+            "y": 860.6168895823082
+          },
+          "nodeIndex": "Desembolso",
+          "nodeLineageTag": "21877bd2-2164-46e2-9bc1-fd88d8a92234",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1069.1892237744137,
+            "y": 431.83462043899431
+          },
+          "nodeIndex": "Escenario",
+          "nodeLineageTag": "21aadac6-5d6a-4c47-9af9-1b4d900b9326",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 613.43508291595,
+            "y": 562.45858121447986
+          },
+          "nodeIndex": "Fecha",
+          "nodeLineageTag": "51b7c9bd-d475-4829-98e4-69c39e07b361",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1587.1892237744137,
+            "y": 455.3084447911541
+          },
+          "nodeIndex": "MesCierre",
+          "nodeLineageTag": "3f6c1b52-8a4d-4c7e-9b21-6d0e5a7f4c19",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 897.69225928924811,
+            "y": 693.06066725313815
+          },
+          "nodeIndex": "Patrimonio",
+          "nodeLineageTag": "fcd738d4-0e76-4092-a90a-fe498f913e76",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 784.94262058221057,
+            "y": 312.28137117424467
+          },
+          "nodeIndex": "Plan",
+          "nodeLineageTag": "cc52fd99-144d-47e7-8742-00034146acc1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 329.30825134448185,
+            "y": 460.13279550890661
+          },
+          "nodeIndex": "Producto",
+          "nodeLineageTag": "c5e58c5c-526a-4b7a-9fba-7e8b44d305aa",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500.75091262975781,
+            "y": 200.14970532516202
+          },
+          "nodeIndex": "Resultado",
+          "nodeLineageTag": "45dec131-d238-465c-8880-1eb826144bad",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 727.02991699121185,
+            "y": -50
+          },
+          "nodeIndex": "Rubro",
+          "nodeLineageTag": "66d75427-61d5-4e34-b447-c5050bff9caa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

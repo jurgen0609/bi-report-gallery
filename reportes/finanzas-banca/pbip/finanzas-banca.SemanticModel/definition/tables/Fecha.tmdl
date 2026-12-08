@@ -1,0 +1,92 @@
+/// Propósito : calendario, una fila por día
+table Fecha
+	lineageTag: 51b7c9bd-d475-4829-98e4-69c39e07b361
+	dataCategory: Time
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 97b67563-e27f-4dfc-8ef4-18005a73042e
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Día calendario.
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 9bba3402-a569-4e5e-a81d-9a6e93ba986d
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año del día.
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 75550e87-a198-4f9a-a7d7-f253ede0a29b
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 912eb4a2-09b1-4fe9-9ccc-6b5cd1e349bd
+		summarizeBy: none
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mes, en orden de calendario.
+	column NombreMes
+		dataType: string
+		lineageTag: 63a3cef0-a25f-4919-87cb-0eef46f509b0
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Primer día del mes, para series mensuales.
+	column PrimerDiaMes
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: e411c807-7551-46e6-91fb-06d4dba438e9
+		summarizeBy: none
+		sourceColumn: PrimerDiaMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsDiaHabil
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 9c6e96e0-a3d2-4daf-872e-c7437a0e8534
+		summarizeBy: none
+		sourceColumn: EsDiaHabil
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fecha = m
+		mode: import
+		source =
+				// Propósito : importa dim_fecha a la tabla Fecha del modelo.
+				// Entradas  : dim_fecha.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Fecha del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_fecha.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"NumeroDiaSemana", "NombreDia"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

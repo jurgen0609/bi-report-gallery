@@ -1,0 +1,61 @@
+/// Propósito : meses de cierre que se pueden elegir, una fila por mes con resultado real del año de corte
+table MesCierre
+	lineageTag: 3f6c1b52-8a4d-4c7e-9b21-6d0e5a7f4c19
+
+	/// Primer día del mes de cierre.
+	column PrimerDiaMes
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: 5a2e9d71-3c68-4f0b-a4d5-1e7b8c2f9a30
+		summarizeBy: none
+		sourceColumn: PrimerDiaMes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mes de cierre, en orden de calendario.
+	column NombreMes
+		dataType: string
+		lineageTag: b84d0f36-72a1-4e59-8c0d-93f5a1e6d247
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c90a7e15-4b3f-4d82-a6c4-2f18d5b07e63
+		summarizeBy: none
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MesCierre = m
+		mode: import
+		source =
+				// Propósito : arma la lista de meses de cierre; no se relaciona con las demás tablas.
+				// Entradas  : dim_fecha.parquet y hecho_resultado.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla MesCierre del modelo, una fila por mes.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Calendario = Parquet.Document(File.Contents(CarpetaGold & "\dim_fecha.parquet")),
+				    Resultado = Parquet.Document(File.Contents(CarpetaGold & "\hecho_resultado.parquet")),
+				    UltimoIdFecha = List.Max(Resultado[IdFecha]),
+				    AnioCorte = Number.IntegerDivide(UltimoIdFecha, 10000),
+				    // El hecho mensual usa como IdFecha el primer día del mes.
+				    MesesConReal = Table.SelectRows(
+				        Calendario
+				        , each [IdFecha] <= UltimoIdFecha
+				            and [IdFecha] = AnioCorte * 10000 + [NumeroMes] * 100 + 1
+				    ),
+				    ColumnasElegidas = Table.SelectColumns(MesesConReal, {"PrimerDiaMes", "NombreMes", "NumeroMes"})
+				in
+				    ColumnasElegidas
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

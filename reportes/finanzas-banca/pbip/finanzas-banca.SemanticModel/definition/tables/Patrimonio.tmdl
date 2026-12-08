@@ -1,0 +1,53 @@
+/// Propósito : patrimonio de cierre, una fila por mes y escenario, en millones de soles
+table Patrimonio
+	lineageTag: fcd738d4-0e76-4092-a90a-fe498f913e76
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: d29964b4-e791-46fd-8c8a-cae2ed1e6e9b
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEscenario
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: ef077bb8-2710-4347-b448-f36fc20b400e
+		summarizeBy: none
+		sourceColumn: IdEscenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatrimonioCierre
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: 7df924fc-15d7-48e2-8d92-45d5a562e13d
+		summarizeBy: none
+		sourceColumn: PatrimonioCierre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Patrimonio = m
+		mode: import
+		source =
+				// Propósito : importa hecho_patrimonio a la tabla Patrimonio del modelo.
+				// Entradas  : hecho_patrimonio.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Patrimonio del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_patrimonio.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"Dividendo"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"PatrimonioCierre", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

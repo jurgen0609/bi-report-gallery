@@ -1,6 +1,6 @@
 # Wireframe del reporte: planeamiento financiero de Plenabank
 
-Estado: **pendiente de firma** (R3 de V1 Finanzas). Cada página responde preguntas de la sección 4 de la
+Estado: **firmado por Jurgen** (2026-12-07, R3 de V1 Finanzas). Cada página responde preguntas de la sección 4 de la
 [spec](../spec.md) y cada KPI de la sección 5 tiene una casa. Las cifras de referencia son las del
 [prototipo](prototipo.html), que las lee del gold con `herramientas/extraer_prototipo.py` y las cuadra sin
 tolerancia con el manifiesto del generador (21 de 21 cifras de control que muestra).

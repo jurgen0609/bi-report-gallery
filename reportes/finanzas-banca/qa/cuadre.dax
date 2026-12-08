@@ -1,0 +1,252 @@
+// Propósito : devuelve las cifras de control y las celdas del prototipo que calcula el modelo.
+// Entradas  : las medidas del modelo sin selección de mes: el cierre es el último con resultado real.
+// Salidas   : una fila por cifra, con Codigo y Obtenido; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Meses =
+        SELECTCOLUMNS (
+            FILTER ( VALUES ( Fecha[PrimerDiaMes] ), YEAR ( Fecha[PrimerDiaMes] ) = 2026 )
+            , "@Mes", Fecha[PrimerDiaMes]
+        )
+
+    VAR _Cifras =
+        UNION (
+            ROW ( "Codigo", "c01_utilidad_ac_ene_set_2026", "Obtenido", [Utilidad Neta Real] )
+            , ROW ( "Codigo", "c02_utilidad_ac_ene_set_2025", "Obtenido", [Utilidad Neta Año Anterior] )
+            , ROW ( "Codigo", "c03_utilidad_ac_2025", "Obtenido", [Utilidad Real Año Anterior Completo] )
+            , ROW ( "Codigo", "c04_colocaciones_set_2026", "Obtenido", [Colocaciones Real] )
+            , ROW ( "Codigo", "c05_cartera_atrasada_set_2026", "Obtenido", [Cartera Atrasada Real] )
+            , ROW ( "Codigo", "c06_eficiencia_ac_pct", "Obtenido", [Eficiencia Real] * 100 )
+            , ROW ( "Codigo", "c07_utilidad_pl_ene_set_2026", "Obtenido", [Utilidad Neta Plan] )
+            , ROW ( "Codigo", "c07_colocaciones_pl_set_2026", "Obtenido", [Colocaciones Plan] )
+            , ROW ( "Codigo", "c07_morosidad_pl_pct", "Obtenido", [Morosidad Plan] * 100 )
+            , ROW ( "Codigo", "c07_eficiencia_pl_pct", "Obtenido", [Eficiencia Plan] * 100 )
+            , ROW ( "Codigo", "c07_utilidad_pl_2026", "Obtenido", [Utilidad Plan Anual] )
+            , ROW ( "Codigo", "c07_utilidad_pl_2025", "Obtenido", [Utilidad Plan Anual Año Anterior] )
+            , ROW ( "Codigo", "c08_patrimonio_ac_set_2026", "Obtenido", [Patrimonio Real] )
+            , ROW (
+                "Codigo", "c09_plan_prorrateado_ene_set_2026"
+                , "Obtenido", CALCULATE (
+                    [Utilidad Plan Prorrateada]
+                    , DATESBETWEEN ( Fecha[Fecha], DATE ( 2026, 1, 1 ), DATE ( 2026, 9, 30 ) )
+                )
+            )
+            , ROW ( "Codigo", "c10_volumen", "Obtenido", [Puente Volumen] )
+            , ROW ( "Codigo", "c10_mix", "Obtenido", [Puente Mix] )
+            , ROW ( "Codigo", "c10_tasa", "Obtenido", [Puente Tasa] )
+            , ROW ( "Codigo", "c10_riesgo", "Obtenido", [Puente Riesgo de Crédito] )
+            , ROW ( "Codigo", "c10_gastos", "Obtenido", [Puente Gastos] )
+            , ROW ( "Codigo", "c10_otros", "Obtenido", [Puente Otros] )
+            , ROW ( "Codigo", "c10_brecha_utilidad", "Obtenido", [Utilidad Neta Var Plan] )
+            , ROW ( "Codigo", "c11_desembolsos_monto_ene_set_2026", "Obtenido", [Desembolsos Real] )
+            , ROW ( "Codigo", "c11_desembolsos_filas_ene_set_2026", "Obtenido", [Desembolsos Operaciones Real] )
+            , ROW ( "Codigo", "c12_utilidad_fc_ene_set_2026", "Obtenido", [Utilidad Neta Forecast] )
+        )
+
+    VAR _Indicadores =
+        UNION (
+            ROW ( "Codigo", "indicadores/utilidad/Ejecutado", "Obtenido", [Utilidad Neta Real] )
+            , ROW ( "Codigo", "indicadores/utilidad/Plan", "Obtenido", [Utilidad Neta Plan] )
+            , ROW ( "Codigo", "indicadores/utilidad/AnioAnterior", "Obtenido", [Utilidad Neta Año Anterior] )
+            , ROW ( "Codigo", "indicadores/roe/Ejecutado", "Obtenido", [ROE Real] * 100 )
+            , ROW ( "Codigo", "indicadores/roe/Plan", "Obtenido", [ROE Plan] * 100 )
+            , ROW ( "Codigo", "indicadores/roe/AnioAnterior", "Obtenido", [ROE Año Anterior] * 100 )
+            , ROW ( "Codigo", "indicadores/colocaciones/Ejecutado", "Obtenido", [Colocaciones Real] )
+            , ROW ( "Codigo", "indicadores/colocaciones/Plan", "Obtenido", [Colocaciones Plan] )
+            , ROW ( "Codigo", "indicadores/colocaciones/AnioAnterior", "Obtenido", [Colocaciones Año Anterior] )
+            , ROW ( "Codigo", "indicadores/morosidad/Ejecutado", "Obtenido", [Morosidad Real] * 100 )
+            , ROW ( "Codigo", "indicadores/morosidad/Plan", "Obtenido", [Morosidad Plan] * 100 )
+            , ROW ( "Codigo", "indicadores/morosidad/AnioAnterior", "Obtenido", [Morosidad Año Anterior] * 100 )
+            , ROW ( "Codigo", "indicadores/eficiencia/Ejecutado", "Obtenido", [Eficiencia Real] * 100 )
+            , ROW ( "Codigo", "indicadores/eficiencia/Plan", "Obtenido", [Eficiencia Plan] * 100 )
+            , ROW ( "Codigo", "indicadores/eficiencia/AnioAnterior", "Obtenido", [Eficiencia Año Anterior] * 100 )
+            , ROW ( "Codigo", "indicadores/cartera_atrasada/Ejecutado", "Obtenido", [Cartera Atrasada Real] )
+            , ROW ( "Codigo", "indicadores/cartera_atrasada/Plan", "Obtenido", [Cartera Atrasada Plan] )
+            , ROW ( "Codigo", "indicadores/cartera_atrasada/AnioAnterior", "Obtenido", [Cartera Atrasada Año Anterior] )
+            , ROW ( "Codigo", "indicadores/cobertura/Ejecutado", "Obtenido", [Cobertura Real] * 100 )
+            , ROW ( "Codigo", "indicadores/cobertura/Plan", "Obtenido", BLANK () )
+            , ROW ( "Codigo", "indicadores/cobertura/AnioAnterior", "Obtenido", [Cobertura Año Anterior] * 100 )
+            , ROW ( "Codigo", "indicadores/patrimonio/Ejecutado", "Obtenido", [Patrimonio Real] )
+            , ROW ( "Codigo", "indicadores/patrimonio/Plan", "Obtenido", [Patrimonio Plan] )
+            , ROW ( "Codigo", "indicadores/patrimonio/AnioAnterior", "Obtenido", [Patrimonio Año Anterior] )
+            , ROW ( "Codigo", "indicadores/desembolsos_monto/Ejecutado", "Obtenido", [Desembolsos Real] )
+            , ROW ( "Codigo", "indicadores/desembolsos_monto/Plan", "Obtenido", [Desembolsos Plan] )
+            , ROW ( "Codigo", "indicadores/desembolsos_monto/AnioAnterior", "Obtenido", [Desembolsos Año Anterior] )
+            , ROW ( "Codigo", "indicadores/desembolsos_filas/Ejecutado", "Obtenido", [Desembolsos Operaciones Real] )
+            , ROW ( "Codigo", "indicadores/desembolsos_filas/Plan", "Obtenido", BLANK () )
+            , ROW (
+                "Codigo", "indicadores/desembolsos_filas/AnioAnterior"
+                , "Obtenido", [Desembolsos Operaciones Año Anterior]
+            )
+        )
+
+    VAR _Resultados =
+        VAR _Lineas =
+            FILTER ( Rubro, Rubro[Tipo] = "Resultado" )
+
+        RETURN
+            UNION (
+                SELECTCOLUMNS (
+                    _Lineas
+                    , "Codigo", "resultado/" & Rubro[NombreRubro] & "/Ejecutado"
+                    , "Obtenido", [Línea Real]
+                )
+                , SELECTCOLUMNS (
+                    _Lineas
+                    , "Codigo", "resultado/" & Rubro[NombreRubro] & "/Plan"
+                    , "Obtenido", [Línea Plan]
+                )
+                , SELECTCOLUMNS (
+                    _Lineas
+                    , "Codigo", "resultado/" & Rubro[NombreRubro] & "/AnioAnterior"
+                    , "Obtenido", [Línea Año Anterior]
+                )
+            )
+
+    VAR _Mora =
+        VAR _Productos =
+            FILTER ( Producto, Producto[NombreProducto] <> "Sin producto" )
+
+        RETURN
+            UNION (
+                SELECTCOLUMNS (
+                    _Productos
+                    , "Codigo", "mora_producto/" & Producto[NombreProducto] & "/Ejecutado"
+                    , "Obtenido", [Morosidad Real] * 100
+                )
+                , SELECTCOLUMNS (
+                    _Productos
+                    , "Codigo", "mora_producto/" & Producto[NombreProducto] & "/Plan"
+                    , "Obtenido", [Morosidad Plan] * 100
+                )
+                , SELECTCOLUMNS (
+                    _Productos
+                    , "Codigo", "mora_producto/" & Producto[NombreProducto] & "/AnioAnterior"
+                    , "Obtenido", [Morosidad Año Anterior] * 100
+                )
+            )
+
+    VAR _Puente =
+        UNION (
+            ROW ( "Codigo", "puente/plan/Valor", "Obtenido", [Utilidad Neta Plan] )
+            , ROW ( "Codigo", "puente/volumen/Valor", "Obtenido", [Puente Volumen] )
+            , ROW ( "Codigo", "puente/mix/Valor", "Obtenido", [Puente Mix] )
+            , ROW ( "Codigo", "puente/tasa/Valor", "Obtenido", [Puente Tasa] )
+            , ROW ( "Codigo", "puente/riesgo/Valor", "Obtenido", [Puente Riesgo de Crédito] )
+            , ROW ( "Codigo", "puente/gastos/Valor", "Obtenido", [Puente Gastos] )
+            , ROW ( "Codigo", "puente/otros/Valor", "Obtenido", [Puente Otros] )
+            , ROW ( "Codigo", "puente/real/Valor", "Obtenido", [Utilidad Neta Real] )
+        )
+
+    VAR _CierreAnual =
+        UNION (
+            ROW ( "Codigo", "cierre/cierre_forecast/Valor", "Obtenido", [Cierre Forecast] )
+            , ROW ( "Codigo", "cierre/plan_anual/Valor", "Obtenido", [Utilidad Plan Anual] )
+            , ROW ( "Codigo", "cierre/anio_anterior/Valor", "Obtenido", [Utilidad Real Año Anterior Completo] )
+            , ROW ( "Codigo", "cierre/otros_t4_forecast/Valor", "Obtenido", [Otros Resto del Año Forecast] )
+            , ROW ( "Codigo", "cierre/otros_t4_plan/Valor", "Obtenido", [Otros Resto del Año Plan] )
+            , ROW ( "Codigo", "cierre/otros_ene_set_real/Valor", "Obtenido", [Otros Acumulado Real] )
+            , ROW ( "Codigo", "cierre/cierre_sin_otros_t4/Valor", "Obtenido", [Cierre Forecast sin Otros del Resto] )
+        )
+
+    VAR _Contexto =
+        UNION (
+            ROW ( "Codigo", "contexto_puente/gasto_operativo/Ejecutado", "Obtenido", [Gasto Operativo Real] )
+            , ROW ( "Codigo", "contexto_puente/gasto_operativo/Plan", "Obtenido", [Gasto Operativo Plan] )
+            , ROW ( "Codigo", "contexto_puente/ingreso_operativo/Ejecutado", "Obtenido", [Ingreso Operativo Real] )
+            , ROW ( "Codigo", "contexto_puente/ingreso_operativo/Plan", "Obtenido", [Ingreso Operativo Plan] )
+            , ROW (
+                "Codigo", "contexto_puente/servicios/Ejecutado"
+                , "Obtenido", CALCULATE ( [Utilidad Neta Real], Rubro[CodigoRubro] = "ingresos_servicios" )
+            )
+            , ROW (
+                "Codigo", "contexto_puente/servicios/Plan"
+                , "Obtenido", CALCULATE ( [Utilidad Neta Plan], Rubro[CodigoRubro] = "ingresos_servicios" )
+            )
+            , ROW (
+                "Codigo", "contexto_puente/otros_ingresos_gastos/Ejecutado"
+                , "Obtenido", CALCULATE ( [Utilidad Neta Real], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+            )
+            , ROW (
+                "Codigo", "contexto_puente/otros_ingresos_gastos/Plan"
+                , "Obtenido", CALCULATE ( [Utilidad Neta Plan], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+            )
+            , ROW (
+                "Codigo", "contexto_puente/impuesto/Ejecutado"
+                , "Obtenido", CALCULATE ( [Utilidad Neta Real], Rubro[CodigoRubro] = "impuesto_renta" )
+            )
+            , ROW (
+                "Codigo", "contexto_puente/impuesto/Plan"
+                , "Obtenido", CALCULATE ( [Utilidad Neta Plan], Rubro[CodigoRubro] = "impuesto_renta" )
+            )
+            , ROW ( "Codigo", "contexto_puente/saldo_promedio/Ejecutado", "Obtenido", [Saldo Promedio Real] )
+            , ROW ( "Codigo", "contexto_puente/saldo_promedio/Plan", "Obtenido", [Saldo Promedio Plan] )
+            , ROW ( "Codigo", "contexto_puente/saldo_cierre/Ejecutado", "Obtenido", [Colocaciones Real] )
+            , ROW ( "Codigo", "contexto_puente/saldo_cierre/Plan", "Obtenido", [Colocaciones Plan] )
+        )
+
+    VAR _UtilidadMensual =
+        GENERATE (
+            _Meses
+            , VAR _Mes = [@Mes]
+            VAR _Codigo = "utilidad_mensual/" & MONTH ( _Mes ) & "/"
+            VAR _Cifras =
+                CALCULATETABLE (
+                    UNION (
+                        ROW ( "Codigo", _Codigo & "Ejecutado", "Obtenido", [Utilidad Mes Real] )
+                        , ROW ( "Codigo", _Codigo & "Plan", "Obtenido", [Resultado Plan] )
+                        , ROW ( "Codigo", _Codigo & "Forecast", "Obtenido", [Utilidad Mes Forecast] )
+                        , ROW (
+                            "Codigo", _Codigo & "OtrosEjecutado"
+                            , "Obtenido", CALCULATE ( [Utilidad Mes Real], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+                        )
+                        , ROW (
+                            "Codigo", _Codigo & "OtrosPlan"
+                            , "Obtenido", CALCULATE ( [Resultado Plan], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+                        )
+                        , ROW (
+                            "Codigo", _Codigo & "OtrosForecast"
+                            , "Obtenido"
+                            , CALCULATE ( [Utilidad Mes Forecast], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+                        )
+                        , ROW ( "Codigo", _Codigo & "EjecutadoAcumulado", "Obtenido", [Utilidad Acumulada Real] )
+                        , ROW ( "Codigo", _Codigo & "PlanAcumulado", "Obtenido", [Utilidad Acumulada Plan] )
+                        , ROW ( "Codigo", _Codigo & "ForecastAcumulado", "Obtenido", [Utilidad Acumulada Forecast] )
+                    )
+                    , Fecha[PrimerDiaMes] = _Mes
+                )
+            RETURN _Cifras
+        )
+
+    VAR _DesembolsosMensual =
+        GENERATE (
+            FILTER ( _Meses, [@Mes] <= [PA Mes Cierre] )
+            , VAR _Mes = [@Mes]
+            VAR _Codigo = "desembolsos_mensual/" & MONTH ( _Mes ) & "/"
+            VAR _Cifras =
+                CALCULATETABLE (
+                    UNION (
+                        ROW ( "Codigo", _Codigo & "Ejecutado", "Obtenido", [Desembolsos Monto] )
+                        , ROW ( "Codigo", _Codigo & "Meta", "Obtenido", [Meta Desembolsos] )
+                        , ROW ( "Codigo", _Codigo & "EjecutadoAcumulado", "Obtenido", [Desembolsos Acumulado al Mes] )
+                        , ROW (
+                            "Codigo", _Codigo & "MetaAcumulada"
+                            , "Obtenido", [Meta Desembolsos Acumulada al Mes]
+                        )
+                    )
+                    , Fecha[PrimerDiaMes] = _Mes
+                )
+            RETURN _Cifras
+        )
+
+EVALUATE
+UNION (
+    _Cifras
+    , _Indicadores
+    , _Resultados
+    , _Mora
+    , _Puente
+    , _CierreAnual
+    , _Contexto
+    , SELECTCOLUMNS ( _UtilidadMensual, "Codigo", [Codigo], "Obtenido", [Obtenido] )
+    , SELECTCOLUMNS ( _DesembolsosMensual, "Codigo", [Codigo], "Obtenido", [Obtenido] )
+)
