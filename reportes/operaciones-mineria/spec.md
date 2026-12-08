@@ -1,8 +1,9 @@
 # Spec V2: Operaciones de carguío y acarreo de Minera Cuprandes
 
-Estado: **firmada por Jurgen** (2026-12-08). Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente
-es R2 (datos). Los datos son sintéticos: salen de una simulación de flota con semilla fija y de los parámetros de la
-sección 8, sin fuente externa. Las definiciones de disponibilidad y uso se citan de la guía pública de GMG (sección 5).
+Estado: **firmada por Jurgen** (2026-12-08), con la **enmienda 1** firmada el mismo día (sección 15). Es el paso R1
+de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos: salen de una
+simulación de flota con semilla fija y de los parámetros de la sección 8, sin fuente externa. Las definiciones de
+disponibilidad y uso se citan de la guía pública de GMG (sección 5).
 
 ## 1. Problema y alcance
 
@@ -81,7 +82,7 @@ convención propia, lo dice.
 | K7 | Uso de la disponibilidad | Tiempo Operativo / Tiempo Disponible | GMG, tabla 3 |
 | K8 | Eficiencia operativa | Tiempo de Trabajo / Tiempo Operativo. Muestra el peso de las demoras (cola, voladura, detenciones) | GMG, tabla 3 |
 | K9 | Espera en cola | Minutos que un camión espera en la pala antes de cargar. Se reporta la media por ciclo de la última hora y la espera más larga al corte | Convención propia |
-| K10 | Tiempo de ciclo | Cola en pala + carga + acarreo + cola en destino + descarga + retorno, en minutos, por camión y por ruta | Convención propia |
+| K10 | Tiempo de ciclo | Cola en pala + carga + acarreo + cola en destino + descarga + retorno, en minutos, por camión y por ruta. Los minutos de cada fase excluyen las pausas (sección 7) | Convención propia |
 
 **Modelo de uso del tiempo (GMG, tabla 1).** Tiempo Calendario = Tiempo Programado + Tiempo No Programado. Tiempo
 Programado = Tiempo Disponible + Tiempo Fuera de Servicio. Tiempo Disponible = Tiempo Operativo + En Espera (Espera
@@ -135,10 +136,10 @@ Toneladas en toneladas métricas secas, sin decimales en el gold. Tiempos en min
 |---|---|
 | `dim_turno` | 27 turnos, con fecha, letra (A o B), inicio, fin y la marca del turno de referencia |
 | `dim_hora` | Horas 1 a 12 del turno, con su etiqueta de reloj según la letra del turno; también sirve de hora de corte |
-| `dim_equipo` | P-01 a P-04 (palas) y C-01 a C-24 (camiones), con tipo, capacidad nominal y material asignado a cada pala |
+| `dim_equipo` | P-01 a P-04 (palas) y C-01 a C-24 (camiones), con tipo, capacidad nominal y material asignado a cada pala y a cada camión (sección 8) |
 | `dim_categoria` | Jerarquía de GMG: Calendario, Programado, No Programado, Disponible, Fuera de Servicio, En Espera (Operativa y Externa), Operativo, Demora Operativa, Trabajo, Productivo y No Productivo, con nivel y orden |
 | `dim_causa` | Causas de la tabla de abajo, cada una con su categoría |
-| `dim_destino` | Chancadora primaria, Botadero Este y Botadero Oeste |
+| `dim_destino` | Chancadora primaria (rampa 1), Botadero Este y Botadero Oeste (rampa 2), con su rampa y el acarreo estándar de esa rampa en minutos (sección 8) |
 | `dim_regla` | Reglas de la lista de acción (sección 10), con umbral, prioridad, forma y texto |
 
 **Causas y su categoría de GMG**
@@ -148,6 +149,7 @@ Toneladas en toneladas métricas secas, sin decimales en el gold. Tiempos en min
 | Carga, acarreo, descarga y retorno | Productivo | Ciclo de carga y transporte (GMG, «Tiempo Productivo») |
 | Cambio de frente y limpieza de frente | No Productivo | Ejemplos de GMG para Tiempo No Productivo |
 | Cola en pala y cola en destino | Demora Operativa | Demora inherente a la operación |
+| Espera de camión (pala sin camión que cargar) | Demora Operativa | Se «evitó su trabajo debido a demoras inherentes a la operación» (GMG, tabla 1); es la cola vista desde la pala |
 | Voladura | Demora Operativa | Detiene la flota por una condición inmediata de la operación |
 | Inspección de inicio de turno | Demora Operativa | Bajo control de la supervisión operativa |
 | Detenido sin causa | Demora Operativa | Se mantiene así hasta que el operador registre la causa; dispara la regla A1 |
@@ -159,11 +161,20 @@ Toneladas en toneladas métricas secas, sin decimales en el gold. Tiempos en min
 
 - **El plan vive por hora y por pala**, guardado como se aprobó: el plan horario no es parejo (arranque, refrigerio
   y cierre). Nunca se prorratea por minuto.
+- **Plan al corte de un camión**: K2 dividido entre los camiones programados del turno (los que no tienen
+  mantenimiento programado el turno entero), redondeado a la tonelada. Se calcula en dbt, en `hecho_estado_corte`,
+  y no se suma entre camiones: el plan de la mina es K2. En el turno de referencia a las 14:00: 44,800 / 23 = 1,948 t.
 - **Los intervalos de cada equipo suman 720 minutos por turno** (cifra C3). Un estado que cruza el corte cuenta solo
   hasta el corte.
-- **Las palas no paran por refrigerio**: tienen relevo. Los camiones paran 30 minutos entre las 12:00 y las 13:00
-  (00:00 y 01:00 en el turno B), escalonados.
+- **Precedencia de estados.** Si dos estados caen en el mismo minuto, queda el de más arriba: fuera de servicio, sin
+  operador, tormenta, voladura y detención sin causa, refrigerio, inspección y, al final, la fase del ciclo.
+- **Los minutos de una fase excluyen las pausas.** Una voladura, un refrigerio, una tormenta, una detención o una
+  falla es su propio intervalo; al terminar, el equipo retoma la fase donde la dejó. La fase suma solo sus minutos.
+- **Las palas no paran por refrigerio**: tienen relevo. Los camiones paran 30 minutos en el lugar donde estén: los
+  de número impar de 12:00 a 12:30 y los de número par de 12:30 a 13:00 (00:00 y 00:30 en el turno B).
 - **La chancadora es un destino, no un equipo**: su cola aparece como «cola en destino» de los camiones.
+- **Los turnos son independientes.** Cada turno arranca con la flota vacía en el estacionamiento; un ciclo cortado
+  por el fin del turno cuenta toneladas solo si descargó antes.
 
 ## 8. Parámetros de la simulación
 
@@ -175,18 +186,36 @@ cobre.
 |---|---|---|
 | Semilla | fija, una por sector | Dos corridas dan los mismos bytes |
 | Flota | 4 palas, 24 camiones | P-01 y P-02 cargan mineral para la chancadora; P-03 y P-04, desmonte para los botaderos |
-| Carga útil del camión | nominal 230 t; real con media de 228 t, acotada entre 205 y 245 t | Toneladas de cada ciclo |
+| Reparto y rutas | C-01 a C-12 llevan mineral (P-01 y P-02, a la chancadora por la rampa 1); C-13 a C-24, desmonte (P-03 al Botadero Este y P-04 al Botadero Oeste, por la rampa 2) | Material de cada camión y rampa de cada destino |
+| Carga útil del camión | nominal 230 t; real normal con media de 228 t y desviación de 9 t, acotada entre 205 y 245 t | Toneladas de cada ciclo |
 | Carga en pala | 4 pases, de 3.0 a 4.0 min | Fase de carga |
 | Acarreo cargado | de 16 a 20 min por la rampa 1 o la 2 | Fase de acarreo |
+| Acarreo estándar | 18.0 min por rampa: la mediana del acarreo cargado | Base de la regla A3, en `dim_destino` |
 | Descarga | de 1.0 a 1.5 min | Fase de descarga |
+| Chancadora | un punto de descarga, una descarga a la vez, sin tope de procesamiento | Su cola sale de los camiones que llegan juntos |
+| Botaderos | descarga sin espera | Sin cola en destino |
 | Retorno vacío | de 12 a 15 min | Fase de retorno |
-| Asignación | cada camión vuelve a la pala con menos camiones esperando y en camino, dentro de su material | Forma las colas |
+| Inicio del turno | tras la inspección, cada camión va vacío del estacionamiento a su pala en 15 a 20 min | Fase de retorno; la pala espera camión |
+| Asignación | cada camión vuelve a la pala con menos camiones esperando y en camino, dentro de su material; si empatan, sorteo con la semilla | Forma las colas |
+| Pala fuera de servicio | los camiones en su cola o en camino van a la otra pala de su material, con 3 min de traslado (retorno); un camión detenido no se mueve | Falla o cambio de frente de una pala |
 | Plan horario del turno | 5,200; 6,800 × 4; 5,600; 6,800 × 5; 4,800 t | Igual en cada turno; un cuarto por pala |
 | Inspección de inicio | 15 min por equipo al empezar el turno | Demora operativa |
-| Refrigerio | 30 min por camión operativo | Espera operativa |
-| Voladura | 40 min en los turnos A de días alternos | Demora operativa de toda la flota operativa |
-| Fallas | tiempo entre fallas y de reparación por tipo de equipo, con semilla | Fuera de servicio en los turnos sin guion |
+| Refrigerio | 30 min por camión operativo, por paridad del número (sección 7) | Espera operativa |
+| Voladura | 40 min en los turnos A de los días pares (18 a 30/09); en los turnos sin guion empieza a una hora sorteada de 09:00 a 15:00, en múltiplos de 10 min | Demora operativa de toda la flota operativa |
+| Fallas de camión | tiempo entre fallas exponencial, con media de 40 h; reparación de 2 a 6 h | Fuera de servicio en los turnos sin guion |
+| Fallas de pala | tiempo entre fallas exponencial, con media de 120 h; reparación de 1 a 3 h | Fuera de servicio en los turnos sin guion |
+| Mantenimiento programado | en cada turno A sin guion, un camión de 07:00 a 15:00: C-01 el 17/09, C-02 el 18/09 y así hasta C-13 el 29/09 | Fuera de servicio |
+| Sin operador | en cada turno sin guion, 2 o 3 camiones sorteados, desde el inicio del turno, de 3 a 6 h; al llegar el operador hacen la inspección y salen | Espera operativa |
+| Limpieza de frente | en cada turno sin guion, 0, 1 o 2 por pala, de 10 a 20 min | No productivo de la pala; sus camiones esperan en cola |
+| Cambio de frente | en cada turno sin guion, 25 % de probabilidad por pala, de 45 a 90 min, desde las 2 h hasta las 10 h del turno; fin previsto igual al fin real | No productivo de la pala; sus camiones pasan a la otra |
 | Tormenta eléctrica | en 2 o 3 turnos del período, de 20 a 60 min | Espera externa |
+
+Cada rango «de X a Y» sin otra distribución dicha es uniforme. Las fallas y los eventos que pasan el fin del turno se
+cortan ahí (los turnos son independientes).
+
+**Margen de calibración de R2.** Si el generador no deja C11 y C12 en su rango con estos valores, R2 puede mover solo
+dos parámetros y lo declara en su ADR: el viaje de inicio del turno, de 12 a 22 min (centra C11), y la media entre
+fallas de camión, de 30 a 60 h (centra C12). El resto queda fijo.
 
 El plan horario se escribe por hora del turno: 07:00 5,200; de 08:00 a 11:00 6,800; 12:00 5,600; de 13:00 a 17:00
 6,800; 18:00 4,800. El arranque y el cierre van bajos por la inspección y el cambio de turno; el mediodía, por el
@@ -199,10 +228,16 @@ historia del canvas firmado:
 |---|---|---|
 | 07:00 | Inicio con 23 camiones y 4 palas; C-19 en mantenimiento programado todo el turno | 720 min fuera de servicio |
 | 09:40 a 10:20 | Voladura en el banco 3 | 40 min de demora operativa de 27 equipos |
-| desde 10:30 | C-07 hace el acarreo cargado de la rampa 1 un 30 % más lento | Su ciclo pasa la regla A3 |
+| desde 10:30 | C-07 hace el acarreo cargado de la rampa 1 en 23.4 min, 30 % sobre el acarreo estándar (18.0 min) | Su acarreo pasa la regla A3 |
 | 12:00 a 13:00 | Refrigerio escalonado de los camiones | 30 min de espera operativa por camión |
-| 13:12 | C-14 se detiene en la rampa 2 sin registrar causa | 48 min de demora sin causa al corte de las 14:00 |
-| 13:30 | P-04 empieza un cambio de frente, con fin previsto a las 14:30 | Sus camiones pasan a P-03 y forman cola |
+| 13:12 | C-14 se detiene sin registrar causa donde esté: en la rampa 2 si va en acarreo o en retorno | 48 min de demora sin causa al corte de las 14:00 |
+| 13:30 | P-04 empieza un cambio de frente, con fin previsto a las 14:30 | Sus camiones pasan a P-03 |
+| 13:35 a 13:55 | P-03 limpia el frente | Los camiones de P-03 y los que llegan de P-04 forman cola |
+| 14:12 | El operador de C-14 registra la causa: falla | Fuera de servicio hasta las 15:42; luego termina la fase interrumpida y vuelve al ciclo |
+| 14:30 | P-04 termina el cambio de frente | Vuelve a recibir camiones por la asignación |
+
+El intervalo sin causa de C-14 (13:12 a 14:12) no se reclasifica cuando se registra la falla: cada corte ve lo que
+se sabía a esa hora.
 
 ## 9. Cifras de control
 
@@ -219,12 +254,12 @@ tolerancia.
 | C4 | Plan del período | exacta | 2,073,600 t | 27 turnos × C1 |
 | C5 | Toneladas por ciclo | igualdad | | La suma de toneladas de `hecho_ciclo` es igual al total del turno, por pala y por destino, en el manifiesto, en dbt y en DAX |
 | C6 | Horas por estado | igualdad | | En cada turno, los minutos de `hecho_tiempo_hora` de cada equipo suman 720, y los de `hecho_estado` también |
-| C7 | Eventos del turno de referencia | exacta | voladura 1,080 min; C-14 48 min al corte; P-04 30 min al corte; C-19 720 min; refrigerio 690 min | Guion de la sección 8 (27 equipos × 40 min; 23 camiones × 30 min) |
+| C7 | Eventos del turno de referencia | exacta | voladura 1,080 min; C-14 48 min al corte; P-04 30 min al corte; P-03 20 min de limpieza; C-19 720 min; refrigerio 690 min | Guion de la sección 8 (27 equipos × 40 min; 23 camiones × 30 min) |
 | C8 | Disponibilidad física de los camiones al corte del turno de referencia | exacta | 95.83 % | (10,080 − 420) / 10,080: 24 camiones × 420 min, menos C-19 |
 | C9 | Uso de la disponibilidad de los camiones al corte del turno de referencia | exacta | 92.86 % | (9,660 − 690) / 9,660 |
 | C10 | Lista de acción del turno de referencia a las 14:00 | exacta | 4 filas: C-14 (A1), P-03 (A2), C-07 (A3) y P-04 (A4) | Guion y reglas de la sección 10 |
-| C11 | Toneladas reales al corte del turno de referencia | rango | de 40,320 a 42,112 t | De 10 % a 6 % bajo C2 |
-| C12 | Turnos sin guion | rango | cumplimiento del plan entre 90 % y 105 %; disponibilidad física de los camiones entre 85 % y 97 %; uso de la disponibilidad entre 80 % y 95 % | Prueba de que la simulación se ve como una mina en marcha |
+| C11 | Toneladas reales al corte del turno de referencia | rango | de 39,424 a 43,008 t | De 12 % a 4 % bajo C2 (enmienda 1: cubre la variación entre semillas) |
+| C12 | Turnos sin guion, en el período | rango | cumplimiento del plan entre 90 % y 105 %; disponibilidad física de los camiones entre 85 % y 97 %; uso de la disponibilidad entre 80 % y 95 % | Cociente de sumas de los 26 turnos sin guion, no promedio de turnos. Prueba de que la simulación se ve como una mina en marcha |
 | C13 | Ritmo requerido | igualdad | | (C1 − real al corte) / horas restantes, igual en SQL y en DAX para cada hora de corte |
 
 ## 10. Páginas
@@ -246,8 +281,9 @@ hora de corte.
 **Página 2. Equipos por desvío (dirección O3, lista de acción primero).**
 
 - Cuatro cifras: toneladas al corte, disponibilidad física, uso de la disponibilidad y espera en cola.
-- Tabla de equipos ordenada por desvío contra su plan al corte, con estado en el minuto del corte, toneladas, barra
-  de desvío y una línea de las toneladas por hora. Rojo y ámbar solo en las filas con acción; el resto, en gris.
+- Tabla de equipos ordenada por desvío en toneladas contra su plan al corte (el de una pala, de `hecho_plan_hora`;
+  el de un camión, la regla de la sección 7), con estado en el minuto del corte, toneladas, barra de desvío y una
+  línea de las toneladas por hora. Rojo y ámbar solo en las filas con acción; el resto, en gris.
 - Toneladas por hora contra el plan horario.
 - Eventos del turno: inicio, voladura, detenciones, cambios de frente y colas, con su hora.
 
@@ -257,8 +293,8 @@ corte:
 | Regla | Condición en el minuto del corte | Prioridad y forma | Acción sugerida |
 |---|---|---|---|
 | A1 | Equipo en «Detenido sin causa» desde hace 15 min o más | 1, cuadrado | Llamar al operador y registrar la causa |
-| A2 | Pala con 3 o más camiones esperando y una espera de 10 min o más | 2, círculo | Mover camiones a la pala de su material con menos cola |
-| A3 | Camión cuyo ciclo de la última hora pasa en 25 % o más la mediana de su ruta | 2, círculo | Revisar en la próxima descarga |
+| A2 | Pala con 3 o más camiones en «cola en pala», y el que más espera lleva 10 min o más en ese estado | 2, círculo | Mover camiones a la pala con menos cola |
+| A3 | Camión cuyo acarreo cargado medio, en los acarreos que terminan en la última hora antes del corte, pasa en 25 % o más el acarreo estándar de su rampa | 2, círculo | Revisar en la próxima descarga |
 | A4 | Evento programado (cambio de frente o mantenimiento) que debe terminar en 60 min o menos | 3, triángulo | Confirmar el fin a tiempo |
 
 Los umbrales son parámetros de la vitrina, no de una operación real.
@@ -271,7 +307,8 @@ estado y la cita de GMG).
 
 - Simulación de eventos discretos por ciclo: cola en pala, carga, acarreo, cola en destino, descarga y retorno. Los
   tiempos de cada fase salen de distribuciones acotadas con la semilla (sección 8).
-- La asignación dinámica forma las colas; nada fija una cola a mano salvo el guion del turno de referencia.
+- La asignación dinámica forma las colas; nada fija una cola a mano. En el turno de referencia, la cola de P-03 sale
+  de un evento del guion (la limpieza de frente de 13:35 a 13:55) y de la asignación, no de un número escrito.
 - Fallas, voladuras y tormentas se sortean con la semilla en los turnos sin guion. En el turno de referencia no se
   sortea ninguna: solo pasa el guion, y por eso C7 a C10 son exactas.
 - Las toneladas reales salen de la simulación y no se fuerzan a un total. Por eso C11 y C12 son rangos hasta R2.
@@ -291,6 +328,11 @@ estado y la cita de GMG).
 | D8 | Tonelada contada en la hora de su descarga | Contada al cargar | Es cuando el material llega a destino; la regla es la misma en Python, SQL y DAX |
 | D9 | Cifras exactas por parámetros y rangos para lo que sale de la simulación | Totales primero, como en banca | Forzar el total le quitaría la simulación; el rango se congela en R2 |
 | D10 | Factor de acoplamiento fuera | Incluirlo citando de memoria | No se pudo leer su definición en una fuente primaria abierta; la cola ya responde P3 |
+| D11 | A3 compara el acarreo cargado contra un estándar de la rampa (enmienda 1) | El ciclo entero, o la mediana del turno | El acarreo es la mitad del ciclo: 30 % más lento en el acarreo mueve el ciclo solo 12 % a 15 %. Contra la mediana del turno, C-07 queda entre 25.7 % y 33.7 %, a 0.7 puntos del umbral; contra el estándar, en 30.0 % exacto |
+| D12 | La cola de P-03 sale de una limpieza de frente en el guion (enmienda 1) | Una cola escrita a mano o buscar una semilla | Sin evento, A2 se cumple en 11 % a 14 % de las semillas; con la limpieza, en todas. Una semilla buscada se rompe con cualquier ajuste |
+| D13 | Chancadora sin tope de procesamiento (enmienda 1) | Un tope en t/h | Con tope, C-07 a veces no cierra un acarreo en la última hora y C10 baja a 98 % o 99 % |
+| D14 | C11 de 12 % a 4 % bajo C2 (enmienda 1) | De 10 % a 6 % | Las toneladas al corte varían 583 t entre semillas: el rango firmado cubría 87.8 %; el nuevo, 99.8 % |
+| D15 | C12 en el período, como cociente de sumas (enmienda 1) | Por turno | Por turno, el cumplimiento va de 72 % a 114 % (p1 y p99) y un turno B sin fallas pasa 97 % de disponibilidad: exigirlo por turno obliga a buscar semilla |
 
 ## 13. Enmiendas a la arquitectura aprobada
 
@@ -313,3 +355,36 @@ La arquitectura del pitch (2026-12-07) se cambia en tres puntos:
 - Factor de acoplamiento: Burt y Caccetta, «Match factor for heterogeneous truck and loader fleets», International
   Journal of Mining, Reclamation and Environment 21(4), 2007, https://doi.org/10.1080/17480930701388606. Solo se
   leyó el resumen; el texto no está abierto (D10).
+
+## 15. Enmienda 1 (2026-12-08)
+
+R2 se detuvo antes de escribir código: con el guion firmado, C10 no podía ser exacta. Las reglas A3 (C-07) y A2
+(P-03) casi nunca se cumplían. La enmienda resuelve eso y los vacíos que dejaba la spec, sin buscar semilla.
+
+**Qué cambió**
+
+- A3 compara el acarreo cargado contra el acarreo estándar de la rampa (D11), y C-07 lo hace en 23.4 min.
+- El guion suma la limpieza de frente de P-03 de 13:35 a 13:55, que forma la cola de A2 (D12). A2 queda escrita
+  sin ambigüedad, y su acción ya no exige el mismo material: a las 14:00, P-03 es la única pala de desmonte en marcha.
+- Causa nueva «Espera de camión» para la pala sin camión (sección 7), con la definición de Demora Operativa de GMG.
+- Plan al corte de un camión, precedencia de estados, fases sin pausas, refrigerio por paridad y turnos
+  independientes (sección 7).
+- C-14: se detiene donde esté, registra falla a las 14:12 y vuelve a las 15:42 (sección 8).
+- Parámetros de flota y de los turnos sin guion, con el margen de calibración de R2 (sección 8).
+- C7 suma la limpieza de P-03; C11 pasa a de 12 % a 4 % bajo C2 (D14); C12 se mide en el período (D15).
+
+**Comprobación.** Se hizo con una simulación desechable de eventos discretos, con estos parámetros; no se versionó,
+porque R2 vuelve a medir todo con su generador.
+
+| Prueba | Semillas | Resultado |
+|---|---|---|
+| Guion firmado, sin la limpieza de P-03 | 300 | A2 solo en P-03: 11 % a 14 % (repite el hallazgo) |
+| C10 con la enmienda | 1,000 | 100 %. P-03 a las 14:00: 4 camiones en cola como mínimo y 7 de mediana; espera mayor de 11.4 min como mínimo y 19.3 de mediana. C-07 en 30.0 % en todas; otro camión no puede pasar A3 (su acarreo más largo, 20 min, queda 11 % sobre el estándar) |
+| C11 con la enmienda | 1,000 | Media 41,275 t (7.9 % bajo C2), desviación 583 t; 99.8 % dentro del rango |
+| C12 en el período | 100 × 26 turnos | Cumplimiento 98.6 % (de 93.9 % a 102.6 %), disponibilidad física 91.1 % (de 88.7 % a 92.5 %), uso 91.4 % (de 91.0 % a 92.0 %): todas las semillas en rango |
+| C-14 en la rampa a las 13:12 | 1,000 | 81.7 %; por eso el guion dice «donde esté» |
+
+**Cómo se lee.** El plan horario descuenta la disponibilidad y el uso esperados, así que un turno sin fallas corre
+sobre el plan en sus horas llenas. En el turno de referencia, la mejor hora sale cerca de 9,000 t/h, y el ritmo
+requerido de las 14:00, cerca de 7,100 t/h: K4 dice que el plan todavía se puede cerrar si se atiende la lista de
+acción. La spec no fija la mejor hora.
