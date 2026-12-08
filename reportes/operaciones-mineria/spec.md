@@ -1,6 +1,6 @@
 # Spec V2: Operaciones de carguío y acarreo de Minera Cuprandes
 
-Estado: **borrador para firma** (2026-12-08). Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente
+Estado: **firmada por Jurgen** (2026-12-08). Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente
 es R2 (datos). Los datos son sintéticos: salen de una simulación de flota con semilla fija y de los parámetros de la
 sección 8, sin fuente externa. Las definiciones de disponibilidad y uso se citan de la guía pública de GMG (sección 5).
 
