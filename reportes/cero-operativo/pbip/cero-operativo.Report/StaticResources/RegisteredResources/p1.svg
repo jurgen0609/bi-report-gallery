@@ -1,0 +1,10 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<rect width="1920" height="1080" fill="#16191D"/>
+<rect width="1920" height="84" fill="#16191D"/>
+<rect y="83" width="1920" height="1" fill="#2E3642"/>
+<text x="48" y="42" text-anchor="start" font-family="Segoe UI Semibold" font-size="28" font-weight="600" fill="#E8ECF1">Plantilla operativa</text>
+<text x="48" y="66" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#A3ACB8">Cifras de control sobre datos sintéticos de muestra</text>
+<text x="48" y="1064" text-anchor="start" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A3ACB8">Fuente: generador sintético con semilla fija. Datos de muestra.</text>
+<text x="960" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A3ACB8">Página 1 de 1</text>
+<rect x="48" y="1044" width="1824" height="1" fill="#2E3642"/>
+</svg>

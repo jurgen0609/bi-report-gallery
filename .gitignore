@@ -37,3 +37,6 @@ Thumbs.db
 
 # Salida de las muestras de chrome por nivel: se regenera con chrome.mjs.
 diseno/*/chrome/muestra/
+
+# Chrome de cada reporte: se versionan svg/ y zonas.json; el mockup HTML y CSS se regenera.
+reportes/*/diseno/chrome/salida/chrome.*

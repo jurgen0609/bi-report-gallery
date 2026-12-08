@@ -141,6 +141,15 @@ def test_un_color_mal_escrito_se_rechaza(reporte: Path, valor):
         leer_colores(ruta)
 
 
+def test_la_cifra_grande_se_topa_en_el_maximo_del_tema(tmp_path: Path):
+    tokens = json.loads(TOKENS_PRUEBA.read_text(encoding="utf-8"))
+    tokens["tipo"]["tamano"]["kpi"]["$value"]["value"] = 112
+    ruta = tmp_path / "tokens.json"
+    ruta.write_text(json.dumps(tokens), encoding="utf-8")
+    temas = [json.loads(texto) for texto in armar_temas(ruta).values()]
+    assert [tema["textClasses"]["callout"]["fontSize"] for tema in temas] == [60] * len(temas)
+
+
 def test_el_tema_sale_de_los_tokens():
     temas = armar_temas(TOKENS_PRUEBA)
     tema = json.loads(temas["tema-claro.json"])

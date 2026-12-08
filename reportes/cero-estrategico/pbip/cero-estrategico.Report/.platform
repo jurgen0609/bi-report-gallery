@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "cero-estrategico"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ebcb2e16-6636-4df9-8863-de0061c0d420"
+  }
+}

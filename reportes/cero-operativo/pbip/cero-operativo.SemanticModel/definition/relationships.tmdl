@@ -1,0 +1,4 @@
+relationship 011e140f-0921-43fe-8250-29ae11c40a28
+	fromColumn: Venta.IdFecha
+	toColumn: Fecha.IdFecha
+

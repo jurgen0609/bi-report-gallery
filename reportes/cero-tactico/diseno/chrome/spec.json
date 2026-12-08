@@ -1,0 +1,23 @@
+{
+  "plantilla": "ejecutivo-84",
+  "tema": "diseno/tactico/chrome/tema.json",
+  "reporte": "Cero tactico",
+  "salidaDir": "reportes/cero-tactico/diseno/chrome/salida",
+  "pie": {
+    "izquierda": "Fuente: generador sintético con semilla fija. Datos de muestra."
+  },
+  "paginas": [
+    {
+      "id": "p1cero",
+      "archivo": "p1.svg",
+      "titulo": "Plantilla táctica",
+      "subtitulo": "Cifras de control sobre datos sintéticos de muestra",
+      "filtros": [
+        {
+          "etiqueta": "Período",
+          "ancho": 300
+        }
+      ]
+    }
+  ]
+}

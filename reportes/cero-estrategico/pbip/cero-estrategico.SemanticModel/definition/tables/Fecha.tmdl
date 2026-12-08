@@ -1,0 +1,101 @@
+/// Propósito : calendario, una fila por día
+table Fecha
+	lineageTag: 09e47bd0-6d17-4a4e-bc56-b97b9def9cd8
+	dataCategory: Time
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 80d9df8c-6cd4-49a4-b9e0-73fe957b35a5
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Día calendario.
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 47cd4634-5704-4008-97a9-8679d2264623
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año del día.
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 6404903f-d6fe-4e97-b209-6414844be516
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d16d7ff6-c6f7-42fe-b7da-cf5f777ca5a4
+		summarizeBy: none
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mes, en orden de calendario.
+	column NombreMes
+		dataType: string
+		lineageTag: 813f23c8-6057-4a53-ad8e-bbc3dd43f846
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroDiaSemana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ef5a4f6-3a7f-406f-94ad-f3dba38ddd57
+		summarizeBy: none
+		sourceColumn: NumeroDiaSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del día, de lunes a domingo.
+	column NombreDia
+		dataType: string
+		lineageTag: 59a7745c-4d9b-4f51-8172-1a6b0e268d37
+		summarizeBy: none
+		sourceColumn: NombreDia
+		sortByColumn: NumeroDiaSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Primer día del mes, para filtrar por período.
+	column PrimerDiaMes
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 89d2e702-ccbb-46f8-858a-4298eb74e7a6
+		summarizeBy: none
+		sourceColumn: PrimerDiaMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fecha = m
+		mode: import
+		source =
+				// Propósito : importa dim_fecha a la tabla Fecha del modelo.
+				// Entradas  : dim_fecha.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Fecha del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_fecha.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

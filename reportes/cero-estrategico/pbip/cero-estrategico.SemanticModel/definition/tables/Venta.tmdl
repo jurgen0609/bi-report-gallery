@@ -1,0 +1,42 @@
+/// Propósito : ventas de la muestra, una fila por venta
+table Venta
+	lineageTag: c070c69d-c09e-4f8d-9cae-b0074af01d71
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 9cff4373-3b58-4a08-93a0-a60c382b3bfc
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column MontoVenta
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		isAvailableInMdx: false
+		lineageTag: ad70f94b-e31f-4667-9aea-b18f9ccb3acd
+		summarizeBy: none
+		sourceColumn: MontoVenta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Venta = m
+		mode: import
+		source =
+				// Propósito : importa hecho_venta a la tabla Venta del modelo.
+				// Entradas  : hecho_venta.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Venta del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_venta.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdVenta", "IdTienda"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"MontoVenta", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+
