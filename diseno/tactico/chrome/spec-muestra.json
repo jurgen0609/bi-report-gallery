@@ -1,0 +1,34 @@
+{
+  "plantilla": "ejecutivo-84",
+  "tema": "diseno/tactico/chrome/tema.json",
+  "reporte": "Muestra táctica",
+  "salidaDir": "diseno/tactico/chrome/muestra",
+  "fileteFijo": true,
+  "botonComoLeer": true,
+  "huecoCabecera": true,
+  "pie": {
+    "izquierda": "Fuente: generador sintético con semilla fija. Datos de muestra."
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Seguimiento comercial",
+      "subtitulo": "Empresa ficticia, avance contra la meta. Datos de muestra",
+      "filtros": [
+        { "etiqueta": "Período", "ancho": 300 },
+        { "etiqueta": "Agencia", "ancho": 260 }
+      ]
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Detalle por agencia",
+      "subtitulo": "Empresa ficticia, desvíos del período. Datos de muestra",
+      "filtros": [
+        { "etiqueta": "Período", "ancho": 300 },
+        { "etiqueta": "Agencia", "ancho": 260 }
+      ]
+    }
+  ]
+}

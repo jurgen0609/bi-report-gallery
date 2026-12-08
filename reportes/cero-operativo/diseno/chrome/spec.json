@@ -1,0 +1,17 @@
+{
+  "plantilla": "operativo",
+  "tema": "diseno/operativo/chrome/tema.json",
+  "reporte": "Cero operativo",
+  "salidaDir": "reportes/cero-operativo/diseno/chrome/salida",
+  "pie": {
+    "izquierda": "Fuente: generador sintético con semilla fija. Datos de muestra."
+  },
+  "paginas": [
+    {
+      "id": "p1cero",
+      "archivo": "p1.svg",
+      "titulo": "Plantilla operativa",
+      "subtitulo": "Cifras de control sobre datos sintéticos de muestra"
+    }
+  ]
+}

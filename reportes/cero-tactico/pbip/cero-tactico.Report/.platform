@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "cero-tactico"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c3c0ac0f-12b9-4b3e-a75a-541a58f0c1d6"
+  }
+}

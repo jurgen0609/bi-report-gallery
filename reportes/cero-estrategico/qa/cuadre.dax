@@ -1,0 +1,8 @@
+// Propósito : devuelve las cifras de control que calcula el modelo.
+// Entradas  : las medidas Cantidad Ventas y Monto Ventas.
+// Salidas   : una fila por cifra, con Codigo y Obtenido.
+EVALUATE
+UNION (
+    ROW ( "Codigo", "cantidad_ventas", "Obtenido", [Cantidad Ventas] ),
+    ROW ( "Codigo", "monto_ventas", "Obtenido", [Monto Ventas] )
+)

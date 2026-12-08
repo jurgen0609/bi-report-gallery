@@ -15,6 +15,7 @@ Estado: base común en construcción. Todavía no hay reportes publicados.
 | `transformacion/` | Proyecto de dbt sobre DuckDB, que escribe el gold en Parquet |
 | `diseno/<nivel>/` | Tokens base por nivel (estratégico, táctico y operativo) y su chrome de muestra |
 | `reportes/<reporte>/` | PBIP, diseño y evidencia de calidad de cada reporte |
+| `reportes/cero-<nivel>/` | Plantilla de arranque de cada nivel y prueba de humo del gate, no un reporte de la vitrina ([ADR 0006](docs/adr/0006-pbip-cero-por-nivel.md)) |
 | `herramientas/` | Gate de calidad, contraste, tema, cuadre del modelo y esquemas del PBIP |
 | `docs/adr/` | [Decisiones de arquitectura](docs/adr/README.md) |
 
@@ -29,6 +30,12 @@ py -3.13 -m venv .venv
 
 El CI corre las capas rápidas del gate en cada pull request y todas con la etiqueta `pase-a-prod`
 ([ADR 0005](docs/adr/0005-ci-por-niveles.md)).
+
+## Abrir un reporte en Power BI Desktop
+
+Cada modelo lee los Parquet del gold que genera `construir_datos`. La carpeta va en el parámetro `CarpetaGold`,
+que trae la ruta de la máquina del autor: antes de actualizar, cambiarla en Power BI Desktop, en Transformar datos,
+Editar parámetros, por la carpeta del clon (en los reportes cero, `<clon>\gold\muestra`).
 
 ## Licencia
 

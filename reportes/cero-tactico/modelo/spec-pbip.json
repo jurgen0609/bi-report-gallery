@@ -1,0 +1,110 @@
+{
+  "reporte": "cero-tactico",
+  "salidaDir": "reportes/cero-tactico/pbip",
+  "columnasDe": "reportes/cero-tactico/modelo/columnas.json",
+  "layoutDe": "reportes/cero-tactico/diseno/chrome/salida",
+  "temaBase": {
+    "nombre": "vitrina-tactico",
+    "archivo": "reportes/cero-tactico/diseno/tema-claro.json"
+  },
+  "cultura": "es-PE",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "origen": {
+    "tipo": "parquet",
+    "carpeta": "CarpetaGold"
+  },
+  "parametros": {
+    "CarpetaGold": "C:\\Projects\\portafolio\\vitrina-reportes\\gold\\muestra"
+  },
+  "tablas": [
+    {
+      "nombre": "Venta",
+      "archivo": "hecho_venta.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "ventas de la muestra, una fila por venta",
+      "quitar": [
+        "IdVenta",
+        "IdTienda"
+      ],
+      "ocultar": [
+        "IdFecha",
+        "MontoVenta"
+      ],
+      "formatos": {
+        "MontoVenta": "#,0.00"
+      }
+    },
+    {
+      "nombre": "Fecha",
+      "archivo": "dim_fecha.parquet",
+      "tablaDeFechas": true,
+      "columnaClave": "Fecha",
+      "descripcion": "calendario, una fila por día",
+      "ocultar": [
+        "IdFecha",
+        "NumeroMes",
+        "NumeroDiaSemana"
+      ],
+      "ordenarPor": {
+        "NombreMes": "NumeroMes",
+        "NombreDia": "NumeroDiaSemana"
+      },
+      "formatos": {
+        "Fecha": "dd/mm/yyyy",
+        "PrimerDiaMes": "mmm yyyy"
+      },
+      "descripciones": {
+        "Fecha": "Día calendario.",
+        "Anio": "Año del día.",
+        "NombreMes": "Nombre del mes, en orden de calendario.",
+        "NombreDia": "Nombre del día, de lunes a domingo.",
+        "PrimerDiaMes": "Primer día del mes, para filtrar por período."
+      }
+    }
+  ],
+  "relaciones": [
+    {
+      "desde": "Venta.IdFecha",
+      "hasta": "Fecha.IdFecha"
+    }
+  ],
+  "medidas": [
+    {
+      "nombre": "Cantidad Ventas",
+      "expresion": [
+        "COUNTROWS( Venta )"
+      ],
+      "displayFolder": "Base",
+      "formatString": "#,0",
+      "descripcion": "cantidad de ventas del período"
+    },
+    {
+      "nombre": "Monto Ventas",
+      "expresion": [
+        "SUM( Venta[MontoVenta] )"
+      ],
+      "displayFolder": "Base",
+      "formatString": "#,0.00",
+      "descripcion": "monto vendido del período",
+      "ignorarBpa": [
+        "INTEGER_FORMATTING"
+      ]
+    }
+  ],
+  "paginas": [
+    {
+      "id": "p1cero",
+      "displayName": "01 Cifras de control",
+      "fondo": "p1.svg",
+      "slicers": [
+        {
+          "tabla": "Fecha",
+          "columna": "PrimerDiaMes"
+        }
+      ]
+    }
+  ]
+}

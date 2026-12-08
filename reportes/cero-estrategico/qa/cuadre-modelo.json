@@ -1,0 +1,19 @@
+{
+  "medido": "2026-12-07 18:22",
+  "desktop": "2.160.1233.0 (26.11)+c7736d51e1221b7978546b3998b0728e3c283091",
+  "huella": "15b91037a19e14c5ee4dce48f8cc84e77b0c24590fff453a19a14c6a4e387d14",
+  "cifras": [
+    {
+      "codigo": "cantidad_ventas",
+      "esperado": "1000",
+      "obtenido": 1000,
+      "cuadra": true
+    },
+    {
+      "codigo": "monto_ventas",
+      "esperado": "258783.72",
+      "obtenido": 258783.72,
+      "cuadra": true
+    }
+  ]
+}

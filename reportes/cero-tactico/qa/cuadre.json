@@ -1,0 +1,7 @@
+{
+  "manifiesto": "generadores/muestra/manifiesto.json",
+  "cifras": [
+    "cantidad_ventas",
+    "monto_ventas"
+  ]
+}

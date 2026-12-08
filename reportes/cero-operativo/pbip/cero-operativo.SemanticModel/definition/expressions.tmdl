@@ -1,0 +1,5 @@
+expression CarpetaGold = "C:\Projects\portafolio\vitrina-reportes\gold\muestra" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: df37050f-bbe8-453c-babb-f549b64c0a07
+
+	annotation PBI_ResultType = Text
+

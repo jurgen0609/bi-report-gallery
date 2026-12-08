@@ -19,6 +19,9 @@ ESQUEMA_TEMA = (
 )
 # Power BI expresa los tamaños de letra del tema en puntos: 1 px son 0,75 pt a 96 ppp.
 PUNTOS_POR_PIXEL = 0.75
+# El esquema de temas admite hasta 60 pt en textClasses.callout: una cifra mayor, como la del nivel
+# operativo, se fija en el visual.
+MAXIMO_PUNTOS_CALLOUT = 60
 TRANSPARENCIA_TOTAL = 100
 # El tema solo recibe #RRGGBB.
 LARGO_HEX_CON_ALFA = 9
@@ -133,7 +136,9 @@ def armar_tema(tokens: dict, modo: str) -> dict:
     familia_semibold = tokens["tipo"]["familiaSemibold"]["$value"][0]
     tamano_etiqueta = convertir_a_puntos(leer_pixeles(tokens, "tipo", "tamano", "etiqueta"))
     tamano_cuerpo = convertir_a_puntos(leer_pixeles(tokens, "tipo", "tamano", "cuerpo"))
-    tamano_kpi = convertir_a_puntos(leer_pixeles(tokens, "tipo", "tamano", "kpi"))
+    tamano_kpi = min(
+        convertir_a_puntos(leer_pixeles(tokens, "tipo", "tamano", "kpi")), MAXIMO_PUNTOS_CALLOUT
+    )
     radio = leer_pixeles(tokens, "dimension", "radio")
     return {
         "$schema": ESQUEMA_TEMA,

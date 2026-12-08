@@ -1,0 +1,46 @@
+/// Propósito : aloja las medidas del modelo.
+table Medidas
+	lineageTag: 0dd533fa-9eee-4870-8be0-832862249993
+
+	/// Propósito : cantidad de ventas del período
+	measure 'Cantidad Ventas' = COUNTROWS( Venta )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 28b2a9ea-ea64-4e8b-b999-04c2784a65b7
+
+	/// Propósito : monto vendido del período
+	measure 'Monto Ventas' = SUM( Venta[MontoVenta] )
+		formatString: #,0.00
+		displayFolder: Base
+		lineageTag: 6ac4cea1-34d9-4281-a658-03036c6891ca
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	column Columna1
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 08fdec9a-49ec-4e4b-9cfb-793f66b306f6
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Medidas = m
+		mode: import
+		source =
+				// Propósito : aloja las medidas del modelo; no trae datos.
+				// Entradas  : ninguna.
+				// Salidas   : una tabla vacía con la columna oculta Columna1.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Table.FromRows({}, type table [Columna1 = text])
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

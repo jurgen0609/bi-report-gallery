@@ -1,0 +1,56 @@
+{
+  "tablas": {
+    "dim_fecha": [
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Fecha",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "Anio",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NumeroMes",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreMes",
+        "dataType": "string"
+      },
+      {
+        "nombre": "NumeroDiaSemana",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreDia",
+        "dataType": "string"
+      },
+      {
+        "nombre": "PrimerDiaMes",
+        "dataType": "dateTime"
+      }
+    ],
+    "hecho_venta": [
+      {
+        "nombre": "IdVenta",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdTienda",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "MontoVenta",
+        "dataType": "decimal"
+      }
+    ]
+  }
+}

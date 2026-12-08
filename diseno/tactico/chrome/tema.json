@@ -1,0 +1,189 @@
+{
+  "plantilla": "ejecutivo-84",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "tokens": "diseno/tactico/tokens.json",
+  "fuente": "{tipo.familia}",
+  "familiaSemibold": "{tipo.familiaSemibold}",
+  "fuenteRespaldoCss": "system-ui, sans-serif",
+  "textos": {
+    "etiquetaFiltros": "",
+    "pie": "Página {n} de {m}",
+    "sufijoFiltro": ""
+  },
+  "assets": {
+    "logoDataUrl": "diseno/tactico/chrome/marca/marca.dataurl.txt",
+    "logoMeta": "diseno/tactico/chrome/marca/marca.meta.json"
+  },
+  "colores": {
+    "fondoPagina": "{color.claro.lienzo}",
+    "cabecera": "{color.claro.cabecera}",
+    "bandaFiltros": "{color.claro.lienzo}",
+    "tituloTexto": "{color.claro.cabeceraTexto}",
+    "subtituloTexto": "{color.claro.cabeceraSuave}",
+    "titularTexto": "{color.claro.cabeceraTexto}",
+    "titularResalte": "{color.claro.cabeceraSuave}",
+    "subtituloPanel": "{color.claro.cabeceraSuave}",
+    "fileteVertical": {
+      "stroke": "{color.claro.cabeceraTexto}",
+      "strokeOpacity": 0.35
+    },
+    "filtrosEtiqueta": "{color.claro.tintaSuave}",
+    "filtrosCajaFondo": "{color.claro.filtroCaja}",
+    "filtrosCajaBorde": "{color.claro.filtroBorde}",
+    "filtrosCajaTexto": "{color.claro.tintaSuave}",
+    "pieTexto": "{color.claro.tintaSuave}",
+    "logoFondo": "{color.claro.marcaFondo}",
+    "panelFondo": "{color.claro.panel}",
+    "panelTituloTexto": "{color.claro.cabeceraTexto}",
+    "bordePanel": "{color.claro.borde}",
+    "textoPrincipal": "{color.claro.tinta}",
+    "textoSecundario": "{color.claro.tintaSuave}"
+  },
+  "geometria": {
+    "margenContenido": "{dimension.margen}",
+    "canaleta": "{dimension.canaleta}",
+    "bandaPie": "{dimension.bandaPie}",
+    "radioTarjeta": "{dimension.radio}",
+    "cabecera": {
+      "w": 1920,
+      "h": "{dimension.cabecera}"
+    },
+    "bandaFiltros": {
+      "x": 0,
+      "y": 96,
+      "w": 1920,
+      "h": "{dimension.bandaFiltros}"
+    },
+    "logo": {
+      "circulo": {
+        "cx": 44,
+        "cy": 48,
+        "r": 20
+      },
+      "imagen": {
+        "x": 32,
+        "y": 36,
+        "w": 24,
+        "h": 24
+      }
+    },
+    "titulo": {
+      "x": 80,
+      "baselineY": 45,
+      "fontSize": "{tipo.tamano.titulo}",
+      "fontWeight": 700,
+      "letterSpacingEm": 0
+    },
+    "subtitulo": {
+      "x": 80,
+      "baselineY": 70,
+      "fontSize": "{tipo.tamano.etiqueta}",
+      "fontWeight": 600,
+      "letterSpacingEm": 0,
+      "mayusculas": false
+    },
+    "filete": {
+      "y1": 22,
+      "y2": 74,
+      "offsetDesdeFinSubtitulo": 32,
+      "strokeWidth": 1
+    },
+    "titular": {
+      "offsetDesdeFilete": 24,
+      "gapAntesDeBoton": 24,
+      "margenDerecho": 24,
+      "y": 20,
+      "h": 56,
+      "anchoMinimo": 560,
+      "lead": {
+        "fontSize": "{tipo.tamano.titular}",
+        "fontWeight": 600,
+        "lineHeight": 1.25
+      },
+      "contexto": {
+        "fontSize": "{tipo.tamano.etiqueta}",
+        "fontWeight": 400,
+        "marginTop": 4
+      }
+    },
+    "filtros": {
+      "primeraCajaX": 24,
+      "y": 106,
+      "h": 40,
+      "rx": 20,
+      "separacion": 8,
+      "etiqueta": {
+        "x": 24,
+        "baselineY": 131,
+        "fontSize": "{tipo.tamano.etiqueta}",
+        "fontWeight": 700,
+        "letterSpacingEm": 0
+      },
+      "textoCaja": {
+        "fontSize": 12,
+        "fontWeight": 400,
+        "offsetX": 16,
+        "offsetBaselineY": 24
+      },
+      "slicer": {
+        "y": 106,
+        "h": 40,
+        "gapDespuesEtiqueta": 8,
+        "margenDerecho": 16
+      }
+    },
+    "pie": {
+      "y": 1064,
+      "fontSize": "{tipo.tamano.pie}",
+      "fontWeight": 400,
+      "izquierda": {
+        "x": 24
+      },
+      "centro": {
+        "xCentro": 960,
+        "textAnchor": "middle"
+      }
+    },
+    "panel": {
+      "titulo": {
+        "fontSize": 14,
+        "fontWeight": 700
+      },
+      "subtitulo": {
+        "fontSize": 13,
+        "fontWeight": 400,
+        "marginTop": 2
+      },
+      "paddingBanda": "9px 14px"
+    },
+    "botonAyuda": {
+      "texto": "¿Cómo leer?",
+      "fontSize": "{tipo.tamano.cuerpo}",
+      "fontWeight": 600,
+      "iconoSize": 18,
+      "gapIconoTexto": 8,
+      "paddingX": 16,
+      "h": 44,
+      "radio": 22,
+      "colorFondo": "{color.claro.accion}",
+      "colorTexto": "{color.claro.sobreAccion}",
+      "icono": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><path d=\"M8 7v5M8 4v1.5\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/></svg>",
+      "margenDerechoCabecera": 24
+    },
+    "huecoCabecera": {
+      "w": 180,
+      "h": 44,
+      "gapAntesDeBoton": 24,
+      "margenDerecho": 24
+    }
+  },
+  "fueraDelSvgEstatico": [
+    "titular",
+    "valor de cada filtro",
+    "botones",
+    "fecha de corte del pie"
+  ]
+}

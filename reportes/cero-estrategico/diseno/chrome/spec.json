@@ -1,0 +1,17 @@
+{
+  "plantilla": "estrategico",
+  "tema": "diseno/estrategico/chrome/tema.json",
+  "reporte": "Cero estrategico",
+  "salidaDir": "reportes/cero-estrategico/diseno/chrome/salida",
+  "pie": {
+    "izquierda": "Fuente: generador sintético con semilla fija. Datos de muestra."
+  },
+  "paginas": [
+    {
+      "id": "p1cero",
+      "archivo": "p1.svg",
+      "titulo": "Plantilla estratégica",
+      "subtitulo": "Cifras de control sobre datos sintéticos de muestra"
+    }
+  ]
+}
