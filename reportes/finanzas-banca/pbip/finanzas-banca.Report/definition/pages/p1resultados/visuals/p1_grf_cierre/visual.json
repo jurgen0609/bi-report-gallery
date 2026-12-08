@@ -1,0 +1,412 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p1_grf_cierre",
+  "position": {
+    "x": 1304,
+    "y": 762,
+    "z": 1032,
+    "height": 112,
+    "width": 544,
+    "tabOrder": 1032
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Utilidad Plan Anual"
+                }
+              },
+              "queryRef": "Medidas.Utilidad Plan Anual",
+              "nativeQueryRef": "Utilidad Plan Anual",
+              "displayName": "Plan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cierre Proyectado"
+                }
+              },
+              "queryRef": "Medidas.Cierre Proyectado",
+              "nativeQueryRef": "Cierre Proyectado",
+              "displayName": "Proyectado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cierre Proyectado sin Otros del Resto"
+                }
+              },
+              "queryRef": "Medidas.Cierre Proyectado sin Otros del Resto",
+              "nativeQueryRef": "Cierre Proyectado sin Otros del Resto",
+              "displayName": "SinOtros"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Utilidad Real Año Anterior Completo"
+                }
+              },
+              "queryRef": "Medidas.Utilidad Real Año Anterior Completo",
+              "nativeQueryRef": "Utilidad Real Año Anterior Completo",
+              "displayName": "Previo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "PA Hay Forecast"
+                }
+              },
+              "queryRef": "Medidas.PA Hay Forecast",
+              "nativeQueryRef": "PA Hay Forecast",
+              "displayName": "HayFc"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Rotulo Proyectado"
+                }
+              },
+              "queryRef": "Medidas.LA Rotulo Proyectado",
+              "nativeQueryRef": "LA Rotulo Proyectado",
+              "displayName": "RotuloProyectado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Rotulo sin Otros"
+                }
+              },
+              "queryRef": "Medidas.LA Rotulo sin Otros",
+              "nativeQueryRef": "LA Rotulo sin Otros",
+              "displayName": "RotuloSinOtros"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Rotulo Previo"
+                }
+              },
+              "queryRef": "Medidas.LA Rotulo Previo",
+              "nativeQueryRef": "LA Rotulo Previo",
+              "displayName": "RotuloPrevio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "CO Paleta Deneb"
+                }
+              },
+              "queryRef": "Medidas.CO Paleta Deneb",
+              "nativeQueryRef": "CO Paleta Deneb",
+              "displayName": "Colores"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Cierre del año contra el plan anual: PL en contorno, FC rayado, FC sin otros del resto con contorno de falla y PY.\",\"padding\":0,\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\",\",\"thousands\":\".\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"colores\",\"update\":\"fila ? split(fila.Colores, \\u0027;\\u0027) : [\\u0027#1C2128\\u0027, \\u0027#59616E\\u0027, \\u0027#1C7355\\u0027, \\u0027#B83A28\\u0027, \\u0027#33373E\\u0027, \\u0027#8A929E\\u0027, \\u0027#848D9A\\u0027, \\u0027#F3F4F6\\u0027, \\u0027#D5D9E0\\u0027]\"},{\"name\":\"hayFc\",\"update\":\"fila ? fila.HayFc == 1 : false\"},{\"name\":\"inicio\",\"value\":160.75},{\"name\":\"maximo\",\"update\":\"length(data(\\u0027extremo\\u0027)) > 0 ? data(\\u0027extremo\\u0027)[0].maximo : 1\"},{\"name\":\"escala\",\"update\":\"230 / (maximo * 1.07)\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"filas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"fold\",\"fields\":[\"Plan\",\"Proyectado\",\"SinOtros\",\"Previo\"],\"as\":[\"Clave\",\"Valor\"]},{\"type\":\"filter\",\"expr\":\"isValid(datum.Valor)\"},{\"type\":\"formula\",\"as\":\"orden\",\"expr\":\"indexof([\\u0027Plan\\u0027, \\u0027Proyectado\\u0027, \\u0027SinOtros\\u0027, \\u0027Previo\\u0027], datum.Clave)\"},{\"type\":\"formula\",\"as\":\"nombre\",\"expr\":\"datum.Clave == \\u0027Plan\\u0027 ? \\u0027Plan anual (PL)\\u0027 : datum.Clave == \\u0027Proyectado\\u0027 ? datum.RotuloProyectado : datum.Clave == \\u0027SinOtros\\u0027 ? datum.RotuloSinOtros : datum.RotuloPrevio\"},{\"type\":\"formula\",\"as\":\"medio\",\"expr\":\"datum.orden * 28 + 11\"},{\"type\":\"formula\",\"as\":\"esFc\",\"expr\":\"datum.Clave == \\u0027Proyectado\\u0027 || datum.Clave == \\u0027SinOtros\\u0027\"},{\"type\":\"formula\",\"as\":\"rayado\",\"expr\":\"datum.esFc && hayFc\"},{\"type\":\"formula\",\"as\":\"relleno\",\"expr\":\"datum.Clave == \\u0027Previo\\u0027 ? colores[5] : datum.esFc && !hayFc ? colores[7] : \\u0027#FFFFFF\\u0027\"},{\"type\":\"formula\",\"as\":\"contorno\",\"expr\":\"datum.Clave == \\u0027Previo\\u0027 ? colores[5] : datum.Clave == \\u0027SinOtros\\u0027 ? colores[3] : colores[4]\"},{\"type\":\"formula\",\"as\":\"delta\",\"expr\":\"datum.esFc ? datum.Valor - datum.Plan : null\"},{\"type\":\"formula\",\"as\":\"colorDelta\",\"expr\":\"datum.delta == null ? colores[0] : datum.delta >= 0 ? colores[2] : colores[3]\"}]},{\"name\":\"extremo\",\"source\":\"filas\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"max\"],\"fields\":[\"Valor\"],\"as\":[\"maximo\"]}]},{\"name\":\"rayadas\",\"source\":\"filas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.rayado\"}]},{\"name\":\"conDelta\",\"source\":\"filas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.delta != null\"}]},{\"name\":\"rayas\",\"transform\":[{\"type\":\"sequence\",\"start\":-4,\"stop\":32}]}],\"marks\":[{\"type\":\"text\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"field\":\"medio\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"field\":\"nombre\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fill\":{\"signal\":\"colores[1]\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"inicio\"},\"width\":{\"signal\":\"max(datum.Valor, 0) * escala\"},\"y\":{\"signal\":\"datum.medio - 7.25\"},\"height\":{\"value\":14.5},\"fill\":{\"field\":\"relleno\"}}}},{\"type\":\"group\",\"from\":{\"facet\":{\"name\":\"rayada\",\"data\":\"rayadas\",\"groupby\":[\"Clave\",\"medio\",\"Valor\"]}},\"encode\":{\"update\":{\"x\":{\"signal\":\"inicio\"},\"width\":{\"signal\":\"max(datum.Valor, 0) * escala\"},\"y\":{\"signal\":\"datum.medio - 7.25\"},\"height\":{\"value\":14.5},\"clip\":{\"value\":true},\"strokeWidth\":{\"value\":0}}},\"marks\":[{\"type\":\"rule\",\"from\":{\"data\":\"rayas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.data * 8.5 - 20\"},\"x2\":{\"signal\":\"datum.data * 8.5\"},\"y\":{\"value\":20},\"y2\":{\"value\":0},\"stroke\":{\"signal\":\"colores[4]\"},\"strokeWidth\":{\"value\":2.5}}}}]},{\"type\":\"rect\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"inicio\"},\"width\":{\"signal\":\"max(datum.Valor, 0) * escala\"},\"y\":{\"signal\":\"datum.medio - 7.25\"},\"height\":{\"value\":14.5},\"fill\":{\"value\":\"transparent\"},\"stroke\":{\"field\":\"contorno\"},\"strokeWidth\":{\"value\":1.5},\"tooltip\":{\"signal\":\"datum.delta == null ? {\\u0027Concepto\\u0027: datum.nombre, \\u0027Millones\\u0027: format(datum.Valor, \\u0027,.1f\\u0027)} : {\\u0027Concepto\\u0027: datum.nombre, \\u0027Millones\\u0027: format(datum.Valor, \\u0027,.1f\\u0027), \\u0027Frente al plan\\u0027: format(datum.delta, \\u0027+,.1f\\u0027)}\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":464},\"y\":{\"field\":\"medio\"},\"align\":{\"value\":\"right\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"signal\":\"format(datum.Valor, \\u0027,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fontWeight\":{\"value\":600},\"fill\":{\"signal\":\"colores[0]\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"conDelta\"},\"encode\":{\"update\":{\"x\":{\"value\":474},\"y\":{\"field\":\"medio\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"signal\":\"format(datum.delta, \\u0027+,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fontWeight\":{\"value\":600},\"fill\":{\"field\":\"colorDelta\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.2.0'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "112D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "544D"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GRF Cierre'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
