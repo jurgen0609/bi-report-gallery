@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: mineria
+    description: Parquet del generador de minería.
+    config:
+      meta:
+        external_location: "read_parquet('{{ var('ruta_datos') }}/mineria/{name}.parquet')"
+    tables:
+      - name: turno
+      - name: hora
+      - name: equipo
+      - name: categoria
+      - name: causa
+      - name: destino
+      - name: regla
+      - name: plan_hora
+      - name: ciclo
+      - name: estado

@@ -1,0 +1,155 @@
+# Parámetros de la simulación de flota de Minera Cuprandes (spec, sección 8).
+# Son supuestos escritos: ninguno viene de una mina real.
+# Cada par [X, Y] sin otra indicación es un rango uniforme.
+
+[sector]
+semilla = 20260917
+primer_dia = 2026-09-17
+# El último día solo tiene turno A, que es el turno de referencia.
+ultimo_dia = 2026-09-30
+minutos_turno = 720
+inicio_turno_a = "07:00"
+inicio_turno_b = "19:00"
+
+[flota]
+camiones = 24
+# Los camiones 1 a 12 llevan mineral; el resto, desmonte.
+ultimo_camion_mineral = 12
+carga_util_nominal_t = 230
+carga_util_media_t = 228
+carga_util_desviacion_t = 9
+carga_util_t = [205, 245]
+
+[[pala]]
+codigo = "P-01"
+material = "Mineral"
+destino = "Chancadora primaria"
+
+[[pala]]
+codigo = "P-02"
+material = "Mineral"
+destino = "Chancadora primaria"
+
+[[pala]]
+codigo = "P-03"
+material = "Desmonte"
+destino = "Botadero Este"
+
+[[pala]]
+codigo = "P-04"
+material = "Desmonte"
+destino = "Botadero Oeste"
+
+# Una descarga a la vez forma cola; sin ese límite, la descarga no espera.
+[[destino]]
+nombre = "Chancadora primaria"
+rampa = "Rampa 1"
+una_descarga_a_la_vez = true
+
+[[destino]]
+nombre = "Botadero Este"
+rampa = "Rampa 2"
+una_descarga_a_la_vez = false
+
+[[destino]]
+nombre = "Botadero Oeste"
+rampa = "Rampa 2"
+una_descarga_a_la_vez = false
+
+# Duraciones en minutos.
+[ciclo]
+carga = [3.0, 4.0]
+acarreo = [16.0, 20.0]
+acarreo_estandar = 18.0
+descarga = [1.0, 1.5]
+retorno = [12.0, 15.0]
+# Calibrado en la enmienda 2 de la spec, dentro del margen de la sección 8.
+viaje_inicio = [17.0, 22.0]
+traslado = 3.0
+
+[plan]
+# Toneladas de cada hora del turno, repartidas en partes iguales entre las palas.
+toneladas_por_hora = [5200, 6800, 6800, 6800, 6800, 5600, 6800, 6800, 6800, 6800, 6800, 4800]
+
+# Minutos salvo donde la clave dice horas; las posiciones se cuentan desde el inicio del turno.
+[eventos]
+inspeccion = 15
+refrigerio = 30
+refrigerio_impar_desde = 300
+refrigerio_par_desde = 330
+voladura = 40
+voladura_primer_dia = 18
+voladura_inicio = [120, 480]
+voladura_paso = 10
+# Calibrado en la enmienda 2 de la spec: borde inferior del margen de la sección 8.
+falla_camion_media_horas = 30
+falla_camion_reparacion_horas = [2, 6]
+falla_pala_media_horas = 120
+falla_pala_reparacion_horas = [1, 3]
+mantenimiento = 480
+sin_operador_camiones = [2, 3]
+sin_operador_horas = [3, 6]
+limpiezas_por_pala = [0, 2]
+limpieza = [10, 20]
+cambio_frente_probabilidad = 0.25
+cambio_frente = [45, 90]
+cambio_frente_inicio_horas = [2, 10]
+tormenta_turnos = [2, 3]
+tormenta = [20, 60]
+
+# Turno de referencia (30/09/2026, turno A): solo pasa el guion. Las horas son de reloj.
+[guion]
+corte = "14:00"
+mantenimiento_camion = "C-19"
+voladura = ["09:40", "10:20"]
+acarreo_lento_camion = "C-07"
+acarreo_lento_desde = "10:30"
+acarreo_lento = 23.4
+detencion_camion = "C-14"
+detencion = ["13:12", "14:12"]
+falla = ["14:12", "15:42"]
+cambio_frente_pala = "P-04"
+cambio_frente = ["13:30", "14:30"]
+limpieza_pala = "P-03"
+limpieza = ["13:35", "13:55"]
+
+# Rangos firmados de las cifras que salen de la simulación (spec, sección 9).
+[rangos]
+c11_toneladas_corte_t = [39424, 43008]
+c12_cumplimiento_pct = [90, 105]
+c12_disponibilidad_pct = [85, 97]
+c12_uso_pct = [80, 95]
+
+# Lista de acción (spec, sección 10).
+[[regla]]
+codigo = "A1"
+prioridad = 1
+forma = "Cuadrado"
+umbral_minutos = 15
+condicion = "Detenido sin causa desde hace 15 min o más"
+accion = "Llamar al operador y registrar la causa"
+
+[[regla]]
+codigo = "A2"
+prioridad = 2
+forma = "Círculo"
+umbral_minutos = 10
+umbral_camiones = 3
+condicion = "3 o más camiones en cola y el que más espera lleva 10 min o más"
+accion = "Mover camiones a la pala con menos cola"
+
+[[regla]]
+codigo = "A3"
+prioridad = 2
+forma = "Círculo"
+umbral_porcentaje = 25
+condicion = "Acarreo cargado de la última hora 25 % o más sobre el estándar de su rampa"
+accion = "Revisar en la próxima descarga"
+
+[[regla]]
+codigo = "A4"
+prioridad = 3
+forma = "Triángulo"
+umbral_minutos = 60
+condicion = "Evento programado que debe terminar en 60 min o menos"
+accion = "Confirmar el fin a tiempo"

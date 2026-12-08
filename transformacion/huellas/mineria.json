@@ -1,0 +1,70 @@
+{
+  "carpeta": "mineria",
+  "archivos": [
+    {
+      "nombre": "dim_categoria.parquet",
+      "filas": 13,
+      "sha256": "4867f830b56e47351ad1a0cf56880c8f799cae2bd744eda0a2349ba2cbda4002"
+    },
+    {
+      "nombre": "dim_causa.parquet",
+      "filas": 17,
+      "sha256": "b9356f6081470cf3430ec6408c49af0a2a7aac66e59141dcb0bede0b6c831762"
+    },
+    {
+      "nombre": "dim_destino.parquet",
+      "filas": 3,
+      "sha256": "35059621757d6185d31a05ccb0cf00d548ae3f0e9a5dd9b1634dfa20d490b9c1"
+    },
+    {
+      "nombre": "dim_equipo.parquet",
+      "filas": 28,
+      "sha256": "4d468b5c7ec7b76e98866fdd00545c5513bfe8eebe2c8ba718dd8a4d3551d2a2"
+    },
+    {
+      "nombre": "dim_hora.parquet",
+      "filas": 12,
+      "sha256": "5257c493acdee643a5df9455edae92f37524dff7c1380f99d3bde642174dc352"
+    },
+    {
+      "nombre": "dim_regla.parquet",
+      "filas": 4,
+      "sha256": "1f2f6ba336cb9adeaa9c7f155efc2d08dd4468c8382b21cce5ed444c4b28e123"
+    },
+    {
+      "nombre": "dim_turno.parquet",
+      "filas": 27,
+      "sha256": "cea7a5fe2ec3fe02ab23437981dbfe8f3b76fceebe781fdb3cd2e08938765b1a"
+    },
+    {
+      "nombre": "hecho_accion.parquet",
+      "filas": 52,
+      "sha256": "a371298d8e0697f7502a52f5bd1c751865f1551a08d40c080caa0ef185282bca"
+    },
+    {
+      "nombre": "hecho_ciclo.parquet",
+      "filas": 9641,
+      "sha256": "7f9defb7d6a782db35b0a954f306f20d522aa173529afc2c433b0fc85dcf82a2"
+    },
+    {
+      "nombre": "hecho_estado.parquet",
+      "filas": 58429,
+      "sha256": "b39aa327720aceafd12e2c2594dac3f72eeaa23fe531678cb6c68920badf771b"
+    },
+    {
+      "nombre": "hecho_estado_corte.parquet",
+      "filas": 9072,
+      "sha256": "9cc7e1b8f5909f9af5db33226d5c85c33aa8534c55c7c734ce64285e31c59679"
+    },
+    {
+      "nombre": "hecho_plan_hora.parquet",
+      "filas": 1296,
+      "sha256": "88698de358678c945735b7dc25ce83e2d86e35be760277827201c40f09e5caae"
+    },
+    {
+      "nombre": "hecho_tiempo_hora.parquet",
+      "filas": 36506,
+      "sha256": "321982926ae36cddbc3dae34edd42e98004f97644de11f36eeb79bed18fd68aa"
+    }
+  ]
+}
