@@ -390,7 +390,7 @@ function dibujarCierre(datos, colores) {
   const otrosT4 = valor("otros_t4_forecast");
   const lado = forecast >= plan ? "sobre" : "bajo";
   const sinOtros = valor("cierre_sin_otros_t4") - plan;
-  const titulo = `Cierre proyectado ${formatear(forecast, 0)}, ${formatear(Math.abs(forecast - plan), 0)} ${lado} el plan; ${formatear(otrosT4, 0)} dependen de otros ingresos del T4`;
+  const titulo = `Cierre proyectado ${formatear(forecast, 0)} millones, ${formatear(Math.abs(forecast - plan), 0)} ${lado} el plan; ${formatear(otrosT4, 0)} dependen de otros ingresos del T4`;
   const riesgo =
     `El plan y el forecast del T4 cuentan con ${formatear(otrosT4, 0)} millones de otros ingresos y gastos, una línea que de enero a setiembre sumó ${formatear(valor("otros_ene_set_real"), 0)}. ` +
     `Sin ellos, el cierre queda ${formatear(Math.abs(sinOtros), 1)} ${sinOtros >= 0 ? "sobre" : "bajo"} el plan anual.`;
