@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+Propósito : prototipo del reporte de carguío y acarreo de Minera Cuprandes, en la plantilla operativa, para firmar el
+            diseño y las cifras antes del PBIP.
+Entradas  : prototipo/datos.json (herramientas/extraer_prototipo.py), diseno/operativo/tokens.json del nivel,
+            chrome/salida/ (SVG y zonas.json) y los módulos de prototipo/.
+Salidas   : las 2 páginas en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?corte=8 a ?corte=19,
+            ?ayuda=leer, ?ayuda=origen y ?captura=1.
+Ejecución : python -m http.server 8765 desde la raíz del repo y abrir
+            http://localhost:8765/reportes/operaciones-mineria/diseno/prototipo.html.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo: carguío y acarreo de Minera Cuprandes</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #0E1013; font-family: "Segoe UI", system-ui, sans-serif; color: var(--tinta); overflow: hidden; }
+body.captura { background: var(--lienzo); }
+p { margin: 0; }
+a { color: inherit; }
+.lienzo { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: top left; overflow: hidden; background: var(--lienzo); }
+.fondo { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.abs { position: absolute; }
+.suave { color: var(--tintaSuave); }
+.fuerte { font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.error-carga { padding: 40px; font-size: 20px; }
+
+/* Chrome que pinta el BI */
+.titular p { font-size: 28px; font-weight: 600; line-height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.corte { display: flex; justify-content: flex-end; gap: 28px; height: 64px; }
+.dato-corte { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; height: 64px; }
+.rotulo-corte { font-size: 13px; color: var(--cabeceraSuave); line-height: 16px; }
+.valor-turno { font-size: 24px; font-weight: 600; line-height: 32px; padding-bottom: 5px; }
+.selector-corte { position: relative; cursor: pointer; }
+.valor-corte { font-size: 44px; font-weight: 600; line-height: 46px; font-variant-numeric: tabular-nums; }
+.flecha { font-size: 18px; margin-left: 8px; color: var(--cabeceraSuave); vertical-align: middle; }
+.selector-corte select { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+.boton-ayuda { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 18px; background: var(--accion); color: var(--sobreAccion); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pestana { display: block; width: 100%; height: 100%; font-size: 0; color: transparent; }
+.pestana:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; }
+.pie-derecho { display: flex; justify-content: flex-end; align-items: center; gap: 24px; font-size: 13px; color: var(--tintaSuave); }
+.enlace-pie { color: var(--accion); font-weight: 600; }
+
+/* Página 1 */
+.panel { background: var(--panel); border: 1px solid var(--bordePanel); }
+.tarjeta-grande { border-width: 2px; padding: 18px 28px; display: flex; flex-direction: column; gap: 4px; }
+.etiqueta-grande { font-size: 20px; color: var(--tintaSuave); line-height: 26px; }
+.cifra-grande { font-size: 88px; font-weight: 600; line-height: 92px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* Con el alto de línea de la cifra, la unidad más chica agrandaría la línea unos 23 px. */
+.unidad-grande { font-size: 32px; line-height: 1; font-weight: 400; color: var(--tintaSuave); letter-spacing: 0; }
+.linea-grande { font-size: 30px; font-weight: 600; line-height: 40px; white-space: nowrap; }
+.nota-grande { font-size: 18px; line-height: 24px; color: var(--tintaSuave); white-space: nowrap; }
+.titulo-barra { left: 0; top: 0; font-size: 18px; color: var(--tintaSuave); }
+.plan-turno { right: 0; top: 0; font-size: 18px; color: var(--tintaSuave); }
+.plan-turno b, .rotulo-plan b { color: var(--tinta); font-weight: 600; }
+.rotulo-real { top: 51px; font-size: 22px; font-weight: 600; line-height: 26px; text-align: right; white-space: nowrap; }
+.rotulo-plan { top: 104px; font-size: 18px; color: var(--tintaSuave); text-align: center; white-space: nowrap; }
+.cabeza-lista { display: flex; justify-content: space-between; align-items: center; height: 28px; margin-bottom: 8px; font-size: 18px; color: var(--tintaSuave); }
+.leyenda-prioridad { display: flex; gap: 20px; font-size: 15px; color: var(--tintaSuave); }
+.leyenda-prioridad span { display: inline-flex; align-items: center; gap: 8px; }
+.fila-accion { display: flex; align-items: center; gap: 24px; padding: 0 24px; background: var(--panel); }
+.fila-accion svg { flex-shrink: 0; }
+.equipo-accion { width: 96px; font-size: 28px; font-weight: 600; }
+.que-pasa { width: 900px; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.accion-sugerida { flex: 1; font-size: 24px; color: var(--tintaSuave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-accion.vacia { font-size: 24px; color: var(--tintaSuave); }
+
+/* Página 2 */
+.cifra-fila { display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 20px 12px; }
+.etiqueta-compacta { font-size: 16px; color: var(--tintaSuave); line-height: 22px; white-space: nowrap; }
+.cifra-compacta { font-size: 40px; font-weight: 600; line-height: 48px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unidad-compacta { font-size: 18px; font-weight: 400; color: var(--tintaSuave); }
+.lineas-compacta { text-align: right; font-size: 15px; line-height: 21px; font-weight: 600; padding-bottom: 4px; white-space: nowrap; }
+.encabezado-tabla { font-size: 14px; color: var(--tintaSuave); border-bottom: 1px solid var(--borde); }
+.encabezado-tabla span { top: 8px; white-space: nowrap; }
+.fila-equipo { font-size: 16px; line-height: 24px; border-bottom: 1px solid var(--borde); }
+.fila-equipo span { white-space: nowrap; }
+.eje-desvio { top: 2px; width: 1px; height: 20px; }
+.nota-tabla { display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 14px; color: var(--tintaSuave); }
+.nota-tabla .leyenda-prioridad { font-size: 14px; gap: 16px; flex-shrink: 0; }
+.panel-horas, .panel-eventos { padding: 16px 20px; }
+.titulo-panel { font-size: 18px; font-weight: 600; line-height: 24px; }
+.panel-horas .titulo-panel { left: 20px; top: 16px; }
+.leyenda-grafico { position: absolute; left: 20px; top: 44px; display: flex; gap: 20px; font-size: 14px; color: var(--tintaSuave); }
+.leyenda-grafico span { display: inline-flex; align-items: center; gap: 8px; }
+.leyenda-grafico i { display: inline-block; width: 14px; height: 14px; }
+.leyenda-grafico i.raya { height: 3px; width: 20px; }
+.lista-eventos { margin-top: 8px; }
+.fila-evento { display: flex; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--borde); font-size: 16px; line-height: 22px; }
+.hora-evento { width: 48px; flex-shrink: 0; color: var(--tintaSuave); font-variant-numeric: tabular-nums; }
+
+/* Overlays */
+.velo { position: absolute; inset: 84px 0 0 0; background: rgba(0, 0, 0, 0.55); }
+.overlay { background: var(--panel); border: 1px solid var(--borde); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); overflow: hidden; }
+.overlay.lateral { padding: 24px 32px; }
+.overlay.modal { padding: 28px 36px; }
+.cabeza-overlay { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.overlay .titulo-overlay { font-size: 24px; font-weight: 600; }
+.cerrar { font-size: 15px; color: var(--accion); font-weight: 600; }
+.overlay h3 { font-size: 16px; margin: 14px 0 4px; }
+.overlay p, .overlay li { font-size: 15px; line-height: 22px; }
+.overlay ul { margin: 0; padding-left: 0; list-style: none; }
+.overlay li { display: grid; grid-template-columns: 52px 1fr; }
+.overlay li b { font-weight: 600; }
+.reglas { border-collapse: collapse; margin-top: 6px; font-size: 14px; line-height: 20px; }
+.reglas td { padding: 5px 8px 5px 0; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.origen { display: grid; grid-template-columns: 400px 1fr; gap: 36px; }
+.dos-tablas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.origen table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.origen th { text-align: left; font-weight: 600; color: var(--tintaSuave); border-bottom: 1px solid var(--tinta); padding: 4px 6px; white-space: nowrap; }
+.origen td { padding: 3px 6px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+
+/* Navegación del prototipo, fuera del lienzo */
+.navegacion { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 2; }
+.navegacion a { padding: 8px 14px; border-radius: 8px; background: rgba(46, 54, 66, 0.92); color: #FFFFFF; font-size: 14px; text-decoration: none; }
+.navegacion a.activa { background: var(--accion); color: var(--sobreAccion); }
+body.captura .navegacion, body.enmarcado .navegacion { display: none; }
+</style>
+</head>
+<body>
+<div id="lienzo" class="lienzo"></div>
+<nav class="navegacion" aria-label="Páginas del prototipo">
+  <a href="#p1" data-pagina="p1">1. Turno en curso</a>
+  <a href="#p2" data-pagina="p2">2. Equipos</a>
+  <a href="?ayuda=leer" data-ayuda="leer">¿Cómo leer?</a>
+  <a href="?ayuda=origen" data-ayuda="origen">Origen</a>
+</nav>
+<script type="module" src="prototipo/principal.js"></script>
+</body>
+</html>

@@ -23,6 +23,14 @@ Resultado: **cumple**.
 | oscuro | `principal` | `panel` | #7D8794 sobre #22262B | 4.18 | 3.0 | AA | Equipo en operación normal |
 | oscuro | `principal` | `lienzo` | #7D8794 sobre #16191D | 4.84 | 3.0 | AA | Barras sobre el lienzo |
 | oscuro | `serieSecundaria` | `panel` | #C9D1DA sobre #22262B | 9.87 | 3.0 | AA | Línea de plan |
+| oscuro | `serieSecundaria` | `lienzo` | #C9D1DA sobre #16191D | 11.43 | 3.0 | AA | Marca del plan al corte y líneas por hora sobre el lienzo |
+| oscuro | `lienzo` | `tintaSuave` | #16191D sobre #A3ACB8 | 7.68 | 4.5 | AA | Número dentro de la marca de prioridad 3 |
+| oscuro | `accion` | `lienzo` | #6FA3FF sobre #16191D | 7.02 | 4.5 | AA | Enlace del pie |
+| oscuro | `accion` | `panel` | #6FA3FF sobre #22262B | 6.06 | 4.5 | AA | Enlace de cierre de un overlay |
+| oscuro | `cabeceraTexto` | `cabecera` | #E8ECF1 sobre #16191D | 14.86 | 4.5 | AA | Título de la cabecera y pestaña activa |
+| oscuro | `cabeceraSuave` | `cabecera` | #A3ACB8 sobre #16191D | 7.68 | 4.5 | AA | Subtítulo de la cabecera y pestañas inactivas |
+| oscuro | `accion` | `cabecera` | #6FA3FF sobre #16191D | 7.02 | 3.0 | AA | Marca de la pestaña activa |
+| oscuro | `cabecera` | `cabeceraTexto` | #16191D sobre #E8ECF1 | 14.86 | 3.0 | AA | Letra del monograma sobre su círculo |
 
 ## Cobertura
 

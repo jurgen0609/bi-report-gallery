@@ -3,13 +3,14 @@
     Dibuja el monograma neutro de muestra y deja los archivos que lee el generador del chrome.
 
 .DESCRIPTION
-    Propósito : dibuja la letra de la marca de muestra en un PNG transparente.
-    Entradas  : la letra, su color y el lado del PNG, como parámetros.
+    Propósito : dibuja la letra de una marca en un PNG transparente.
+    Entradas  : la letra, su color, el lado del PNG y la carpeta de salida, como parámetros.
     Salidas   : marca.png, marca.dataurl.txt (data URL en una línea) y marca.meta.json (tamaño y
-                matriz del recorte), junto a este script.
+                matriz del recorte), en la carpeta de salida.
     Ejecución : powershell -File diseno/tactico/chrome/marca/generar_marca.ps1; es reejecutable y
-                sobrescribe las tres salidas. Cada reporte táctico la reemplaza por la marca de su
-                empresa ficticia.
+                sobrescribe las tres salidas. Sin carpeta de salida deja la marca de muestra del
+                nivel táctico junto a este script; cada reporte genera la de su empresa ficticia
+                en su propia carpeta y la declara en los assets de su spec.
 
 .PARAMETER Letra
     Letra del monograma.
@@ -20,8 +21,14 @@
 .PARAMETER LadoPixeles
     Lado del PNG cuadrado, en píxeles.
 
+.PARAMETER Destino
+    Carpeta donde se escriben las tres salidas; se crea si no existe. Por defecto, la de este script.
+
 .EXAMPLE
     powershell -File diseno/tactico/chrome/marca/generar_marca.ps1 -Letra M -ColorMarca '#2952B8'
+
+.EXAMPLE
+    powershell -File diseno/tactico/chrome/marca/generar_marca.ps1 -Letra C -ColorMarca '#16191D' -Destino reportes/operaciones-mineria/diseno/chrome/marca
 #>
 [CmdletBinding()]
 param(
@@ -32,7 +39,9 @@ param(
     [string] $ColorMarca = '#2952B8',
 
     [ValidateRange(48, 1024)]
-    [int] $LadoPixeles = 144
+    [int] $LadoPixeles = 144,
+
+    [string] $Destino
 )
 
 Set-StrictMode -Version Latest
@@ -43,9 +52,15 @@ Add-Type -AssemblyName System.Drawing
 # El alto de la letra deja aire dentro del círculo blanco que dibuja la cabecera.
 $ProporcionAltoLetra = 0.92
 
-$rutaPng = Join-Path -Path $PSScriptRoot -ChildPath 'marca.png'
-$rutaDataUrl = Join-Path -Path $PSScriptRoot -ChildPath 'marca.dataurl.txt'
-$rutaMeta = Join-Path -Path $PSScriptRoot -ChildPath 'marca.meta.json'
+# En PowerShell 5.1, $PSScriptRoot llega vacío al valor por defecto de un parámetro: se resuelve aquí.
+if (-not $Destino) {
+    $Destino = $PSScriptRoot
+}
+# System.Drawing resuelve una ruta relativa contra su propio directorio, no contra el de la sesión.
+$carpeta = (New-Item -ItemType Directory -Path $Destino -Force).FullName
+$rutaPng = Join-Path -Path $carpeta -ChildPath 'marca.png'
+$rutaDataUrl = Join-Path -Path $carpeta -ChildPath 'marca.dataurl.txt'
+$rutaMeta = Join-Path -Path $carpeta -ChildPath 'marca.meta.json'
 
 $lienzo = New-Object -TypeName System.Drawing.Bitmap -ArgumentList $LadoPixeles, $LadoPixeles
 $grafico = [System.Drawing.Graphics]::FromImage($lienzo)

@@ -1,7 +1,7 @@
 # Spec V2: Operaciones de carguío y acarreo de Minera Cuprandes
 
-Estado: **firmada por Jurgen** (2026-12-08), con las **enmiendas 1 y 2** firmadas el mismo día (secciones 15 y
-16). Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos:
+Estado: **firmada por Jurgen** (2026-12-08), con las **enmiendas 1, 2 y 3** firmadas el mismo día (secciones 15 a
+17). Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos:
 salen de una simulación de flota con semilla fija y de los parámetros de la sección 8, sin fuente externa. Las
 definiciones de disponibilidad y uso se citan de la guía pública de GMG (sección 5).
 
@@ -52,7 +52,7 @@ nombre de unidad, estructura de flota, umbral, causa de demora ni KPI viene de u
 | Audiencia | Supervisor de turno de carguío y acarreo, en la sala de control |
 | Nivel | Operativo: una lectura dominante, cifras legibles a 4 m, estado con forma además de color |
 | Ritmo | Cada hora, durante el turno |
-| Interacción | Mínima: turno y hora de corte en la cabecera, sin fila de filtros |
+| Interacción | Mínima: turno y hora de corte en la cabecera, sin fila de filtros, y una pestaña por página (enmienda 3) |
 | Prueba de los 5 segundos | «¿Vamos al ritmo del plan del turno?» se responde sin hacer un clic |
 
 ## 4. Preguntas de negocio
@@ -81,7 +81,7 @@ convención propia, lo dice.
 | K6 | Disponibilidad física | Tiempo Disponible / Tiempo Programado | GMG, tabla 3 |
 | K7 | Uso de la disponibilidad | Tiempo Operativo / Tiempo Disponible | GMG, tabla 3 |
 | K8 | Eficiencia operativa | Tiempo de Trabajo / Tiempo Operativo. Muestra el peso de las demoras (cola, voladura, detenciones) | GMG, tabla 3 |
-| K9 | Espera en cola | Minutos que un camión espera en la pala antes de cargar. Se reporta la media por ciclo de la última hora y la espera más larga al corte | Convención propia |
+| K9 | Espera en cola | Minutos que un camión espera en la pala antes de cargar. Se reporta la espera más larga al corte, con su lugar, y debajo la media por ciclo de los que empiezan a cargar en la hora anterior al corte (enmienda 3) | Convención propia |
 | K10 | Tiempo de ciclo | Cola en pala + carga + acarreo + cola en destino + descarga + retorno, en minutos, por camión y por ruta. Los minutos de cada fase excluyen las pausas (sección 7) | Convención propia |
 
 **Modelo de uso del tiempo (GMG, tabla 1).** Tiempo Calendario = Tiempo Programado + Tiempo No Programado. Tiempo
@@ -270,27 +270,32 @@ tolerancia.
 ## 10. Páginas
 
 Plantilla de chrome `operativo`, modo oscuro, lienzo de 1920 × 1080 en la grilla de 12 px. Turno y hora de corte en la
-cabecera, sin fila de filtros. Cifras con el estándar del autor: coma de miles y punto decimal (`41,320 t`). Pie de
-cada página: «Fuente: simulación de flota de Minera Cuprandes con semilla fija. Datos sintéticos.» y el turno con su
-hora de corte.
+cabecera, sin fila de filtros. La cabecera lleva el monograma de la empresa, el título del reporte y una pestaña por
+página; la navegación de páginas de Power BI va apagada (enmienda 3). Cifras con el estándar del autor: coma de miles
+y punto decimal (`41,320 t`). Pie de cada página: «Fuente: simulación de flota de Minera Cuprandes con semilla fija.
+Datos sintéticos.» y el turno con su hora de corte.
 
 **Página 1. Turno en curso (dirección O2, muro de sala).** Pensada para leerse a 4 m.
 
-- Título de hallazgo dinámico, por ejemplo: «3,480 t bajo el plan a las 14:00; hace falta ir a 7,096 t/h para
+- Título de hallazgo dinámico, por ejemplo: «2,350 t bajo el plan a las 14:00; hace falta ir a 6,870 t/h para
   cerrar en plan».
-- Tres cifras grandes: toneladas al corte con su desvío (K1 a K3), ritmo requerido contra la mejor hora del turno
-  (K4) y camiones produciendo (K5), con el desglose de detenidos, en cola y en taller.
-- Barra del turno de 07:00 a 19:00: real acumulado, marca del plan al corte y plan del turno.
+- Tres cifras grandes: toneladas al corte con su desvío (K1 a K3), ritmo requerido contra la mejor hora cerrada
+  hasta el corte (K4, enmienda 3) y camiones produciendo (K5), con el desglose de detenidos, en cola y en taller.
+- Barra del turno en toneladas, sin eje de horas: real acumulado, marca del plan al corte y plan del turno
+  (enmienda 3).
 - «Qué hacer ahora»: la lista de acción ordenada por prioridad, con equipo, qué pasa y qué hacer.
 
 **Página 2. Equipos por desvío (dirección O3, lista de acción primero).**
 
-- Cuatro cifras: toneladas al corte, disponibilidad física, uso de la disponibilidad y espera en cola.
+- Cuatro cifras: toneladas al corte, disponibilidad física, uso de la disponibilidad y espera en cola. Disponibilidad
+  y uso van en gris, con los otros turnos de la misma letra al mismo corte como referencia (enmienda 3).
 - Tabla de equipos ordenada por desvío en toneladas contra su plan al corte (el de una pala, de `hecho_plan_hora`;
-  el de un camión, la regla de la sección 7), con estado en el minuto del corte, toneladas, barra de desvío y una
-  línea de las toneladas por hora. Rojo y ámbar solo en las filas con acción; el resto, en gris.
+  el de un camión, la regla de la sección 7), con estado en el minuto del corte, toneladas, barra de desvío, el
+  ciclo medio de cada camión (K10, enmienda 3) y una línea de las toneladas por hora. Rojo y ámbar solo en las
+  filas con acción; el resto, en gris.
 - Toneladas por hora contra el plan horario.
-- Eventos del turno: inicio, voladura, detenciones, cambios de frente y colas, con su hora.
+- Eventos del turno: inicio, voladura, detenciones, cambios de frente, mantenimientos y limpiezas, con su hora. Las
+  colas se ven en la regla A2 (enmienda 3).
 
 **Lista de acción.** Las reglas viven como datos en `dim_regla` y se evalúan en dbt para cada turno y cada hora de
 corte:
@@ -304,9 +309,9 @@ corte:
 
 Los umbrales son parámetros de la vitrina, no de una operación real.
 
-**Overlays.** «¿Cómo leer?» (qué es el corte, cómo se cuenta una tonelada, formas y colores de la prioridad, y el
-modelo de tiempos de GMG) y «Origen y cifras de control» (semilla, guion del turno de referencia, C1 a C13 con su
-estado y la cita de GMG).
+**Overlays.** «¿Cómo leer?» (qué es el corte, cómo se cuenta una tonelada, formas y colores de la prioridad, el
+modelo de tiempos de GMG y tres lecturas que no son errores, enmienda 3) y «Origen y cifras de control» (semilla,
+guion del turno de referencia, C1 a C13 con su estado y la cita de GMG).
 
 ## 11. Supuestos del generador
 
@@ -339,13 +344,18 @@ estado y la cita de GMG).
 | D14 | C11 de 12 % a 4 % bajo C2 (enmienda 1) | De 10 % a 6 % | Las toneladas al corte varían 583 t entre semillas: el rango firmado cubría 87.8 %; el nuevo, 99.8 % |
 | D15 | C12 en el período, como cociente de sumas (enmienda 1) | Por turno | Por turno, el cumplimiento va de 72 % a 114 % (p1 y p99) y un turno B sin fallas pasa 97 % de disponibilidad: exigirlo por turno obliga a buscar semilla |
 | D16 | Un camión detenido cede el puesto, sin excepciones (enmienda 2) | Ocuparlo siempre, u ocuparlo solo en refrigerio | Ocupándolo, C-14 se detiene mientras P-03 lo carga y la bloquea de 13:12 a 15:42: P-03 sale «sin camión» con 10 camiones en cola. Ocuparlo solo en refrigerio para la pala 30 min, contra el relevo de las palas (sección 7) |
+| D17 | K9 muestra la espera más larga al corte como cifra principal (enmienda 3) | La media de la última hora como cifra principal | A las 14:00 la media es 1.7 min y la mayor, 21.4 min en P-03: la media tapaba la cola que pide acción |
+| D18 | K4 se compara con la mejor hora cerrada hasta el corte (enmienda 3) | La mejor hora del turno completo | Una hora que todavía no pasó no se conoce al corte: el reporte repasa el turno hora por hora |
+| D19 | Los eventos del turno no listan las colas (enmienda 3) | Un evento por cola | Las colas salen de la asignación minuto a minuto; ya las muestran A2, la espera y la tabla de equipos |
+| D20 | Pestañas propias en la cabecera y navegación de Power BI apagada (enmienda 3) | Las pestañas de página de Power BI | Regla de la vitrina para todo tablero: la navegación es parte del diseño, con la página activa marcada y el área de cada botón calculada |
 
 ## 13. Enmiendas a la arquitectura aprobada
 
 La arquitectura del pitch (2026-12-07) se cambia en tres puntos:
 
 1. Páginas: «Turno en curso» y «Equipos por desvío», como las direcciones O2 y O3 firmadas en el canvas de V0, en
-   lugar de «Turno en curso» y «Detalle de equipo». El detalle de equipo puede volver como tooltip en R3.
+   lugar de «Turno en curso» y «Detalle de equipo». El detalle de equipo podía volver como tooltip en R3; no volvió,
+   porque la tabla de la página 2 ya lo da (enmienda 3).
 2. La chancadora es un destino y no tiene modelo de tiempos propio: su efecto aparece como cola en destino (sección 7).
 3. Hechos nuevos `hecho_estado_corte` y `hecho_accion`, que precalculan el corte en dbt (D6).
 
@@ -424,3 +434,25 @@ figura en «Espera de camión» con 10 camiones en cola, y su cola ya no sale de
 
 A1 (C-14), A3 (C-07) y A4 (P-04) salen del guion y no dependen de la calibración. C10 completa se comprueba en dbt,
 en R2.
+
+## 17. Enmienda 3 (2026-12-08)
+
+R3 terminó con el prototipo firmado por Jurgen sobre el gold real. La firma cambia cómo se muestran cuatro KPIs y
+la cabecera; ninguna definición de cálculo, cifra de control ni regla de acción cambia.
+
+**Qué cambió**
+
+- K9 muestra primero la espera más larga al corte, con su lugar, y debajo la media de la última hora (sección 5, D17).
+- K4 se compara con la mejor hora cerrada hasta el corte (sección 10, D18).
+- Disponibilidad y uso van en gris, con los otros turnos de la misma letra al mismo corte como referencia; la tabla
+  de equipos suma el ciclo medio de cada camión (K10); los eventos no listan las colas (sección 10, D19).
+- La barra del turno es una escala de toneladas, sin el eje de horas del canvas O2: el plan horario no es parejo.
+- El ejemplo de titular usa las cifras del gold: 2,350 t bajo el plan a las 14:00 y 6,870 t/h.
+- La cabecera lleva el monograma de Minera Cuprandes, el título del reporte («Carguío y acarreo») y una pestaña por
+  página, con la navegación de Power BI apagada (secciones 3 y 10, D20). «¿Cómo leer?» suma tres lecturas que no son
+  errores.
+- El tooltip de detalle de equipo de la sección 13 no entra: la tabla de la página 2 ya da ese detalle.
+
+**Comprobación.** `extraer_prototipo` cuadra 28 de 28 cifras de control contra el manifiesto, sin tolerancia, y las
+capturas a 1920 x 1080 de los cortes de las 08:00, 14:00, 17:00 y 19:00 cubren los cuatro estados del titular. El
+detalle de cada bloque, con su posición y su cifra a las 14:00, está en el [wireframe](diseno/wireframe.md).
