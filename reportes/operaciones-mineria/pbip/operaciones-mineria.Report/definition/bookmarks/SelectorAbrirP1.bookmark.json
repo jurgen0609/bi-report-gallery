@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Selector Turno, abrir",
+  "name": "SelectorAbrirP1",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p1_btn_velo_selector",
+      "p1_pnl_selector",
+      "p1_seg_corte",
+      "p1_btn_cerrar_selector"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p1turno",
+    "sections": {
+      "p1turno": {
+        "visualContainers": {
+          "p1_btn_velo_selector": {
+            "singleVisual": {}
+          },
+          "p1_pnl_selector": {
+            "singleVisual": {}
+          },
+          "p1_seg_corte": {
+            "singleVisual": {}
+          },
+          "p1_btn_cerrar_selector": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

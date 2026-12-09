@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p1_grp_selector",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 42000,
+    "height": 1080,
+    "width": 1920,
+    "tabOrder": 42000
+  },
+  "visualGroup": {
+    "displayName": "GRP Selector",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

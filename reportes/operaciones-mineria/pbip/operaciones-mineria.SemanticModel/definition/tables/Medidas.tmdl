@@ -1368,6 +1368,221 @@ table Medidas
 		displayFolder: Control
 		lineageTag: 45c3c1cb-9c5c-51d5-b260-0db9d4a6c37b
 
+	/// Propósito : locale de las cifras escritas, con coma de miles y punto decimal.
+	measure 'PA Locale' = "es-PE"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f4322b65-9d6c-5d75-b49a-c39453c2dca4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol tinta del tema operativo, modo oscuro.
+	measure 'CO Tinta' = "#E8ECF1"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 2296acf0-b025-5bca-bb0c-92a638b6890d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol tintaSuave del tema operativo, modo oscuro.
+	measure 'CO Tinta Suave' = "#A3ACB8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 192ad904-df74-51c5-9e3b-1f35dc1783ec
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol principal del tema operativo, modo oscuro.
+	measure 'CO Principal' = "#7D8794"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 90b3a99d-0461-5649-834d-299e0887ff12
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol serieSecundaria del tema operativo, modo oscuro.
+	measure 'CO Serie Secundaria' = "#C9D1DA"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 16a70d98-a8a6-5987-b212-8c5d5c15048e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol bien del tema operativo, modo oscuro.
+	measure 'CO Bien' = "#A3ACB8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 6ba8159c-aff4-50a0-9168-f436364e1529
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol aviso del tema operativo, modo oscuro.
+	measure 'CO Aviso' = "#E2B04B"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: cd2a4be3-7a68-5cb8-98fc-a32ad15f9b31
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol falla del tema operativo, modo oscuro.
+	measure 'CO Falla' = "#FF7B66"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 5d5de9e8-b579-5360-b5ec-8ba7c3252400
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol lienzo del tema operativo, modo oscuro.
+	measure 'CO Lienzo' = "#16191D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 88aeb479-1c0e-5383-a920-5341a9945f0b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol panel del tema operativo, modo oscuro.
+	measure 'CO Panel' = "#22262B"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 8637a91f-ed5e-5fec-9939-117807115fc6
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol borde del tema operativo, modo oscuro.
+	measure 'CO Borde' = "#2E3642"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 304d0bb3-0b55-5b4b-ad19-8020f14102a4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol accion del tema operativo, modo oscuro.
+	measure 'CO Accion' = "#6FA3FF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: dd61496c-8cca-5309-ae6e-2b4050c16227
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol sobreAccion del tema operativo, modo oscuro.
+	measure 'CO Sobre Accion' = "#16191D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 660681ac-26c2-5756-a1c3-508b236d4436
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol cabecera del tema operativo, modo oscuro.
+	measure 'CO Cabecera' = "#16191D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f7b5ff57-c76b-555c-8ccc-3f969e828af5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol cabeceraTexto del tema operativo, modo oscuro.
+	measure 'CO Cabecera Texto' = "#E8ECF1"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 43f5835f-7960-5e21-95da-a9b9f1993f5b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol cabeceraSuave del tema operativo, modo oscuro.
+	measure 'CO Cabecera Suave' = "#A3ACB8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: ee33441c-0fde-5197-b003-c6fec417ddb4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : turno y hora de corte de la cabecera, leídos de las medidas y no del texto del selector.
+	measure 'HTML Turno y Corte' =
+				VAR _Turno =
+				    [LA Nombre Turno]
+				
+				VAR _Corte =
+				    [LA Hora Corte]
+				
+				VAR _Etiqueta =
+				    "font-size:12px;line-height:14px;white-space:nowrap;color:" & [CO Cabecera Suave]
+				
+				VAR _Flecha =
+				    "<span style='margin-left:8px;font-size:16px;font-weight:400;vertical-align:middle;color:" & [CO Cabecera Suave] & "'>&#9662;</span>"
+				
+				VAR _Html =
+				    "<div style='position:relative;width:360px;height:58px;overflow:hidden;font-family:Segoe UI;color:" & [CO Cabecera Texto] & "'>"
+				        & "<div style='position:absolute;left:0;top:0;" & _Etiqueta & "'>Turno</div>"
+				        & "<div style='position:absolute;left:0;top:14px;font-size:16px;font-weight:600;line-height:32px;"
+				        & "white-space:nowrap'>" & _Turno & "</div>"
+				        & "<div style='position:absolute;right:0;top:0;text-align:right;" & _Etiqueta & "'>Corte</div>"
+				        & "<div style='position:absolute;right:0;top:8px;text-align:right;font-size:44px;font-weight:600;line-height:48px;"
+				        & "white-space:nowrap'>" & _Corte & _Flecha & "</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: aedaf5de-7de3-5e23-99bf-2dc5fe0281f7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel del selector de turno y hora de corte; el slicer y los botones van encima.
+	measure 'HTML Panel Selector' =
+				VAR _Cerrar =
+				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:12px;top:12px'>"
+				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;position:relative;width:360px;height:612px;border-radius:8px;"
+				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
+				        & "<div style='position:absolute;left:16px;top:16px;font-size:16px;font-weight:600;line-height:28px;"
+				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Turno y hora de corte</div>" & _Cerrar
+				        & "<div style='position:absolute;left:16px;right:16px;top:52px;font-size:13px;line-height:16px;color:"
+				        & [CO Tinta Suave] & "'>Elige un turno para verlo a la hora 7 (14:00 en A, 02:00 en B), o ábrelo y elige la hora.</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: d59ec850-39b4-50dd-903d-8be71db753d4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : botón «¿Cómo leer?» de la cabecera; el clic lo recibe un botón transparente encima.
+	measure 'HTML Boton Como Leer' =
+				VAR _Icono =
+				    "<svg width='16' height='16' viewBox='0 0 16 16' style='vertical-align:-3px;margin-right:8px'>"
+				        & "<circle cx='8' cy='8' r='7' fill='none' stroke='" & [CO Sobre Accion] & "' stroke-width='1.5'/>"
+				        & "<path d='M8 7v5M8 4v1.5' stroke='" & [CO Sobre Accion] & "' stroke-width='1.8'/></svg>"
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;width:134px;height:36px;border-radius:18px;text-align:center;"
+				        & "font-family:Segoe UI;font-size:14px;font-weight:600;line-height:36px;white-space:nowrap;background:"
+				        & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>" & _Icono & "¿Cómo leer?</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 410e6561-ddc3-598c-bc03-45e3d9c53b49
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : lado derecho del pie: enlace al overlay de origen y turno con su hora de corte.
+	measure 'HTML Pie' =
+				VAR _Html =
+				    "<div style='position:relative;width:500px;height:26px;font-family:Segoe UI;font-size:13px;line-height:26px;color:"
+				        & [CO Tinta Suave] & "'>"
+				        & "<span style='position:absolute;left:0;top:0;font-weight:600;white-space:nowrap;color:" & [CO Accion]
+				        & "'>Origen y cifras de control</span>"
+				        & "<span style='position:absolute;right:0;top:0;white-space:nowrap'>Turno " & [LA Nombre Turno]
+				        & ", corte " & [LA Hora Corte] & "</span></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Pie
+		lineageTag: 2149b69a-c93d-51b1-a926-c149ea9c7132
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
 	column Columna1
 		dataType: string
 		isHidden

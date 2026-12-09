@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Selector Equipos, abrir",
+  "name": "SelectorAbrirP2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p2_btn_velo_selector",
+      "p2_pnl_selector",
+      "p2_seg_corte",
+      "p2_btn_cerrar_selector"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p2equipos",
+    "sections": {
+      "p2equipos": {
+        "visualContainers": {
+          "p2_btn_velo_selector": {
+            "singleVisual": {}
+          },
+          "p2_pnl_selector": {
+            "singleVisual": {}
+          },
+          "p2_seg_corte": {
+            "singleVisual": {}
+          },
+          "p2_btn_cerrar_selector": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}
