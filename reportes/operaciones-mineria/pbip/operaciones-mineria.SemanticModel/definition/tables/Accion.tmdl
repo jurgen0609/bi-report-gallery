@@ -1,0 +1,105 @@
+/// Propósito : lista de acción, una fila por turno, hora de corte, equipo y regla que se cumple
+table Accion
+	lineageTag: 2884bf56-c6ff-4653-8d4f-b6ec99ab075d
+
+	column IdTurno
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: cbe005bb-1389-4aca-9223-d9e1d44d6a8b
+		summarizeBy: none
+		sourceColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdHora
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 554aff32-0900-4d41-a237-33828d404f00
+		summarizeBy: none
+		sourceColumn: IdHora
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEquipo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: b6d79bc7-f67e-45ef-9ca8-5d1d1ce51765
+		summarizeBy: none
+		sourceColumn: IdEquipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdRegla
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e2a64a2e-9cda-45f4-8bf1-f48ffb02f070
+		summarizeBy: none
+		sourceColumn: IdRegla
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutos
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c773f3f4-da1e-4eed-9d50-aeba54021dfa
+		summarizeBy: none
+		sourceColumn: Minutos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Camiones
+		dataType: int64
+		isHidden
+		formatString: #,0
+		isAvailableInMdx: false
+		lineageTag: 363be249-7539-4496-9293-6b92e33c98f3
+		summarizeBy: none
+		sourceColumn: Camiones
+
+		annotation SummarizationSetBy = Automatic
+
+	column DesvioAcarreoPct
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 395b991c-7f6e-4c2d-bbcd-884d95d1dbf1
+		summarizeBy: none
+		sourceColumn: DesvioAcarreoPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaHoraFinPrevisto
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy hh:nn
+		isAvailableInMdx: false
+		lineageTag: c41b2536-bb22-4086-af03-8806b7f00e3b
+		summarizeBy: none
+		sourceColumn: FechaHoraFinPrevisto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Accion = m
+		mode: import
+		source =
+				// Propósito : importa hecho_accion a la tabla Accion del modelo.
+				// Entradas  : hecho_accion.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Accion del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_accion.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"Minutos", Currency.Type}, {"DesvioAcarreoPct", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

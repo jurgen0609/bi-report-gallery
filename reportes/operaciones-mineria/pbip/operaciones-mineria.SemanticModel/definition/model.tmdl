@@ -1,0 +1,32 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Turno", "Hora", "Equipo", "Categoria", "Causa", "Destino", "Regla", "Ciclo", "Estado", "TiempoHora", "PlanHora", "EstadoCorte", "Accion", "Corte", "Medidas", "CarpetaGold"]
+
+annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MODEL_SHOULD_HAVE_A_DATE_TABLE"]}
+
+ref table Turno
+ref table Hora
+ref table Equipo
+ref table Categoria
+ref table Causa
+ref table Destino
+ref table Regla
+ref table Ciclo
+ref table Estado
+ref table TiempoHora
+ref table PlanHora
+ref table EstadoCorte
+ref table Accion
+ref table Corte
+ref table Medidas
+

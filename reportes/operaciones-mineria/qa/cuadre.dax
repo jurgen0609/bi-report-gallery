@@ -1,0 +1,230 @@
+// Propósito : devuelve las cifras de control, las celdas del prototipo y las de los otros turnos.
+// Entradas  : las medidas del modelo; sin selección, el turno de referencia y la hora 7 de corte.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Referencia =
+        FILTER( Corte, Corte[EsReferencia] )
+
+    VAR _Turno =
+        ADDCOLUMNS( FILTER( _Referencia, Corte[IdHora] = 7 ), "@Codigo", "turno/" & Corte[IdTurno] )
+
+    VAR _PorHora =
+        ADDCOLUMNS( Hora, "@Codigo", "horas/" & Hora[IdHora] )
+
+    VAR _PorRegla =
+        ADDCOLUMNS( Regla, "@Codigo", "reglas/" & Regla[CodigoRegla] )
+
+    VAR _PorCorte =
+        ADDCOLUMNS(
+            Corte
+            , "@Codigo"
+            , IF(
+                Corte[EsReferencia]
+                , "cortes/" & Corte[IdHora]
+                , "turnos/cortes/" & Corte[IdTurno] & "|" & Corte[IdHora]
+            )
+        )
+
+    VAR _PorEquipo =
+        ADDCOLUMNS( GENERATE( _Referencia, Equipo ), "@Codigo", "equipos/" & Corte[IdHora] & "|" & Equipo[IdEquipo] )
+
+    VAR _PorEquipoHora =
+        ADDCOLUMNS( GENERATE( Equipo, Hora ), "@Codigo", "equipos_hora/" & Equipo[IdEquipo] & "|" & Hora[IdHora] )
+
+    VAR _PorCausa =
+        ADDCOLUMNS(
+            GENERATE( _Referencia, FILTER( Causa, [Camiones en Estado] > 0 ) )
+            , "@Codigo", "flota/" & Corte[IdHora] & "|" & Causa[NombreCausa]
+        )
+
+    VAR _PorAccion =
+        ADDCOLUMNS(
+            GENERATE(
+                Corte
+                , CALCULATETABLE(
+                    SUMMARIZE(
+                        Accion
+                        , Equipo[IdEquipo], Equipo[CodigoEquipo], Equipo[Tipo]
+                        , Regla[CodigoRegla], Regla[Prioridad], Regla[Forma], Regla[Accion]
+                    )
+                    , TREATAS( { Corte[IdTurno] }, Turno[IdTurno] )
+                    , TREATAS( { Corte[IdHora] }, Hora[IdHora] )
+                )
+            )
+            , "@Codigo"
+            , IF( Corte[EsReferencia], "acciones/", "turnos/acciones/" & Corte[IdTurno] & "|" )
+                & Corte[IdHora] & "|" & Equipo[IdEquipo] & "|" & Regla[CodigoRegla]
+        )
+
+    VAR _TurnoReferencia =
+        SELECTCOLUMNS( _Referencia, "@IdTurno", Corte[IdTurno] )
+
+    VAR _PorEvento =
+        ADDCOLUMNS(
+            CALCULATETABLE(
+                SUMMARIZE( Estado, Causa[NombreCausa], Estado[FechaHoraInicio] )
+                , TREATAS( _TurnoReferencia, Turno[IdTurno] )
+                , Causa[EsDeEvento] = TRUE()
+            )
+            , "@Codigo", "eventos/" & Causa[NombreCausa] & "|" & [Minuto de Inicio de Parada]
+        )
+
+    VAR _Cifras =
+        UNION(
+            ROW( "Codigo", "c01_plan_turno_t", "Obtenido", [Plan del Turno], "Texto", "" )
+            , ROW( "Codigo", "c01_plan_turno_p01_t", "Obtenido", CALCULATE( [Plan del Turno], Equipo[CodigoEquipo] = "P-01" ), "Texto", "" )
+            , ROW( "Codigo", "c01_plan_turno_p02_t", "Obtenido", CALCULATE( [Plan del Turno], Equipo[CodigoEquipo] = "P-02" ), "Texto", "" )
+            , ROW( "Codigo", "c01_plan_turno_p03_t", "Obtenido", CALCULATE( [Plan del Turno], Equipo[CodigoEquipo] = "P-03" ), "Texto", "" )
+            , ROW( "Codigo", "c01_plan_turno_p04_t", "Obtenido", CALCULATE( [Plan del Turno], Equipo[CodigoEquipo] = "P-04" ), "Texto", "" )
+            , ROW( "Codigo", "c02_plan_corte_t", "Obtenido", [Plan al Corte], "Texto", "" )
+            , ROW( "Codigo", "c02_plan_corte_p01_t", "Obtenido", CALCULATE( [Plan al Corte], Equipo[CodigoEquipo] = "P-01" ), "Texto", "" )
+            , ROW( "Codigo", "c02_plan_corte_p02_t", "Obtenido", CALCULATE( [Plan al Corte], Equipo[CodigoEquipo] = "P-02" ), "Texto", "" )
+            , ROW( "Codigo", "c02_plan_corte_p03_t", "Obtenido", CALCULATE( [Plan al Corte], Equipo[CodigoEquipo] = "P-03" ), "Texto", "" )
+            , ROW( "Codigo", "c02_plan_corte_p04_t", "Obtenido", CALCULATE( [Plan al Corte], Equipo[CodigoEquipo] = "P-04" ), "Texto", "" )
+            , ROW( "Codigo", "c03_calendario_mayor_min", "Obtenido", [Minutos de Calendario Mayor], "Texto", "" )
+            , ROW( "Codigo", "c03_calendario_menor_min", "Obtenido", [Minutos de Calendario Menor], "Texto", "" )
+            , ROW( "Codigo", "c03_calendario_periodo_min", "Obtenido", [Minutos de Calendario], "Texto", "" )
+            , ROW( "Codigo", "c04_plan_periodo_t", "Obtenido", [Plan], "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_periodo_t", "Obtenido", [Toneladas], "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_destino1_t", "Obtenido", CALCULATE( [Toneladas del Turno], Destino[IdDestino] = 1 ), "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_destino2_t", "Obtenido", CALCULATE( [Toneladas del Turno], Destino[IdDestino] = 2 ), "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_destino3_t", "Obtenido", CALCULATE( [Toneladas del Turno], Destino[IdDestino] = 3 ), "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_p01_t", "Obtenido", CALCULATE( [Toneladas del Equipo], Equipo[CodigoEquipo] = "P-01" ), "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_p02_t", "Obtenido", CALCULATE( [Toneladas del Equipo], Equipo[CodigoEquipo] = "P-02" ), "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_p03_t", "Obtenido", CALCULATE( [Toneladas del Equipo], Equipo[CodigoEquipo] = "P-03" ), "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_p04_t", "Obtenido", CALCULATE( [Toneladas del Equipo], Equipo[CodigoEquipo] = "P-04" ), "Texto", "" )
+            , ROW( "Codigo", "c05_toneladas_turno_t", "Obtenido", [Toneladas del Turno], "Texto", "" )
+            , ROW( "Codigo", "c06_equipos_turno_incompletos", "Obtenido", [Equipos con Turno Incompleto], "Texto", "" )
+            , ROW( "Codigo", "c07_cambio_frente_corte_min", "Obtenido", CALCULATE( [Minutos de Estado al Corte], Causa[NombreCausa] = "Cambio de frente", Equipo[CodigoEquipo] = "P-04" ), "Texto", "" )
+            , ROW( "Codigo", "c07_detencion_corte_min", "Obtenido", CALCULATE( [Minutos de Estado al Corte], Causa[NombreCausa] = "Detenido sin causa", Equipo[CodigoEquipo] = "C-14" ), "Texto", "" )
+            , ROW( "Codigo", "c07_limpieza_min", "Obtenido", CALCULATE( [Minutos de Estado en el Turno], Causa[NombreCausa] = "Limpieza de frente", Equipo[CodigoEquipo] = "P-03" ), "Texto", "" )
+            , ROW( "Codigo", "c07_mantenimiento_min", "Obtenido", CALCULATE( [Minutos de Estado en el Turno], Causa[NombreCausa] = "Mantenimiento programado", Equipo[CodigoEquipo] = "C-19" ), "Texto", "" )
+            , ROW( "Codigo", "c07_refrigerio_min", "Obtenido", CALCULATE( [Minutos de Estado en el Turno], Causa[NombreCausa] = "Refrigerio" ), "Texto", "" )
+            , ROW( "Codigo", "c07_voladura_min", "Obtenido", CALCULATE( [Minutos de Estado en el Turno], Causa[NombreCausa] = "Voladura" ), "Texto", "" )
+            , ROW( "Codigo", "c08_disponibilidad_corte_pct", "Obtenido", [Disponibilidad al Corte] * 100, "Texto", "" )
+            , ROW( "Codigo", "c09_uso_corte_pct", "Obtenido", [Uso al Corte] * 100, "Texto", "" )
+            , ROW( "Codigo", "c10_a1_id_equipo", "Obtenido", CALCULATE( [Equipo en Acción], Regla[CodigoRegla] = "A1" ), "Texto", "" )
+            , ROW( "Codigo", "c10_a2_camiones_en_cola", "Obtenido", CALCULATE( [Camiones en Acción], Regla[CodigoRegla] = "A2" ), "Texto", "" )
+            , ROW( "Codigo", "c10_a2_espera_mayor_min", "Obtenido", CALCULATE( [Minutos de Acción], Regla[CodigoRegla] = "A2" ), "Texto", "" )
+            , ROW( "Codigo", "c10_a2_id_equipo", "Obtenido", CALCULATE( [Equipo en Acción], Regla[CodigoRegla] = "A2" ), "Texto", "" )
+            , ROW( "Codigo", "c10_a3_desvio_pct", "Obtenido", CALCULATE( [Desvío de Acarreo], Regla[CodigoRegla] = "A3" ) * 100, "Texto", "" )
+            , ROW( "Codigo", "c10_a3_id_equipo", "Obtenido", CALCULATE( [Equipo en Acción], Regla[CodigoRegla] = "A3" ), "Texto", "" )
+            , ROW( "Codigo", "c10_a4_id_equipo", "Obtenido", CALCULATE( [Equipo en Acción], Regla[CodigoRegla] = "A4" ), "Texto", "" )
+            , ROW( "Codigo", "c10_filas", "Obtenido", [Acciones], "Texto", "" )
+            , ROW( "Codigo", "c11_toneladas_corte_t", "Obtenido", [Toneladas al Corte], "Texto", "" )
+            , ROW( "Codigo", "c12_cumplimiento_pct", "Obtenido", [Cumplimiento sin Referencia] * 100, "Texto", "" )
+            , ROW( "Codigo", "c12_disponibilidad_pct", "Obtenido", [Disponibilidad sin Referencia] * 100, "Texto", "" )
+            , ROW( "Codigo", "c12_uso_pct", "Obtenido", [Uso sin Referencia] * 100, "Texto", "" )
+            , ROW( "Codigo", "c13_ritmo_requerido_tph", "Obtenido", [Ritmo Requerido], "Texto", "" )
+        )
+
+    VAR _CeldasTurnos =
+        UNION(
+            SELECTCOLUMNS( _Turno, "Codigo", [@Codigo] & "/NombreTurno", "Obtenido", BLANK(), "Texto", [LA Nombre Turno] )
+            , SELECTCOLUMNS( _Turno, "Codigo", [@Codigo] & "/Letra", "Obtenido", BLANK(), "Texto", [LA Letra Turno] )
+            , SELECTCOLUMNS( _Turno, "Codigo", [@Codigo] & "/HoraInicio", "Obtenido", BLANK(), "Texto", [LA Inicio Turno] )
+            , SELECTCOLUMNS( _Turno, "Codigo", [@Codigo] & "/HoraFin", "Obtenido", BLANK(), "Texto", [LA Fin Turno] )
+            , SELECTCOLUMNS( _Turno, "Codigo", [@Codigo] & "/PlanTurnoT", "Obtenido", [Plan del Turno], "Texto", "" )
+            , SELECTCOLUMNS( _Turno, "Codigo", [@Codigo] & "/Palas", "Obtenido", [Cantidad de Palas], "Texto", "" )
+            , SELECTCOLUMNS( _Turno, "Codigo", [@Codigo] & "/Camiones", "Obtenido", [Cantidad de Camiones], "Texto", "" )
+        )
+
+    VAR _CeldasHoras =
+        UNION(
+            SELECTCOLUMNS( _PorHora, "Codigo", [@Codigo] & "/PlanT", "Obtenido", [Plan del Turno], "Texto", "" )
+            , SELECTCOLUMNS( _PorHora, "Codigo", [@Codigo] & "/HoraInicio", "Obtenido", BLANK(), "Texto", [LA Inicio de Hora] )
+            , SELECTCOLUMNS( _PorHora, "Codigo", [@Codigo] & "/HoraFin", "Obtenido", BLANK(), "Texto", [LA Fin de Hora] )
+            , SELECTCOLUMNS( _PorHora, "Codigo", [@Codigo] & "/RealT", "Obtenido", [Toneladas del Turno], "Texto", "" )
+        )
+
+    VAR _CeldasReglas =
+        UNION(
+            SELECTCOLUMNS( _PorRegla, "Codigo", [@Codigo] & "/Prioridad", "Obtenido", Regla[Prioridad], "Texto", "" )
+            , SELECTCOLUMNS( _PorRegla, "Codigo", [@Codigo] & "/Forma", "Obtenido", BLANK(), "Texto", Regla[Forma] )
+            , SELECTCOLUMNS( _PorRegla, "Codigo", [@Codigo] & "/Condicion", "Obtenido", BLANK(), "Texto", Regla[Condicion] )
+            , SELECTCOLUMNS( _PorRegla, "Codigo", [@Codigo] & "/Accion", "Obtenido", BLANK(), "Texto", Regla[Accion] )
+        )
+
+    VAR _CeldasCortes =
+        UNION(
+            SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/HoraCorte", "Obtenido", BLANK(), "Texto", [LA Hora Corte] )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/RealCorteT", "Obtenido", [Toneladas al Corte], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/PlanCorteT", "Obtenido", [Plan al Corte], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/PlanTurnoT", "Obtenido", [Plan del Turno], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/MejorHoraT", "Obtenido", [Toneladas Mejor Hora], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/MejorHoraInicio", "Obtenido", BLANK(), "Texto", [LA Inicio Mejor Hora] )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/MejorHoraFin", "Obtenido", BLANK(), "Texto", [LA Fin Mejor Hora] )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/DisponibilidadPct", "Obtenido", [Disponibilidad al Corte] * 100, "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/UsoPct", "Obtenido", [Uso al Corte] * 100, "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/EficienciaPct", "Obtenido", [Eficiencia al Corte] * 100, "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/DisponibilidadMismaLetraPct", "Obtenido", [Disponibilidad Misma Letra] * 100, "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/UsoMismaLetraPct", "Obtenido", [Uso Misma Letra] * 100, "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/EsperaMayorMin", "Obtenido", [Espera Mayor], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/LugarEsperaMayor", "Obtenido", BLANK(), "Texto", [LA Lugar Espera Mayor] )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/EsperaMediaUltimaHoraMin", "Obtenido", [Espera Media Última Hora], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/DesvioT", "Obtenido", [Desvío al Corte], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/DesvioPct", "Obtenido", [Desvío % al Corte] * 100, "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/HorasRestantes", "Obtenido", [Horas Restantes], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/RitmoRequeridoTph", "Obtenido", [Ritmo Requerido], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/CiclosUltimaHora", "Obtenido", [Ciclos Última Hora], "Texto", "" )
+            , SELECTCOLUMNS( _PorCorte, "Codigo", [@Codigo] & "/Acciones", "Obtenido", [Acciones], "Texto", "" )
+        )
+
+    VAR _CeldasEquipos =
+        UNION(
+            SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/CodigoEquipo", "Obtenido", BLANK(), "Texto", Equipo[CodigoEquipo] )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/Tipo", "Obtenido", BLANK(), "Texto", Equipo[Tipo] )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/Material", "Obtenido", BLANK(), "Texto", Equipo[Material] )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/Estado", "Obtenido", BLANK(), "Texto", [LA Estado del Equipo] )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/Lugar", "Obtenido", BLANK(), "Texto", [LA Lugar del Equipo] )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/MinutosEnEstado", "Obtenido", [Minutos en Estado], "Texto", "" )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/ToneladasCorteT", "Obtenido", [Toneladas del Equipo al Corte], "Texto", "" )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/CicloMedioMin", "Obtenido", [Ciclo Medio], "Texto", "" )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/Prioridad", "Obtenido", [Prioridad de Acción], "Texto", "" )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/Reglas", "Obtenido", BLANK(), "Texto", [LA Reglas del Equipo] )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/HoraInicioEstado", "Obtenido", BLANK(), "Texto", [LA Inicio de Estado] )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/PlanCorteT", "Obtenido", [Plan del Equipo al Corte], "Texto", "" )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/DesvioT", "Obtenido", [Desvío del Equipo], "Texto", "" )
+            , SELECTCOLUMNS( _PorEquipo, "Codigo", [@Codigo] & "/Vueltas", "Obtenido", [Vueltas], "Texto", "" )
+        )
+
+    VAR _CeldasEquiposHora =
+        SELECTCOLUMNS( _PorEquipoHora, "Codigo", [@Codigo] & "/ToneladasT", "Obtenido", [Toneladas del Equipo], "Texto", "" )
+
+    VAR _CeldasFlota =
+        UNION(
+            SELECTCOLUMNS( _PorCausa, "Codigo", [@Codigo] & "/Categoria", "Obtenido", BLANK(), "Texto", [LA Categoría de Causa] )
+            , SELECTCOLUMNS( _PorCausa, "Codigo", [@Codigo] & "/Camiones", "Obtenido", [Camiones en Estado], "Texto", "" )
+        )
+
+    VAR _CeldasAcciones =
+        UNION(
+            SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/CodigoEquipo", "Obtenido", BLANK(), "Texto", Equipo[CodigoEquipo] )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Tipo", "Obtenido", BLANK(), "Texto", Equipo[Tipo] )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Prioridad", "Obtenido", Regla[Prioridad], "Texto", "" )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Forma", "Obtenido", BLANK(), "Texto", Regla[Forma] )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Accion", "Obtenido", BLANK(), "Texto", Regla[Accion] )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Estado", "Obtenido", BLANK(), "Texto", [LA Estado del Equipo] )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Lugar", "Obtenido", BLANK(), "Texto", [LA Lugar del Equipo] )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Minutos", "Obtenido", [Minutos de Acción], "Texto", "" )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Camiones", "Obtenido", [Camiones en Acción], "Texto", "" )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/DesvioAcarreoPct", "Obtenido", [Desvío de Acarreo] * 100, "Texto", "" )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/Rampa", "Obtenido", BLANK(), "Texto", [LA Rampa del Camión] )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/AcarreoEstandarMin", "Obtenido", [Acarreo Estándar del Camión], "Texto", "" )
+            , SELECTCOLUMNS( _PorAccion, "Codigo", [@Codigo] & "/HoraFinPrevisto", "Obtenido", BLANK(), "Texto", [LA Fin Previsto de Acción] )
+        )
+
+    VAR _CeldasEventos =
+        UNION(
+            SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/Categoria", "Obtenido", BLANK(), "Texto", [LA Categoría de la Parada] )
+            , SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/HoraInicio", "Obtenido", BLANK(), "Texto", [LA Inicio de Parada] )
+            , SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/HoraFin", "Obtenido", BLANK(), "Texto", [LA Fin de Parada] )
+            , SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/HoraFinPrevisto", "Obtenido", BLANK(), "Texto", [LA Fin Previsto de Parada] )
+            , SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/MinutoFin", "Obtenido", [Minuto de Fin de Parada], "Texto", "" )
+            , SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/Equipos", "Obtenido", [Equipos en Parada], "Texto", "" )
+            , SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/CodigosEquipo", "Obtenido", BLANK(), "Texto", [LA Equipos de la Parada] )
+            , SELECTCOLUMNS( _PorEvento, "Codigo", [@Codigo] & "/MinutosEquipo", "Obtenido", [Minutos de Parada], "Texto", "" )
+        )
+
+EVALUATE
+    UNION( _Cifras, _CeldasTurnos, _CeldasHoras, _CeldasReglas, _CeldasCortes, _CeldasEquipos, _CeldasEquiposHora, _CeldasFlota, _CeldasAcciones, _CeldasEventos )

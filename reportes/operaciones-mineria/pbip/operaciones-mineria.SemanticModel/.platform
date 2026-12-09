@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "operaciones-mineria"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d127184f-6bc1-4417-91fa-af6fe2719a40"
+  }
+}

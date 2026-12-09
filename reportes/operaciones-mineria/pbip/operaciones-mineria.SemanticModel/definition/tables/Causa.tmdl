@@ -1,0 +1,70 @@
+/// Propósito : causas del estado de un equipo, una fila por causa
+table Causa
+	lineageTag: 1b8f91cf-b091-4a0e-899b-3c3b6607061d
+
+	column IdCausa
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 5844b04d-4fd0-4c80-a775-39dd88324079
+		summarizeBy: none
+		sourceColumn: IdCausa
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Causa del estado del equipo.
+	column NombreCausa
+		dataType: string
+		lineageTag: cde4007a-7221-45a5-a74f-172cdcfb062b
+		summarizeBy: none
+		sourceColumn: NombreCausa
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCategoria
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 49d38388-d5ea-4d21-8ed4-0220017ff180
+		summarizeBy: none
+		sourceColumn: IdCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Propósito : indica si la causa es una parada que entra a la lista de eventos.
+	column EsDeEvento =
+			VAR _Categoria =
+			    LOOKUPVALUE( Categoria[NombreCategoria], Categoria[IdCategoria], Causa[IdCategoria] )
+			
+			// Las colas, la espera, la inspección y el refrigerio son parte del turno: no cuentan como evento.
+			VAR _EsDeEvento =
+			    _Categoria <> "Productivo"
+			        && NOT Causa[NombreCausa]
+			            IN { "Cola en pala", "Cola en destino", "Espera de camión", "Inspección de inicio de turno", "Refrigerio" }
+			
+			RETURN _EsDeEvento
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: feaa273d-dc2f-52e9-b627-fd97f87c34ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Causa = m
+		mode: import
+		source =
+				// Propósito : importa dim_causa a la tabla Causa del modelo.
+				// Entradas  : dim_causa.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Causa del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_causa.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

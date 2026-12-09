@@ -1,8 +1,8 @@
 """Cuadra las cifras de control del generador y del prototipo con las que calcula el modelo.
 
 Entradas  : ``reportes/<reporte>/qa/cuadre.json`` (manifiesto del sector, códigos de cifra y, si
-            el reporte tiene prototipo, su ``datos.json``), el TMDL del PBIP y, para escribir la
-            evidencia, la medición de ``cuadrar_modelo.ps1``.
+            el reporte tiene prototipo, su ``datos.json`` y las cifras de otros turnos), el TMDL
+            del PBIP y, para escribir la evidencia, la medición de ``cuadrar_modelo.ps1``.
 Salidas   : ``reportes/<reporte>/qa/cuadre-modelo.json``: esperado, obtenido y si cuadra por cifra,
             más la huella del TMDL medido. La capa ``cuadre_modelo`` del gate la vuelve a evaluar.
 Ejecución : lo llama ``herramientas/cuadrar_modelo.ps1``; sale con 0 si todo cuadra y con 1 si no.
@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import logging
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -22,6 +23,11 @@ PATRON_DEFINICION = "*.SemanticModel/definition"
 CODIGO_SALIDA_NO_CUADRA = 1
 # Las medidas son de coma flotante y el prototipo suma decimales: se comparan a 4 decimales.
 DECIMALES_PROTOTIPO = 4
+# Decimales con que se guarda un número en datos.json: más que los 4 del gold, para no redondear
+# dos veces una razón, y pocos para que el archivo no dependa del último bit de un double.
+DECIMALES_DATOS = 6
+# Secciones opcionales de cuadre.json con celdas esperadas y el prefijo de sus códigos.
+SECCIONES_DE_DATOS = (("prototipo", ""), ("turnos", "turnos/"))
 
 logger = logging.getLogger(__name__)
 
@@ -31,13 +37,16 @@ class CifraEsperada(NamedTuple):
 
     Attributes:
         codigo: código de la cifra en el manifiesto, o ``consulta/clave/columna`` del prototipo.
-        valor: valor esperado; None si el prototipo deja la celda vacía.
-        decimales: decimales significativos; 0 exige igualdad exacta.
+        valor: número o texto esperado; None si el prototipo deja la celda vacía.
+        decimales: decimales significativos de un número; 0 exige igualdad exacta.
+        decimales_origen: decimales con que la fuente guardó el número antes de llegar al
+            cuadre; None si no pasó por ``normalizar_numero``.
     """
 
     codigo: str
-    valor: Decimal | None
+    valor: Decimal | str | None
     decimales: int
+    decimales_origen: int | None = None
 
 
 class CuadreInvalidoError(Exception):
@@ -55,48 +64,88 @@ class CuadreInvalidoError(Exception):
         self.salida = salida
 
 
+def normalizar_numero(valor: Decimal | float, decimales: int = DECIMALES_DATOS) -> float:
+    """Deja un número con los decimales con que se guarda en ``datos.json``.
+
+    La usan la extracción del prototipo y la comparación del cuadre, para que lo esperado y lo
+    obtenido se redondeen por el mismo camino (ADR 0014).
+
+    Args:
+        valor: el número de DuckDB o del modelo.
+        decimales: decimales con que se guarda.
+
+    Returns:
+        El número como float, con esos decimales.
+    """
+    return round(float(valor), decimales)
+
+
+def convertir_celda(valor: Any) -> Decimal | str | None:
+    """Deja una celda del prototipo con la forma en que se compara.
+
+    Args:
+        valor: la celda leída del JSON.
+
+    Returns:
+        El texto o el vacío tal cual; un número, con ``DECIMALES_PROTOTIPO`` decimales.
+    """
+    if valor is None or isinstance(valor, str):
+        return valor
+    return Decimal(valor).quantize(Decimal(1).scaleb(-DECIMALES_PROTOTIPO), ROUND_HALF_UP)
+
+
 def leer_consulta(
-    consulta: str, filas: Sequence[Mapping[str, Any]], clave: str | None, omitir: set[str]
+    consulta: str,
+    filas: Sequence[Mapping[str, Any]],
+    clave: str | list[str] | None,
+    omitir: set[str],
+    prefijo: str = "",
 ) -> list[CifraEsperada]:
     """Convierte cada celda de una consulta del prototipo en una cifra esperada.
 
     Args:
         consulta: nombre de la consulta en ``datos.json``.
         filas: sus filas.
-        clave: columna que identifica cada fila.
+        clave: columna, o columnas, que identifican cada fila.
         omitir: columnas que no son un valor del modelo.
+        prefijo: texto con que empieza el código de cada cifra.
 
     Returns:
-        Una cifra por celda, con el código ``consulta/clave/columna``.
+        Una cifra por celda, con el código ``consulta/clave/columna``; una clave de varias
+        columnas une sus valores con ``|``.
 
     Raises:
         CuadreInvalidoError: si no hay filas o la clave no las identifica una a una.
     """
-    claves = [fila.get(clave) for fila in filas]
-    if not claves or None in claves or len(set(claves)) != len(claves):
+    columnas_clave = clave if isinstance(clave, list) else [clave]
+    claves = [tuple(fila.get(columna) for columna in columnas_clave) for fila in filas]
+    if not claves or any(None in valores for valores in claves) or len(set(claves)) != len(claves):
         raise CuadreInvalidoError(
             f"Prototipo inválido: {consulta} no tiene filas o una clave única por fila"
         )
-    paso = Decimal(1).scaleb(-DECIMALES_PROTOTIPO)
     return [
         CifraEsperada(
-            f"{consulta}/{fila[clave]}/{columna}",
-            None if valor is None else Decimal(valor).quantize(paso, ROUND_HALF_UP),
+            f"{prefijo}{consulta}/{'|'.join(map(str, valores))}/{columna}",
+            convertir_celda(valor),
             DECIMALES_PROTOTIPO,
+            DECIMALES_DATOS,
         )
-        for fila in filas
+        for fila, valores in zip(filas, claves, strict=True)
         for columna, valor in fila.items()
-        if columna != clave and columna not in omitir
+        if columna not in columnas_clave and columna not in omitir
     ]
 
 
-def leer_prototipo(raiz: Path, seccion: Mapping[str, Any]) -> list[CifraEsperada]:
+def leer_prototipo(
+    raiz: Path, seccion: Mapping[str, Any], prefijo: str = ""
+) -> list[CifraEsperada]:
     """Lee las cifras del prototipo aprobado que el modelo tiene que reproducir.
 
     Args:
         raiz: raíz del repo.
-        seccion: ``datos`` (ruta de ``datos.json``), ``claves`` (columna clave por consulta) y
-            ``omitir`` (consultas y columnas que no se comparan).
+        seccion: ``datos`` (ruta del JSON con ``consultas``), ``claves`` (columna o columnas
+            clave por consulta) y ``omitir`` (consultas y columnas que no se comparan).
+        prefijo: texto con que empieza el código de cada cifra.
 
     Returns:
         Una cifra por celda de cada consulta no omitida.
@@ -108,7 +157,9 @@ def leer_prototipo(raiz: Path, seccion: Mapping[str, Any]) -> list[CifraEsperada
         cifra
         for consulta, filas in consultas.items()
         if consulta not in omitir
-        for cifra in leer_consulta(consulta, filas, seccion["claves"].get(consulta), omitir)
+        for cifra in leer_consulta(
+            consulta, filas, seccion["claves"].get(consulta), omitir, prefijo
+        )
     ]
 
 
@@ -120,11 +171,12 @@ def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
         carpeta: ``reportes/<reporte>``.
 
     Returns:
-        Cada cifra por su código: las de ``cuadre.json`` en su orden y después las del prototipo.
+        Cada cifra por su código: las de ``cuadre.json`` en su orden, después las del prototipo y
+        al final las de ``turnos``.
 
     Raises:
-        CuadreInvalidoError: si falta la configuración, el manifiesto no trae una cifra o una
-            consulta del prototipo no se puede identificar.
+        CuadreInvalidoError: si falta la configuración, el manifiesto no trae una cifra, una
+            consulta no se puede identificar o un código se repite.
     """
     ruta = carpeta / "qa" / "cuadre.json"
     if not ruta.is_file():
@@ -140,9 +192,15 @@ def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
         CifraEsperada(codigo, Decimal(totales[codigo]["valor"]), totales[codigo]["decimales"])
         for codigo in configuracion["cifras"]
     ]
-    if "prototipo" in configuracion:
-        esperadas += leer_prototipo(raiz, configuracion["prototipo"])
-    return {cifra.codigo: cifra for cifra in esperadas}
+    for seccion, prefijo in SECCIONES_DE_DATOS:
+        if seccion in configuracion:
+            esperadas += leer_prototipo(raiz, configuracion[seccion], prefijo)
+    por_codigo = {cifra.codigo: cifra for cifra in esperadas}
+    if len(por_codigo) != len(esperadas):
+        veces = Counter(cifra.codigo for cifra in esperadas)
+        repetidos = ", ".join(codigo for codigo, total in veces.items() if total > 1)
+        raise CuadreInvalidoError(f"Código repetido en {carpeta.name}: {repetidos}")
+    return por_codigo
 
 
 def buscar_definicion(carpeta_pbip: Path) -> Path:
@@ -189,12 +247,12 @@ def calcular_huella(carpeta_definicion: Path) -> str:
     return huella.hexdigest()
 
 
-def comparar(esperada: CifraEsperada, obtenido: float | None) -> str | None:
+def comparar(esperada: CifraEsperada, obtenido: float | str | None) -> str | None:
     """Compara una cifra del modelo con la del generador.
 
     Args:
         esperada: la cifra del manifiesto o del prototipo.
-        obtenido: el valor que calcula el modelo; None si lo deja en blanco.
+        obtenido: el número o el texto que calcula el modelo; None si lo deja en blanco.
 
     Returns:
         None si cuadra; si no, el motivo en una línea.
@@ -205,14 +263,19 @@ def comparar(esperada: CifraEsperada, obtenido: float | None) -> str | None:
         return f"{esperada.codigo}: el prototipo la deja vacía y el modelo da {obtenido}"
     if obtenido is None:
         return f"{esperada.codigo}: el modelo no la calcula"
+    distinto = f"{esperada.codigo}: el modelo da {obtenido} y se espera {esperada.valor}"
+    # Un texto solo cuadra con el mismo texto: nunca con un número escrito igual.
+    if isinstance(esperada.valor, str) or isinstance(obtenido, str):
+        return None if obtenido == esperada.valor else f"{distinto} (comparación de texto)"
+    # Lo esperado de un datos.json pasó por normalizar_numero: lo obtenido también (ADR 0014).
+    if esperada.decimales_origen is not None:
+        obtenido = normalizar_numero(obtenido, esperada.decimales_origen)
     # str evita el ruido binario del float.
     valor = Decimal(str(obtenido))
     # Sin decimales es un conteo: se exige igualdad exacta, sin redondeo.
     if esperada.decimales:
         valor = valor.quantize(Decimal(1).scaleb(-esperada.decimales), ROUND_HALF_UP)
-    if valor != esperada.valor:
-        return f"{esperada.codigo}: el modelo da {obtenido} y se espera {esperada.valor}"
-    return None
+    return None if valor == esperada.valor else distinto
 
 
 def armar_evidencia(
@@ -281,6 +344,26 @@ def evaluar_cuadre(
     return f"{len(esperadas)} cifras cuadran con el modelo medido el {evidencia['medido']}"
 
 
+def serializar_evidencia(evidencia: Mapping[str, Any]) -> str:
+    """Escribe la evidencia como JSON con una cifra por línea.
+
+    Args:
+        evidencia: la que arma ``armar_evidencia``.
+
+    Returns:
+        El texto del archivo, con salto final.
+    """
+    cabecera = "".join(
+        f"  {json.dumps(clave)}: {json.dumps(valor, ensure_ascii=False)},\n"
+        for clave, valor in evidencia.items()
+        if clave != "cifras"
+    )
+    cifras = ",\n".join(
+        f"    {json.dumps(cifra, ensure_ascii=False)}" for cifra in evidencia["cifras"]
+    )
+    return f'{{\n{cabecera}  "cifras": [\n{cifras}\n  ]\n}}\n'
+
+
 def leer_evidencia(ruta: Path) -> dict[str, Any] | None:
     """Lee la evidencia del cuadre.
 
@@ -330,9 +413,10 @@ def main(argumentos: Sequence[str] | None = None) -> int:
     esperadas = leer_esperadas(RAIZ, carpeta)
     huella = calcular_huella(buscar_definicion(carpeta / "pbip"))
     evidencia = armar_evidencia(esperadas, medicion, huella)
-    texto = json.dumps(evidencia, ensure_ascii=False, indent=2) + "\n"
     # newline vacío no traduce los saltos: la evidencia queda en LF también en Windows.
-    (carpeta / "qa" / "cuadre-modelo.json").write_text(texto, encoding="utf-8", newline="")
+    (carpeta / "qa" / "cuadre-modelo.json").write_text(
+        serializar_evidencia(evidencia), encoding="utf-8", newline=""
+    )
     try:
         logger.info(evaluar_cuadre(esperadas, evidencia, huella))
     except CuadreInvalidoError as error:

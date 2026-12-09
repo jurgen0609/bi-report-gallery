@@ -4,7 +4,9 @@ Entradas  : las vistas de dbt en ``datos/galeria.duckdb``, las consultas
             ``reportes/<reporte>/diseno/prototipo/consultas/*.sql`` y ``prototipo/cuadre.json``,
             que nombra el manifiesto del generador y dónde se lee cada cifra de control.
 Salidas   : ``reportes/<reporte>/diseno/prototipo/datos.json``, con las filas de cada consulta y el
-            cuadre de cada cifra; código de salida 1 si alguna cifra no cuadra.
+            cuadre de cada cifra; código de salida 1 si alguna cifra no cuadra. Con
+            ``--por-turno``, solo el archivo que declara ``porTurno``: una fila por turno que no
+            es el de referencia y fila de cada consulta pedida.
 Ejecución : ``.venv/Scripts/python -m herramientas.extraer_prototipo --reporte finanzas-banca``;
             solo lee la base y reescribe el archivo, así que es reejecutable.
 """
@@ -19,13 +21,12 @@ from typing import Any
 
 import duckdb
 
+from herramientas.cuadre_modelo import normalizar_numero
+
 RAIZ = Path(__file__).resolve().parents[1]
 RUTA_BASE = Path("datos") / "galeria.duckdb"
 CARPETA_REPORTES = Path("reportes")
 CARPETA_PROTOTIPO = Path("diseno") / "prototipo"
-# Decimales con que se guarda un número en datos.json: más que los 4 del gold, para no redondear
-# dos veces una razón, y pocos para que el archivo no dependa del último bit de un double.
-DECIMALES_DATOS = 6
 
 logger = logging.getLogger(__name__)
 
@@ -44,8 +45,26 @@ def normalizar_valor(valor: Any) -> Any:
         Un float redondeado para los números con decimales; el valor tal cual en el resto.
     """
     if isinstance(valor, Decimal | float):
-        return round(float(valor), DECIMALES_DATOS)
+        return normalizar_numero(valor)
     return valor
+
+
+def correr_consulta(conexion: duckdb.DuckDBPyConnection, ruta: Path) -> list[dict[str, Any]]:
+    """Corre una consulta del prototipo.
+
+    Args:
+        conexion: la base de dbt, abierta en solo lectura.
+        ruta: archivo ``.sql``.
+
+    Returns:
+        Sus filas, cada una un diccionario con los valores normalizados.
+    """
+    relacion = conexion.sql(ruta.read_text(encoding="utf-8"))
+    columnas = relacion.columns
+    return [
+        {columna: normalizar_valor(valor) for columna, valor in zip(columnas, fila, strict=True)}
+        for fila in relacion.fetchall()
+    ]
 
 
 def correr_consultas(
@@ -68,18 +87,101 @@ def correr_consultas(
         raise FileNotFoundError(f"No hay consultas .sql en {carpeta.as_posix()}")
     consultas = {}
     for ruta in rutas:
-        relacion = conexion.sql(ruta.read_text(encoding="utf-8"))
-        columnas = relacion.columns
-        filas = [
-            {
-                columna: normalizar_valor(valor)
-                for columna, valor in zip(columnas, fila, strict=True)
-            }
-            for fila in relacion.fetchall()
-        ]
+        filas = correr_consulta(conexion, ruta)
         consultas[ruta.stem] = filas
         logger.info("Leídas %d filas de %s", len(filas), ruta.name)
     return consultas
+
+
+def nombre_original(configuracion: dict[str, Any]) -> str:
+    """Nombra la dimensión de turnos con su catálogo, para leerla aunque exista la vista sombra.
+
+    Args:
+        configuracion: ``porTurno`` de cuadre.json.
+
+    Returns:
+        ``<catalogo>.main.<vista>``.
+    """
+    return f"{configuracion['catalogo']}.main.{configuracion['vista']}"
+
+
+def marcar_turno(
+    conexion: duckdb.DuckDBPyConnection, configuracion: dict[str, Any], turno: int
+) -> None:
+    """Hace que un turno sea el de referencia con una vista temporal sobre la dimensión.
+
+    Las consultas firmadas devuelven así ese turno sin cambiar su texto.
+
+    Args:
+        conexion: la base de dbt, abierta en solo lectura.
+        configuracion: ``porTurno`` de cuadre.json.
+        turno: el turno que se marca.
+    """
+    vista, columna, marca = (configuracion[clave] for clave in ("vista", "columna", "marca"))
+    # Los identificadores salen de cuadre.json, versionado: SQL no admite enlazarlos. Sin el
+    # catálogo en el FROM, la vista se llamaría a sí misma.
+    conexion.execute(
+        f"CREATE OR REPLACE TEMP VIEW {vista} AS "  # noqa: S608
+        f"SELECT * REPLACE ({columna} = {int(turno)} AS {marca}) "
+        f"FROM {nombre_original(configuracion)}"
+    )
+
+
+def correr_por_turno(
+    conexion: duckdb.DuckDBPyConnection, carpeta: Path, configuracion: dict[str, Any]
+) -> dict[str, list[dict[str, Any]]]:
+    """Corre las consultas pedidas para cada turno que no es el de referencia.
+
+    Args:
+        conexion: la base de dbt, abierta en solo lectura.
+        carpeta: carpeta ``consultas`` del prototipo.
+        configuracion: ``porTurno`` de cuadre.json: ``vista``, ``catalogo``, ``columna`` (el
+            turno), ``marca`` (la columna que señala la referencia) y ``consultas``.
+
+    Returns:
+        ``{<consulta>: [fila, ...]}``, con el turno como primera columna de cada fila.
+    """
+    columna, marca = configuracion["columna"], configuracion["marca"]
+    turnos = conexion.execute(
+        f"SELECT {columna} FROM {nombre_original(configuracion)} "  # noqa: S608
+        f"WHERE NOT {marca} ORDER BY {columna}"
+    ).fetchall()
+    consultas = {nombre: [] for nombre in configuracion["consultas"]}
+    for (turno,) in turnos:
+        marcar_turno(conexion, configuracion, turno)
+        for nombre, filas in consultas.items():
+            filas.extend(
+                {columna: turno, **fila}
+                for fila in correr_consulta(conexion, carpeta / f"{nombre}.sql")
+            )
+    logger.info("Leídos %d turnos fuera del de referencia", len(turnos))
+    return consultas
+
+
+def extraer_por_turno(raiz: Path, reporte: str) -> int:
+    """Escribe las cifras de los otros turnos donde lo declara cuadre.json.
+
+    Args:
+        raiz: raíz del repo.
+        reporte: carpeta del reporte en ``reportes/``.
+
+    Returns:
+        La cantidad de turnos escritos.
+
+    Raises:
+        FileNotFoundError: si falta cuadre.json o la base de dbt.
+        KeyError: si cuadre.json no declara ``porTurno``.
+    """
+    carpeta = raiz / CARPETA_REPORTES / reporte / CARPETA_PROTOTIPO
+    configuracion = json.loads((carpeta / "cuadre.json").read_text(encoding="utf-8"))["porTurno"]
+    with abrir_base(raiz) as conexion:
+        consultas = correr_por_turno(conexion, carpeta / "consultas", configuracion)
+    turnos = {fila[configuracion["columna"]] for filas in consultas.values() for fila in filas}
+    salida = raiz / configuracion["salida"]
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    origen = {"base": RUTA_BASE.as_posix(), "turnos": len(turnos)}
+    escribir_json(salida, {"consultas": consultas, "origen": origen})
+    return len(turnos)
 
 
 def leer_puntero(consultas: dict[str, list[dict[str, Any]]], puntero: dict[str, Any]) -> Any:
@@ -150,6 +252,24 @@ def cuadrar(
     return resultado
 
 
+def abrir_base(raiz: Path) -> duckdb.DuckDBPyConnection:
+    """Abre en solo lectura la base que construye dbt.
+
+    Args:
+        raiz: raíz del repo.
+
+    Returns:
+        La conexión abierta.
+
+    Raises:
+        FileNotFoundError: si la base no existe.
+    """
+    ruta_base = raiz / RUTA_BASE
+    if not ruta_base.is_file():
+        raise FileNotFoundError(f"No existe {RUTA_BASE.as_posix()}: correr construir_datos")
+    return duckdb.connect(str(ruta_base), read_only=True)
+
+
 def extraer(raiz: Path, reporte: str) -> dict[str, Any]:
     """Arma el contenido de datos.json de un reporte.
 
@@ -166,12 +286,10 @@ def extraer(raiz: Path, reporte: str) -> dict[str, Any]:
         PunteroInvalidoError: si un puntero de cuadre.json no es válido.
     """
     carpeta = raiz / CARPETA_REPORTES / reporte / CARPETA_PROTOTIPO
-    ruta_base = raiz / RUTA_BASE
-    if not ruta_base.is_file():
-        raise FileNotFoundError(f"No existe {RUTA_BASE.as_posix()}: correr construir_datos")
-    cuadre = json.loads((carpeta / "cuadre.json").read_text(encoding="utf-8"))
-    manifiesto = json.loads((raiz / cuadre["manifiesto"]).read_text(encoding="utf-8"))
-    with duckdb.connect(str(ruta_base), read_only=True) as conexion:
+    # La base se abre primero: sin ella, el aviso es construir los datos.
+    with abrir_base(raiz) as conexion:
+        cuadre = json.loads((carpeta / "cuadre.json").read_text(encoding="utf-8"))
+        manifiesto = json.loads((raiz / cuadre["manifiesto"]).read_text(encoding="utf-8"))
         consultas = correr_consultas(conexion, carpeta / "consultas")
     return {
         "consultas": consultas,
@@ -209,8 +327,14 @@ def main(argumentos: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--reporte", required=True, help="carpeta del reporte en reportes/")
     parser.add_argument("--raiz", type=Path, default=RAIZ, help="raíz del repo")
+    parser.add_argument(
+        "--por-turno", action="store_true", help="solo las cifras de los otros turnos"
+    )
     opciones = parser.parse_args(argumentos)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    if opciones.por_turno:
+        extraer_por_turno(opciones.raiz, opciones.reporte)
+        return 0
     contenido = extraer(opciones.raiz, opciones.reporte)
     ruta = opciones.raiz / CARPETA_REPORTES / opciones.reporte / CARPETA_PROTOTIPO / "datos.json"
     escribir_json(ruta, contenido)

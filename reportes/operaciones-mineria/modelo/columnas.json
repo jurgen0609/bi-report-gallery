@@ -1,0 +1,426 @@
+{
+  "tablas": {
+    "dim_categoria": [
+      {
+        "nombre": "IdCategoria",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreCategoria",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdCategoriaPadre",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Nivel",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Orden",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "EsProgramado",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "EsDisponible",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "EsOperativo",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "EsTrabajo",
+        "dataType": "boolean"
+      }
+    ],
+    "dim_causa": [
+      {
+        "nombre": "IdCausa",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreCausa",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdCategoria",
+        "dataType": "int64"
+      }
+    ],
+    "dim_destino": [
+      {
+        "nombre": "IdDestino",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreDestino",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Rampa",
+        "dataType": "string"
+      },
+      {
+        "nombre": "AcarreoEstandarMinutos",
+        "dataType": "decimal"
+      }
+    ],
+    "dim_equipo": [
+      {
+        "nombre": "IdEquipo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoEquipo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Tipo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Material",
+        "dataType": "string"
+      },
+      {
+        "nombre": "CapacidadNominalT",
+        "dataType": "int64"
+      }
+    ],
+    "dim_hora": [
+      {
+        "nombre": "IdHora",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "HoraTurnoA",
+        "dataType": "string"
+      },
+      {
+        "nombre": "CorteTurnoA",
+        "dataType": "string"
+      },
+      {
+        "nombre": "HoraTurnoB",
+        "dataType": "string"
+      },
+      {
+        "nombre": "CorteTurnoB",
+        "dataType": "string"
+      }
+    ],
+    "dim_regla": [
+      {
+        "nombre": "IdRegla",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoRegla",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Prioridad",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Forma",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Condicion",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Accion",
+        "dataType": "string"
+      },
+      {
+        "nombre": "UmbralMinutos",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "UmbralCamiones",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "UmbralPorcentaje",
+        "dataType": "int64"
+      }
+    ],
+    "dim_turno": [
+      {
+        "nombre": "IdTurno",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Fecha",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "Letra",
+        "dataType": "string"
+      },
+      {
+        "nombre": "NombreTurno",
+        "dataType": "string"
+      },
+      {
+        "nombre": "FechaHoraInicio",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraFin",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "EsReferencia",
+        "dataType": "boolean"
+      }
+    ],
+    "hecho_accion": [
+      {
+        "nombre": "IdTurno",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdHora",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEquipo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdRegla",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Minutos",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "Camiones",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "DesvioAcarreoPct",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "FechaHoraFinPrevisto",
+        "dataType": "dateTime"
+      }
+    ],
+    "hecho_ciclo": [
+      {
+        "nombre": "IdTurno",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEquipo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdPala",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdDestino",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdHora",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Material",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Ruta",
+        "dataType": "string"
+      },
+      {
+        "nombre": "FechaHoraLlegadaPala",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraInicioCarga",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraFinCarga",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraLlegadaDestino",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraFinDescarga",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "MinutosColaPala",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "MinutosCarga",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "MinutosAcarreo",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "MinutosColaDestino",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "MinutosDescarga",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "MinutosRetorno",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "Toneladas",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_estado": [
+      {
+        "nombre": "IdTurno",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEquipo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdCategoria",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdCausa",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Lugar",
+        "dataType": "string"
+      },
+      {
+        "nombre": "FechaHoraInicio",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraFin",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraFinPrevisto",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "Minutos",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_estado_corte": [
+      {
+        "nombre": "IdTurno",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdHora",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEquipo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdCategoria",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdCausa",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Lugar",
+        "dataType": "string"
+      },
+      {
+        "nombre": "FechaHoraCorte",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaHoraInicioEstado",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "MinutosEnEstado",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "FechaHoraFinPrevisto",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "PlanCorteCamionT",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_plan_hora": [
+      {
+        "nombre": "IdTurno",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdHora",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdPala",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Toneladas",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_tiempo_hora": [
+      {
+        "nombre": "IdTurno",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdHora",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdEquipo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdCategoria",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdCausa",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Minutos",
+        "dataType": "decimal"
+      }
+    ]
+  }
+}

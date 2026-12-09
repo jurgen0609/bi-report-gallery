@@ -1,0 +1,80 @@
+/// Propósito : categorías de tiempo de GMG, una fila por categoría
+table Categoria
+	lineageTag: d96f8bb8-49e5-4dbb-8a08-f8999c77944a
+
+	column IdCategoria
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 9f2b7b5c-4914-40a5-b5cd-9e0d38184835
+		summarizeBy: none
+		sourceColumn: IdCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Categoría de tiempo de GMG.
+	column NombreCategoria
+		dataType: string
+		lineageTag: 43441664-12b1-490b-9f76-342204deead2
+		summarizeBy: none
+		sourceColumn: NombreCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsProgramado
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: a2dbaccc-ff73-4aa4-ba88-ec7e4a4bbf9d
+		summarizeBy: none
+		sourceColumn: EsProgramado
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsDisponible
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c4b0a6ae-77e4-488d-9946-939cafa2c912
+		summarizeBy: none
+		sourceColumn: EsDisponible
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsOperativo
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 6ffc52e4-d7bf-44a5-8b35-c08c70a49285
+		summarizeBy: none
+		sourceColumn: EsOperativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsTrabajo
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 3b42d810-0725-433a-9615-1b26f65f2284
+		summarizeBy: none
+		sourceColumn: EsTrabajo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Categoria = m
+		mode: import
+		source =
+				// Propósito : importa dim_categoria a la tabla Categoria del modelo.
+				// Entradas  : dim_categoria.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Categoria del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_categoria.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdCategoriaPadre", "Nivel", "Orden"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

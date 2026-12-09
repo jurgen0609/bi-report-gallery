@@ -1,0 +1,62 @@
+/// Propósito : plan horario, una fila por turno, hora y pala, en toneladas métricas secas
+table PlanHora
+	lineageTag: 28d7d92e-f4b6-4bc3-b3ed-70bbcfaa90b9
+
+	column IdTurno
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 8e5203cb-78e3-4ec4-b747-c8d2ba88bf32
+		summarizeBy: none
+		sourceColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdHora
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e5587809-02e9-48c2-a0dc-1a01caba48e4
+		summarizeBy: none
+		sourceColumn: IdHora
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdPala
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 21cc728f-35c2-4f34-8469-8388f58dc09a
+		summarizeBy: none
+		sourceColumn: IdPala
+
+		annotation SummarizationSetBy = Automatic
+
+	column Toneladas
+		dataType: int64
+		isHidden
+		formatString: #,0
+		isAvailableInMdx: false
+		lineageTag: 581aacaf-c7f9-474b-b4b7-036802986265
+		summarizeBy: none
+		sourceColumn: Toneladas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PlanHora = m
+		mode: import
+		source =
+				// Propósito : importa hecho_plan_hora a la tabla PlanHora del modelo.
+				// Entradas  : hecho_plan_hora.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla PlanHora del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_plan_hora.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

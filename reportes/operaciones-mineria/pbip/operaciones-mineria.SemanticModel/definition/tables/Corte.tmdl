@@ -1,0 +1,102 @@
+/// Propósito : turnos y horas de corte que se pueden elegir, una fila por turno y hora de corte
+table Corte
+	lineageTag: d2f48c99-49c8-481d-ab05-518a44764314
+
+	column IdTurno
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8553891a-8011-4aea-bc16-78cd12a1caa5
+		summarizeBy: none
+		sourceColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Turno con su fecha, en orden de calendario.
+	column NombreTurno
+		dataType: string
+		lineageTag: ad34dab0-67ff-4979-b336-475270dea9d6
+		summarizeBy: none
+		sourceColumn: NombreTurno
+		sortByColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Letra
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: d6a14819-593b-4c34-82f0-5120b5c2d2a8
+		summarizeBy: none
+		sourceColumn: Letra
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsReferencia
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		isAvailableInMdx: false
+		lineageTag: 6ed49cd3-31d5-4d34-9fe3-0117ff9c38c6
+		summarizeBy: none
+		sourceColumn: EsReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdHora
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 648f980f-5a98-4d44-b057-80638d1743d4
+		summarizeBy: none
+		sourceColumn: IdHora
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hora de corte en el reloj del turno: de 08:00 a 19:00 en el A y de 20:00 a 07:00 en el B.
+	column HoraCorte
+		dataType: string
+		lineageTag: d93150ee-9088-479a-bb72-a23340ed495a
+		summarizeBy: none
+		sourceColumn: HoraCorte
+		sortByColumn: IdHora
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaHoraCorte
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy hh:nn
+		isAvailableInMdx: false
+		lineageTag: b1de659e-a0c0-4f1a-b9fa-3e7918f94647
+		summarizeBy: none
+		sourceColumn: FechaHoraCorte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Corte = m
+		mode: import
+		source =
+				// Propósito : arma las parejas de turno y hora de corte; no se relaciona con las demás tablas.
+				// Entradas  : dim_turno.parquet y dim_hora.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Corte del modelo, una fila por turno y hora de corte.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Turnos = Parquet.Document(File.Contents(CarpetaGold & "\dim_turno.parquet")),
+				    Horas = Parquet.Document(File.Contents(CarpetaGold & "\dim_hora.parquet")),
+				    TurnosConHoras = Table.AddColumn(Turnos, "Horas", each Horas),
+				    HorasPorTurno = Table.ExpandTableColumn(TurnosConHoras, "Horas", {"IdHora", "CorteTurnoA", "CorteTurnoB"}),
+				    // El reloj del corte depende de la letra: la hora 1 termina a las 08:00 en el A y a las 20:00 en el B.
+				    ConHoraCorte = Table.AddColumn(HorasPorTurno, "HoraCorte", each if [Letra] = "A" then [CorteTurnoA] else [CorteTurnoB], type text),
+				    ConFechaHoraCorte = Table.AddColumn(ConHoraCorte, "FechaHoraCorte", each [FechaHoraInicio] + #duration(0, [IdHora], 0, 0), type datetime),
+				    ColumnasElegidas = Table.SelectColumns(ConFechaHoraCorte, {"IdTurno", "NombreTurno", "Letra", "EsReferencia", "IdHora", "HoraCorte", "FechaHoraCorte"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasElegidas, {{"IdTurno", Int64.Type}, {"NombreTurno", type text}, {"Letra", type text}, {"EsReferencia", type logical}, {"IdHora", Int64.Type}})
+				in
+				    TiposAsignados
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MINIMIZE_POWER_QUERY_TRANSFORMATIONS"]}
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

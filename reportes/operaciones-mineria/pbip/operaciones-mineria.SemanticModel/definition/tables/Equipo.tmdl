@@ -1,0 +1,58 @@
+/// Propósito : palas y camiones, una fila por equipo
+table Equipo
+	lineageTag: e277f628-6809-4a8f-b4be-db2cd381a713
+
+	column IdEquipo
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e3a15903-af13-4f9c-8480-c2326e8436fa
+		summarizeBy: none
+		sourceColumn: IdEquipo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Código del equipo, en el orden de la flota.
+	column CodigoEquipo
+		dataType: string
+		lineageTag: 1ccc0b43-907c-48ad-b002-719a34494821
+		summarizeBy: none
+		sourceColumn: CodigoEquipo
+		sortByColumn: IdEquipo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pala o camión.
+	column Tipo
+		dataType: string
+		lineageTag: 789f21b4-e657-4811-a404-6fc93908ce54
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Material asignado al equipo: mineral o desmonte.
+	column Material
+		dataType: string
+		lineageTag: 4bed7362-7753-4d7c-b9a2-225265ff09b6
+		summarizeBy: none
+		sourceColumn: Material
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Equipo = m
+		mode: import
+		source =
+				// Propósito : importa dim_equipo a la tabla Equipo del modelo.
+				// Entradas  : dim_equipo.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Equipo del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_equipo.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"CapacidadNominalT"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

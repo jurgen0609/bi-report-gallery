@@ -1,0 +1,273 @@
+{
+  "reporte": "operaciones-mineria",
+  "salidaDir": "reportes/operaciones-mineria/pbip",
+  "columnasDe": "reportes/operaciones-mineria/modelo/columnas.json",
+  "layoutDe": "reportes/operaciones-mineria/diseno/chrome/salida",
+  "temaBase": {
+    "nombre": "vitrina-operativo",
+    "archivo": "reportes/operaciones-mineria/diseno/tema-oscuro.json"
+  },
+  "cultura": "es-PE",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "origen": {
+    "tipo": "parquet",
+    "carpeta": "CarpetaGold"
+  },
+  "parametros": {
+    "CarpetaGold": "C:\\Projects\\portafolio\\vitrina-reportes\\gold\\mineria"
+  },
+  "tablas": [
+    {
+      "nombre": "Turno",
+      "archivo": "dim_turno.parquet",
+      "clavePrimaria": "IdTurno",
+      "descripcion": "turnos de la simulación, una fila por turno",
+      "ocultar": ["IdTurno", "EsReferencia"],
+      "ordenarPor": {
+        "NombreTurno": "IdTurno"
+      },
+      "formatos": {
+        "Fecha": "dd/mm/yyyy",
+        "FechaHoraInicio": "dd/mm/yyyy hh:nn",
+        "FechaHoraFin": "dd/mm/yyyy hh:nn"
+      },
+      "descripciones": {
+        "Fecha": "Día en que empieza el turno.",
+        "Letra": "Turno A, de 07:00 a 19:00, o turno B, de 19:00 a 07:00.",
+        "NombreTurno": "Turno con su fecha, en orden de calendario.",
+        "FechaHoraInicio": "Inicio del turno.",
+        "FechaHoraFin": "Fin del turno."
+      }
+    },
+    {
+      "nombre": "Hora",
+      "archivo": "dim_hora.parquet",
+      "clavePrimaria": "IdHora",
+      "descripcion": "horas del turno, una fila por hora de 1 a 12",
+      "ocultar": ["IdHora"],
+      "descripciones": {
+        "HoraTurnoA": "Inicio de la hora en el turno A.",
+        "CorteTurnoA": "Fin de la hora en el turno A.",
+        "HoraTurnoB": "Inicio de la hora en el turno B.",
+        "CorteTurnoB": "Fin de la hora en el turno B."
+      }
+    },
+    {
+      "nombre": "Equipo",
+      "archivo": "dim_equipo.parquet",
+      "clavePrimaria": "IdEquipo",
+      "descripcion": "palas y camiones, una fila por equipo",
+      "quitar": ["CapacidadNominalT"],
+      "ocultar": ["IdEquipo"],
+      "ordenarPor": {
+        "CodigoEquipo": "IdEquipo"
+      },
+      "descripciones": {
+        "CodigoEquipo": "Código del equipo, en el orden de la flota.",
+        "Tipo": "Pala o camión.",
+        "Material": "Material asignado al equipo: mineral o desmonte."
+      }
+    },
+    {
+      "nombre": "Categoria",
+      "archivo": "dim_categoria.parquet",
+      "clavePrimaria": "IdCategoria",
+      "descripcion": "categorías de tiempo de GMG, una fila por categoría",
+      "quitar": ["IdCategoriaPadre", "Nivel", "Orden"],
+      "ocultar": ["IdCategoria", "EsProgramado", "EsDisponible", "EsOperativo", "EsTrabajo"],
+      "descripciones": {
+        "NombreCategoria": "Categoría de tiempo de GMG."
+      }
+    },
+    {
+      "nombre": "Causa",
+      "archivo": "dim_causa.parquet",
+      "clavePrimaria": "IdCausa",
+      "descripcion": "causas del estado de un equipo, una fila por causa",
+      "ocultar": ["IdCausa", "IdCategoria"],
+      "descripciones": {
+        "NombreCausa": "Causa del estado del equipo."
+      }
+    },
+    {
+      "nombre": "Destino",
+      "archivo": "dim_destino.parquet",
+      "clavePrimaria": "IdDestino",
+      "descripcion": "destinos de descarga, una fila por destino",
+      "ocultar": ["IdDestino", "AcarreoEstandarMinutos"],
+      "descripciones": {
+        "NombreDestino": "Chancadora o botadero.",
+        "Rampa": "Rampa por la que se llega al destino."
+      }
+    },
+    {
+      "nombre": "Regla",
+      "archivo": "dim_regla.parquet",
+      "clavePrimaria": "IdRegla",
+      "descripcion": "reglas de la lista de acción, una fila por regla",
+      "quitar": ["UmbralMinutos", "UmbralCamiones", "UmbralPorcentaje"],
+      "ocultar": ["IdRegla", "Prioridad"],
+      "descripciones": {
+        "CodigoRegla": "Código de la regla, de A1 a A4.",
+        "Forma": "Forma de la marca que identifica la regla.",
+        "Condicion": "Cuándo se cumple la regla, en palabras.",
+        "Accion": "Qué hacer cuando se cumple."
+      }
+    },
+    {
+      "nombre": "Ciclo",
+      "archivo": "hecho_ciclo.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "ciclos de camión, una fila por ciclo, con sus minutos por fase y sus toneladas métricas secas",
+      "quitar": ["Material", "Ruta", "FechaHoraFinCarga", "FechaHoraLlegadaDestino", "FechaHoraFinDescarga"],
+      "ocultar": [
+        "IdTurno",
+        "IdEquipo",
+        "IdPala",
+        "IdDestino",
+        "IdHora",
+        "FechaHoraLlegadaPala",
+        "FechaHoraInicioCarga",
+        "MinutosColaPala",
+        "MinutosCarga",
+        "MinutosAcarreo",
+        "MinutosColaDestino",
+        "MinutosDescarga",
+        "MinutosRetorno",
+        "Toneladas"
+      ],
+      "formatos": {
+        "FechaHoraLlegadaPala": "dd/mm/yyyy hh:nn",
+        "FechaHoraInicioCarga": "dd/mm/yyyy hh:nn",
+        "Toneladas": "#,0"
+      }
+    },
+    {
+      "nombre": "Estado",
+      "archivo": "hecho_estado.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "estados de los equipos, una fila por intervalo continuo de un equipo en un estado, en minutos",
+      "quitar": ["Lugar"],
+      "ocultar": [
+        "IdTurno",
+        "IdEquipo",
+        "IdCategoria",
+        "IdCausa",
+        "FechaHoraInicio",
+        "FechaHoraFin",
+        "FechaHoraFinPrevisto",
+        "Minutos"
+      ],
+      "formatos": {
+        "FechaHoraInicio": "dd/mm/yyyy hh:nn",
+        "FechaHoraFin": "dd/mm/yyyy hh:nn",
+        "FechaHoraFinPrevisto": "dd/mm/yyyy hh:nn"
+      }
+    },
+    {
+      "nombre": "TiempoHora",
+      "archivo": "hecho_tiempo_hora.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "tiempo por categoría, una fila por turno, hora, equipo, categoría y causa, en minutos",
+      "ocultar": ["IdTurno", "IdHora", "IdEquipo", "IdCategoria", "IdCausa", "Minutos"]
+    },
+    {
+      "nombre": "PlanHora",
+      "archivo": "hecho_plan_hora.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "plan horario, una fila por turno, hora y pala, en toneladas métricas secas",
+      "ocultar": ["IdTurno", "IdHora", "IdPala", "Toneladas"],
+      "formatos": {
+        "Toneladas": "#,0"
+      }
+    },
+    {
+      "nombre": "EstadoCorte",
+      "archivo": "hecho_estado_corte.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "estado al corte, una fila por turno, hora de corte y equipo",
+      "quitar": ["FechaHoraCorte", "FechaHoraFinPrevisto"],
+      "ocultar": [
+        "IdTurno",
+        "IdHora",
+        "IdEquipo",
+        "IdCategoria",
+        "IdCausa",
+        "Lugar",
+        "FechaHoraInicioEstado",
+        "MinutosEnEstado",
+        "PlanCorteCamionT"
+      ],
+      "formatos": {
+        "FechaHoraInicioEstado": "dd/mm/yyyy hh:nn",
+        "PlanCorteCamionT": "#,0"
+      }
+    },
+    {
+      "nombre": "Accion",
+      "archivo": "hecho_accion.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "lista de acción, una fila por turno, hora de corte, equipo y regla que se cumple",
+      "ocultar": [
+        "IdTurno",
+        "IdHora",
+        "IdEquipo",
+        "IdRegla",
+        "Minutos",
+        "Camiones",
+        "DesvioAcarreoPct",
+        "FechaHoraFinPrevisto"
+      ],
+      "formatos": {
+        "FechaHoraFinPrevisto": "dd/mm/yyyy hh:nn",
+        "Camiones": "#,0"
+      }
+    }
+  ],
+  "relaciones": [
+    { "desde": "Ciclo.IdTurno", "hasta": "Turno.IdTurno" },
+    { "desde": "Ciclo.IdHora", "hasta": "Hora.IdHora" },
+    { "desde": "Ciclo.IdEquipo", "hasta": "Equipo.IdEquipo" },
+    { "desde": "Ciclo.IdPala", "hasta": "Equipo.IdEquipo", "activa": false },
+    { "desde": "Ciclo.IdDestino", "hasta": "Destino.IdDestino" },
+    { "desde": "Estado.IdTurno", "hasta": "Turno.IdTurno" },
+    { "desde": "Estado.IdEquipo", "hasta": "Equipo.IdEquipo" },
+    { "desde": "Estado.IdCategoria", "hasta": "Categoria.IdCategoria" },
+    { "desde": "Estado.IdCausa", "hasta": "Causa.IdCausa" },
+    { "desde": "TiempoHora.IdTurno", "hasta": "Turno.IdTurno" },
+    { "desde": "TiempoHora.IdHora", "hasta": "Hora.IdHora" },
+    { "desde": "TiempoHora.IdEquipo", "hasta": "Equipo.IdEquipo" },
+    { "desde": "TiempoHora.IdCategoria", "hasta": "Categoria.IdCategoria" },
+    { "desde": "TiempoHora.IdCausa", "hasta": "Causa.IdCausa" },
+    { "desde": "PlanHora.IdTurno", "hasta": "Turno.IdTurno" },
+    { "desde": "PlanHora.IdHora", "hasta": "Hora.IdHora" },
+    { "desde": "PlanHora.IdPala", "hasta": "Equipo.IdEquipo" },
+    { "desde": "EstadoCorte.IdTurno", "hasta": "Turno.IdTurno" },
+    { "desde": "EstadoCorte.IdHora", "hasta": "Hora.IdHora" },
+    { "desde": "EstadoCorte.IdEquipo", "hasta": "Equipo.IdEquipo" },
+    { "desde": "EstadoCorte.IdCategoria", "hasta": "Categoria.IdCategoria" },
+    { "desde": "EstadoCorte.IdCausa", "hasta": "Causa.IdCausa" },
+    { "desde": "Accion.IdTurno", "hasta": "Turno.IdTurno" },
+    { "desde": "Accion.IdHora", "hasta": "Hora.IdHora" },
+    { "desde": "Accion.IdEquipo", "hasta": "Equipo.IdEquipo" },
+    { "desde": "Accion.IdRegla", "hasta": "Regla.IdRegla" }
+  ],
+  "medidas": [],
+  "paginas": [
+    {
+      "id": "p1turno",
+      "displayName": "01 Turno en curso",
+      "fondo": "p1.svg",
+      "slicers": []
+    },
+    {
+      "id": "p2equipos",
+      "displayName": "02 Equipos por desvío",
+      "fondo": "p2.svg",
+      "slicers": []
+    }
+  ]
+}

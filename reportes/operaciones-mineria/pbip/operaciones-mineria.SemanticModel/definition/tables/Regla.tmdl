@@ -1,0 +1,78 @@
+/// Propósito : reglas de la lista de acción, una fila por regla
+table Regla
+	lineageTag: 82ee02f9-c767-4d55-93b2-1bb003f39d14
+
+	column IdRegla
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 93377982-c8a7-4f13-becb-b5fc1edbce12
+		summarizeBy: none
+		sourceColumn: IdRegla
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Código de la regla, de A1 a A4.
+	column CodigoRegla
+		dataType: string
+		lineageTag: 667d8ad8-c07d-47bb-a015-e0852e201b17
+		summarizeBy: none
+		sourceColumn: CodigoRegla
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioridad
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: a90a1e8e-5303-4f6e-9fae-fea4245892c6
+		summarizeBy: none
+		sourceColumn: Prioridad
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Forma de la marca que identifica la regla.
+	column Forma
+		dataType: string
+		lineageTag: 8ecec418-ce97-4129-86a3-d6798d742727
+		summarizeBy: none
+		sourceColumn: Forma
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cuándo se cumple la regla, en palabras.
+	column Condicion
+		dataType: string
+		lineageTag: 814e8177-9a2f-469a-bae7-d415903d3c87
+		summarizeBy: none
+		sourceColumn: Condicion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Qué hacer cuando se cumple.
+	column Accion
+		dataType: string
+		lineageTag: 24dbabd8-11f8-42bf-9d8a-31f83cff5ff3
+		summarizeBy: none
+		sourceColumn: Accion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Regla = m
+		mode: import
+		source =
+				// Propósito : importa dim_regla a la tabla Regla del modelo.
+				// Entradas  : dim_regla.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Regla del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_regla.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"UmbralMinutos", "UmbralCamiones", "UmbralPorcentaje"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

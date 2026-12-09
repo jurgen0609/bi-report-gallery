@@ -240,5 +240,13 @@
       },
       "columna": "RitmoRequeridoTph"
     }
-  ]
+  ],
+  "porTurno": {
+    "vista": "mineria_dim_turno",
+    "catalogo": "galeria",
+    "columna": "IdTurno",
+    "marca": "EsReferencia",
+    "consultas": ["cortes", "acciones"],
+    "salida": "reportes/operaciones-mineria/qa/turnos.json"
+  }
 }
