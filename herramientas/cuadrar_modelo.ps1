@@ -10,7 +10,8 @@
                 código de salida es el de ese módulo: 0 si todo cuadra, 1 si no.
     Ejecución : a mano, en local, antes de cada commit que toque el TMDL; solo lectura sobre el
                 modelo. Si el script abrió Desktop, lo cierra sin guardar y comprueba que el PBIP no
-                cambió. Reejecutable.
+                cambió; en ese caso, unos cambios sin guardar al abrir solo dan un aviso. Con un
+                Desktop abierto por la persona y cambios sin guardar, se detiene. Reejecutable.
 
 .PARAMETER Reporte
     Nombre de la carpeta del reporte dentro de reportes/.
@@ -159,9 +160,16 @@ $estado = ((& $RutaPbipEstado -Path $CarpetaPbip -Abrir) -join "`n") | ConvertFr
 if ($estado.veredicto -ne $VeredictoAbierto) {
     throw "Desktop no está listo con el PBIP ($($estado.veredicto)): $($estado.accion)"
 }
-# Con cambios sin guardar, el modelo en memoria no es el TMDL en disco y la huella mentiría.
 if ($estado.bridge.hasUnsavedChanges) {
-    throw 'Desktop tiene cambios sin guardar: guardar o descartar antes de medir'
+    # Un Desktop que abrió el script no tiene trabajo de la persona: sobre un PBIP generado por fuera
+    # reporta cambios sin guardar al cargarlo, y la huella antes y después del cierre cubre ese caso.
+    if ($estado.lanzado) {
+        Write-Warning 'Desktop reporta cambios sin guardar tras abrirlo el script: se mide igual'
+    }
+    # Con una instancia abierta por la persona, el modelo en memoria no es el TMDL en disco.
+    else {
+        throw 'Desktop tiene cambios sin guardar: guardar o descartar antes de medir'
+    }
 }
 $idDesktop = [int] $estado.bridge.pid
 $huellaAntes = if ($estado.lanzado) { Get-HuellaPbip -Carpeta $CarpetaPbip } else { $null }

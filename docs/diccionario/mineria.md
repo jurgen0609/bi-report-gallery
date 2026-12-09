@@ -220,15 +220,20 @@ hora. Modelo:
 | `DesvioAcarreoPct` | `DECIMAL(5,1)` | A3: acarreo de la última hora sobre el estándar, en % | Calculado |
 | `FechaHoraFinPrevisto` | `TIMESTAMP` | A4: fin anunciado del evento | `hecho_estado_corte` |
 
-## KPI y columnas
+## KPI y medidas
 
-| KPI | De qué columnas sale |
-|---|---|
-| K1 Toneladas reales al corte | `hecho_ciclo`: `Toneladas` con `IdHora` hasta el corte |
-| K2 Plan al corte | `hecho_plan_hora`: `Toneladas` con `IdHora` hasta el corte |
-| K3 Desvío contra el plan | K1 menos K2 |
-| K4 Ritmo requerido | Plan del turno menos K1, entre las horas que faltan |
-| K5 Camiones produciendo | `hecho_estado_corte` con la categoría Productivo |
-| K6 a K8 Disponibilidad, uso y eficiencia | `hecho_tiempo_hora`: `Minutos` según las marcas de `dim_categoria` |
-| K9 Espera en cola | `hecho_ciclo`: `MinutosColaPala`; al corte, `hecho_estado_corte`: `MinutosEnEstado` |
-| K10 Tiempo de ciclo | `hecho_ciclo`: suma de los minutos de cada fase |
+Cada KPI de la [spec, sección 5](../../reportes/operaciones-mineria/spec.md#5-kpis), las columnas del gold de las que
+sale y las medidas DAX del modelo de Operaciones que lo calculan.
+
+| KPI | De qué columnas sale | Medidas |
+|---|---|---|
+| K1 Toneladas reales al corte | `hecho_ciclo`: `Toneladas` con `IdHora` hasta el corte | `Toneladas`, `Toneladas al Corte`, `Toneladas del Turno` |
+| K2 Plan al corte | `hecho_plan_hora`: `Toneladas` con `IdHora` hasta el corte | `Plan`, `Plan al Corte`, `Plan del Turno` |
+| K3 Desvío contra el plan | K1 menos K2 | `Desvío al Corte`, `Desvío % al Corte` |
+| K4 Ritmo requerido | Plan del turno menos K1, entre las horas que faltan | `Ritmo Requerido`, `Horas Restantes` |
+| K5 Camiones produciendo | `hecho_estado_corte` con la categoría Productivo | `Camiones Produciendo`, `Camiones en Estado` |
+| K6 Disponibilidad física | `hecho_tiempo_hora`: `Minutos` según las marcas de `dim_categoria` | `Disponibilidad Física`, `Disponibilidad al Corte`, `Disponibilidad Misma Letra` |
+| K7 Uso de la disponibilidad | `hecho_tiempo_hora`: `Minutos` según las marcas de `dim_categoria` | `Uso de la Disponibilidad`, `Uso al Corte`, `Uso Misma Letra` |
+| K8 Eficiencia operativa | `hecho_tiempo_hora`: `Minutos` según las marcas de `dim_categoria` | `Eficiencia Operativa`, `Eficiencia al Corte` |
+| K9 Espera en cola | `hecho_ciclo`: `MinutosColaPala`; al corte, `hecho_estado_corte`: `MinutosEnEstado` | `Espera Mayor`, `Espera Media Última Hora`, `Ciclos Última Hora` |
+| K10 Tiempo de ciclo | `hecho_ciclo`: suma de los minutos de cada fase | `Ciclo Medio` |

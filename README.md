@@ -5,13 +5,14 @@ reproducibles: generador con semilla fija o fuente pública, estrella en DuckDB 
 
 *Power BI reports by business area, each designed for its audience and built on reproducible data. Written in Spanish.*
 
-Estado: 1 reporte publicado.
+Estado: 2 reportes publicados.
 
 ## Reportes
 
 | Reporte | Área y sector | Nivel | Audiencia | Enlace |
 |---|---|---|---|---|
 | [Planeamiento financiero](#planeamiento-financiero) | Finanzas, banca | Estratégico | Gerencia de Finanzas y directorio | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZDkzNzkxMDItNTc1Yi00YThlLTgwNTgtZjE3NjE3ODI5ZWYyIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
+| [Carguío y acarreo](#carguío-y-acarreo) | Operaciones, minería | Operativo | Supervisor de turno de carguío y acarreo | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 
 ## Planeamiento financiero
 
@@ -47,6 +48,45 @@ repo; y el reporte publicado se probó [en el servicio](reportes/finanzas-banca/
 *Financial planning for a fictional bank: is net income on plan? A strategic, two-page Power BI report (actual vs.
 plan, prior year and year-end forecast) on synthetic data calibrated with public series. The model ties out on 278 of
 278 control figures.*
+
+## Carguío y acarreo
+
+**La pregunta de los 5 segundos:** ¿vamos al ritmo del plan del turno? Se responde sin hacer un clic.
+
+Dos páginas de nivel operativo para el supervisor de turno de carguío y acarreo, en la sala de control de Minera
+Cuprandes, una minera ficticia que opera un tajo abierto de cobre con 4 palas y 24 camiones. Se lee cada hora: toneladas
+reales contra el plan al corte, el ritmo que hace falta para cerrar el turno en plan, y qué equipo atender primero. El
+turno y la hora de corte se eligen en un solo selector.
+
+[![Página 1, Turno en curso: titular con el desvío contra el plan, tres cifras grandes, avance del turno y lista de acciones por prioridad](docs/img/operaciones-mineria-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
+
+Cifras del turno 30/09 A con corte a las 14:00, datos sintéticos:
+
+| Cifra | Valor |
+|---|---|
+| Toneladas reales al corte | 42,450 t |
+| Plan al corte, contra un plan del turno de 76,800 t | 44,800 t |
+| Desvío contra el plan | −2,350 t (−5.2 %) |
+| Ritmo requerido para cerrar en plan, con 5 horas restantes | 6,870 t/h |
+| Disponibilidad física y uso de la disponibilidad | 95.8 % y 92.9 % |
+| Acciones por atender | 4 |
+
+**Decisiones:**
+
+- La mina se simula ciclo por ciclo y el corte se calcula en dbt ([ADR 0012](docs/adr/0012-mina-por-ciclos-y-corte-en-dbt.md)).
+- El turno y la hora de corte son una tabla desconectada ([ADR 0013](docs/adr/0013-turno-y-corte-desconectados.md)).
+- Lo que da el modelo se redondea por el mismo camino que la celda del prototipo ([ADR 0014](docs/adr/0014-redondeo-del-cuadre.md)).
+- El turno y la hora se eligen en un panel propio y la navegación es propia ([ADR 0015](docs/adr/0015-selector-en-panel-y-navegacion-propia.md)).
+- Lo que se publica de cada reporte sale de `main` ([ADR 0011](docs/adr/0011-lo-publicado-sale-de-main.md)).
+
+**Cómo se verificó:** el generador, dbt y DAX calculan las cifras de control por separado y el modelo cuadra en
+[12,804 de 12,804 cifras](reportes/operaciones-mineria/qa/cuadre-modelo.json); un [gate de calidad](docs/qa/gate.md)
+recorre el repo; y el reporte publicado se probó [en el servicio](reportes/operaciones-mineria/qa/servicio.md). Más
+detalle en la [spec](reportes/operaciones-mineria/spec.md) y en el [diccionario de datos](docs/diccionario/mineria.md).
+
+*Shift-level loading and hauling for a fictional open-pit copper mine: are we on pace with the shift plan? An
+operational, two-page Power BI report (actual vs. plan at the cut-off hour, required rate and a ranked action list) on
+synthetic fleet data. The model ties out on 12,804 of 12,804 control figures.*
 
 ## Estructura
 
@@ -84,6 +124,11 @@ Editar parámetros, por la carpeta del clon (en los reportes cero, `<clon>\gold\
 El banco sintético Plenabank (`generadores/banca/`) se calibra con series del agregado «Empresas Bancarias» de
 BCRPData. Fuente: BCRP. Cada serie, con su código, período, valor y URL, está en
 [calibracion.toml](generadores/banca/calibracion.toml). No se versiona ningún archivo de la fuente.
+
+La mina sintética Minera Cuprandes (`generadores/mineria/`) no tiene fuente externa: es una simulación de flota con
+semilla fija. Las definiciones de tiempo (disponibilidad, uso y eficiencia) siguen la guía del Global Mining Guidelines
+Group (GMG), «Marco normalizado de clasificación del tiempo para equipos móviles en la minería a cielo abierto» (2020),
+citada con su enlace en la [sección 14 de la spec](reportes/operaciones-mineria/spec.md#14-fuentes-consultadas-el-2026-12-08).
 
 ## Licencia
 
