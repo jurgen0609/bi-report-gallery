@@ -1,7 +1,7 @@
 # Spec V2: Operaciones de carguío y acarreo de Minera Cuprandes
 
-Estado: **firmada por Jurgen** (2026-12-08), con las **enmiendas 1, 2 y 3** firmadas el mismo día (secciones 15 a
-17). Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos:
+Estado: **firmada por Jurgen** (2026-12-08), con las **enmiendas 1, 2 y 3** firmadas el mismo día y la **enmienda 4**
+aprobada en el pitch de R5 (2026-12-09), secciones 15 a 18. Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos:
 salen de una simulación de flota con semilla fija y de los parámetros de la sección 8, sin fuente externa. Las
 definiciones de disponibilidad y uso se citan de la guía pública de GMG (sección 5).
 
@@ -52,7 +52,7 @@ nombre de unidad, estructura de flota, umbral, causa de demora ni KPI viene de u
 | Audiencia | Supervisor de turno de carguío y acarreo, en la sala de control |
 | Nivel | Operativo: una lectura dominante, cifras legibles a 4 m, estado con forma además de color |
 | Ritmo | Cada hora, durante el turno |
-| Interacción | Mínima: turno y hora de corte en la cabecera, sin fila de filtros, y una pestaña por página (enmienda 3) |
+| Interacción | Mínima: turno y hora de corte en un solo selector en panel que abre la cabecera, sin fila de filtros, y una pestaña por página (enmiendas 3 y 4) |
 | Prueba de los 5 segundos | «¿Vamos al ritmo del plan del turno?» se responde sin hacer un clic |
 
 ## 4. Preguntas de negocio
@@ -456,3 +456,26 @@ la cabecera; ninguna definición de cálculo, cifra de control ni regla de acci�
 **Comprobación.** `extraer_prototipo` cuadra 28 de 28 cifras de control contra el manifiesto, sin tolerancia, y las
 capturas a 1920 x 1080 de los cortes de las 08:00, 14:00, 17:00 y 19:00 cubren los cuatro estados del titular. El
 detalle de cada bloque, con su posición y su cifra a las 14:00, está en el [wireframe](diseno/wireframe.md).
+
+## 18. Enmienda 4 (2026-12-09)
+
+R5 construyó las 2 páginas y halló que dos puntos del wireframe firmado no se pueden construir como estaban escritos.
+Ninguna definición de cálculo, cifra de control ni regla de acción cambia: las 80 medidas de R4 siguen igual y el cuadre
+sigue en 12,804 de 12,804.
+
+**Qué cambió**
+
+- **Un solo selector «Turno ▸ hora» en un panel, en lugar de dos selectores en la cabecera.** Con dos segmentadores sobre
+  la tabla `Corte` desconectada, Power BI no limpia una selección que el otro deja fuera: al pasar del turno A al B la
+  hora diría 14:00 con las cifras de las 02:00. El hueco de la cabecera muestra el turno y la hora con medidas y abre un
+  panel con un segmentador jerárquico en lista. Elegir solo el turno deja la hora en la séptima (14:00 en el A, 02:00 en
+  el B), por la regla de R4. El slicer va sin `general.filter`: el estado inicial lo ponen las medidas.
+- **Navegación sin pestañas nativas con la página 2 oculta en la vista de lectura** (`HiddenInViewMode`), y un botón
+  transparente sobre cada pestaña del SVG. Es la elección que el wireframe dejaba a R5.
+- **«Origen y cifras de control» muestra Python, SQL y DAX en vivo**, sin la columna «Este reporte» del prototipo: en el
+  PBIP, el valor de este reporte es el DAX, evaluado sin la selección de `Corte`, así que no cambia al cambiar el corte.
+- **Tecnología confirmada por bloque:** HTML Content en todos, salvo «Toneladas por hora» en Deneb escrito en Vega.
+
+**Comprobación.** `cuadre_modelo` da 12,804 de 12,804 cifras con Desktop; la medida del origen da el mismo HTML sin
+selección y con `29/09 B` a las 22:00, y sus 45 filas dicen «Cuadra». Las alternativas descartadas del selector están en
+el [ADR 0015](../../docs/adr/0015-selector-en-panel-y-navegacion-propia.md).

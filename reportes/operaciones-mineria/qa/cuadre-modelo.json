@@ -1,7 +1,7 @@
 {
-  "medido": "2026-12-08 23:10",
+  "medido": "2026-12-09 11:27",
   "desktop": "2.160.1233.0 (26.11)+c7736d51e1221b7978546b3998b0728e3c283091",
-  "huella": "95df6d6ab21ec37e54bc65800a4543462c45543fe7de763de3d09822b7e60219",
+  "huella": "c9871ed2870e94005d6f3a6916af86ab6782e86e0d8454d62ceca1c671fc75b7",
   "cifras": [
     {"codigo": "c01_plan_turno_p01_t", "esperado": "19200", "obtenido": 19200, "cuadra": true},
     {"codigo": "c01_plan_turno_p02_t", "esperado": "19200", "obtenido": 19200, "cuadra": true},
