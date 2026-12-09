@@ -103,6 +103,16 @@ def test_un_color_fuera_de_los_tokens_se_detecta(tmp_path):
     assert "#123456" in armar_reporte([], cobertura)
 
 
+def test_una_entidad_html_numerica_no_cuenta_como_color(tmp_path):
+    colores = {"claro": {"tinta": "#1F2430"}}
+    medidas = tmp_path / "Modelo.SemanticModel" / "definition" / "Medidas.tmdl"
+    medidas.parent.mkdir(parents=True)
+    medidas.write_text('measure X = "&#9662; &#x25BE; " & "#1F2430"', encoding="utf-8")
+    cobertura = buscar_colores_sin_token(tmp_path, colores)
+    assert cobertura.sin_token == {}
+    assert cobertura.literales == 1
+
+
 @pytest.mark.parametrize(("pixeles", "puntos"), [(12, 9.0), (13, 10.0), (14, 10.5), (40, 30.0)])
 def test_convierte_pixeles_a_puntos_al_medio_punto(pixeles, puntos):
     assert convertir_a_puntos(pixeles) == puntos

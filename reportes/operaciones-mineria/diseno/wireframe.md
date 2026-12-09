@@ -14,7 +14,7 @@ Plantilla `operativo` de layout-toolkit 1.6.0, modo oscuro, 1920x1080 con grilla
 
 | Zona | Posición | Contenido | Estático en el SVG | Lo pinta Power BI |
 |---|---|---|---|---|
-| Cabecera | y 0 a 84 | monograma, título, subtítulo, pestañas, «¿Cómo leer?», turno y hora de corte | monograma, título, subtítulo y pestañas con la activa marcada | botones sobre las pestañas, botón de ayuda y selectores de turno y de corte |
+| Cabecera | y 0 a 84 | monograma, título, subtítulo, pestañas, «¿Cómo leer?», turno y hora de corte | monograma, título, subtítulo y pestañas con la activa marcada | botones sobre las pestañas, botón de ayuda, y turno y hora de corte con el botón que abre su selector |
 | Titular | y 96, alto 36, ancho completo | titular de hallazgo de la página | nada | el titular, desde una medida |
 | Contenido | y 156 a 1032 | los visuales, sobre la grilla de [zonas.json](chrome/salida/zonas.json) | nada | todo |
 | Pie | y 1044 a 1080 | fuente, página n de 2, «Origen y cifras de control», turno y corte | fuente y número de página | el enlace al overlay, el turno y el corte |
@@ -30,14 +30,15 @@ La cabecera, de izquierda a derecha:
   texto claro con una marca de 3 px en el color de acción en y 52, y la otra en el texto suave.
 - **«¿Cómo leer?»** en x 1353.2, y 24, 134.8 x 36.
 - **Turno y hora de corte** en el hueco de x 1512, y 10, 360 x 64: «Turno» con el turno elegido y «Corte» con la hora
-  en 44 px y su selector.
+  en 44 px y una flecha ▾. Todo el hueco abre el panel del selector (x 1512, y 84, 360 x 612): un segmentador
+  jerárquico «Turno ▸ hora» en lista, con el turno más reciente arriba, que se cierra con ✕ o con un clic fuera.
 
 Reglas comunes:
 
 - **Navegación propia.** La navegación de páginas de Power BI va apagada: se navega con un botón transparente sobre
   cada pestaña, en el área de `zonas.json[].navegacion`. La pestaña activa ya viene marcada en el SVG de su página.
-- **Turno y hora de corte** (selectores del hueco, por defecto 30/09 A a las 14:00): todo lo que pasa después del
-  corte queda fuera de cada cifra. Son los únicos controles del reporte.
+- **Turno y hora de corte** (un solo selector en panel, por defecto 30/09 A a las 14:00): todo lo que pasa después del
+  corte queda fuera de cada cifra. Es el único control del reporte.
 - **Gris para lo que va en plan.** Ámbar y rojo solo en lo que pide acción, siempre con forma: cuadrado para
   prioridad 1, círculo para prioridad 2 y triángulo para prioridad 3. En una tarjeta, el ámbar marca un desvío bajo
   el plan o un ritmo que pide más que la mejor hora.
@@ -107,7 +108,7 @@ camión es el de la mina entre los camiones programados, y no se suma entre cami
   turno: no se desactualiza al cambiar el corte.
 - **«Origen y cifras de control»**, ventana central de 1700 x 740 (x 110, y 130), abierta desde el pie: de dónde salen
   los datos, el guion del turno de referencia, el modelo de tiempos de GMG con su cita, y las cifras de control con su
-  valor en Python (manifiesto), SQL (dbt), este reporte y DAX (desde R4), y su estado.
+  valor en Python (manifiesto), SQL (dbt) y DAX en vivo (el de este reporte, sin la selección del corte), y su estado.
 
 ## Lecturas que el reporte explica
 
@@ -134,11 +135,12 @@ Una sola convención en textos, tablas, gráficos y tooltips:
 
 ## Reglas para R4 y R5
 
-- **Navegación nativa apagada.** R5 elige cómo (ocultar las páginas de la navegación del servicio o apagar su panel
-  de páginas) y lo prueba en el servicio; las 2 pestañas navegan con botones de acción «Navegación de página».
-- **Selectores de la cabecera**, con tablas desconectadas como el mes de cierre de Finanzas
-  ([ADR 0009](../../../docs/adr/0009-mes-de-cierre-y-cuadre-con-el-prototipo.md)): turno (los 27, por defecto 30/09 A)
-  y hora de corte (las 12 del turno elegido: de 08:00 a 19:00 en el A y de 20:00 a 07:00 en el B; por defecto 14:00).
+- **Navegación nativa apagada.** La página 2 va con `visibility: HiddenInViewMode`: con una sola página visible,
+  Power BI no dibuja pestañas. Las 2 pestañas navegan con botones de acción «Navegación de página» (R5, ADR 0015).
+- **Selector de la cabecera**, un solo segmentador jerárquico en panel sobre la tabla `Corte` desconectada
+  ([ADR 0013](../../../docs/adr/0013-turno-y-corte-desconectados.md)): los 27 turnos (por defecto 30/09 A) y las 12
+  horas de cada uno (de 08:00 a 19:00 en el A y de 20:00 a 07:00 en el B; por defecto 14:00), sin `general.filter` y
+  con el estado inicial desde las medidas ([ADR 0015](../../../docs/adr/0015-selector-en-panel-y-navegacion-propia.md)).
   El prototipo solo cubre el turno de referencia.
 - **Tecnología de cada bloque, confirmada en R5**
   ([ADR 0010](../../../docs/adr/0010-paginas-con-html-content-y-deneb-en-vega.md)): los gráficos Deneb van en Vega.

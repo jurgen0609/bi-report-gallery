@@ -1478,7 +1478,7 @@ table Medidas
 		displayFolder: Diseño
 		lineageTag: f7b5ff57-c76b-555c-8ccc-3f969e828af5
 
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES","UNNECESSARY_MEASURES"]}
 
 	/// Propósito : color del rol cabeceraTexto del tema operativo, modo oscuro.
 	measure 'CO Cabecera Texto' = "#E8ECF1"
@@ -2704,7 +2704,7 @@ table Medidas
 		displayFolder: Equipos por desvío
 		lineageTag: e4f04419-46ff-55e3-b36c-34924040dcdd
 
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","USE_THE_DIVIDE_FUNCTION_FOR_DIVISION","AVOID_USING_'1-(X/Y)'_SYNTAX"]}
 
 	/// Propósito : eventos del turno hasta el corte: inicio, voladuras, detenciones, cambios de frente, mantenimientos y limpiezas.
 	measure 'HTML Eventos Turno' =
@@ -2803,6 +2803,8 @@ table Medidas
 		isHidden
 		displayFolder: Equipos por desvío
 		lineageTag: eee3dce2-ca0b-5817-9aaa-0efdef9bea27
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MEASURES_SHOULD_NOT_BE_DIRECT_REFERENCES_OF_OTHER_MEASURES"]}
 
 	/// Propósito : colores del gráfico de toneladas por hora en un texto separado por punto y coma: tinta, suave, principal, serie, panel y borde.
 	measure 'CO Paleta Horas' =

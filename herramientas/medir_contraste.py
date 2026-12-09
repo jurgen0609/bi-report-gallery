@@ -21,8 +21,9 @@ RAIZ = Path(__file__).resolve().parents[1]
 EXTENSIONES_PBIP = {".tmdl", ".json", ".svg"}
 CARPETA_CACHE_PBIP = ".pbi"
 # Color literal en DAX, CSS, JSON o SVG: hex de 3, 4, 6 u 8 dígitos, o una función rgb y hsl.
+# Se excluye la entidad HTML numérica (``&#9662;``), que no es un color.
 PATRON_COLOR_LITERAL = re.compile(
-    r"#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4})\b|(?:rgba?|hsla?)\([^)]*\)",
+    r"(?<!&)#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4})\b|(?:rgba?|hsla?)\([^)]*\)",
     re.IGNORECASE,
 )
 # Colores que un PBIP pinta sin ser token, porque no llevan texto ni marcan un dato.
