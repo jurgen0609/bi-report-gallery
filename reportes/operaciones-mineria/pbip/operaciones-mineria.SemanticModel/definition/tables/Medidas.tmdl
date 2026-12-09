@@ -1,0 +1,1398 @@
+/// Propósito : aloja las medidas del modelo.
+table Medidas
+	lineageTag: f8d0a593-0631-49ff-81ef-e2d3b69197d2
+
+	/// Propósito : toneladas métricas secas descargadas en el contexto.
+	measure Toneladas = SUM( Ciclo[Toneladas] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 3bea94c7-7fb4-5485-b20b-8126b15eeb86
+
+	/// Propósito : toneladas métricas secas del plan horario en el contexto.
+	measure Plan = SUM( PlanHora[Toneladas] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 739cf333-6c50-5dd8-8f93-3c45083b2014
+
+	/// Propósito : turno elegido; sin selección, el de referencia.
+	measure 'PA Turno' =
+			VAR _Elegido =
+			    CALCULATE(
+			        SELECTEDVALUE( Corte[IdTurno] )
+			        , REMOVEFILTERS( Corte[IdHora], Corte[HoraCorte], Corte[FechaHoraCorte] )
+			    )
+			
+			VAR _Referencia =
+			    CALCULATE( MIN( Corte[IdTurno] ), REMOVEFILTERS( Corte ), Corte[EsReferencia] = TRUE() )
+			
+			VAR _Turno =
+			    COALESCE( _Elegido, _Referencia )
+			
+			RETURN _Turno
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 8d372a4a-8944-56e6-ba97-2fe3cf65dfda
+
+	/// Propósito : hora de corte elegida en el turno; sin selección válida, la 7.
+	measure 'PA Hora' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			// Una hora que el turno no tiene, como las 10:00 en un turno B, vuelve a la hora por defecto.
+			VAR _Elegida =
+			    CALCULATE(
+			        SELECTEDVALUE( Corte[IdHora] )
+			        , REMOVEFILTERS( Corte[NombreTurno], Corte[Letra], Corte[EsReferencia], Corte[FechaHoraCorte] )
+			        , Corte[IdTurno] = _Turno
+			    )
+			
+			VAR _HoraPorDefecto =
+			    7
+			
+			VAR _Hora =
+			    COALESCE( _Elegida, _HoraPorDefecto )
+			
+			RETURN _Hora
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 7956020c-01c7-5a92-aa22-9d7ffff1eb57
+
+	/// Propósito : instante del corte elegido.
+	measure 'PA Fecha Hora Corte' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Corte =
+			    CALCULATE( MIN( Corte[FechaHoraCorte] ), REMOVEFILTERS( Corte ), Corte[IdTurno] = _Turno, Corte[IdHora] = _Hora )
+			
+			RETURN _Corte
+		formatString: dd/mm/yyyy hh:nn
+		isHidden
+		displayFolder: Soporte
+		lineageTag: a775931c-c685-55c2-b0e1-b99e7020e635
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : nombre del turno elegido.
+	measure 'LA Nombre Turno' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Nombre =
+			    CALCULATE( MIN( Corte[NombreTurno] ), REMOVEFILTERS( Corte ), Corte[IdTurno] = _Turno )
+			
+			RETURN _Nombre
+		displayFolder: Soporte
+		lineageTag: 9a68f651-ac4c-58a7-a550-fe94670186e3
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : letra del turno elegido: A de día, B de noche.
+	measure 'LA Letra Turno' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Letra =
+			    CALCULATE( MIN( Corte[Letra] ), REMOVEFILTERS( Corte ), Corte[IdTurno] = _Turno )
+			
+			RETURN _Letra
+		displayFolder: Soporte
+		lineageTag: d624885e-6138-5fac-9a90-3b2ea17d132c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : hora de corte elegida en el reloj del turno.
+	measure 'LA Hora Corte' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Texto =
+			    CALCULATE( MIN( Corte[HoraCorte] ), REMOVEFILTERS( Corte ), Corte[IdTurno] = _Turno, Corte[IdHora] = _Hora )
+			
+			RETURN _Texto
+		displayFolder: Soporte
+		lineageTag: f9e5d48e-8680-5003-8755-602f71a86c10
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : hora de inicio del turno elegido.
+	measure 'LA Inicio Turno' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Inicio =
+			    CALCULATE( MIN( Turno[FechaHoraInicio] ), REMOVEFILTERS( Turno ), Turno[IdTurno] = _Turno )
+			
+			VAR _Texto =
+			    FORMAT( _Inicio, "hh:nn", "es-PE" )
+			
+			RETURN _Texto
+		displayFolder: Soporte
+		lineageTag: f7068f97-c7ab-57d0-9ddc-0f3d1b058c93
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : hora de fin del turno elegido.
+	measure 'LA Fin Turno' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Fin =
+			    CALCULATE( MIN( Turno[FechaHoraFin] ), REMOVEFILTERS( Turno ), Turno[IdTurno] = _Turno )
+			
+			VAR _Texto =
+			    FORMAT( _Fin, "hh:nn", "es-PE" )
+			
+			RETURN _Texto
+		displayFolder: Soporte
+		lineageTag: df6250f2-c2a9-5a56-bf42-e4dae22bc1e2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : inicio de la hora del contexto en el reloj del turno.
+	measure 'LA Inicio de Hora' =
+			VAR _Texto =
+			    IF( [LA Letra Turno] = "A", SELECTEDVALUE( Hora[HoraTurnoA] ), SELECTEDVALUE( Hora[HoraTurnoB] ) )
+			
+			RETURN _Texto
+		displayFolder: Soporte
+		lineageTag: a02befc1-1c40-5891-9253-28e784dd73e4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : fin de la hora del contexto en el reloj del turno.
+	measure 'LA Fin de Hora' =
+			VAR _Texto =
+			    IF( [LA Letra Turno] = "A", SELECTEDVALUE( Hora[CorteTurnoA] ), SELECTEDVALUE( Hora[CorteTurnoB] ) )
+			
+			RETURN _Texto
+		displayFolder: Soporte
+		lineageTag: 942f77eb-1d1c-530e-ae06-b23f552feb96
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : toneladas del turno elegido en las horas del contexto.
+	measure 'Toneladas del Turno' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Toneladas =
+			    CALCULATE( [Toneladas], TREATAS( { _Turno }, Turno[IdTurno] ) )
+			
+			// Una hora sin descargas pesa 0 y no queda vacía: así entra al acumulado y a la mejor hora.
+			VAR _ConCero =
+			    _Toneladas + 0
+			
+			RETURN _ConCero
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: f9f212f4-bbc3-5cec-b734-048485ad331e
+
+	/// Propósito : plan del turno elegido en las horas del contexto.
+	measure 'Plan del Turno' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Plan =
+			    CALCULATE( [Plan], TREATAS( { _Turno }, Turno[IdTurno] ) )
+			
+			RETURN _Plan
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: 73e6c655-6801-5ef4-97e3-3f9a1679a991
+
+	/// Propósito : toneladas descargadas antes del corte.
+	measure 'Toneladas al Corte' =
+			VAR _Hora =
+			    [PA Hora]
+			
+			// La hora desde 1 deja fuera los ciclos sin descarga, que no tienen hora.
+			VAR _Toneladas =
+			    CALCULATE( [Toneladas del Turno], REMOVEFILTERS( Hora ), Hora[IdHora] >= 1, Hora[IdHora] <= _Hora )
+			
+			RETURN _Toneladas
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: 33c2879c-40a5-5e00-a231-c8ffe6a6eb76
+
+	/// Propósito : plan de las horas cerradas antes del corte.
+	measure 'Plan al Corte' =
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Plan =
+			    CALCULATE( [Plan del Turno], REMOVEFILTERS( Hora ), Hora[IdHora] >= 1, Hora[IdHora] <= _Hora )
+			
+			RETURN _Plan
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: 10337c76-d8fd-5532-8cdf-6b93337265da
+
+	/// Propósito : toneladas reales menos plan al corte.
+	measure 'Desvío al Corte' = [Toneladas al Corte] - [Plan al Corte]
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: 0d589a71-e018-5a83-86ef-aba6c9be0faf
+
+	/// Propósito : desvío al corte sobre el plan al corte.
+	measure 'Desvío % al Corte' = DIVIDE( [Desvío al Corte], [Plan al Corte] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Producción
+		lineageTag: 57b7dbc2-3880-5bc4-be27-a08967a4a34d
+
+	/// Propósito : horas que faltan para el fin del turno.
+	measure 'Horas Restantes' =
+			VAR _Horas =
+			    CALCULATE( MAX( Hora[IdHora] ), REMOVEFILTERS( Hora ) )
+			
+			VAR _Restantes =
+			    _Horas - [PA Hora]
+			
+			RETURN _Restantes
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: de6f8c8f-b2dc-5746-8713-eae79be6058a
+
+	/// Propósito : toneladas por hora que faltan para cumplir el plan del turno.
+	measure 'Ritmo Requerido' =
+			VAR _Restantes =
+			    [Horas Restantes]
+			
+			VAR _PlanTurno =
+			    CALCULATE( [Plan del Turno], REMOVEFILTERS( Hora ) )
+			
+			// En la última hora no queda tiempo: el ritmo queda vacío.
+			VAR _Ritmo =
+			    IF( _Restantes > 0, DIVIDE( _PlanTurno - [Toneladas al Corte], _Restantes ) )
+			
+			RETURN _Ritmo
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: b4f23aee-768c-5c5e-83c6-72fe079fc975
+
+	/// Propósito : hora cerrada con más toneladas antes del corte.
+	measure 'PA Mejor Hora' =
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _PorHora =
+			    ADDCOLUMNS(
+			        FILTER( ALL( Hora ), Hora[IdHora] >= 1 && Hora[IdHora] <= _Hora )
+			        , "@Toneladas", [Toneladas del Turno]
+			    )
+			
+			VAR _Maximo =
+			    MAXX( _PorHora, [@Toneladas] )
+			
+			// Ante un empate queda la hora más temprana, como en la consulta firmada.
+			VAR _Mejor =
+			    MINX( FILTER( _PorHora, [@Toneladas] = _Maximo ), Hora[IdHora] )
+			
+			RETURN _Mejor
+		formatString: #,0
+		isHidden
+		displayFolder: Producción
+		lineageTag: 89eb939f-9044-55cf-aad6-bc7a2df41304
+
+	/// Propósito : toneladas de la mejor hora cerrada.
+	measure 'Toneladas Mejor Hora' =
+			VAR _Mejor =
+			    [PA Mejor Hora]
+			
+			VAR _Toneladas =
+			    CALCULATE( [Toneladas del Turno], REMOVEFILTERS( Hora ), Hora[IdHora] = _Mejor )
+			
+			RETURN _Toneladas
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: 976f6223-f27a-5f33-9e31-a40302884228
+
+	/// Propósito : inicio de la mejor hora cerrada.
+	measure 'LA Inicio Mejor Hora' =
+			VAR _Mejor =
+			    [PA Mejor Hora]
+			
+			VAR _Texto =
+			    CALCULATE( [LA Inicio de Hora], REMOVEFILTERS( Hora ), Hora[IdHora] = _Mejor )
+			
+			RETURN _Texto
+		displayFolder: Producción
+		lineageTag: 5e8e4110-26e0-5e69-a7f4-0c9bc2b19f1a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : fin de la mejor hora cerrada.
+	measure 'LA Fin Mejor Hora' =
+			VAR _Mejor =
+			    [PA Mejor Hora]
+			
+			VAR _Texto =
+			    CALCULATE( [LA Fin de Hora], REMOVEFILTERS( Hora ), Hora[IdHora] = _Mejor )
+			
+			RETURN _Texto
+		displayFolder: Producción
+		lineageTag: 3b888e44-af32-5e15-88ad-b752dd0882e2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : minutos de los camiones en el contexto.
+	measure 'PA Minutos de Camiones' =
+			VAR _Minutos =
+			    CALCULATE( CONVERT( SUM( TiempoHora[Minutos] ), DOUBLE ), KEEPFILTERS( Equipo[Tipo] = "Camión" ) )
+			
+			RETURN _Minutos
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tiempos GMG
+		lineageTag: d94ae3bc-06aa-502d-b027-7f09a984fd51
+
+	/// Propósito : tiempo disponible sobre tiempo programado de los camiones.
+	measure 'Disponibilidad Física' =
+			VAR _Disponible =
+			    CALCULATE( [PA Minutos de Camiones], KEEPFILTERS( Categoria[EsDisponible] = TRUE() ) )
+			
+			VAR _Programado =
+			    CALCULATE( [PA Minutos de Camiones], KEEPFILTERS( Categoria[EsProgramado] = TRUE() ) )
+			
+			VAR _Razon =
+			    DIVIDE( _Disponible, _Programado )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: 70ad5992-1c46-599f-a22b-0703c358ecbb
+
+	/// Propósito : tiempo operativo sobre tiempo disponible de los camiones.
+	measure 'Uso de la Disponibilidad' =
+			VAR _Operativo =
+			    CALCULATE( [PA Minutos de Camiones], KEEPFILTERS( Categoria[EsOperativo] = TRUE() ) )
+			
+			VAR _Disponible =
+			    CALCULATE( [PA Minutos de Camiones], KEEPFILTERS( Categoria[EsDisponible] = TRUE() ) )
+			
+			VAR _Razon =
+			    DIVIDE( _Operativo, _Disponible )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: b0643e1c-c7c4-5c4e-8e5e-dfb552c9c031
+
+	/// Propósito : tiempo de trabajo sobre tiempo operativo de los camiones.
+	measure 'Eficiencia Operativa' =
+			VAR _Trabajo =
+			    CALCULATE( [PA Minutos de Camiones], KEEPFILTERS( Categoria[EsTrabajo] = TRUE() ) )
+			
+			VAR _Operativo =
+			    CALCULATE( [PA Minutos de Camiones], KEEPFILTERS( Categoria[EsOperativo] = TRUE() ) )
+			
+			VAR _Razon =
+			    DIVIDE( _Trabajo, _Operativo )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: 6d41596d-06c6-5a18-98f9-7fe12be4db1a
+
+	/// Propósito : disponibilidad física del turno hasta el corte.
+	measure 'Disponibilidad al Corte' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Razon =
+			    CALCULATE(
+			        [Disponibilidad Física]
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , REMOVEFILTERS( Hora )
+			        , Hora[IdHora] >= 1
+			        , Hora[IdHora] <= _Hora
+			    )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: 9b871e73-4c94-57e2-b239-4b3fe4599ab8
+
+	/// Propósito : uso de la disponibilidad del turno hasta el corte.
+	measure 'Uso al Corte' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Razon =
+			    CALCULATE(
+			        [Uso de la Disponibilidad]
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , REMOVEFILTERS( Hora )
+			        , Hora[IdHora] >= 1
+			        , Hora[IdHora] <= _Hora
+			    )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: 64067984-e2ba-5e63-b0cc-df75c8a93ab8
+
+	/// Propósito : eficiencia operativa del turno hasta el corte.
+	measure 'Eficiencia al Corte' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Razon =
+			    CALCULATE(
+			        [Eficiencia Operativa]
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , REMOVEFILTERS( Hora )
+			        , Hora[IdHora] >= 1
+			        , Hora[IdHora] <= _Hora
+			    )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: cb885468-6958-55fb-a8ee-73957b05c1d7
+
+	/// Propósito : disponibilidad de los otros turnos de la misma letra al mismo corte.
+	measure 'Disponibilidad Misma Letra' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Letra =
+			    [LA Letra Turno]
+			
+			VAR _Otros =
+			    CALCULATETABLE(
+			        VALUES( Turno[IdTurno] )
+			        , REMOVEFILTERS( Turno )
+			        , Turno[Letra] = _Letra
+			        , Turno[IdTurno] <> _Turno
+			    )
+			
+			VAR _Razon =
+			    CALCULATE(
+			        [Disponibilidad Física]
+			        , _Otros
+			        , REMOVEFILTERS( Hora )
+			        , Hora[IdHora] >= 1
+			        , Hora[IdHora] <= _Hora
+			    )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: a738a57d-4b13-5049-adba-ab6b0c86dd7d
+
+	/// Propósito : uso de los otros turnos de la misma letra al mismo corte.
+	measure 'Uso Misma Letra' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Letra =
+			    [LA Letra Turno]
+			
+			VAR _Otros =
+			    CALCULATETABLE(
+			        VALUES( Turno[IdTurno] )
+			        , REMOVEFILTERS( Turno )
+			        , Turno[Letra] = _Letra
+			        , Turno[IdTurno] <> _Turno
+			    )
+			
+			VAR _Razon =
+			    CALCULATE(
+			        [Uso de la Disponibilidad]
+			        , _Otros
+			        , REMOVEFILTERS( Hora )
+			        , Hora[IdHora] >= 1
+			        , Hora[IdHora] <= _Hora
+			    )
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempos GMG
+		lineageTag: 1df19e31-adc1-5455-a4c4-32b991d18efc
+
+	/// Propósito : minutos del camión que más lleva en cola de pala al corte.
+	measure 'Espera Mayor' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Espera =
+			    CALCULATE(
+			        MAX( EstadoCorte[MinutosEnEstado] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			        , Causa[NombreCausa] = "Cola en pala"
+			    )
+			
+			RETURN _Espera
+		formatString: #,0.0
+		displayFolder: Cola
+		lineageTag: 0958494b-6a13-5339-bffe-a7fb946dd20a
+
+	/// Propósito : lugar de la espera más larga en cola de pala al corte.
+	measure 'LA Lugar Espera Mayor' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Filas =
+			    CALCULATETABLE(
+			        EstadoCorte
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			        , Causa[NombreCausa] = "Cola en pala"
+			    )
+			
+			VAR _Mayor =
+			    MAXX( _Filas, EstadoCorte[MinutosEnEstado] )
+			
+			VAR _Lugar =
+			    MINX( FILTER( _Filas, EstadoCorte[MinutosEnEstado] = _Mayor ), EstadoCorte[Lugar] )
+			
+			RETURN _Lugar
+		displayFolder: Cola
+		lineageTag: 9850bfd6-338f-5bd2-af12-049d78a7ff63
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : minutos medios de cola por ciclo cargado en la hora previa al corte.
+	measure 'Espera Media Última Hora' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Corte =
+			    [PA Fecha Hora Corte]
+			
+			// La resta de fechas en coma flotante pierde la carga que empieza justo en el borde: se cuentan segundos.
+			VAR _Ciclos =
+			    CALCULATETABLE(
+			        Ciclo
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , REMOVEFILTERS( Hora )
+			        , DATEDIFF( Ciclo[FechaHoraInicioCarga], _Corte, SECOND ) > 0
+			            && DATEDIFF( Ciclo[FechaHoraInicioCarga], _Corte, SECOND ) <= 3600
+			    )
+			
+			VAR _Media =
+			    AVERAGEX( _Ciclos, CONVERT( Ciclo[MinutosColaPala], DOUBLE ) )
+			
+			RETURN _Media
+		formatString: #,0.0
+		displayFolder: Cola
+		lineageTag: 48fbde74-9c40-5efd-8226-604f56fdbbb9
+
+	/// Propósito : ciclos que empiezan a cargar en la hora previa al corte.
+	measure 'Ciclos Última Hora' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Corte =
+			    [PA Fecha Hora Corte]
+			
+			// La resta de fechas en coma flotante pierde la carga que empieza justo en el borde: se cuentan segundos.
+			VAR _Ciclos =
+			    CALCULATETABLE(
+			        Ciclo
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , REMOVEFILTERS( Hora )
+			        , DATEDIFF( Ciclo[FechaHoraInicioCarga], _Corte, SECOND ) > 0
+			            && DATEDIFF( Ciclo[FechaHoraInicioCarga], _Corte, SECOND ) <= 3600
+			    )
+			
+			VAR _Cantidad =
+			    COUNTROWS( _Ciclos ) + 0
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Cola
+		lineageTag: 9915667a-5c0b-5dfb-bc11-11e55f3f0871
+
+	/// Propósito : camiones en el estado del contexto en el minuto del corte.
+	measure 'Camiones en Estado' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Camiones =
+			    CALCULATE(
+			        COUNTROWS( EstadoCorte )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			        , KEEPFILTERS( Equipo[Tipo] = "Camión" )
+			    )
+			
+			RETURN _Camiones
+		formatString: #,0
+		displayFolder: Flota
+		lineageTag: fb4586a3-4238-5316-8a45-1a9a031712fa
+
+	/// Propósito : camiones en tiempo productivo en el minuto del corte.
+	measure 'Camiones Produciendo' =
+			VAR _Camiones =
+			    CALCULATE( [Camiones en Estado], KEEPFILTERS( Categoria[NombreCategoria] = "Productivo" ) )
+			
+			RETURN _Camiones
+		formatString: #,0
+		displayFolder: Flota
+		lineageTag: 49cf5c7b-7471-5628-9d27-8f0380cd6848
+
+	/// Propósito : categoría de tiempo de la causa de los camiones al corte.
+	measure 'LA Categoría de Causa' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Filas =
+			    CALCULATETABLE(
+			        EstadoCorte
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			        , KEEPFILTERS( Equipo[Tipo] = "Camión" )
+			    )
+			
+			VAR _Categoria =
+			    MINX( _Filas, RELATED( Categoria[NombreCategoria] ) )
+			
+			RETURN _Categoria
+		displayFolder: Flota
+		lineageTag: 04eff858-d658-5bd0-91c9-1223ffb800bf
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : toneladas del equipo en las horas del contexto.
+	measure 'Toneladas del Equipo' =
+			VAR _EsPala =
+			    SELECTEDVALUE( Equipo[Tipo] ) = "Pala"
+			
+			// Una pala suma lo que carga y llega a destino: la relación por IdPala está inactiva.
+			VAR _Toneladas =
+			    IF(
+			        _EsPala
+			        , CALCULATE( [Toneladas del Turno], USERELATIONSHIP( Ciclo[IdPala], Equipo[IdEquipo] ) )
+			        , [Toneladas del Turno]
+			    )
+			
+			RETURN _Toneladas
+		formatString: #,0
+		displayFolder: Equipos
+		lineageTag: e154d02c-a838-5fad-829d-aac7b2e461a4
+
+	/// Propósito : toneladas del equipo antes del corte.
+	measure 'Toneladas del Equipo al Corte' =
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Toneladas =
+			    CALCULATE( [Toneladas del Equipo], REMOVEFILTERS( Hora ), Hora[IdHora] >= 1, Hora[IdHora] <= _Hora )
+			
+			RETURN _Toneladas
+		formatString: #,0
+		displayFolder: Equipos
+		lineageTag: f5580b2f-0939-527f-8b4e-b7a4c15caa01
+
+	/// Propósito : plan al corte: horario en la pala y repartido en el camión.
+	measure 'Plan del Equipo al Corte' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _EsPala =
+			    SELECTEDVALUE( Equipo[Tipo] ) = "Pala"
+			
+			VAR _PlanCamion =
+			    CALCULATE(
+			        MAX( EstadoCorte[PlanCorteCamionT] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			    )
+			
+			VAR _Plan =
+			    IF( _EsPala, [Plan al Corte], _PlanCamion )
+			
+			RETURN _Plan
+		formatString: #,0
+		displayFolder: Equipos
+		lineageTag: 6e7188bf-9053-505e-b83e-548a707ce58c
+
+	/// Propósito : toneladas del equipo menos su plan al corte.
+	measure 'Desvío del Equipo' =
+			VAR _Plan =
+			    [Plan del Equipo al Corte]
+			
+			VAR _Desvio =
+			    IF( NOT ISBLANK( _Plan ), [Toneladas del Equipo al Corte] - _Plan )
+			
+			RETURN _Desvio
+		formatString: #,0
+		displayFolder: Equipos
+		lineageTag: 97e8fe08-ef3c-5d8c-a84b-c5b05ec38121
+
+	/// Propósito : causa del estado del equipo en el minuto del corte.
+	measure 'LA Estado del Equipo' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Filas =
+			    CALCULATETABLE( EstadoCorte, TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) )
+			
+			VAR _Estado =
+			    MINX( _Filas, RELATED( Causa[NombreCausa] ) )
+			
+			RETURN _Estado
+		displayFolder: Equipos
+		lineageTag: acfccb0b-b258-55ac-bfa8-2aa2bf5daefe
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : lugar del equipo en el minuto del corte.
+	measure 'LA Lugar del Equipo' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Lugar =
+			    CALCULATE( MIN( EstadoCorte[Lugar] ), TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) )
+			
+			RETURN _Lugar
+		displayFolder: Equipos
+		lineageTag: a871f36f-08a4-56f9-b6c4-2c7e90994ca1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : minutos que el equipo lleva en su estado al corte.
+	measure 'Minutos en Estado' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Minutos =
+			    CALCULATE(
+			        MAX( EstadoCorte[MinutosEnEstado] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			    )
+			
+			RETURN _Minutos
+		formatString: #,0.0
+		displayFolder: Equipos
+		lineageTag: 8ffbc32b-7479-5826-8e08-c155b45bbab6
+
+	/// Propósito : hora en que empezó el estado del equipo al corte.
+	measure 'LA Inicio de Estado' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Inicio =
+			    CALCULATE(
+			        MIN( EstadoCorte[FechaHoraInicioEstado] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			    )
+			
+			VAR _Texto =
+			    FORMAT( _Inicio, "hh:nn", "es-PE" )
+			
+			RETURN _Texto
+		displayFolder: Equipos
+		lineageTag: 127bdf92-64e6-5d8c-a262-cb8d2600fb64
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : minutos medios de las vueltas completas antes del corte.
+	measure 'Ciclo Medio' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Corte =
+			    [PA Fecha Hora Corte]
+			
+			// Una vuelta vale cuando el camión llega a la pala siguiente antes del corte.
+			VAR _Vueltas =
+			    CALCULATETABLE(
+			        Ciclo
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , REMOVEFILTERS( Hora )
+			        , NOT ISBLANK( Ciclo[FinVuelta] ) && DATEDIFF( Ciclo[FinVuelta], _Corte, SECOND ) >= 0
+			        , NOT ISBLANK( Ciclo[MinutosRetorno] )
+			    )
+			
+			VAR _Media =
+			    AVERAGEX(
+			        _Vueltas
+			        , CONVERT( Ciclo[MinutosColaPala], DOUBLE ) + CONVERT( Ciclo[MinutosCarga], DOUBLE )
+			            + CONVERT( Ciclo[MinutosAcarreo], DOUBLE ) + CONVERT( Ciclo[MinutosColaDestino], DOUBLE )
+			            + CONVERT( Ciclo[MinutosDescarga], DOUBLE ) + CONVERT( Ciclo[MinutosRetorno], DOUBLE )
+			    )
+			
+			RETURN _Media
+		formatString: #,0.0
+		displayFolder: Equipos
+		lineageTag: 1cd4e22a-46a7-5eed-bf89-82aa48d30821
+
+	/// Propósito : vueltas completas del camión antes del corte.
+	measure Vueltas =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Corte =
+			    [PA Fecha Hora Corte]
+			
+			// Una vuelta vale cuando el camión llega a la pala siguiente antes del corte.
+			VAR _Vueltas =
+			    CALCULATETABLE(
+			        Ciclo
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , REMOVEFILTERS( Hora )
+			        , NOT ISBLANK( Ciclo[FinVuelta] ) && DATEDIFF( Ciclo[FinVuelta], _Corte, SECOND ) >= 0
+			        , NOT ISBLANK( Ciclo[MinutosRetorno] )
+			    )
+			
+			VAR _Cantidad =
+			    COUNTROWS( _Vueltas ) + 0
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Equipos
+		lineageTag: 68449d0a-3be7-5acc-bd8d-a93263098504
+
+	/// Propósito : prioridad más alta de las reglas que cumple el equipo al corte.
+	measure 'Prioridad de Acción' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Filas =
+			    CALCULATETABLE( Accion, TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) )
+			
+			VAR _Prioridad =
+			    MINX( _Filas, RELATED( Regla[Prioridad] ) )
+			
+			RETURN _Prioridad
+		formatString: #,0
+		displayFolder: Equipos
+		lineageTag: 36b2e2fd-ec4b-57b7-ba71-33d3bbf9cf8d
+
+	/// Propósito : códigos de las reglas que cumple el equipo al corte.
+	measure 'LA Reglas del Equipo' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Filas =
+			    CALCULATETABLE( Accion, TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) )
+			
+			VAR _Reglas =
+			    CONCATENATEX( _Filas, RELATED( Regla[CodigoRegla] ), ", ", RELATED( Regla[CodigoRegla] ), ASC )
+			
+			RETURN _Reglas
+		displayFolder: Equipos
+		lineageTag: e4c244ae-aac3-5843-ac88-e0d33ad1e5b1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : equipos y reglas de la lista de acción al corte.
+	measure Acciones =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Cantidad =
+			    CALCULATE( COUNTROWS( Accion ), TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) ) + 0
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Acción
+		lineageTag: 727d545c-c2af-548c-aa53-41f27bc30816
+
+	/// Propósito : minutos que dispara la regla de la fila.
+	measure 'Minutos de Acción' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Valor =
+			    CALCULATE( MAX( Accion[Minutos] ), TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Acción
+		lineageTag: 0de13887-de58-5d20-8759-7eda41c8843e
+
+	/// Propósito : camiones que dispara la regla de la fila.
+	measure 'Camiones en Acción' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Valor =
+			    CALCULATE( MAX( Accion[Camiones] ), TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Acción
+		lineageTag: c5d6703f-9c72-593a-99c9-03f749615619
+
+	/// Propósito : exceso del acarreo sobre su estándar en la regla de la fila.
+	measure 'Desvío de Acarreo' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Porcentaje =
+			    CALCULATE(
+			        MAX( Accion[DesvioAcarreoPct] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			    )
+			
+			VAR _Razon =
+			    CONVERT( _Porcentaje, DOUBLE ) / 100
+			
+			RETURN _Razon
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Acción
+		lineageTag: bfbde273-674c-5b77-8c65-44eef4ab3497
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["USE_THE_DIVIDE_FUNCTION_FOR_DIVISION"]}
+
+	/// Propósito : hora prevista de fin de lo que dispara la regla.
+	measure 'LA Fin Previsto de Acción' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Fin =
+			    CALCULATE(
+			        MIN( Accion[FechaHoraFinPrevisto] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , TREATAS( { _Hora }, Hora[IdHora] )
+			    )
+			
+			VAR _Texto =
+			    FORMAT( _Fin, "hh:nn", "es-PE" )
+			
+			RETURN _Texto
+		displayFolder: Acción
+		lineageTag: c02450c7-efe1-5c04-937a-4cbe5c4de568
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : rampa del destino que recorre el camión en el turno.
+	measure 'LA Rampa del Camión' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Ciclos =
+			    CALCULATETABLE( Ciclo, TREATAS( { _Turno }, Turno[IdTurno] ), REMOVEFILTERS( Hora ) )
+			
+			VAR _Rampa =
+			    MINX( _Ciclos, RELATED( Destino[Rampa] ) )
+			
+			RETURN _Rampa
+		displayFolder: Acción
+		lineageTag: 26dd409b-d0f8-56bb-a39f-e44bfe743a3d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : minutos de acarreo estándar de la rampa del camión.
+	measure 'Acarreo Estándar del Camión' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Ciclos =
+			    CALCULATETABLE( Ciclo, TREATAS( { _Turno }, Turno[IdTurno] ), REMOVEFILTERS( Hora ) )
+			
+			VAR _Minutos =
+			    MINX( _Ciclos, RELATED( Destino[AcarreoEstandarMinutos] ) )
+			
+			RETURN _Minutos
+		formatString: #,0.0
+		displayFolder: Acción
+		lineageTag: 1ad80974-4332-50f2-8bdf-db0bec340364
+
+	/// Propósito : equipos parados en el evento del contexto.
+	measure 'Equipos en Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Equipos =
+			    CALCULATE(
+			        COUNTROWS( Estado )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			RETURN _Equipos
+		formatString: #,0
+		displayFolder: Eventos
+		lineageTag: 8713fa78-f168-52cb-9363-db0a43f08da4
+
+	/// Propósito : minutos de equipo que suman los eventos del contexto.
+	measure 'Minutos de Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Minutos =
+			    CALCULATE(
+			        CONVERT( SUM( Estado[Minutos] ), DOUBLE )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			RETURN _Minutos
+		formatString: #,0.0
+		displayFolder: Eventos
+		lineageTag: a34f444b-833b-5bad-9a8e-152990df0a3c
+
+	/// Propósito : códigos de los equipos del evento.
+	measure 'LA Equipos de la Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Filas =
+			    CALCULATETABLE(
+			        Estado
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			VAR _Texto =
+			    CONCATENATEX( _Filas, RELATED( Equipo[CodigoEquipo] ), ", ", RELATED( Equipo[CodigoEquipo] ), ASC )
+			
+			RETURN _Texto
+		displayFolder: Eventos
+		lineageTag: 3342233a-6d81-5f3c-a3f0-fd5a5af66432
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : categoría de tiempo del evento.
+	measure 'LA Categoría de la Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Filas =
+			    CALCULATETABLE(
+			        Estado
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			VAR _Texto =
+			    MINX( _Filas, RELATED( Categoria[NombreCategoria] ) )
+			
+			RETURN _Texto
+		displayFolder: Eventos
+		lineageTag: 389449de-5c4b-5cef-a593-efb8b71b7544
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : hora de inicio del evento.
+	measure 'LA Inicio de Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Instante =
+			    CALCULATE(
+			        MIN( Estado[FechaHoraInicio] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			VAR _Texto =
+			    FORMAT( _Instante, "hh:nn", "es-PE" )
+			
+			RETURN _Texto
+		displayFolder: Eventos
+		lineageTag: bd62ac7f-9102-5ddb-94e6-e6d6570af41f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : hora de fin del evento.
+	measure 'LA Fin de Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Instante =
+			    CALCULATE(
+			        MAX( Estado[FechaHoraFin] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			VAR _Texto =
+			    FORMAT( _Instante, "hh:nn", "es-PE" )
+			
+			RETURN _Texto
+		displayFolder: Eventos
+		lineageTag: e0bf5b45-750f-5a82-b9ab-052e89fb6629
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : hora prevista de fin del evento.
+	measure 'LA Fin Previsto de Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Instante =
+			    CALCULATE(
+			        MIN( Estado[FechaHoraFinPrevisto] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			VAR _Texto =
+			    FORMAT( _Instante, "hh:nn", "es-PE" )
+			
+			RETURN _Texto
+		displayFolder: Eventos
+		lineageTag: 1538526d-632e-5e0c-9c47-9b357f45b3e0
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : minutos desde el inicio del turno hasta que empieza el evento.
+	measure 'Minuto de Inicio de Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _InicioTurno =
+			    CALCULATE( MIN( Turno[FechaHoraInicio] ), REMOVEFILTERS( Turno ), Turno[IdTurno] = _Turno )
+			
+			VAR _Instante =
+			    CALCULATE(
+			        MIN( Estado[FechaHoraInicio] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			VAR _Minuto =
+			    IF( NOT ISBLANK( _Instante ), DATEDIFF( _InicioTurno, _Instante, MINUTE ) )
+			
+			RETURN _Minuto
+		formatString: #,0
+		displayFolder: Eventos
+		lineageTag: ff68c7f3-605a-5e65-bda1-83f6fb75a522
+
+	/// Propósito : minutos desde el inicio del turno hasta que termina el evento.
+	measure 'Minuto de Fin de Parada' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _InicioTurno =
+			    CALCULATE( MIN( Turno[FechaHoraInicio] ), REMOVEFILTERS( Turno ), Turno[IdTurno] = _Turno )
+			
+			VAR _Instante =
+			    CALCULATE(
+			        MAX( Estado[FechaHoraFin] )
+			        , TREATAS( { _Turno }, Turno[IdTurno] )
+			        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+			    )
+			
+			VAR _Minuto =
+			    IF( NOT ISBLANK( _Instante ), DATEDIFF( _InicioTurno, _Instante, MINUTE ) )
+			
+			RETURN _Minuto
+		formatString: #,0
+		displayFolder: Eventos
+		lineageTag: 1c64ab87-15fa-5090-aaad-e2ea8a6f810f
+
+	/// Propósito : palas de la flota.
+	measure 'Cantidad de Palas' = CALCULATE( COUNTROWS( Equipo ), KEEPFILTERS( Equipo[Tipo] = "Pala" ) )
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: e5227e3c-feae-57dd-82ac-a08972041545
+
+	/// Propósito : camiones de la flota.
+	measure 'Cantidad de Camiones' = CALCULATE( COUNTROWS( Equipo ), KEEPFILTERS( Equipo[Tipo] = "Camión" ) )
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: aff88a67-8a07-5a6f-8035-7cc67b1de12e
+
+	/// Propósito : minutos de equipo registrados en el contexto.
+	measure 'Minutos de Calendario' = CONVERT( SUM( TiempoHora[Minutos] ), DOUBLE )
+		formatString: #,0.0
+		displayFolder: Control
+		lineageTag: 692f9da4-e52d-51a8-829a-c30b2f6827b7
+
+	/// Propósito : menor suma de minutos de un equipo en un turno.
+	measure 'Minutos de Calendario Menor' = MINX( SUMMARIZE( TiempoHora, TiempoHora[IdTurno], TiempoHora[IdEquipo] ), [Minutos de Calendario] )
+		formatString: #,0.0
+		displayFolder: Control
+		lineageTag: ab720992-30f5-5a4f-8143-90b03bdd26a0
+
+	/// Propósito : mayor suma de minutos de un equipo en un turno.
+	measure 'Minutos de Calendario Mayor' = MAXX( SUMMARIZE( TiempoHora, TiempoHora[IdTurno], TiempoHora[IdEquipo] ), [Minutos de Calendario] )
+		formatString: #,0.0
+		displayFolder: Control
+		lineageTag: b0183118-d856-5bfc-8d06-be6472fd6cf0
+
+	/// Propósito : parejas de equipo y turno que no suman la duración del turno.
+	measure 'Equipos con Turno Incompleto' =
+			VAR _Parejas =
+			    SUMMARIZE( TiempoHora, TiempoHora[IdTurno], TiempoHora[IdEquipo], Turno[FechaHoraInicio], Turno[FechaHoraFin] )
+			
+			VAR _Incompletas =
+			    FILTER( _Parejas, [Minutos de Calendario] <> DATEDIFF( Turno[FechaHoraInicio], Turno[FechaHoraFin], MINUTE ) )
+			
+			VAR _Cantidad =
+			    COUNTROWS( _Incompletas ) + 0
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: a77650d2-1678-5e7a-b74c-dea30e0e9d56
+
+	/// Propósito : minutos de equipo en el estado del contexto en todo el turno.
+	measure 'Minutos de Estado en el Turno' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Minutos =
+			    CALCULATE( CONVERT( SUM( Estado[Minutos] ), DOUBLE ), TREATAS( { _Turno }, Turno[IdTurno] ) )
+			
+			RETURN _Minutos
+		formatString: #,0.0
+		displayFolder: Control
+		lineageTag: 7dd5be89-d7f9-57ca-98e2-347c82c63fe1
+
+	/// Propósito : minutos de equipo en el estado del contexto hasta el corte.
+	measure 'Minutos de Estado al Corte' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Corte =
+			    [PA Fecha Hora Corte]
+			
+			// Un estado que cruza el corte cuenta solo hasta el corte.
+			VAR _Filas =
+			    CALCULATETABLE( Estado, TREATAS( { _Turno }, Turno[IdTurno] ), Estado[FechaHoraInicio] < _Corte )
+			
+			VAR _Minutos =
+			    SUMX( _Filas, DATEDIFF( Estado[FechaHoraInicio], MIN( Estado[FechaHoraFin], _Corte ), SECOND ) / 60 )
+			
+			RETURN _Minutos
+		formatString: #,0.0
+		displayFolder: Control
+		lineageTag: abcec16c-fee2-535c-9be3-111872bef028
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["USE_THE_DIVIDE_FUNCTION_FOR_DIVISION"]}
+
+	/// Propósito : identificador del equipo de la regla del contexto al corte, 0 sin ninguno.
+	measure 'Equipo en Acción' =
+			VAR _Turno =
+			    [PA Turno]
+			
+			VAR _Hora =
+			    [PA Hora]
+			
+			VAR _Equipo =
+			    CALCULATE( MIN( Accion[IdEquipo] ), TREATAS( { _Turno }, Turno[IdTurno] ), TREATAS( { _Hora }, Hora[IdHora] ) ) + 0
+			
+			RETURN _Equipo
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: 731cdeee-0f8e-51bb-b1b1-7f6ae9b79bf9
+
+	/// Propósito : toneladas sobre plan de los turnos sin guion.
+	measure 'Cumplimiento sin Referencia' = CALCULATE( DIVIDE( [Toneladas], [Plan] ), Turno[EsReferencia] = FALSE() )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Control
+		lineageTag: 8d516dfc-9071-5f80-b6bd-d8d737d17938
+
+	/// Propósito : disponibilidad física de los turnos sin guion.
+	measure 'Disponibilidad sin Referencia' = CALCULATE( [Disponibilidad Física], Turno[EsReferencia] = FALSE() )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Control
+		lineageTag: fa68afcd-9dc6-58c2-882d-2aa538467bc8
+
+	/// Propósito : uso de la disponibilidad de los turnos sin guion.
+	measure 'Uso sin Referencia' = CALCULATE( [Uso de la Disponibilidad], Turno[EsReferencia] = FALSE() )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Control
+		lineageTag: 45c3c1cb-9c5c-51d5-b260-0db9d4a6c37b
+
+	column Columna1
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 0e44c92f-cb2a-4fc0-abe9-b52c89165d11
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Medidas = m
+		mode: import
+		source =
+				// Propósito : aloja las medidas del modelo; no trae datos.
+				// Entradas  : ninguna.
+				// Salidas   : una tabla vacía con la columna oculta Columna1.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Table.FromRows({}, type table [Columna1 = text])
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

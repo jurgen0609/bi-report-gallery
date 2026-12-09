@@ -1,0 +1,111 @@
+/// Propósito : estados de los equipos, una fila por intervalo continuo de un equipo en un estado, en minutos
+table Estado
+	lineageTag: faaf31bb-43b4-4b89-a171-0e3b4106e08c
+
+	column IdTurno
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 91996e95-cfe8-4811-b47a-46e0273516c3
+		summarizeBy: none
+		sourceColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEquipo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 6c0da46d-0fcb-48b5-aff6-65791a520119
+		summarizeBy: none
+		sourceColumn: IdEquipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCategoria
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 1ed2db99-6575-4cbf-bb58-c68a9aad6f14
+		summarizeBy: none
+		sourceColumn: IdCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCausa
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 4c087875-2ba8-4776-8e72-e37da987f34f
+		summarizeBy: none
+		sourceColumn: IdCausa
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaHoraInicio
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy hh:nn
+		isAvailableInMdx: false
+		lineageTag: 0c0163a7-6206-4459-988b-14abd037f60b
+		summarizeBy: none
+		sourceColumn: FechaHoraInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	column FechaHoraFin
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy hh:nn
+		isAvailableInMdx: false
+		lineageTag: 4e3d73d9-0dfd-4818-a52b-4c047b90128c
+		summarizeBy: none
+		sourceColumn: FechaHoraFin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	column FechaHoraFinPrevisto
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy hh:nn
+		isAvailableInMdx: false
+		lineageTag: 6e9fac89-22ab-4d2b-bc1a-f54e053ed994
+		summarizeBy: none
+		sourceColumn: FechaHoraFinPrevisto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutos
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: d28a2cb1-3a50-4010-8dd1-e6dd708e2817
+		summarizeBy: none
+		sourceColumn: Minutos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Estado = m
+		mode: import
+		source =
+				// Propósito : importa hecho_estado a la tabla Estado del modelo.
+				// Entradas  : hecho_estado.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Estado del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_estado.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"Lugar"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"Minutos", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

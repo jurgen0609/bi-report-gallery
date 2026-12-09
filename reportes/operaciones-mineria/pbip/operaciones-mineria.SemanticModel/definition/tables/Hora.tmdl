@@ -1,0 +1,66 @@
+/// Propósito : horas del turno, una fila por hora de 1 a 12
+table Hora
+	lineageTag: 65adb102-22a9-4989-b6a8-4a7e163e9238
+
+	column IdHora
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 175743db-3def-4d0d-b093-cd88a06bf6cb
+		summarizeBy: none
+		sourceColumn: IdHora
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Inicio de la hora en el turno A.
+	column HoraTurnoA
+		dataType: string
+		lineageTag: e4138721-7556-471f-b7ed-be2b38b52632
+		summarizeBy: none
+		sourceColumn: HoraTurnoA
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fin de la hora en el turno A.
+	column CorteTurnoA
+		dataType: string
+		lineageTag: ca8609f8-2e3e-4e51-bef4-380a1de5c7c0
+		summarizeBy: none
+		sourceColumn: CorteTurnoA
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Inicio de la hora en el turno B.
+	column HoraTurnoB
+		dataType: string
+		lineageTag: 5b7a2c92-c109-4cdf-b08a-841eb3b2bf1d
+		summarizeBy: none
+		sourceColumn: HoraTurnoB
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fin de la hora en el turno B.
+	column CorteTurnoB
+		dataType: string
+		lineageTag: 934bac48-731c-46ba-9ef3-0773ac7f8db7
+		summarizeBy: none
+		sourceColumn: CorteTurnoB
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Hora = m
+		mode: import
+		source =
+				// Propósito : importa dim_hora a la tabla Hora del modelo.
+				// Entradas  : dim_hora.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Hora del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_hora.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,59 @@
+/// Propósito : destinos de descarga, una fila por destino
+table Destino
+	lineageTag: 07445157-15d0-4a8e-9f8a-6abc9a67bd40
+
+	column IdDestino
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: d8b82cca-8979-402a-9c9c-aabce76ed21c
+		summarizeBy: none
+		sourceColumn: IdDestino
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Chancadora o botadero.
+	column NombreDestino
+		dataType: string
+		lineageTag: e7ee40c7-edab-4a7e-8806-d7e3416251ba
+		summarizeBy: none
+		sourceColumn: NombreDestino
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rampa por la que se llega al destino.
+	column Rampa
+		dataType: string
+		lineageTag: 7c561dff-3fcb-47bf-8312-06be7d67c142
+		summarizeBy: none
+		sourceColumn: Rampa
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcarreoEstandarMinutos
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: de4b4822-180a-41a2-a6dd-29ed26579b24
+		summarizeBy: sum
+		sourceColumn: AcarreoEstandarMinutos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Destino = m
+		mode: import
+		source =
+				// Propósito : importa dim_destino a la tabla Destino del modelo.
+				// Entradas  : dim_destino.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Destino del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_destino.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"AcarreoEstandarMinutos", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

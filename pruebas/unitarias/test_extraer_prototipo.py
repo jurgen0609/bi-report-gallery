@@ -1,8 +1,8 @@
 """Pruebas del extractor de cifras del prototipo.
 
 Entradas  : ``herramientas.extraer_prototipo`` y una raíz temporal con una base DuckDB mínima.
-Salidas   : una prueba por el archivo escrito, el cuadre que falla, cada puntero inválido y el
-            redondeo.
+Salidas   : una prueba por el archivo escrito, la corrida por turno, el cuadre que falla, cada
+            puntero inválido y el redondeo.
 """
 
 import json
@@ -14,6 +14,7 @@ import pytest
 
 from herramientas.extraer_prototipo import (
     PunteroInvalidoError,
+    correr_por_turno,
     cuadrar,
     leer_puntero,
     main,
@@ -73,6 +74,63 @@ def test_dos_corridas_dan_los_mismos_bytes(tmp_path: Path):
     primera = (prototipo / "datos.json").read_bytes()
     main(["--reporte", "demo", "--raiz", str(tmp_path)])
     assert (prototipo / "datos.json").read_bytes() == primera
+
+
+POR_TURNO = {
+    "vista": "dim_turno",
+    "catalogo": "memory",
+    "columna": "IdTurno",
+    "marca": "EsReferencia",
+    "consultas": ["cortes"],
+    "salida": "reportes/demo/qa/turnos.json",
+}
+
+
+def test_la_vista_sombra_corre_cada_turno_menos_el_de_referencia(tmp_path: Path):
+    (tmp_path / "cortes.sql").write_text(
+        "SELECT hec.Toneladas FROM hecho AS hec INNER JOIN dim_turno AS tur"
+        " ON hec.IdTurno = tur.IdTurno WHERE tur.EsReferencia",
+        encoding="utf-8",
+    )
+    (tmp_path / "otra.sql").write_text("SELECT 1 AS Uno", encoding="utf-8")
+    with duckdb.connect() as conexion:
+        conexion.execute(
+            "CREATE TABLE dim_turno AS SELECT * FROM (VALUES (1, false), (2, false), (3, true))"
+            " AS t(IdTurno, EsReferencia)"
+        )
+        conexion.execute(
+            "CREATE TABLE hecho AS SELECT * FROM (VALUES (1, 10), (2, 20), (3, 30))"
+            " AS t(IdTurno, Toneladas)"
+        )
+        consultas = correr_por_turno(conexion, tmp_path, POR_TURNO)
+    assert consultas == {
+        "cortes": [{"IdTurno": 1, "Toneladas": 10}, {"IdTurno": 2, "Toneladas": 20}]
+    }
+    assert list(consultas["cortes"][0]) == ["IdTurno", "Toneladas"]
+
+
+def test_por_turno_escribe_su_salida_y_no_toca_datos_json(tmp_path: Path):
+    prototipo = armar_raiz(tmp_path, "10.13")
+    with duckdb.connect(str(tmp_path / "datos" / "galeria.duckdb")) as conexion:
+        conexion.execute(
+            "CREATE TABLE dim_turno AS SELECT * FROM (VALUES (1, false), (2, true))"
+            " AS t(IdTurno, EsReferencia)"
+        )
+    (prototipo / "consultas" / "cortes.sql").write_text(
+        "SELECT IdTurno AS Turno FROM dim_turno WHERE EsReferencia", encoding="utf-8"
+    )
+    ruta = prototipo / "cuadre.json"
+    configuracion = json.loads(ruta.read_text(encoding="utf-8"))
+    configuracion["porTurno"] = {**POR_TURNO, "catalogo": "galeria"}
+    ruta.write_text(json.dumps(configuracion), encoding="utf-8")
+    assert main(["--reporte", "demo", "--raiz", str(tmp_path), "--por-turno"]) == 0
+    texto = (tmp_path / "reportes" / "demo" / "qa" / "turnos.json").read_bytes()
+    assert json.loads(texto) == {
+        "consultas": {"cortes": [{"IdTurno": 1, "Turno": 1}]},
+        "origen": {"base": "datos/galeria.duckdb", "turnos": 1},
+    }
+    assert b"\r\n" not in texto
+    assert not (prototipo / "datos.json").exists()
 
 
 def test_una_cifra_distinta_sale_con_codigo_1(tmp_path: Path):

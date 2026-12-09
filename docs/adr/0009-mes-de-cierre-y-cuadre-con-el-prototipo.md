@@ -36,3 +36,4 @@ resultados ni la mora por producto que el wireframe muestra.
 Un cambio del prototipo o de sus datos vuelve a exigir la medición del modelo. Una consulta nueva en `datos.json`
 sin clave declarada falla en el gate, así que no queda sin comparar. La comparación a 4 decimales mezcla sumas en
 decimal del prototipo con coma flotante del motor: una diferencia en el último decimal se revisa caso por caso.
+La revisión del último decimal la reemplaza el [ADR 0014](0014-redondeo-del-cuadre.md).

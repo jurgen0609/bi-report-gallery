@@ -1,0 +1,84 @@
+/// Propósito : tiempo por categoría, una fila por turno, hora, equipo, categoría y causa, en minutos
+table TiempoHora
+	lineageTag: bdaec4f3-502d-4682-8acf-71ec417d3678
+
+	column IdTurno
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: a0aabefb-6f38-42fb-8873-f0d15aa53adf
+		summarizeBy: none
+		sourceColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdHora
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: d7b7b484-68ea-4df4-961b-67da2a72bdeb
+		summarizeBy: none
+		sourceColumn: IdHora
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEquipo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: b61c418f-6245-4335-b158-5adc3b31d376
+		summarizeBy: none
+		sourceColumn: IdEquipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCategoria
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: a0f00138-652c-497c-9843-07dff83cd9ff
+		summarizeBy: none
+		sourceColumn: IdCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCausa
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 9aa1b6cb-57a7-4116-9fa5-1c90d2e0b30e
+		summarizeBy: none
+		sourceColumn: IdCausa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutos
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: ae35efec-f68e-4f84-b55f-f977ccb3187d
+		summarizeBy: none
+		sourceColumn: Minutos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TiempoHora = m
+		mode: import
+		source =
+				// Propósito : importa hecho_tiempo_hora a la tabla TiempoHora del modelo.
+				// Entradas  : hecho_tiempo_hora.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla TiempoHora del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_tiempo_hora.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"Minutos", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

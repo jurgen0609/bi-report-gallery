@@ -1,0 +1,88 @@
+/// Propósito : turnos de la simulación, una fila por turno
+table Turno
+	lineageTag: 3959194e-9879-477d-b72d-172e77f45bc3
+
+	column IdTurno
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: de211fc3-5233-4283-ad89-10b7e102d8e0
+		summarizeBy: none
+		sourceColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Día en que empieza el turno.
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 094b8c7b-81e6-49bb-9bd4-8f8321358410
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Turno A, de 07:00 a 19:00, o turno B, de 19:00 a 07:00.
+	column Letra
+		dataType: string
+		lineageTag: e352833e-a611-46b5-b2ac-74149d92dd19
+		summarizeBy: none
+		sourceColumn: Letra
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Turno con su fecha, en orden de calendario.
+	column NombreTurno
+		dataType: string
+		lineageTag: d8b1876c-47b7-448c-a7da-12df6bacfe59
+		summarizeBy: none
+		sourceColumn: NombreTurno
+		sortByColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Inicio del turno.
+	column FechaHoraInicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 6131bfd1-ff84-46d8-a7ba-788be77d6057
+		summarizeBy: none
+		sourceColumn: FechaHoraInicio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fin del turno.
+	column FechaHoraFin
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: eac38cc8-14fb-495f-9623-6e61a8fbe749
+		summarizeBy: none
+		sourceColumn: FechaHoraFin
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsReferencia
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 55917440-64aa-4bca-8834-8b2932a2db40
+		summarizeBy: none
+		sourceColumn: EsReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Turno = m
+		mode: import
+		source =
+				// Propósito : importa dim_turno a la tabla Turno del modelo.
+				// Entradas  : dim_turno.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Turno del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_turno.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

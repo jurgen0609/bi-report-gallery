@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     Entradas  : el PBIP de reportes/<Reporte>/pbip (abierto en Desktop o cerrado: el script lo abre),
-                la consulta reportes/<Reporte>/qa/cuadre.dax, que devuelve Codigo y Obtenido, la DLL
-                de ADOMD del GAC y pbip-estado.ps1 de pbi-toolkit.
+                la consulta reportes/<Reporte>/qa/cuadre.dax, que devuelve Codigo, Obtenido y,
+                opcional, Texto, la DLL de ADOMD del GAC y pbip-estado.ps1 de pbi-toolkit.
     Salidas   : reportes/<Reporte>/qa/cuadre-modelo.json, que escribe herramientas.cuadre_modelo. El
                 código de salida es el de ese módulo: 0 si todo cuadra, 1 si no.
     Ejecución : a mano, en local, antes de cada commit que toque el TMDL; solo lectura sobre el
@@ -136,10 +136,15 @@ function Get-CifraModelo {
         $lector = $comando.ExecuteReader()
         $cifras = @()
         while ($lector.Read()) {
-            # Las columnas de la consulta llegan como [Codigo] y [Obtenido], en ese orden.
+            # Las columnas llegan como [Codigo], [Obtenido] y, opcional, [Texto], en ese orden.
+            $texto = ''
+            if ($lector.FieldCount -ge 3 -and -not $lector.IsDBNull(2)) { $texto = [string] $lector.GetValue(2) }
+            $obtenido = $null
+            if ($texto -ne '') { $obtenido = $texto }
+            elseif (-not $lector.IsDBNull(1)) { $obtenido = [double] $lector.GetValue(1) }
             $cifras += [ordered]@{
                 codigo = $lector.GetValue(0)
-                obtenido = if ($lector.IsDBNull(1)) { $null } else { [double] $lector.GetValue(1) }
+                obtenido = $obtenido
             }
         }
         $lector.Close()

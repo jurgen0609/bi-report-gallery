@@ -11,6 +11,8 @@ from pathlib import Path
 import pytest
 
 from herramientas.cuadre_modelo import (
+    DECIMALES_DATOS,
+    RAIZ,
     CifraEsperada,
     CuadreInvalidoError,
     armar_evidencia,
@@ -18,6 +20,7 @@ from herramientas.cuadre_modelo import (
     comparar,
     evaluar_cuadre,
     leer_esperadas,
+    serializar_evidencia,
 )
 
 HUELLA = "abc123"
@@ -42,7 +45,7 @@ def armar_repo(raiz: Path, cifras: list[str]) -> Path:
     return carpeta
 
 
-def armar_prototipo(raiz: Path, filas: list[dict], clave: str = "Indicador") -> Path:
+def armar_prototipo(raiz: Path, filas: list[dict], clave: str | list = "Indicador") -> Path:
     carpeta = armar_repo(raiz, ["monto"])
     datos = {"consultas": {"indicadores": filas}}
     (raiz / "datos.json").write_text(json.dumps(datos), encoding="utf-8")
@@ -101,6 +104,96 @@ def test_una_lista_vacia_o_una_cifra_desconocida_falla(tmp_path: Path, cifras):
         leer_esperadas(tmp_path, armar_repo(tmp_path, cifras))
 
 
+def sumar_turnos(raiz: Path, carpeta: Path, filas: list[dict]) -> Path:
+    datos = {"consultas": {"cortes": filas}}
+    (raiz / "turnos.json").write_text(json.dumps(datos), encoding="utf-8")
+    ruta = carpeta / "qa" / "cuadre.json"
+    configuracion = json.loads(ruta.read_text(encoding="utf-8"))
+    configuracion["turnos"] = {
+        "datos": "turnos.json",
+        "claves": {"cortes": ["IdTurno", "IdHora"]},
+        "omitir": [],
+    }
+    ruta.write_text(json.dumps(configuracion), encoding="utf-8")
+    return carpeta
+
+
+def test_una_clave_compuesta_arma_el_codigo_en_el_orden_de_la_lista(tmp_path: Path):
+    filas = [
+        {"IdHora": 7, "IdEquipo": 3, "Estado": "Demora"},
+        {"IdHora": 7, "IdEquipo": 4, "Estado": "Productivo"},
+    ]
+    carpeta = armar_prototipo(tmp_path, filas, ["IdHora", "IdEquipo"])
+    esperadas = leer_esperadas(tmp_path, carpeta)
+    assert list(esperadas) == ["monto", "indicadores/7|3/Estado", "indicadores/7|4/Estado"]
+    assert esperadas["indicadores/7|3/Estado"].valor == "Demora"
+
+
+@pytest.mark.parametrize(
+    "filas",
+    [
+        [{"IdHora": 7, "IdEquipo": 3, "Plan": 1}, {"IdHora": 7, "IdEquipo": 3, "Plan": 2}],
+        [{"IdHora": 7, "IdEquipo": None, "Plan": 1}],
+    ],
+)
+def test_una_clave_compuesta_repetida_o_incompleta_falla(tmp_path: Path, filas):
+    carpeta = armar_prototipo(tmp_path, filas, ["IdHora", "IdEquipo"])
+    with pytest.raises(CuadreInvalidoError, match="Prototipo inválido"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_un_texto_cuadra_solo_con_el_mismo_texto():
+    texto = CifraEsperada("equipos/7|3/Estado", "Demora", 4)
+    assert comparar(texto, "Demora") is None
+    assert "el modelo da Reserva" in comparar(texto, "Reserva")
+    assert "el modelo no la calcula" in comparar(texto, None)
+    assert "se espera Demora" in comparar(texto, 1.0)
+
+
+def test_un_numero_no_cuadra_con_un_texto():
+    assert "se espera 1000" in comparar(ESPERADAS["ventas"], "1000")
+
+
+def test_la_seccion_turnos_lleva_su_prefijo(tmp_path: Path):
+    carpeta = armar_prototipo(tmp_path, [{"Indicador": "roe", "Plan": 1}])
+    sumar_turnos(tmp_path, carpeta, [{"IdTurno": 26, "IdHora": 7, "RealCorteT": 42450}])
+    esperadas = leer_esperadas(tmp_path, carpeta)
+    assert list(esperadas) == [
+        "monto",
+        "indicadores/roe/Plan",
+        "turnos/cortes/26|7/RealCorteT",
+    ]
+
+
+def test_un_codigo_repetido_entre_secciones_falla(tmp_path: Path):
+    carpeta = armar_prototipo(tmp_path, [{"Indicador": "roe", "Plan": 1}])
+    repetido = "indicadores/roe/Plan"
+    manifiesto = {"totales": {repetido: {"valor": "1", "decimales": 0}}}
+    (tmp_path / "manifiesto.json").write_text(json.dumps(manifiesto), encoding="utf-8")
+    ruta = carpeta / "qa" / "cuadre.json"
+    configuracion = json.loads(ruta.read_text(encoding="utf-8"))
+    configuracion["cifras"] = [repetido]
+    ruta.write_text(json.dumps(configuracion), encoding="utf-8")
+    with pytest.raises(CuadreInvalidoError, match="Código repetido"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_finanzas_conserva_los_codigos_de_su_evidencia():
+    carpeta = RAIZ / "reportes" / "finanzas-banca"
+    evidencia = json.loads((carpeta / "qa" / "cuadre-modelo.json").read_text(encoding="utf-8"))
+    assert list(leer_esperadas(RAIZ, carpeta)) == [fila["codigo"] for fila in evidencia["cifras"]]
+
+
+def test_la_evidencia_se_escribe_con_una_cifra_por_linea():
+    evidencia = armar_evidencia(ESPERADAS, medicion(), HUELLA)
+    texto = serializar_evidencia(evidencia)
+    assert json.loads(texto) == evidencia
+    lineas = [linea for linea in texto.splitlines() if '"codigo"' in linea]
+    assert len(lineas) == len(ESPERADAS)
+    assert all('"cuadra"' in linea for linea in lineas)
+    assert texto.endswith("}\n")
+
+
 def test_sin_configuracion_falla(tmp_path: Path):
     with pytest.raises(CuadreInvalidoError, match="Falta"):
         leer_esperadas(tmp_path, tmp_path)
@@ -123,6 +216,27 @@ def test_un_conteo_exige_igualdad_y_un_monto_redondea_a_sus_decimales():
     assert comparar(ESPERADAS["monto"], 258783.7200001) is None
     assert comparar(ESPERADAS["monto"], 258783.725) is not None
     assert "no la calcula" in comparar(ESPERADAS["monto"], None)
+
+
+@pytest.mark.parametrize(
+    ("esperado", "obtenido"),
+    [("37.8063", 37.80624999999999), ("-5.5485", -5.548449612403101)],
+    ids=["mitad-exacta", "doble-redondeo"],
+)
+def test_una_celda_del_prototipo_se_redondea_como_al_extraerla(esperado, obtenido):
+    celda = CifraEsperada("cortes/7/Valor", Decimal(esperado), 4, DECIMALES_DATOS)
+    assert comparar(celda, obtenido) is None
+
+
+def test_una_diferencia_real_en_el_cuarto_decimal_sigue_fallando():
+    celda = CifraEsperada("cortes/7/Valor", Decimal("37.8063"), 4, DECIMALES_DATOS)
+    assert comparar(celda, 37.8061) is not None
+
+
+def test_una_cifra_del_manifiesto_no_pasa_por_la_normalizacion_de_datos():
+    cifra = CifraEsperada("tasa", Decimal("12.3"), 1)
+    assert comparar(cifra, 12.3499999) is None
+    assert comparar(cifra._replace(decimales_origen=DECIMALES_DATOS), 12.3499999) is not None
 
 
 def test_todo_cuadra():

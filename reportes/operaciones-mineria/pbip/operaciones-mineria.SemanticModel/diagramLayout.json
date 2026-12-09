@@ -1,0 +1,217 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1658.125829019265,
+            "y": 549.83394950617537
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "f8d0a593-0631-49ff-81ef-e2d3b69197d2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 84.239332700960347,
+            "y": 595.6501078490603
+          },
+          "nodeIndex": "Accion",
+          "nodeLineageTag": "2884bf56-c6ff-4653-8d4f-b6ec99ab075d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1424.1258290192652,
+            "y": 811.27925689829067
+          },
+          "nodeIndex": "Categoria",
+          "nodeLineageTag": "d96f8bb8-49e5-4dbb-8a08-f8999c77944a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1134.3056291733483,
+            "y": 1173.6678990123505
+          },
+          "nodeIndex": "Causa",
+          "nodeLineageTag": "1b8f91cf-b091-4a0e-899b-3c3b6607061d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 374.13035606712913,
+            "y": 251.24584893347719
+          },
+          "nodeIndex": "Ciclo",
+          "nodeLineageTag": "e82f23d6-df28-4595-9a52-62aebb06e32e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1942.125829019265,
+            "y": 575.83394950617537
+          },
+          "nodeIndex": "Corte",
+          "nodeLineageTag": "d2f48c99-49c8-481d-ab05-518a44764314",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 462.70908088899125,
+            "y": -50
+          },
+          "nodeIndex": "Destino",
+          "nodeLineageTag": "07445157-15d0-4a8e-9f8a-6abc9a67bd40",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 174.9100666889299,
+            "y": -15.921731867198787
+          },
+          "nodeIndex": "Equipo",
+          "nodeLineageTag": "e277f628-6809-4a8f-b4be-db2cd381a713",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 579.504270052849,
+            "y": 924.05641392221924
+          },
+          "nodeIndex": "Estado",
+          "nodeLineageTag": "faaf31bb-43b4-4b89-a171-0e3b4106e08c",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 869.29348499427374,
+            "y": 589.45593362956572
+          },
+          "nodeIndex": "EstadoCorte",
+          "nodeLineageTag": "3bfde59b-675b-48ff-a0bb-cd767c441c3d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 581.637900543381,
+            "y": 607.44432986589061
+          },
+          "nodeIndex": "Hora",
+          "nodeLineageTag": "65adb102-22a9-4989-b6a8-4a7e163e9238",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3944922965259,
+            "y": 358.32178092628703
+          },
+          "nodeIndex": "PlanHora",
+          "nodeLineageTag": "28d7d92e-f4b6-4bc3-b3ed-70bbcfaa90b9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 214.99445685368732
+          },
+          "nodeIndex": "Regla",
+          "nodeLineageTag": "82ee02f9-c767-4d55-93b2-1bb003f39d14",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1424.0497852036674,
+            "y": 348.83893903268097
+          },
+          "nodeIndex": "TiempoHora",
+          "nodeLineageTag": "bdaec4f3-502d-4682-8acf-71ec417d3678",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 661.40975083124272,
+            "y": 178.2651054093817
+          },
+          "nodeIndex": "Turno",
+          "nodeLineageTag": "3959194e-9879-477d-b72d-172e77f45bc3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

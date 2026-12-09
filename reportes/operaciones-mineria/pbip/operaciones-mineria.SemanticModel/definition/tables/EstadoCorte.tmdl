@@ -1,0 +1,117 @@
+/// Propósito : estado al corte, una fila por turno, hora de corte y equipo
+table EstadoCorte
+	lineageTag: 3bfde59b-675b-48ff-a0bb-cd767c441c3d
+
+	column IdTurno
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e818987c-81a8-4ac9-8a8f-e4a9a40e0415
+		summarizeBy: none
+		sourceColumn: IdTurno
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdHora
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: f64220f7-3fe0-4fbe-baa1-8793d9ee8d79
+		summarizeBy: none
+		sourceColumn: IdHora
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEquipo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: a1561dfb-53d3-4d0e-b4ad-37c43b398799
+		summarizeBy: none
+		sourceColumn: IdEquipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCategoria
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 0376acef-11ce-4875-b29b-6bbd36ece42b
+		summarizeBy: none
+		sourceColumn: IdCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCausa
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 4d268421-4b02-4ed0-9f52-44bbe68571d9
+		summarizeBy: none
+		sourceColumn: IdCausa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lugar
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: f6549ca4-f563-4120-be78-607bd100c1fe
+		summarizeBy: none
+		sourceColumn: Lugar
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaHoraInicioEstado
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy hh:nn
+		isAvailableInMdx: false
+		lineageTag: 465d0896-91ab-4b02-9c77-d3b4a98fea92
+		summarizeBy: none
+		sourceColumn: FechaHoraInicioEstado
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinutosEnEstado
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: b4512c85-524b-4aa4-a22e-dcc040f13ed5
+		summarizeBy: none
+		sourceColumn: MinutosEnEstado
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanCorteCamionT
+		dataType: int64
+		isHidden
+		formatString: #,0
+		isAvailableInMdx: false
+		lineageTag: 29914810-7a28-46af-a025-89d29e4737fe
+		summarizeBy: none
+		sourceColumn: PlanCorteCamionT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EstadoCorte = m
+		mode: import
+		source =
+				// Propósito : importa hecho_estado_corte a la tabla EstadoCorte del modelo.
+				// Entradas  : hecho_estado_corte.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla EstadoCorte del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_estado_corte.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"FechaHoraCorte", "FechaHoraFinPrevisto"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"MinutosEnEstado", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+
