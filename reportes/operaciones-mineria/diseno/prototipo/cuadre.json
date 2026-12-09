@@ -1,0 +1,244 @@
+{
+  "$comment": "Dónde lee el prototipo cada cifra de control que muestra; extraer_prototipo la compara con el manifiesto.",
+  "manifiesto": "generadores/mineria/manifiesto.json",
+  "cifras": [
+    {
+      "cifra": "c01_plan_turno_t",
+      "consulta": "turno",
+      "columna": "PlanTurnoT"
+    },
+    {
+      "cifra": "c02_plan_corte_t",
+      "consulta": "cortes",
+      "donde": {
+        "IdHora": 7
+      },
+      "columna": "PlanCorteT"
+    },
+    {
+      "cifra": "c02_plan_corte_p01_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 7,
+        "CodigoEquipo": "P-01"
+      },
+      "columna": "PlanCorteT"
+    },
+    {
+      "cifra": "c02_plan_corte_p02_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 7,
+        "CodigoEquipo": "P-02"
+      },
+      "columna": "PlanCorteT"
+    },
+    {
+      "cifra": "c02_plan_corte_p03_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 7,
+        "CodigoEquipo": "P-03"
+      },
+      "columna": "PlanCorteT"
+    },
+    {
+      "cifra": "c02_plan_corte_p04_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 7,
+        "CodigoEquipo": "P-04"
+      },
+      "columna": "PlanCorteT"
+    },
+    {
+      "cifra": "c05_toneladas_turno_t",
+      "consulta": "cortes",
+      "donde": {
+        "IdHora": 12
+      },
+      "columna": "RealCorteT"
+    },
+    {
+      "cifra": "c05_toneladas_turno_p01_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 12,
+        "CodigoEquipo": "P-01"
+      },
+      "columna": "ToneladasCorteT"
+    },
+    {
+      "cifra": "c05_toneladas_turno_p02_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 12,
+        "CodigoEquipo": "P-02"
+      },
+      "columna": "ToneladasCorteT"
+    },
+    {
+      "cifra": "c05_toneladas_turno_p03_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 12,
+        "CodigoEquipo": "P-03"
+      },
+      "columna": "ToneladasCorteT"
+    },
+    {
+      "cifra": "c05_toneladas_turno_p04_t",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 12,
+        "CodigoEquipo": "P-04"
+      },
+      "columna": "ToneladasCorteT"
+    },
+    {
+      "cifra": "c07_voladura_min",
+      "consulta": "eventos",
+      "donde": {
+        "Causa": "Voladura"
+      },
+      "columna": "MinutosEquipo"
+    },
+    {
+      "cifra": "c07_detencion_corte_min",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 7,
+        "CodigoEquipo": "C-14"
+      },
+      "columna": "MinutosEnEstado"
+    },
+    {
+      "cifra": "c07_cambio_frente_corte_min",
+      "consulta": "equipos",
+      "donde": {
+        "IdHora": 7,
+        "CodigoEquipo": "P-04"
+      },
+      "columna": "MinutosEnEstado"
+    },
+    {
+      "cifra": "c07_limpieza_min",
+      "consulta": "eventos",
+      "donde": {
+        "Causa": "Limpieza de frente"
+      },
+      "columna": "MinutosEquipo"
+    },
+    {
+      "cifra": "c07_mantenimiento_min",
+      "consulta": "eventos",
+      "donde": {
+        "Causa": "Mantenimiento programado"
+      },
+      "columna": "MinutosEquipo"
+    },
+    {
+      "cifra": "c08_disponibilidad_corte_pct",
+      "consulta": "cortes",
+      "donde": {
+        "IdHora": 7
+      },
+      "columna": "DisponibilidadPct"
+    },
+    {
+      "cifra": "c09_uso_corte_pct",
+      "consulta": "cortes",
+      "donde": {
+        "IdHora": 7
+      },
+      "columna": "UsoPct"
+    },
+    {
+      "cifra": "c10_filas",
+      "consulta": "cortes",
+      "donde": {
+        "IdHora": 7
+      },
+      "columna": "Acciones"
+    },
+    {
+      "cifra": "c10_a1_id_equipo",
+      "consulta": "acciones",
+      "donde": {
+        "IdHora": 7,
+        "CodigoRegla": "A1"
+      },
+      "columna": "IdEquipo"
+    },
+    {
+      "cifra": "c10_a2_id_equipo",
+      "consulta": "acciones",
+      "donde": {
+        "IdHora": 7,
+        "CodigoRegla": "A2"
+      },
+      "columna": "IdEquipo"
+    },
+    {
+      "cifra": "c10_a2_camiones_en_cola",
+      "consulta": "acciones",
+      "donde": {
+        "IdHora": 7,
+        "CodigoRegla": "A2"
+      },
+      "columna": "Camiones"
+    },
+    {
+      "cifra": "c10_a2_espera_mayor_min",
+      "consulta": "acciones",
+      "donde": {
+        "IdHora": 7,
+        "CodigoRegla": "A2"
+      },
+      "columna": "Minutos"
+    },
+    {
+      "cifra": "c10_a3_id_equipo",
+      "consulta": "acciones",
+      "donde": {
+        "IdHora": 7,
+        "CodigoRegla": "A3"
+      },
+      "columna": "IdEquipo"
+    },
+    {
+      "cifra": "c10_a3_desvio_pct",
+      "consulta": "acciones",
+      "donde": {
+        "IdHora": 7,
+        "CodigoRegla": "A3"
+      },
+      "columna": "DesvioAcarreoPct"
+    },
+    {
+      "cifra": "c10_a4_id_equipo",
+      "consulta": "acciones",
+      "donde": {
+        "IdHora": 7,
+        "CodigoRegla": "A4"
+      },
+      "columna": "IdEquipo"
+    },
+    {
+      "cifra": "c11_toneladas_corte_t",
+      "consulta": "cortes",
+      "donde": {
+        "IdHora": 7
+      },
+      "columna": "RealCorteT"
+    },
+    {
+      "cifra": "c13_ritmo_requerido_tph",
+      "consulta": "cortes",
+      "donde": {
+        "IdHora": 7
+      },
+      "columna": "RitmoRequeridoTph"
+    }
+  ]
+}

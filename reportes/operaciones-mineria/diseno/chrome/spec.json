@@ -1,0 +1,30 @@
+{
+  "plantilla": "operativo",
+  "tema": "diseno/operativo/chrome/tema.json",
+  "reporte": "Carguío y acarreo de Minera Cuprandes",
+  "salidaDir": "reportes/operaciones-mineria/diseno/chrome/salida",
+  "assets": {
+    "logoDataUrl": "reportes/operaciones-mineria/diseno/chrome/marca/marca.dataurl.txt",
+    "logoMeta": "reportes/operaciones-mineria/diseno/chrome/marca/marca.meta.json"
+  },
+  "botonComoLeer": true,
+  "pie": {
+    "izquierda": "Fuente: simulación de flota de Minera Cuprandes con semilla fija. Datos sintéticos."
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Carguío y acarreo",
+      "subtitulo": "Minera Cuprandes, Tajo Norte. Toneladas métricas secas",
+      "nombreNavegacion": "Turno en curso"
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Carguío y acarreo",
+      "subtitulo": "Minera Cuprandes, Tajo Norte. Toneladas métricas secas",
+      "nombreNavegacion": "Equipos por desvío"
+    }
+  ]
+}
