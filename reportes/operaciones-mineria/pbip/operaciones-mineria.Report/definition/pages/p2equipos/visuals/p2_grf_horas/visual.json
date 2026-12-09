@@ -1,0 +1,400 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p2_grf_horas",
+  "position": {
+    "x": 1280,
+    "y": 276,
+    "z": 1060,
+    "height": 340,
+    "width": 592,
+    "tabOrder": 1060
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hora"
+                    }
+                  },
+                  "Property": "IdHora"
+                }
+              },
+              "queryRef": "Hora.IdHora",
+              "nativeQueryRef": "IdHora",
+              "displayName": "IdHora"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Inicio de Hora"
+                }
+              },
+              "queryRef": "Medidas.LA Inicio de Hora",
+              "nativeQueryRef": "LA Inicio de Hora",
+              "displayName": "HoraInicio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Fin de Hora"
+                }
+              },
+              "queryRef": "Medidas.LA Fin de Hora",
+              "nativeQueryRef": "LA Fin de Hora",
+              "displayName": "HoraFin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Plan del Turno"
+                }
+              },
+              "queryRef": "Medidas.Plan del Turno",
+              "nativeQueryRef": "Plan del Turno",
+              "displayName": "PlanT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Real Hora"
+                }
+              },
+              "queryRef": "Medidas.DN Real Hora",
+              "nativeQueryRef": "DN Real Hora",
+              "displayName": "RealT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Hora Corte"
+                }
+              },
+              "queryRef": "Medidas.DN Hora Corte",
+              "nativeQueryRef": "DN Hora Corte",
+              "displayName": "Corte"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "CO Paleta Horas"
+                }
+              },
+              "queryRef": "Medidas.CO Paleta Horas",
+              "nativeQueryRef": "CO Paleta Horas",
+              "displayName": "Colores"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Hora"
+                  }
+                },
+                "Property": "IdHora"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Toneladas por hora: barras del real de cada hora cerrada y marca del plan de cada hora, con el rótulo en la última hora cerrada.\",\"padding\":0,\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila\",\"update\":\"length(data(\\u0027horas\\u0027)) > 0 ? data(\\u0027horas\\u0027)[0] : null\"},{\"name\":\"colores\",\"update\":\"fila ? split(fila.Colores, \\u0027;\\u0027) : [\\u0027#E8ECF1\\u0027, \\u0027#A3ACB8\\u0027, \\u0027#7D8794\\u0027, \\u0027#C9D1DA\\u0027, \\u0027#22262B\\u0027, \\u0027#2E3642\\u0027]\"},{\"name\":\"corte\",\"update\":\"fila ? fila.Corte : 0\"},{\"name\":\"x0\",\"value\":56},{\"name\":\"y0\",\"value\":76},{\"name\":\"ancho\",\"update\":\"width - 96\"},{\"name\":\"alto\",\"update\":\"height - 126\"},{\"name\":\"paso\",\"update\":\"ancho / 12\"},{\"name\":\"maximo\",\"update\":\"length(data(\\u0027extremo\\u0027)) > 0 ? data(\\u0027extremo\\u0027)[0].maximo : 1\"},{\"name\":\"tope\",\"update\":\"max(5000, ceil(maximo / 5000) * 5000)\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"horas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.IdHora >= 1\"},{\"type\":\"formula\",\"as\":\"cerrada\",\"expr\":\"datum.IdHora <= datum.Corte\"},{\"type\":\"formula\",\"as\":\"alto\",\"expr\":\"max(datum.PlanT || 0, datum.cerrada ? (datum.RealT || 0) : 0)\"},{\"type\":\"collect\",\"sort\":{\"field\":\"IdHora\"}}]},{\"name\":\"extremo\",\"source\":\"horas\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"max\"],\"fields\":[\"alto\"],\"as\":[\"maximo\"]}]},{\"name\":\"cerradas\",\"source\":\"horas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.cerrada && isValid(datum.RealT)\"}]},{\"name\":\"ultima\",\"source\":\"horas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.IdHora == datum.Corte && isValid(datum.RealT)\"}]},{\"name\":\"rotulos\",\"source\":\"horas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.IdHora % 2 == 1\"}]},{\"name\":\"ejes\",\"transform\":[{\"type\":\"sequence\",\"start\":0,\"stop\":{\"signal\":\"tope + 1\"},\"step\":5000}]}],\"scales\":[{\"name\":\"y\",\"type\":\"linear\",\"domain\":[0,{\"signal\":\"tope\"}],\"range\":[{\"signal\":\"y0 + alto\"},{\"signal\":\"y0\"}],\"nice\":false,\"zero\":true}],\"marks\":[{\"type\":\"rect\",\"encode\":{\"update\":{\"x\":{\"value\":0.5},\"y\":{\"value\":0.5},\"x2\":{\"signal\":\"width - 0.5\"},\"y2\":{\"signal\":\"height - 0.5\"},\"fill\":{\"signal\":\"colores[4]\"},\"stroke\":{\"signal\":\"colores[5]\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":20},\"y\":{\"value\":28},\"baseline\":{\"value\":\"middle\"},\"text\":{\"value\":\"Toneladas por hora contra el plan horario\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":18},\"fontWeight\":{\"value\":\"bold\"},\"fill\":{\"signal\":\"colores[0]\"}}}},{\"type\":\"rect\",\"encode\":{\"update\":{\"x\":{\"value\":20},\"y\":{\"value\":47},\"width\":{\"value\":14},\"height\":{\"value\":14},\"fill\":{\"signal\":\"colores[2]\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":42},\"y\":{\"value\":54},\"baseline\":{\"value\":\"middle\"},\"text\":{\"value\":\"Real de cada hora cerrada\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"colores[1]\"}}}},{\"type\":\"rect\",\"encode\":{\"update\":{\"x\":{\"value\":214},\"y\":{\"value\":52},\"width\":{\"value\":20},\"height\":{\"value\":3},\"fill\":{\"signal\":\"colores[3]\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":242},\"y\":{\"value\":54},\"baseline\":{\"value\":\"middle\"},\"text\":{\"value\":\"Plan de la hora\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"colores[1]\"}}}},{\"type\":\"rule\",\"from\":{\"data\":\"ejes\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"x0\"},\"x2\":{\"signal\":\"x0 + ancho\"},\"y\":{\"signal\":\"scale(\\u0027y\\u0027, datum.data)\"},\"stroke\":{\"signal\":\"colores[5]\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"from\":{\"data\":\"ejes\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"x0 - 8\"},\"y\":{\"signal\":\"scale(\\u0027y\\u0027, datum.data)\"},\"align\":{\"value\":\"right\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"signal\":\"format(datum.data, \\u0027,.0f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"colores[1]\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"cerradas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"x0 + (datum.IdHora - 0.5) * paso - 12\"},\"width\":{\"value\":24},\"y\":{\"signal\":\"scale(\\u0027y\\u0027, datum.RealT)\"},\"y2\":{\"signal\":\"scale(\\u0027y\\u0027, 0)\"},\"fill\":{\"signal\":\"colores[2]\"},\"tooltip\":{\"signal\":\"{\\u0027Hora\\u0027: datum.HoraInicio + \\u0027 a \\u0027 + datum.HoraFin, \\u0027Real\\u0027: format(datum.RealT, \\u0027,.0f\\u0027) + \\u0027 t\\u0027, \\u0027Plan\\u0027: format(datum.PlanT, \\u0027,.0f\\u0027) + \\u0027 t\\u0027}\"}}}},{\"type\":\"rule\",\"from\":{\"data\":\"horas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"x0 + (datum.IdHora - 0.5) * paso - 17\"},\"x2\":{\"signal\":\"x0 + (datum.IdHora - 0.5) * paso + 17\"},\"y\":{\"signal\":\"scale(\\u0027y\\u0027, datum.PlanT)\"},\"stroke\":{\"signal\":\"colores[4]\"},\"strokeWidth\":{\"value\":7}}}},{\"type\":\"rule\",\"from\":{\"data\":\"horas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"x0 + (datum.IdHora - 0.5) * paso - 17\"},\"x2\":{\"signal\":\"x0 + (datum.IdHora - 0.5) * paso + 17\"},\"y\":{\"signal\":\"scale(\\u0027y\\u0027, datum.PlanT)\"},\"stroke\":{\"signal\":\"colores[3]\"},\"strokeWidth\":{\"value\":3},\"tooltip\":{\"signal\":\"{\\u0027Hora\\u0027: datum.HoraInicio + \\u0027 a \\u0027 + datum.HoraFin, \\u0027Plan\\u0027: format(datum.PlanT, \\u0027,.0f\\u0027) + \\u0027 t\\u0027}\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"ultima\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"x0 + (datum.IdHora - 0.5) * paso\"},\"y\":{\"signal\":\"scale(\\u0027y\\u0027, max(datum.RealT, datum.PlanT)) - 8\"},\"align\":{\"value\":\"center\"},\"text\":{\"signal\":\"format(datum.RealT, \\u0027,.0f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fontWeight\":{\"value\":\"bold\"},\"fill\":{\"signal\":\"colores[0]\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"rotulos\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"x0 + (datum.IdHora - 0.5) * paso\"},\"y\":{\"signal\":\"y0 + alto + 18\"},\"align\":{\"value\":\"center\"},\"text\":{\"signal\":\"datum.HoraInicio\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"colores[1]\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.2.0'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "340D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "592D"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GRF Toneladas hora'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
