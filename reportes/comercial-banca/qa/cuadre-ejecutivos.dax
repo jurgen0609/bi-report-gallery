@@ -1,0 +1,22 @@
+// Propósito : devuelve las celdas por ejecutivo (monto, operaciones y ticket) que calcula el modelo.
+// Entradas  : las medidas de Equipo.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Ejecutivos =
+        SELECTCOLUMNS(
+            Ejecutivo
+            , "@Codigo", Ejecutivo[CodigoEjecutivo]
+            , "Monto", [Equipo Monto]
+            , "Operaciones", [Equipo Operaciones]
+            , "TicketMiles", [Equipo Ticket]
+        )
+
+    VAR _CeldasEjecutivos =
+        UNION(
+            SELECTCOLUMNS( _Ejecutivos, "Codigo", "ejecutivos/" & [@Codigo] & "/Monto", "Obtenido", [Monto], "Texto", "" )
+            , SELECTCOLUMNS( _Ejecutivos, "Codigo", "ejecutivos/" & [@Codigo] & "/Operaciones", "Obtenido", [Operaciones], "Texto", "" )
+            , SELECTCOLUMNS( _Ejecutivos, "Codigo", "ejecutivos/" & [@Codigo] & "/TicketMiles", "Obtenido", [TicketMiles], "Texto", "" )
+        )
+
+EVALUATE
+    _CeldasEjecutivos

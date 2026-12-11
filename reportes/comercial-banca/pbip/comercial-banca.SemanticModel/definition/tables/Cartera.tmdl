@@ -1,0 +1,88 @@
+/// Propósito : saldo de créditos a fin de mes, una fila por mes, ejecutivo, producto, segmento y estado, en millones de soles
+table Cartera
+	lineageTag: 2e11df5b-31aa-4a14-ac98-620b395b400e
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: a13c911d-2494-4d0c-b419-55eb9c1c678f
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdAgencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 9f9aa010-7bf1-4dbc-abbb-b578600bcc19
+		summarizeBy: none
+		sourceColumn: IdAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: f4730451-6388-4f6c-b7b7-e1e51c575bab
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 989a84e4-fe86-40e8-a96d-48c8dce19a5c
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	column Saldo
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: 6512ff72-8c99-4581-b33e-e67036963fed
+		summarizeBy: none
+		sourceColumn: Saldo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaldoProvisiones
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: 620d6927-ffa3-4017-9db7-4c0ac99315ed
+		summarizeBy: none
+		sourceColumn: SaldoProvisiones
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Cartera = m
+		mode: import
+		source =
+				// Propósito : importa hecho_cartera a la tabla Cartera del modelo.
+				// Entradas  : hecho_cartera.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Cartera del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_cartera.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdEjecutivo", "IdSegmento", "NumeroCreditos"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"Saldo", Currency.Type}, {"SaldoProvisiones", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,39 @@
+/// Propósito : productos de crédito, una fila por producto
+table Producto
+	lineageTag: 19b4f94b-e5a3-4f3f-9ec1-9307538eb2cf
+
+	column IdProducto
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 802cebd9-93d3-45fb-ae7f-670287c9ccb1
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Producto de crédito; «Sin producto» reúne el gasto que no es de uno.
+	column NombreProducto
+		dataType: string
+		lineageTag: 8027d592-0c7f-48ea-9ed2-07aa323a8c58
+		summarizeBy: none
+		sourceColumn: NombreProducto
+		sortByColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Producto = m
+		mode: import
+		source =
+				// Propósito : importa dim_producto a la tabla Producto del modelo.
+				// Entradas  : dim_producto.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Producto del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_producto.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"DescripcionProducto"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table

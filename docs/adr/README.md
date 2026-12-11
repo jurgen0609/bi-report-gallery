@@ -24,3 +24,5 @@ agrega un ADR que la reemplaza.
 | [0016](0016-marca-y-navegacion-propia.md) | Todo reporte lleva marca y navegación propia | V1 Finanzas, reajuste | 2026-12-10 | aceptada |
 | [0017](0017-un-modelo-por-reporte.md) | Finanzas y Comercial usan cada uno su modelo, con las tablas comunes copiadas | V3 Comercial, paso 0 | 2026-12-11 | aceptada |
 | [0018](0018-embudo-derivado-de-los-desembolsos.md) | El embudo de solicitudes se deriva de los desembolsos de V1, que no cambian | V3 Comercial, R2 | 2026-12-11 | aceptada |
+| [0019](0019-semana-y-meta-prorrateada.md) | La semana ISO, la meta prorrateada y las selecciones son medidas del modelo de Comercial | V3 Comercial, R4 | 2026-12-11 | aceptada |
+| [0020](0020-conformidad-de-los-modelos-de-banca.md) | Los modelos de Comercial y Finanzas se mantienen conformes con una prueba | V3 Comercial, R4 | 2026-12-11 | aceptada |

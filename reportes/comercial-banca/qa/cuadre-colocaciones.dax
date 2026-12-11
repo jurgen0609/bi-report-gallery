@@ -1,0 +1,45 @@
+// Propósito : devuelve las celdas de colocaciones por zona y las cifras C8 que calcula el modelo.
+// Entradas  : las medidas de Colocaciones; la zona entra por SelectorZona.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Colocaciones =
+        UNION(
+            ROW(
+                "@Codigo", "*"
+                , "Saldo", [Colocaciones Saldo]
+                , "Meta", [Colocaciones Meta]
+                , "AvancePct", [Colocaciones Avance] * 100
+                , "AvanceAgenciaMinimoPct", [Colocaciones Avance Agencia Mínimo] * 100
+                , "AvanceAgenciaMaximoPct", [Colocaciones Avance Agencia Máximo] * 100
+            )
+            , SELECTCOLUMNS(
+                SelectorZona
+                , "@Codigo", SelectorZona[Zona]
+                , "Saldo", [Colocaciones Saldo]
+                , "Meta", [Colocaciones Meta]
+                , "AvancePct", [Colocaciones Avance] * 100
+                , "AvanceAgenciaMinimoPct", [Colocaciones Avance Agencia Mínimo] * 100
+                , "AvanceAgenciaMaximoPct", [Colocaciones Avance Agencia Máximo] * 100
+            )
+        )
+
+    VAR _CeldasColocaciones =
+        UNION(
+            SELECTCOLUMNS( _Colocaciones, "Codigo", "colocaciones/" & [@Codigo] & "/Saldo", "Obtenido", [Saldo], "Texto", "" )
+            , SELECTCOLUMNS( _Colocaciones, "Codigo", "colocaciones/" & [@Codigo] & "/Meta", "Obtenido", [Meta], "Texto", "" )
+            , SELECTCOLUMNS( _Colocaciones, "Codigo", "colocaciones/" & [@Codigo] & "/AvancePct", "Obtenido", [AvancePct], "Texto", "" )
+            , SELECTCOLUMNS( _Colocaciones, "Codigo", "colocaciones/" & [@Codigo] & "/AvanceAgenciaMinimoPct", "Obtenido", [AvanceAgenciaMinimoPct], "Texto", "" )
+            , SELECTCOLUMNS( _Colocaciones, "Codigo", "colocaciones/" & [@Codigo] & "/AvanceAgenciaMaximoPct", "Obtenido", [AvanceAgenciaMaximoPct], "Texto", "" )
+        )
+
+    VAR _CifrasColocaciones =
+        UNION(
+            ROW( "Codigo", "c08_colocaciones_set_2026", "Obtenido", [Colocaciones Saldo], "Texto", "" )
+            , ROW( "Codigo", "c08_meta_colocaciones_set_2026", "Obtenido", [Colocaciones Meta], "Texto", "" )
+            , ROW( "Codigo", "c08_avance_colocaciones_pct", "Obtenido", [Colocaciones Avance] * 100, "Texto", "" )
+            , ROW( "Codigo", "c08_avance_agencia_minimo_pct", "Obtenido", [Colocaciones Avance Agencia Mínimo] * 100, "Texto", "" )
+            , ROW( "Codigo", "c08_avance_agencia_maximo_pct", "Obtenido", [Colocaciones Avance Agencia Máximo] * 100, "Texto", "" )
+        )
+
+EVALUATE
+    UNION( _CeldasColocaciones, _CifrasColocaciones )

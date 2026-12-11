@@ -4,6 +4,10 @@ Entradas  : ``pages.json``, ``page.json`` y ``visual.json`` del PBIP de cada rep
             ``zonas.json`` de su chrome.
 Salidas   : una prueba por reporte (una sola página visible y un botón de navegación sobre las
             pestañas) y las pruebas de que un botón ausente o corrido se reporta.
+
+Un reporte sin ningún botón de navegación todavía no tiene sus páginas: se declara en
+``ESPERAN_NAVEGACION`` y no se recorre. La prueba de guarda exige que esa lista sea exacta, así que
+al poner los botones el reporte debe salir de ella y entrar al recorrido.
 """
 
 import json
@@ -115,15 +119,35 @@ def revisar_navegacion(carpeta: Path) -> list[str]:
     return problemas
 
 
-REPORTES = sorted(
+def tiene_navegacion(carpeta: Path) -> bool:
+    """Dice si alguna página del reporte ya tiene un botón visible que navega a otra.
+
+    Args:
+        carpeta: ``reportes/<reporte>``.
+
+    Returns:
+        ``True`` si al menos una página de ``pageOrder`` tiene un botón de navegación.
+    """
+    return any(leer_botones(carpeta, pagina) for pagina in leer_orden(carpeta))
+
+
+# Reportes de varias páginas cuyo modelo ya está y sus páginas no: el tramo de páginas los saca.
+ESPERAN_NAVEGACION = {"comercial-banca"}
+
+VARIAS_PAGINAS = sorted(
     ruta.parents[4].name
     for ruta in (RAIZ / "reportes").glob("*/pbip/*.Report/definition/pages/pages.json")
     if len(leer_json(ruta)["pageOrder"]) > 1
 )
+REPORTES = [reporte for reporte in VARIAS_PAGINAS if tiene_navegacion(RAIZ / "reportes" / reporte)]
 
 
 def test_hay_reportes_de_varias_paginas_que_revisar():
     assert {"finanzas-banca", "operaciones-mineria"} <= set(REPORTES)
+
+
+def test_solo_esperan_navegacion_los_declarados():
+    assert set(VARIAS_PAGINAS) - set(REPORTES) == ESPERAN_NAVEGACION
 
 
 @pytest.mark.parametrize("reporte", REPORTES)

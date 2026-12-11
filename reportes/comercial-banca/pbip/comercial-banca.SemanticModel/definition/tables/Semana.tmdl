@@ -1,0 +1,202 @@
+/// Propósito : semanas ISO que el segmentador ofrece, una fila por semana, sin relaciones
+table Semana
+	lineageTag: 7a1a2ba1-f2ff-4668-98cf-732be0d020da
+
+	/// Año ISO de la semana.
+	column AnioIso
+		dataType: int64
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 6bc849c1-a717-46f4-8369-26e9790ced0e
+		summarizeBy: none
+		sourceColumn: [AnioIso]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Número de semana ISO dentro del año.
+	column SemanaIso
+		dataType: int64
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 5f0cfd4e-bad5-45b8-adba-73e36f4e0d61
+		summarizeBy: none
+		sourceColumn: [SemanaIso]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clave
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 0417c6b3-3a68-495b-898a-a6c537bdc8f3
+		summarizeBy: none
+		sourceColumn: [Clave]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inicio
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: 1c0405b7-abb3-4381-9f34-1a1c3a8e834c
+		summarizeBy: none
+		sourceColumn: [Inicio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fin
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: 2bd16236-7830-439a-aca3-64215da8f7e8
+		summarizeBy: none
+		sourceColumn: [Fin]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Habiles
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 5b9a4a86-8ab2-41fb-a690-1c55ea3196fa
+		summarizeBy: none
+		sourceColumn: [Habiles]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Semana ISO con el rango de días, para elegirla en el segmentador.
+	column Etiqueta
+		dataType: string
+		lineageTag: e84eb36c-6618-4faf-a130-1518d02bc81e
+		summarizeBy: none
+		sourceColumn: [Etiqueta]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnCurso
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c21bce30-f4c9-4d07-8772-ec58fcd7a6d5
+		summarizeBy: none
+		sourceColumn: [EnCurso]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConMeta
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 85271142-1122-4880-9dc2-761e229fd731
+		summarizeBy: none
+		sourceColumn: [ConMeta]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConPy
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 64c51a0b-b8d4-487c-b90d-74d90d165f1a
+		summarizeBy: none
+		sourceColumn: [ConPy]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Verdadero en la semana cuya parte inicial cae fuera del rango de datos (S01 de 2025).
+	column EsParcial
+		dataType: boolean
+		isAvailableInMdx: false
+		lineageTag: 769c2e90-5af7-4fa4-a859-186198c45136
+		summarizeBy: none
+		sourceColumn: [EsParcial]
+
+		annotation SummarizationSetBy = Automatic
+
+	column InicioMes
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: c786634e-00db-45b1-8810-547bd1efd73d
+		summarizeBy: none
+		sourceColumn: [InicioMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinMes
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: 2309a1e8-e126-4166-8141-5813467ac4f5
+		summarizeBy: none
+		sourceColumn: [FinMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 37c481b8-f7df-4a2a-ac72-df59ea51260f
+		summarizeBy: none
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Semana = calculated
+		mode: import
+		source =
+				// Propósito : lista las 92 semanas ISO de la S01 de 2025 a la S40 de 2026 con sus marcas de estado al corte.
+				// Entradas  : las columnas de semana ISO y EsDiaHabil de Fecha, y el corte del 30/09/2026.
+				// Salidas   : una fila por semana ISO; tabla desconectada que alimenta el segmentador Semana.
+				// Ejecución : en cada actualización del modelo.
+				VAR _Corte = DATE( 2026, 9, 30 )
+				VAR _Semanas =
+				    FILTER(
+				        SUMMARIZE( Fecha, Fecha[AnioIso], Fecha[SemanaIso], Fecha[ClaveSemana] ),
+				        Fecha[AnioIso] * 100 + Fecha[SemanaIso] >= 202501
+				            && Fecha[AnioIso] * 100 + Fecha[SemanaIso] <= 202640
+				    )
+				VAR _Datos =
+				    ADDCOLUMNS(
+				        _Semanas,
+				        "Inicio", CALCULATE( MIN( Fecha[Fecha] ) ),
+				        "Fin", CALCULATE( MAX( Fecha[Fecha] ) ),
+				        "Habiles", CALCULATE( COUNTROWS( Fecha ), Fecha[EsDiaHabil] = TRUE() ),
+				        "UltimoHabil", CALCULATE( MAXX( FILTER( Fecha, Fecha[EsDiaHabil] && Fecha[Fecha] <= _Corte ), Fecha[Fecha] ) )
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        _Datos,
+				        "AnioIso", Fecha[AnioIso],
+				        "SemanaIso", Fecha[SemanaIso],
+				        "Clave", Fecha[ClaveSemana],
+				        "Inicio", [Inicio],
+				        "Fin", [Fin],
+				        "Habiles", [Habiles],
+				        "Etiqueta",
+				            "S" & FORMAT( Fecha[SemanaIso], "00" ) & ", "
+				                & IF(
+				                    MONTH( [Inicio] ) = MONTH( [Fin] ),
+				                    FORMAT( DAY( [Inicio] ), "00" ),
+				                    FORMAT( DAY( [Inicio] ), "00" ) & "/" & FORMAT( MONTH( [Inicio] ), "00" )
+				                )
+				                & " al " & FORMAT( DAY( [Fin] ), "00" ) & "/" & FORMAT( MONTH( [Fin] ), "00" ),
+				        "EnCurso", [Fin] > _Corte,
+				        "ConMeta", Fecha[AnioIso] = 2026,
+				        "ConPy", Fecha[AnioIso] = 2026 && Fecha[SemanaIso] > 1,
+				        "EsParcial", Fecha[AnioIso] = 2025 && Fecha[SemanaIso] = 1,
+				        "InicioMes", DATE( YEAR( [UltimoHabil] ), MONTH( [UltimoHabil] ), 1 ),
+				        "FinMes", [UltimoHabil],
+				        "Orden", Fecha[AnioIso] * 100 + Fecha[SemanaIso]
+				    )
+
+	annotation PBI_Id = 86637f9baa774ea69887a5ea53839a16
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS","REDUCE_USAGE_OF_CALCULATED_TABLES"]}

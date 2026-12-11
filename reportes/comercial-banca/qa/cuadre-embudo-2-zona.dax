@@ -1,0 +1,56 @@
+// Propósito : devuelve las celdas del embudo (solicitudes) de cada zona que calcula el modelo.
+// Entradas  : las medidas del embudo; la selección entra por Semana, SelectorZona y SelectorProducto.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Semanas =
+        FILTER(
+            Semana
+            , ( Semana[AnioIso] = 2026 && ( Semana[SemanaIso] = 1 || Semana[SemanaIso] >= 28 ) )
+                || ( Semana[AnioIso] = 2025 && Semana[SemanaIso] = 39 )
+        )
+
+    VAR _NivelZona =
+        SELECTCOLUMNS(
+            GENERATE( _Semanas, SelectorZona )
+            , "@Codigo", Semana[Clave] & "|" & SelectorZona[Zona] & "|*"
+            , "Ingresadas", [Solicitudes Ingresadas]
+            , "Decididas", COALESCE( [Solicitudes Decididas], 0 )
+            , "Aprobadas", COALESCE( [Solicitudes Aprobadas], 0 )
+            , "Desembolsadas", COALESCE( [Solicitudes Desembolsadas], 0 )
+            , "SinDesembolso", COALESCE( [Solicitudes Sin Desembolso], 0 )
+            , "IngresadasPy", [Solicitudes Ingresadas Año Anterior]
+            , "AprobacionPct", [Solicitudes Aprobación] * 100
+            , "ConversionPct", [Solicitudes Conversión] * 100
+            , "RespuestaDias", [Solicitudes Respuesta Días]
+            , "EnEstandarPct", [Solicitudes En Estándar] * 100
+            , "VariacionIngresadasPyPct", [Solicitudes Variación Año Anterior Bruta] * 100
+            , "AprobacionPyPct", [Solicitudes Aprobación Año Anterior] * 100
+            , "ConversionPyPct", [Solicitudes Conversión Año Anterior] * 100
+            , "RespuestaPyDias", [Solicitudes Respuesta Días Año Anterior]
+            , "EnEstandarPyPct", [Solicitudes En Estándar Año Anterior] * 100
+        )
+
+    VAR _Avance =
+        _NivelZona
+
+    VAR _CeldasSolicitudes =
+        UNION(
+            SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/Ingresadas", "Obtenido", [Ingresadas], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/Decididas", "Obtenido", [Decididas], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/Aprobadas", "Obtenido", [Aprobadas], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/Desembolsadas", "Obtenido", [Desembolsadas], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/SinDesembolso", "Obtenido", [SinDesembolso], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/IngresadasPy", "Obtenido", [IngresadasPy], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/AprobacionPct", "Obtenido", [AprobacionPct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/ConversionPct", "Obtenido", [ConversionPct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/RespuestaDias", "Obtenido", [RespuestaDias], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/EnEstandarPct", "Obtenido", [EnEstandarPct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/VariacionIngresadasPyPct", "Obtenido", [VariacionIngresadasPyPct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/AprobacionPyPct", "Obtenido", [AprobacionPyPct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/ConversionPyPct", "Obtenido", [ConversionPyPct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/RespuestaPyDias", "Obtenido", [RespuestaPyDias], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "solicitudes/" & [@Codigo] & "/EnEstandarPyPct", "Obtenido", [EnEstandarPyPct], "Texto", "" )
+        )
+
+EVALUATE
+    _CeldasSolicitudes

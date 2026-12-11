@@ -1,0 +1,40 @@
+/// Propósito : zonas comerciales que el segmentador ofrece, una fila por zona, sin relaciones
+table SelectorZona
+	lineageTag: 4deb179e-e390-4886-acda-4ec152c53ee8
+
+	/// Zona comercial de la red, sin la sede central.
+	column Zona
+		dataType: string
+		lineageTag: 653ac418-a84d-42a3-b13a-282fc7950ccc
+		summarizeBy: none
+		sourceColumn: [Zona]
+		sortByColumn: OrdenZona
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenZona
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1c74ab3-0512-4f7e-9731-7f2d6c9adb3c
+		summarizeBy: none
+		sourceColumn: [OrdenZona]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SelectorZona = calculated
+		mode: import
+		source =
+				// Propósito : lista las zonas comerciales de la red, sin la sede central.
+				// Entradas  : la tabla Agencia.
+				// Salidas   : una fila por zona; tabla desconectada que alimenta el segmentador Zona.
+				// Ejecución : en cada actualización del modelo.
+				SUMMARIZE(
+				    FILTER( Agencia, NOT Agencia[EsSede] ),
+				    Agencia[Zona],
+				    Agencia[OrdenZona]
+				)
+
+	annotation PBI_Id = 6e1dcca4234e4231819218555200962b
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS","REDUCE_USAGE_OF_CALCULATED_TABLES"]}

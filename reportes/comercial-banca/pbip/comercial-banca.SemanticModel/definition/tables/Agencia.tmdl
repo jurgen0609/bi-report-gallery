@@ -1,0 +1,77 @@
+/// Propósito : agencias de la red y su sede, una fila por agencia
+table Agencia
+	lineageTag: d87f675a-3553-49f2-9328-24d8a87bce50
+
+	column IdAgencia
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 14753d70-8bcd-4761-95ad-95dc37b4cee0
+		summarizeBy: none
+		sourceColumn: IdAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Código de la agencia, para ubicarla en la red.
+	column CodigoAgencia
+		dataType: string
+		lineageTag: b3803706-7a28-4a7a-a73e-b92416476e96
+		summarizeBy: none
+		sourceColumn: CodigoAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre de la agencia.
+	column NombreAgencia
+		dataType: string
+		lineageTag: 4741b58a-7e21-4aee-8d7e-ed2aa08ee3b0
+		summarizeBy: none
+		sourceColumn: NombreAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Zona comercial de la agencia, en el orden de la red.
+	column Zona
+		dataType: string
+		lineageTag: 7e778465-5c05-4628-b954-038e9e64c5ae
+		summarizeBy: none
+		sourceColumn: Zona
+		sortByColumn: OrdenZona
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenZona
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c644078-62cf-4454-a6f3-5819a84fd16c
+		summarizeBy: none
+		sourceColumn: OrdenZona
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsSede
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: e8d6070a-8c4f-4084-80ae-c6318472ec91
+		summarizeBy: none
+		sourceColumn: EsSede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Agencia = m
+		mode: import
+		source =
+				// Propósito : importa dim_agencia a la tabla Agencia del modelo.
+				// Entradas  : dim_agencia.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Agencia del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_agencia.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table

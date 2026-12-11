@@ -133,10 +133,11 @@ def test_una_clave_compuesta_arma_el_codigo_en_el_orden_de_la_lista(tmp_path: Pa
     "filas",
     [
         [{"IdHora": 7, "IdEquipo": 3, "Plan": 1}, {"IdHora": 7, "IdEquipo": 3, "Plan": 2}],
-        [{"IdHora": 7, "IdEquipo": None, "Plan": 1}],
+        [{"IdHora": 7, "Plan": 1}],
+        [{"IdHora": 7, "IdEquipo": None, "Plan": 1}, {"IdHora": 7, "IdEquipo": "*", "Plan": 2}],
     ],
 )
-def test_una_clave_compuesta_repetida_o_incompleta_falla(tmp_path: Path, filas):
+def test_una_clave_compuesta_repetida_o_sin_su_columna_falla(tmp_path: Path, filas):
     carpeta = armar_prototipo(tmp_path, filas, ["IdHora", "IdEquipo"])
     with pytest.raises(CuadreInvalidoError, match="Prototipo inválido"):
         leer_esperadas(tmp_path, carpeta)
@@ -174,6 +175,85 @@ def test_un_codigo_repetido_entre_secciones_falla(tmp_path: Path):
     configuracion = json.loads(ruta.read_text(encoding="utf-8"))
     configuracion["cifras"] = [repetido]
     ruta.write_text(json.dumps(configuracion), encoding="utf-8")
+    with pytest.raises(CuadreInvalidoError, match="Código repetido"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_una_clave_con_vacio_escribe_asterisco_y_sigue_unica(tmp_path: Path):
+    filas = [
+        {"Clave": "2026-S39", "Zona": None, "Monto": 1},
+        {"Clave": "2026-S39", "Zona": "Norte", "Monto": 2},
+        {"Clave": "2026-S40", "Zona": None, "Monto": 3},
+    ]
+    carpeta = armar_prototipo(tmp_path, filas, ["Clave", "Zona"])
+    esperadas = leer_esperadas(tmp_path, carpeta)
+    assert list(esperadas) == [
+        "monto",
+        "indicadores/2026-S39|*/Monto",
+        "indicadores/2026-S39|Norte/Monto",
+        "indicadores/2026-S40|*/Monto",
+    ]
+
+
+def configurar(carpeta: Path, **cambios: object) -> None:
+    ruta = carpeta / "qa" / "cuadre.json"
+    configuracion = json.loads(ruta.read_text(encoding="utf-8"))
+    configuracion.update(cambios)
+    ruta.write_text(json.dumps(configuracion), encoding="utf-8")
+
+
+def test_secciones_lee_las_cifras_de_otras_secciones_del_manifiesto(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["c01_meta", "c10_filas"])
+    manifiesto = {
+        "totales": {"monto": {"valor": "1", "decimales": 0}},
+        "totales_comercial": {"c01_meta": {"valor": "409.4", "decimales": 1}},
+        "totales_embudo": {"c10_filas": {"valor": "1191776", "decimales": 0}},
+    }
+    (tmp_path / "manifiesto.json").write_text(json.dumps(manifiesto), encoding="utf-8")
+    configurar(carpeta, secciones=["totales_comercial", "totales_embudo"])
+    esperadas = leer_esperadas(tmp_path, carpeta)
+    assert list(esperadas) == ["c01_meta", "c10_filas"]
+    assert esperadas["c01_meta"].valor == Decimal("409.4")
+
+
+def test_sin_secciones_solo_se_leen_los_totales(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    manifiesto = {
+        "totales": {"monto": {"valor": "258783.72", "decimales": 2}},
+        "totales_comercial": {"monto": {"valor": "9", "decimales": 0}},
+    }
+    (tmp_path / "manifiesto.json").write_text(json.dumps(manifiesto), encoding="utf-8")
+    assert leer_esperadas(tmp_path, carpeta)["monto"].valor == Decimal("258783.72")
+
+
+def test_un_codigo_en_dos_secciones_del_manifiesto_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    cifra = {"monto": {"valor": "1", "decimales": 0}}
+    manifiesto = {"totales": cifra, "totales_comercial": cifra}
+    (tmp_path / "manifiesto.json").write_text(json.dumps(manifiesto), encoding="utf-8")
+    configurar(carpeta, secciones=["totales", "totales_comercial"])
+    with pytest.raises(CuadreInvalidoError, match="Cifra inválida"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_las_referencias_traen_valor_y_vacio(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    configurar(
+        carpeta,
+        referencias=[
+            {"codigo": "ref/s39/decidida", "valor": 90, "decimales": 0},
+            {"codigo": "ref/s40/dpy", "valor": None, "decimales": 1},
+        ],
+    )
+    esperadas = leer_esperadas(tmp_path, carpeta)
+    assert list(esperadas) == ["monto", "ref/s39/decidida", "ref/s40/dpy"]
+    assert esperadas["ref/s39/decidida"] == CifraEsperada("ref/s39/decidida", Decimal(90), 0)
+    assert esperadas["ref/s40/dpy"].valor is None
+
+
+def test_un_codigo_de_referencia_repetido_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    configurar(carpeta, referencias=[{"codigo": "monto", "valor": 1, "decimales": 0}])
     with pytest.raises(CuadreInvalidoError, match="Código repetido"):
         leer_esperadas(tmp_path, carpeta)
 

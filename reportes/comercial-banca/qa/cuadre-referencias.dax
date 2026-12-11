@@ -1,0 +1,26 @@
+// Propósito : devuelve las referencias de madurez y de vacíos del embudo, que el modelo calcula con su regla de cohorte madura.
+// Entradas  : las medidas de Embudo y de Meta; cada semana entra por TREATAS sobre Semana[Clave].
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Claves =
+        DATATABLE( "Clave", STRING, { { "2026-S39" }, { "2026-S40" }, { "2026-S01" }, { "2025-S39" } } )
+
+    VAR _Referencias =
+        SELECTCOLUMNS(
+            _Claves
+            , "@Clave", [Clave]
+            , "Decidida", CALCULATE( [Solicitudes Decidida %], TREATAS( { [Clave] }, Semana[Clave] ) ) * 100
+            , "AprobacionVar", CALCULATE( [Solicitudes Aprobación Var Año Anterior (pp)], TREATAS( { [Clave] }, Semana[Clave] ) )
+            , "ConversionVar", CALCULATE( [Solicitudes Conversión Var Año Anterior (pp)], TREATAS( { [Clave] }, Semana[Clave] ) )
+            , "IngresadasVar", CALCULATE( [Solicitudes Variación Año Anterior], TREATAS( { [Clave] }, Semana[Clave] ) ) * 100
+            , "MetaSemana", CALCULATE( [Meta Semana], TREATAS( { [Clave] }, Semana[Clave] ) )
+        )
+
+EVALUATE
+    UNION(
+        SELECTCOLUMNS( _Referencias, "Codigo", "referencias/decidida_pct/" & [@Clave], "Obtenido", [Decidida], "Texto", "" )
+        , SELECTCOLUMNS( _Referencias, "Codigo", "referencias/aprobacion_var_pp/" & [@Clave], "Obtenido", [AprobacionVar], "Texto", "" )
+        , SELECTCOLUMNS( _Referencias, "Codigo", "referencias/conversion_var_pp/" & [@Clave], "Obtenido", [ConversionVar], "Texto", "" )
+        , SELECTCOLUMNS( _Referencias, "Codigo", "referencias/ingresadas_var_py_pct/" & [@Clave], "Obtenido", [IngresadasVar], "Texto", "" )
+        , SELECTCOLUMNS( _Referencias, "Codigo", "referencias/meta_semana/" & [@Clave], "Obtenido", [MetaSemana], "Texto", "" )
+    )

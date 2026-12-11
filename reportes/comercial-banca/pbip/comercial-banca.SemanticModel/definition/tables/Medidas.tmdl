@@ -1,0 +1,1639 @@
+/// Propósito : aloja las medidas del modelo.
+table Medidas
+	lineageTag: 00683db1-af12-405d-a6f1-4abdef83a94d
+
+	/// Propósito : fecha de corte de los datos del reporte.
+	measure 'PA Fecha Corte' = DATE( 2026, 9, 30 )
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: e7e2e02a-c8f2-5399-b392-39acfca2a219
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : orden de la semana elegida (año ISO por 100 más semana); sin selección, la última semana cerrada al corte.
+	measure 'PA Semana Orden' =
+			VAR _Corte =
+			    [PA Fecha Corte]
+			
+			VAR _UltimaCerrada =
+			    CALCULATE( MAXX( FILTER( Semana, Semana[Fin] <= _Corte ), Semana[Orden] ), ALL( Semana ) )
+			
+			VAR _Orden =
+			    SELECTEDVALUE( Semana[Orden], _UltimaCerrada )
+			
+			RETURN _Orden
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 343d27ef-8b24-5a47-9cba-eb6208f19ddc
+
+	/// Propósito : clave de la semana elegida, como 2026-S39.
+	measure 'PA Semana Clave' =
+			VAR _Clave =
+			    LOOKUPVALUE( Semana[Clave], Semana[Orden], [PA Semana Orden] )
+			
+			RETURN _Clave
+		isHidden
+		displayFolder: Soporte
+		lineageTag: a7a16d4e-21ee-57e3-bdf5-1bf3175058d1
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : primer día de la semana elegida.
+	measure 'PA Semana Inicio' =
+			VAR _Inicio =
+			    LOOKUPVALUE( Semana[Inicio], Semana[Orden], [PA Semana Orden] )
+			
+			RETURN _Inicio
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: dfa245ba-1380-5b38-9b10-505a1c50f44a
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : último día de la semana elegida, aunque pase del corte.
+	measure 'PA Semana Fin' =
+			VAR _Fin =
+			    LOOKUPVALUE( Semana[Fin], Semana[Orden], [PA Semana Orden] )
+			
+			RETURN _Fin
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: f8c3ed74-9e01-51ec-9a53-a82704e6ee93
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : último día de la semana elegida que cuenta, el menor entre su fin y el corte.
+	measure 'PA Semana Fin Efectivo' =
+			VAR _FinEfectivo =
+			    MIN( [PA Semana Fin], [PA Fecha Corte] )
+			
+			RETURN _FinEfectivo
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: cf853887-63ff-5b48-bf99-236ebe3ebab8
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : días hábiles de la semana elegida.
+	measure 'PA Semana Hábiles' =
+			VAR _Habiles =
+			    LOOKUPVALUE( Semana[Habiles], Semana[Orden], [PA Semana Orden] )
+			
+			RETURN _Habiles
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 5a0d01cb-b19a-51f8-9cfe-3a86a4b0700b
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : 1 si la semana elegida no terminó al corte, 0 si ya cerró.
+	measure 'PA Semana En Curso' =
+			VAR _EnCurso =
+			    IF( LOOKUPVALUE( Semana[EnCurso], Semana[Orden], [PA Semana Orden] ), 1, 0 )
+			
+			RETURN _EnCurso
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: d7457220-ca83-5494-aed1-eecff872eaa3
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : 1 si la semana elegida tiene meta del plan, 0 si es de 2025.
+	measure 'PA Semana Con Meta' =
+			VAR _ConMeta =
+			    IF( LOOKUPVALUE( Semana[ConMeta], Semana[Orden], [PA Semana Orden] ), 1, 0 )
+			
+			RETURN _ConMeta
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: c73acd83-5df0-5f29-94d6-5b4dd48d300f
+
+	/// Propósito : 1 si la semana elegida se compara con su par del año anterior, 0 si no.
+	measure 'PA Semana Con Año Anterior' =
+			VAR _ConPy =
+			    IF( LOOKUPVALUE( Semana[ConPy], Semana[Orden], [PA Semana Orden] ), 1, 0 )
+			
+			RETURN _ConPy
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 92ca3d9a-41ce-5c78-bbbe-d0163610cc30
+
+	/// Propósito : primer día de la semana ISO del año anterior que se compara con la elegida.
+	measure 'PA Semana Inicio Año Anterior' =
+			VAR _Inicio =
+			    LOOKUPVALUE( Semana[Inicio], Semana[Orden], [PA Semana Orden] - 100 )
+			
+			RETURN _Inicio
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: c4fa0d3f-ee16-5d9b-b664-7cfb81644299
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : último día del año anterior que se compara, con los mismos días que la semana elegida lleva al corte.
+	measure 'PA Semana Fin Efectivo Año Anterior' =
+			VAR _DiasCorridos =
+			    [PA Semana Fin Efectivo] - [PA Semana Inicio]
+			
+			VAR _Fin =
+			    [PA Semana Inicio Año Anterior] + _DiasCorridos
+			
+			RETURN _Fin
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 3ccd4875-96fe-51bc-89e5-e760e268ab03
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : primer día del mes a la fecha de la semana elegida.
+	measure 'PA Mes Inicio' =
+			VAR _Inicio =
+			    LOOKUPVALUE( Semana[InicioMes], Semana[Orden], [PA Semana Orden] )
+			
+			RETURN _Inicio
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 13833f17-2de1-5bf0-844b-d0cf96b8e550
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : último día hábil de la semana elegida al corte, donde termina el mes a la fecha.
+	measure 'PA Mes Fin' =
+			VAR _Fin =
+			    LOOKUPVALUE( Semana[FinMes], Semana[Orden], [PA Semana Orden] )
+			
+			RETURN _Fin
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 8a0d97b7-9c94-552d-b3b8-8b046e98a98a
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : etiqueta de la semana elegida, como S39, 22 al 28/09.
+	measure 'LA Semana Etiqueta' =
+			VAR _Etiqueta =
+			    LOOKUPVALUE( Semana[Etiqueta], Semana[Orden], [PA Semana Orden] )
+			
+			RETURN _Etiqueta
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 4911533a-74e8-5317-a4fd-4793ba6ef931
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : zona comercial elegida; vacía si no hay una sola.
+	measure 'PA Zona Elegida' = SELECTEDVALUE( SelectorZona[Zona] )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: db664a48-4455-531c-acc7-5de8d73ab265
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : producto elegido; vacío si no hay uno solo.
+	measure 'PA Producto Elegido' = SELECTEDVALUE( SelectorProducto[NombreProducto] )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: b785a70c-869f-56c6-939e-05db6ffb8d2a
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : código de la agencia elegida; vacío si no hay una sola.
+	measure 'PA Agencia Elegida' = SELECTEDVALUE( SelectorAgencia[CodigoAgencia] )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: b07bb8c8-4594-5d7f-9152-d295be338fa1
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : porcentaje de solicitudes decididas desde el cual una cohorte se compara con su año anterior.
+	measure 'Umbral Madurez' = 0.8
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 93d52721-c9b3-5caf-b98e-b79421f089b7
+
+	/// Propósito : monto desembolsado del plan en el período filtrado.
+	measure 'Meta Desembolsos' =
+			CALCULATE(
+			    SUM( 'Plan'[Monto] )
+			    , Escenario[CodigoEscenario] = "PL"
+			    , Rubro[CodigoRubro] = "meta_desembolsos"
+			)
+		formatString: #,0.0
+		displayFolder: Meta
+		lineageTag: e8893f86-fdf6-5a83-94e5-f7d370cb6961
+
+	/// Propósito : meta de desembolsos de cada mes repartida por los días hábiles del contexto en ese mes.
+	measure 'Meta Prorrateada' =
+			// La meta se convierte a DOUBLE: el decimal fijo dejaría el prorrateo en 4 decimales.
+			VAR _Meta =
+			    SUMX(
+			        VALUES( Fecha[PrimerDiaMes] )
+			        , VAR _Mes = Fecha[PrimerDiaMes]
+			          VAR _MetaMes =
+			              CONVERT( CALCULATE( [Meta Desembolsos], ALL( Fecha ), Fecha[PrimerDiaMes] = _Mes ), DOUBLE )
+			          VAR _HabilesMes =
+			              CALCULATE( COUNTROWS( Fecha ), ALL( Fecha ), Fecha[PrimerDiaMes] = _Mes, Fecha[EsDiaHabil] = TRUE() )
+			          // Una semana que toca un mes solo en días no hábiles aporta 0 de meta, no vacío.
+			          VAR _HabilesContexto =
+			              COALESCE( CALCULATE( COUNTROWS( Fecha ), Fecha[PrimerDiaMes] = _Mes, Fecha[EsDiaHabil] = TRUE() ), 0 )
+			          RETURN DIVIDE( _MetaMes * _HabilesContexto, _HabilesMes )
+			    )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		isHidden
+		displayFolder: Meta
+		lineageTag: 1999a89c-6673-5bf2-91a2-3b5b4262bda5
+
+	/// Propósito : meta prorrateada de la zona, la agencia y el producto elegidos; sin selección, la red.
+	measure 'Meta Prorrateada Selección' =
+			// Sin selección, cada filtro toma lo que el contexto ya deja ver y no cambia nada; así la red incluye la sede central.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    FILTER(
+			        VALUES( Agencia[CodigoAgencia] )
+			        , NOT ISFILTERED( SelectorAgencia[CodigoAgencia] )
+			            || Agencia[CodigoAgencia] IN VALUES( SelectorAgencia[CodigoAgencia] )
+			    )
+			
+			VAR _Productos =
+			    FILTER(
+			        VALUES( Producto[NombreProducto] )
+			        , NOT ISFILTERED( SelectorProducto[NombreProducto] )
+			            || Producto[NombreProducto] IN VALUES( SelectorProducto[NombreProducto] )
+			    )
+			
+			VAR _Meta =
+			    CALCULATE(
+			        [Meta Prorrateada]
+			        , TREATAS( _Zonas, Agencia[Zona] )
+			        , TREATAS( _Agencias, Agencia[CodigoAgencia] )
+			        , TREATAS( _Productos, Producto[NombreProducto] )
+			    )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		isHidden
+		displayFolder: Meta
+		lineageTag: a26e60d2-226a-585e-9e72-08da54d40d5e
+
+	/// Propósito : meta de desembolsos de la semana elegida completa; vacía en una semana sin meta.
+	measure 'Meta Semana' =
+			VAR _ConMeta =
+			    [PA Semana Con Meta] = 1
+			
+			VAR _Inicio =
+			    [PA Semana Inicio]
+			
+			VAR _Fin =
+			    [PA Semana Fin]
+			
+			VAR _Meta =
+			    IF( _ConMeta, CALCULATE( [Meta Prorrateada Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) ) )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		displayFolder: Meta
+		lineageTag: e2593f9e-2bec-5499-9788-fea4f659e03f
+
+	/// Propósito : meta de desembolsos de la semana elegida hasta el corte; vacía en una semana sin meta.
+	measure 'Meta Semana a la Fecha' =
+			VAR _ConMeta =
+			    [PA Semana Con Meta] = 1
+			
+			VAR _Inicio =
+			    [PA Semana Inicio]
+			
+			VAR _Fin =
+			    [PA Semana Fin Efectivo]
+			
+			VAR _Meta =
+			    IF( _ConMeta, CALCULATE( [Meta Prorrateada Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) ) )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		displayFolder: Meta
+		lineageTag: e47fdaf8-cd07-5931-9f69-0ac9b9547dba
+
+	/// Propósito : meta de desembolsos del mes de la semana elegida hasta su último día hábil al corte; vacía sin meta.
+	measure 'Meta Mes a la Fecha' =
+			VAR _ConMeta =
+			    [PA Semana Con Meta] = 1
+			
+			VAR _Inicio =
+			    [PA Mes Inicio]
+			
+			VAR _Fin =
+			    [PA Mes Fin]
+			
+			VAR _Meta =
+			    IF( _ConMeta, CALCULATE( [Meta Prorrateada Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) ) )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		displayFolder: Meta
+		lineageTag: 8bc19a1d-bf6b-54c3-b057-f9d6f84d2a65
+
+	/// Propósito : meta de desembolsos del plan del mes en contexto, sin prorratear.
+	measure 'Meta Mes Completo' =
+			VAR _Mes =
+			    SELECTEDVALUE( Fecha[PrimerDiaMes] )
+			
+			VAR _Meta =
+			    CALCULATE( [Meta Desembolsos], ALL( Fecha ), Fecha[PrimerDiaMes] = _Mes )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		displayFolder: Meta
+		lineageTag: 920785b8-c48f-5d9b-89e2-ed15c12423de
+
+	/// Propósito : días hábiles del mes completo en contexto.
+	measure 'Días Hábiles del Mes' =
+			VAR _Mes =
+			    SELECTEDVALUE( Fecha[PrimerDiaMes] )
+			
+			VAR _Habiles =
+			    CALCULATE( COUNTROWS( Fecha ), ALL( Fecha ), Fecha[PrimerDiaMes] = _Mes, Fecha[EsDiaHabil] = TRUE() )
+			
+			RETURN _Habiles
+		formatString: #,0
+		displayFolder: Meta
+		lineageTag: 63c4e25a-fd84-537c-ba3c-692b182c56eb
+
+	/// Propósito : días hábiles de la semana elegida que caen en el mes en contexto.
+	measure 'Días Hábiles de la Semana en el Mes' =
+			VAR _Mes =
+			    SELECTEDVALUE( Fecha[PrimerDiaMes] )
+			
+			VAR _Desde =
+			    MAX( [PA Semana Inicio], _Mes )
+			
+			VAR _Hasta =
+			    MIN( [PA Semana Fin], EOMONTH( _Mes, 0 ) )
+			
+			VAR _Habiles =
+			    COALESCE(
+			        CALCULATE( COUNTROWS( Fecha ), DATESBETWEEN( Fecha[Fecha], _Desde, _Hasta ), Fecha[EsDiaHabil] = TRUE() )
+			        , 0
+			    )
+			
+			RETURN _Habiles
+		formatString: #,0
+		displayFolder: Meta
+		lineageTag: dce78b04-c1de-5626-b6e4-22b5803d48b4
+
+	/// Propósito : parte de la meta del mes que le toca a la semana elegida, por sus días hábiles en ese mes.
+	measure 'Meta Parte de la Semana en el Mes' =
+			VAR _Mes =
+			    SELECTEDVALUE( Fecha[PrimerDiaMes] )
+			
+			VAR _Desde =
+			    MAX( [PA Semana Inicio], _Mes )
+			
+			VAR _Hasta =
+			    MIN( [PA Semana Fin], EOMONTH( _Mes, 0 ) )
+			
+			VAR _Meta =
+			    CALCULATE( [Meta Prorrateada], DATESBETWEEN( Fecha[Fecha], _Desde, _Hasta ) )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		displayFolder: Meta
+		lineageTag: 2d729680-1192-5881-a808-d18a8beb0fec
+
+	/// Propósito : monto desembolsado en el período filtrado.
+	measure 'Desembolsos Monto' = SUM( Desembolso[Monto] )
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: 9a8d2b34-73b6-588a-8812-f5725059334e
+
+	/// Propósito : operaciones desembolsadas en el período filtrado.
+	measure 'Desembolsos Cantidad' = COUNTROWS( Desembolso )
+		formatString: #,0
+		displayFolder: Desembolsos
+		lineageTag: 88ff1f87-6d90-5cfe-8f77-f43e3f021542
+
+	/// Propósito : monto desembolsado de la zona, la agencia y el producto elegidos; sin selección, la red.
+	measure 'Desembolsos Monto Selección' =
+			// Sin selección, cada filtro toma lo que el contexto ya deja ver y no cambia nada; así la red incluye la sede central.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    FILTER(
+			        VALUES( Agencia[CodigoAgencia] )
+			        , NOT ISFILTERED( SelectorAgencia[CodigoAgencia] )
+			            || Agencia[CodigoAgencia] IN VALUES( SelectorAgencia[CodigoAgencia] )
+			    )
+			
+			VAR _Productos =
+			    FILTER(
+			        VALUES( Producto[NombreProducto] )
+			        , NOT ISFILTERED( SelectorProducto[NombreProducto] )
+			            || Producto[NombreProducto] IN VALUES( SelectorProducto[NombreProducto] )
+			    )
+			
+			VAR _Monto =
+			    CALCULATE(
+			        [Desembolsos Monto]
+			        , TREATAS( _Zonas, Agencia[Zona] )
+			        , TREATAS( _Agencias, Agencia[CodigoAgencia] )
+			        , TREATAS( _Productos, Producto[NombreProducto] )
+			    )
+			
+			RETURN _Monto
+		formatString: #,0.0
+		isHidden
+		displayFolder: Desembolsos
+		lineageTag: eddbe318-62e4-5199-9e8f-d24f4c0204f1
+
+	/// Propósito : operaciones desembolsadas de la zona, la agencia y el producto elegidos; sin selección, la red.
+	measure 'Desembolsos Cantidad Selección' =
+			// Sin selección, cada filtro toma lo que el contexto ya deja ver y no cambia nada; así la red incluye la sede central.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    FILTER(
+			        VALUES( Agencia[CodigoAgencia] )
+			        , NOT ISFILTERED( SelectorAgencia[CodigoAgencia] )
+			            || Agencia[CodigoAgencia] IN VALUES( SelectorAgencia[CodigoAgencia] )
+			    )
+			
+			VAR _Productos =
+			    FILTER(
+			        VALUES( Producto[NombreProducto] )
+			        , NOT ISFILTERED( SelectorProducto[NombreProducto] )
+			            || Producto[NombreProducto] IN VALUES( SelectorProducto[NombreProducto] )
+			    )
+			
+			VAR _Cantidad =
+			    CALCULATE(
+			        [Desembolsos Cantidad]
+			        , TREATAS( _Zonas, Agencia[Zona] )
+			        , TREATAS( _Agencias, Agencia[CodigoAgencia] )
+			        , TREATAS( _Productos, Producto[NombreProducto] )
+			    )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Desembolsos
+		lineageTag: 4f4bf8c9-4513-583d-ab0b-39e94b987ad9
+
+	/// Propósito : monto desembolsado en la semana elegida hasta el corte (K1).
+	measure 'Desembolsos Semana' =
+			VAR _Inicio =
+			    [PA Semana Inicio]
+			
+			VAR _Fin =
+			    [PA Semana Fin Efectivo]
+			
+			VAR _Monto =
+			    CALCULATE( [Desembolsos Monto Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) )
+			
+			RETURN _Monto
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: 59de56b5-8e35-5fbb-9598-93fe068090fe
+
+	/// Propósito : operaciones desembolsadas en la semana elegida hasta el corte (K2).
+	measure 'Desembolsos Operaciones Semana' =
+			VAR _Inicio =
+			    [PA Semana Inicio]
+			
+			VAR _Fin =
+			    [PA Semana Fin Efectivo]
+			
+			VAR _Cantidad =
+			    CALCULATE( [Desembolsos Cantidad Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Desembolsos
+		lineageTag: 5fa959b6-8eb1-522d-9fe5-3d352d01cd7e
+
+	/// Propósito : desembolsos de la semana elegida sobre su meta hasta el corte; vacío en una semana sin meta.
+	measure 'Desembolsos Avance Semana' =
+			// El monto es decimal fijo: se convierte a DOUBLE para que el cociente no quede en 4 decimales.
+			VAR _ConMeta =
+			    [PA Semana Con Meta] = 1
+			
+			VAR _Monto =
+			    CONVERT( [Desembolsos Semana], DOUBLE )
+			
+			VAR _Avance =
+			    IF( _ConMeta, DIVIDE( _Monto, [Meta Semana a la Fecha] ) )
+			
+			RETURN _Avance
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Desembolsos
+		lineageTag: 92556e53-a3dd-5f5c-840c-47a79ddfc582
+
+	/// Propósito : monto desembolsado en los mismos días de la semana ISO del año anterior; vacío si no se compara.
+	measure 'Desembolsos Semana Año Anterior' =
+			VAR _ConPy =
+			    [PA Semana Con Año Anterior] = 1
+			
+			VAR _Inicio =
+			    [PA Semana Inicio Año Anterior]
+			
+			VAR _Fin =
+			    [PA Semana Fin Efectivo Año Anterior]
+			
+			VAR _Monto =
+			    IF( _ConPy, CALCULATE( [Desembolsos Monto Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) ) )
+			
+			RETURN _Monto
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: 1b1860ca-2d5d-54ec-993c-3f04af75ab8f
+
+	/// Propósito : operaciones desembolsadas en los mismos días de la semana ISO del año anterior; vacío si no se compara.
+	measure 'Desembolsos Operaciones Semana Año Anterior' =
+			VAR _ConPy =
+			    [PA Semana Con Año Anterior] = 1
+			
+			VAR _Inicio =
+			    [PA Semana Inicio Año Anterior]
+			
+			VAR _Fin =
+			    [PA Semana Fin Efectivo Año Anterior]
+			
+			VAR _Cantidad =
+			    IF( _ConPy, CALCULATE( [Desembolsos Cantidad Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) ) )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Desembolsos
+		lineageTag: c088d830-3e34-5488-a982-e5cf8acbed38
+
+	/// Propósito : variación de los desembolsos de la semana elegida contra los mismos días del año anterior.
+	measure 'Desembolsos Variación Año Anterior' =
+			VAR _Monto =
+			    CONVERT( [Desembolsos Semana], DOUBLE )
+			
+			VAR _MontoAnterior =
+			    CONVERT( [Desembolsos Semana Año Anterior], DOUBLE )
+			
+			VAR _Razon =
+			    DIVIDE( _Monto, _MontoAnterior )
+			
+			// Sin año anterior la razón es vacía y vacío menos 1 daría -1: se deja vacío.
+			VAR _Variacion =
+			    IF( NOT ISBLANK( _Razon ), _Razon - 1 )
+			
+			RETURN _Variacion
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Desembolsos
+		lineageTag: 5d4b5991-fbdb-5658-8594-1e6bcec41da6
+
+	/// Propósito : monto desembolsado en el mes de la semana elegida hasta su último día hábil al corte.
+	measure 'Desembolsos Mes a la Fecha' =
+			VAR _Inicio =
+			    [PA Mes Inicio]
+			
+			VAR _Fin =
+			    [PA Mes Fin]
+			
+			VAR _Monto =
+			    CALCULATE( [Desembolsos Monto Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) )
+			
+			RETURN _Monto
+		formatString: #,0.0
+		displayFolder: Desembolsos
+		lineageTag: 86a6265a-ece7-5d02-b159-2dc664503c57
+
+	/// Propósito : operaciones desembolsadas en el mes de la semana elegida hasta su último día hábil al corte.
+	measure 'Desembolsos Operaciones Mes a la Fecha' =
+			VAR _Inicio =
+			    [PA Mes Inicio]
+			
+			VAR _Fin =
+			    [PA Mes Fin]
+			
+			VAR _Cantidad =
+			    CALCULATE( [Desembolsos Cantidad Selección], DATESBETWEEN( Fecha[Fecha], _Inicio, _Fin ) )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Desembolsos
+		lineageTag: cef28dc8-0a02-5274-a34e-375e6ee212e1
+
+	/// Propósito : desembolsos del mes a la fecha sobre su meta; vacío en una semana sin meta.
+	measure 'Desembolsos Avance Mes' =
+			VAR _ConMeta =
+			    [PA Semana Con Meta] = 1
+			
+			VAR _Monto =
+			    CONVERT( [Desembolsos Mes a la Fecha], DOUBLE )
+			
+			VAR _Avance =
+			    IF( _ConMeta, DIVIDE( _Monto, [Meta Mes a la Fecha] ) )
+			
+			RETURN _Avance
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Desembolsos
+		lineageTag: 94dbe47f-60b5-5da8-a5ac-e9a6f07354f0
+
+	/// Propósito : monto desembolsado por la agencia en la semana elegida; ignora el producto elegido (D22).
+	measure 'Agencias Desembolsos Semana' = CALCULATE( [Desembolsos Semana], REMOVEFILTERS( SelectorProducto ) )
+		formatString: #,0.0
+		displayFolder: Agencias
+		lineageTag: 32f2e629-aeac-533b-adf3-c6a31717673c
+
+	/// Propósito : avance de la agencia en la semana elegida contra su meta hasta el corte; ignora el producto elegido (D22).
+	measure 'Agencias Avance Semana' = CALCULATE( [Desembolsos Avance Semana], REMOVEFILTERS( SelectorProducto ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Agencias
+		lineageTag: a2354725-091a-552e-a049-c4a42b8a0868
+
+	/// Propósito : avance de la agencia en el mes a la fecha contra su meta; ignora el producto elegido (D22).
+	measure 'Agencias Avance Mes' = CALCULATE( [Desembolsos Avance Mes], REMOVEFILTERS( SelectorProducto ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Agencias
+		lineageTag: a6ed3392-a839-5c4d-b73f-1380f5fb490e
+
+	/// Propósito : solicitudes ingresadas de la zona, la agencia y el producto elegidos; sin selección, la red.
+	measure 'Solicitudes Selección' =
+			// Sin selección, cada filtro toma lo que el contexto ya deja ver y no cambia nada; así la red incluye la sede central.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    FILTER(
+			        VALUES( Agencia[CodigoAgencia] )
+			        , NOT ISFILTERED( SelectorAgencia[CodigoAgencia] )
+			            || Agencia[CodigoAgencia] IN VALUES( SelectorAgencia[CodigoAgencia] )
+			    )
+			
+			VAR _Productos =
+			    FILTER(
+			        VALUES( Producto[NombreProducto] )
+			        , NOT ISFILTERED( SelectorProducto[NombreProducto] )
+			            || Producto[NombreProducto] IN VALUES( SelectorProducto[NombreProducto] )
+			    )
+			
+			VAR _Solicitudes =
+			    CALCULATE(
+			        SUM( Solicitud[NumeroSolicitudes] )
+			        , TREATAS( _Zonas, Agencia[Zona] )
+			        , TREATAS( _Agencias, Agencia[CodigoAgencia] )
+			        , TREATAS( _Productos, Producto[NombreProducto] )
+			    )
+			
+			RETURN _Solicitudes
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: e1c44053-8bc8-59f8-9f5a-9962d231252a
+
+	/// Propósito : suma de días hábiles de respuesta de la selección; sin selección, la red.
+	measure 'Días de Respuesta Selección' =
+			// Sin selección, cada filtro toma lo que el contexto ya deja ver y no cambia nada; así la red incluye la sede central.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    FILTER(
+			        VALUES( Agencia[CodigoAgencia] )
+			        , NOT ISFILTERED( SelectorAgencia[CodigoAgencia] )
+			            || Agencia[CodigoAgencia] IN VALUES( SelectorAgencia[CodigoAgencia] )
+			    )
+			
+			VAR _Productos =
+			    FILTER(
+			        VALUES( Producto[NombreProducto] )
+			        , NOT ISFILTERED( SelectorProducto[NombreProducto] )
+			            || Producto[NombreProducto] IN VALUES( SelectorProducto[NombreProducto] )
+			    )
+			
+			VAR _Dias =
+			    CALCULATE(
+			        SUM( Solicitud[DiasRespuestaTotal] )
+			        , TREATAS( _Zonas, Agencia[Zona] )
+			        , TREATAS( _Agencias, Agencia[CodigoAgencia] )
+			        , TREATAS( _Productos, Producto[NombreProducto] )
+			    )
+			
+			RETURN _Dias
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: cc943ca4-51d5-5377-8be8-6598219b0434
+
+	/// Propósito : decididas dentro del estándar de la selección; sin selección, la red.
+	measure 'Decididas en Estándar Selección' =
+			// Sin selección, cada filtro toma lo que el contexto ya deja ver y no cambia nada; así la red incluye la sede central.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    FILTER(
+			        VALUES( Agencia[CodigoAgencia] )
+			        , NOT ISFILTERED( SelectorAgencia[CodigoAgencia] )
+			            || Agencia[CodigoAgencia] IN VALUES( SelectorAgencia[CodigoAgencia] )
+			    )
+			
+			VAR _Productos =
+			    FILTER(
+			        VALUES( Producto[NombreProducto] )
+			        , NOT ISFILTERED( SelectorProducto[NombreProducto] )
+			            || Producto[NombreProducto] IN VALUES( SelectorProducto[NombreProducto] )
+			    )
+			
+			VAR _Estandar =
+			    CALCULATE(
+			        SUM( Solicitud[DecididasEnEstandar] )
+			        , TREATAS( _Zonas, Agencia[Zona] )
+			        , TREATAS( _Agencias, Agencia[CodigoAgencia] )
+			        , TREATAS( _Productos, Producto[NombreProducto] )
+			    )
+			
+			RETURN _Estandar
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: 98628f44-8de2-5afc-9b43-7310594ab04c
+
+	/// Propósito : solicitudes con fecha de ingreso en la semana elegida hasta el corte (K3).
+	measure 'Solicitudes Ingresadas' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Selección], DATESBETWEEN( Fecha[Fecha], [PA Semana Inicio], [PA Semana Fin Efectivo] ) )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: a5523e63-a06c-5ea4-bd55-e58607adbb96
+
+	/// Propósito : solicitudes de la cohorte aprobadas o rechazadas; las desistidas y las en evaluación no entran (K4).
+	measure 'Solicitudes Decididas' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas], EstadoSolicitud[EsDecidida] = 1 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: df8827e5-65f1-5e91-a372-2030941c3d1f
+
+	/// Propósito : solicitudes de la cohorte aprobadas, con o sin desembolso (K4).
+	measure 'Solicitudes Aprobadas' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas], EstadoSolicitud[EsAprobada] = 1 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: 550302c1-881f-56a9-b9ea-d6a969d5d843
+
+	/// Propósito : solicitudes de la cohorte que ya se desembolsaron (K5).
+	measure 'Solicitudes Desembolsadas' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas], EstadoSolicitud[Estado] = "Desembolsada" )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: ed7c13f8-cfad-5135-9657-9def050022e3
+
+	/// Propósito : solicitudes de la cohorte aprobadas que no se desembolsaron (K5).
+	measure 'Solicitudes Sin Desembolso' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas], EstadoSolicitud[Estado] = "Aprobada sin desembolso" )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: c39b65e3-765a-580c-ae67-9d0067b897e0
+
+	/// Propósito : suma de días hábiles de respuesta de las decididas de la cohorte (K6).
+	measure 'Días de Respuesta' =
+			VAR _Dias =
+			    CALCULATE( [Días de Respuesta Selección], DATESBETWEEN( Fecha[Fecha], [PA Semana Inicio], [PA Semana Fin Efectivo] ) )
+			
+			RETURN _Dias
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: 0dd0ba28-2b6b-58c7-b1c1-b1a1ec469e70
+
+	/// Propósito : decididas de la cohorte que respondieron dentro del estándar del producto (K6).
+	measure 'Decididas en Estándar' =
+			VAR _Cantidad =
+			    CALCULATE( [Decididas en Estándar Selección], DATESBETWEEN( Fecha[Fecha], [PA Semana Inicio], [PA Semana Fin Efectivo] ) )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: bade7018-f22a-5f70-aaae-3d91e5f6ada0
+
+	/// Propósito : solicitudes ingresadas en los mismos días de la semana ISO del año anterior; vacío si no se compara.
+	measure 'Solicitudes Ingresadas Año Anterior' =
+			VAR _Cantidad =
+			    IF( [PA Semana Con Año Anterior] = 1, CALCULATE( [Solicitudes Selección], DATESBETWEEN( Fecha[Fecha], [PA Semana Inicio Año Anterior], [PA Semana Fin Efectivo Año Anterior] ) ) )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: 8a139325-cbee-5035-992b-a51f96a602b7
+
+	/// Propósito : decididas de la cohorte del año anterior.
+	measure 'Solicitudes Decididas Año Anterior' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas Año Anterior], EstadoSolicitud[EsDecidida] = 1 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: 4b47ebcd-1706-5d72-8f9d-05b083e9f72a
+
+	/// Propósito : aprobadas de la cohorte del año anterior.
+	measure 'Solicitudes Aprobadas Año Anterior' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas Año Anterior], EstadoSolicitud[EsAprobada] = 1 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: 7c100c65-c515-552e-8aa1-46e334def8bb
+
+	/// Propósito : desembolsadas de la cohorte del año anterior.
+	measure 'Solicitudes Desembolsadas Año Anterior' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas Año Anterior], EstadoSolicitud[Estado] = "Desembolsada" )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: f9dc9e5f-d5c4-5f7a-8ffe-8ab4e4e393a6
+
+	/// Propósito : aprobadas sin desembolso de la cohorte del año anterior.
+	measure 'Solicitudes Sin Desembolso Año Anterior' =
+			VAR _Cantidad =
+			    CALCULATE( [Solicitudes Ingresadas Año Anterior], EstadoSolicitud[Estado] = "Aprobada sin desembolso" )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: e656c57c-7193-5a02-8406-963a0e06214f
+
+	/// Propósito : suma de días hábiles de respuesta de la cohorte del año anterior.
+	measure 'Días de Respuesta Año Anterior' =
+			VAR _Dias =
+			    IF( [PA Semana Con Año Anterior] = 1, CALCULATE( [Días de Respuesta Selección], DATESBETWEEN( Fecha[Fecha], [PA Semana Inicio Año Anterior], [PA Semana Fin Efectivo Año Anterior] ) ) )
+			
+			RETURN _Dias
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: 6fb93dfe-d159-52a2-ba00-2c1ddd50bcd6
+
+	/// Propósito : decididas dentro del estándar de la cohorte del año anterior.
+	measure 'Decididas en Estándar Año Anterior' =
+			VAR _Cantidad =
+			    IF( [PA Semana Con Año Anterior] = 1, CALCULATE( [Decididas en Estándar Selección], DATESBETWEEN( Fecha[Fecha], [PA Semana Inicio Año Anterior], [PA Semana Fin Efectivo Año Anterior] ) ) )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: 5059b315-f41a-5a94-aaaa-f72c1fb9fbf9
+
+	/// Propósito : aprobadas sobre decididas de la cohorte (K4).
+	measure 'Solicitudes Aprobación' =
+			VAR _Tasa =
+			    DIVIDE( COALESCE( [Solicitudes Aprobadas], 0 ), [Solicitudes Decididas] )
+			
+			RETURN _Tasa
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: 39c40573-b934-5ef5-bcc7-c24cd0dcec1f
+
+	/// Propósito : desembolsadas sobre desembolsadas más aprobadas sin desembolso de la cohorte (K5).
+	measure 'Solicitudes Conversión' =
+			VAR _Tasa =
+			    DIVIDE( COALESCE( [Solicitudes Desembolsadas], 0 ), COALESCE( [Solicitudes Desembolsadas], 0 ) + COALESCE( [Solicitudes Sin Desembolso], 0 ) )
+			
+			RETURN _Tasa
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: bd6828c9-e293-56ff-b692-dc1b391235fb
+
+	/// Propósito : días hábiles promedio de respuesta de las decididas de la cohorte (K6).
+	measure 'Solicitudes Respuesta Días' =
+			VAR _Promedio =
+			    DIVIDE( COALESCE( [Días de Respuesta], 0 ), [Solicitudes Decididas] )
+			
+			RETURN _Promedio
+		formatString: #,0.0
+		displayFolder: Embudo
+		lineageTag: 2a421244-0490-5775-a57d-8d61e9c50b2c
+
+	/// Propósito : decididas dentro del estándar sobre decididas de la cohorte (K6).
+	measure 'Solicitudes En Estándar' =
+			VAR _Tasa =
+			    DIVIDE( COALESCE( [Decididas en Estándar], 0 ), [Solicitudes Decididas] )
+			
+			RETURN _Tasa
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: 10579a27-129d-5a98-be93-347671467775
+
+	/// Propósito : aprobadas sobre decididas de la cohorte del año anterior (K4).
+	measure 'Solicitudes Aprobación Año Anterior' =
+			VAR _Tasa =
+			    DIVIDE( COALESCE( [Solicitudes Aprobadas Año Anterior], 0 ), [Solicitudes Decididas Año Anterior] )
+			
+			RETURN _Tasa
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: b38e2979-4c83-5fb7-b4c5-c49666a68b4c
+
+	/// Propósito : desembolsadas sobre desembolsadas más aprobadas sin desembolso de la cohorte del año anterior (K5).
+	measure 'Solicitudes Conversión Año Anterior' =
+			VAR _Tasa =
+			    DIVIDE( COALESCE( [Solicitudes Desembolsadas Año Anterior], 0 ), COALESCE( [Solicitudes Desembolsadas Año Anterior], 0 ) + COALESCE( [Solicitudes Sin Desembolso Año Anterior], 0 ) )
+			
+			RETURN _Tasa
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: bf467fe5-d7d9-5e09-b978-c863db61abbb
+
+	/// Propósito : días hábiles promedio de respuesta de las decididas de la cohorte del año anterior (K6).
+	measure 'Solicitudes Respuesta Días Año Anterior' =
+			VAR _Promedio =
+			    DIVIDE( COALESCE( [Días de Respuesta Año Anterior], 0 ), [Solicitudes Decididas Año Anterior] )
+			
+			RETURN _Promedio
+		formatString: #,0.0
+		displayFolder: Embudo
+		lineageTag: a043b7c1-1fdb-5a3d-829e-70236c071aa6
+
+	/// Propósito : decididas dentro del estándar sobre decididas de la cohorte del año anterior (K6).
+	measure 'Solicitudes En Estándar Año Anterior' =
+			VAR _Tasa =
+			    DIVIDE( COALESCE( [Decididas en Estándar Año Anterior], 0 ), [Solicitudes Decididas Año Anterior] )
+			
+			RETURN _Tasa
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: e7dd200b-c31d-525d-a865-e0f8f4f63476
+
+	/// Propósito : variación de las ingresadas contra el año anterior, sin la regla de madurez.
+	measure 'Solicitudes Variación Año Anterior Bruta' =
+			VAR _Razon =
+			    DIVIDE( [Solicitudes Ingresadas], [Solicitudes Ingresadas Año Anterior] )
+			
+			// Sin año anterior la razón es vacía y vacío menos 1 daría -1: se deja vacío.
+			VAR _Variacion =
+			    IF( NOT ISBLANK( _Razon ), _Razon - 1 )
+			
+			RETURN _Variacion
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		isHidden
+		displayFolder: Embudo
+		lineageTag: f1b35ed4-e5f9-5a42-b16b-1849e01a5145
+
+	/// Propósito : porcentaje de decididas de la cohorte de la semana elegida; mide su madurez (D24).
+	measure 'Solicitudes Decidida %' =
+			VAR _Porcentaje =
+			    DIVIDE( [Solicitudes Decididas], [Solicitudes Ingresadas] )
+			
+			RETURN _Porcentaje
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: d6236e5c-0126-5250-93bc-455d36954acd
+
+	/// Propósito : 1 si la cohorte alcanzó el umbral de decididas y se puede comparar con el año anterior, 0 si no.
+	measure 'Solicitudes Es Madura' =
+			VAR _Decidida =
+			    COALESCE( [Solicitudes Decidida %], 0 )
+			
+			VAR _EsMadura =
+			    IF( _Decidida >= [Umbral Madurez], 1, 0 )
+			
+			RETURN _EsMadura
+		formatString: #,0
+		isHidden
+		displayFolder: Embudo
+		lineageTag: 742b54db-3e17-55be-9b4d-310b0abb5fcc
+
+	/// Propósito : variación de las ingresadas contra el año anterior; vacía si la cohorte no maduró (D24).
+	measure 'Solicitudes Variación Año Anterior' =
+			VAR _EsMadura =
+			    [Solicitudes Es Madura] = 1
+			
+			VAR _Variacion =
+			    IF( _EsMadura, [Solicitudes Variación Año Anterior Bruta] )
+			
+			RETURN _Variacion
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Embudo
+		lineageTag: afe0f5db-b5df-5c7b-a8a0-0b48ba10e692
+
+	/// Propósito : aprobación (K4) menos la del año anterior, en puntos porcentuales; vacía si la cohorte no maduró (D24).
+	measure 'Solicitudes Aprobación Var Año Anterior (pp)' =
+			VAR _EsMadura =
+			    [Solicitudes Es Madura] = 1
+			
+			VAR _Anterior =
+			    [Solicitudes Aprobación Año Anterior]
+			
+			VAR _Puntos =
+			    IF( _EsMadura && NOT ISBLANK( _Anterior ), ( [Solicitudes Aprobación] - _Anterior ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Embudo
+		lineageTag: 5b513a91-8019-50eb-bb94-ef246162265b
+
+	/// Propósito : conversión (K5) menos la del año anterior, en puntos porcentuales; vacía si la cohorte no maduró (D24).
+	measure 'Solicitudes Conversión Var Año Anterior (pp)' =
+			VAR _EsMadura =
+			    [Solicitudes Es Madura] = 1
+			
+			VAR _Anterior =
+			    [Solicitudes Conversión Año Anterior]
+			
+			VAR _Puntos =
+			    IF( _EsMadura && NOT ISBLANK( _Anterior ), ( [Solicitudes Conversión] - _Anterior ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Embudo
+		lineageTag: 9ef968e8-7e58-5874-a110-f927aedf2ff9
+
+	/// Propósito : respuesta dentro del estándar (K6) menos la del año anterior, en puntos porcentuales; vacía si la cohorte no maduró (D24).
+	measure 'Solicitudes En Estándar Var Año Anterior (pp)' =
+			VAR _EsMadura =
+			    [Solicitudes Es Madura] = 1
+			
+			VAR _Anterior =
+			    [Solicitudes En Estándar Año Anterior]
+			
+			VAR _Puntos =
+			    IF( _EsMadura && NOT ISBLANK( _Anterior ), ( [Solicitudes En Estándar] - _Anterior ) * 100 )
+			
+			RETURN _Puntos
+		formatString: #,0.0
+		displayFolder: Embudo
+		lineageTag: 7511f96d-826b-565b-a7b2-2cae9defcb83
+
+	/// Propósito : promedio de días de respuesta menos el del año anterior; vacío si la cohorte no maduró (D24).
+	measure 'Solicitudes Respuesta Var Año Anterior (días)' =
+			VAR _EsMadura =
+			    [Solicitudes Es Madura] = 1
+			
+			VAR _Anterior =
+			    [Solicitudes Respuesta Días Año Anterior]
+			
+			VAR _Dias =
+			    IF( _EsMadura && NOT ISBLANK( _Anterior ), [Solicitudes Respuesta Días] - _Anterior )
+			
+			RETURN _Dias
+		formatString: #,0.0
+		displayFolder: Embudo
+		lineageTag: 9a975a46-d367-5db4-a930-d274a0e87f16
+
+	/// Propósito : estándar de respuesta del producto elegido en días hábiles, del ingreso a la decisión (K6).
+	measure 'Estándar Respuesta Días' =
+			VAR _IdProducto =
+			    SELECTEDVALUE( SelectorProducto[IdProducto] )
+			
+			VAR _Estandar =
+			    SWITCH(
+			        _IdProducto
+			        , 1, 8
+			        , 2, 2
+			        , 3, 1
+			        , 4, 15
+			    )
+			
+			RETURN _Estandar
+		formatString: #,0
+		displayFolder: Embudo
+		lineageTag: e943e9da-90a7-57ac-addf-f2ddcbae1d65
+
+	/// Propósito : primer día de la ventana fija de ejecutivos, la semana 36 de 2026 (D23).
+	measure 'PA Ventana Equipo Inicio' =
+			VAR _Inicio =
+			    LOOKUPVALUE( Semana[Inicio], Semana[Orden], 202636 )
+			
+			RETURN _Inicio
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: dd5f8367-a8d7-504b-8457-7cdde79a9e2d
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : último día de la ventana fija de ejecutivos, la semana 39 de 2026 (D23).
+	measure 'PA Ventana Equipo Fin' =
+			VAR _Fin =
+			    LOOKUPVALUE( Semana[Fin], Semana[Orden], 202639 )
+			
+			RETURN _Fin
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: cc2cfbe7-6aef-5bb6-bcee-d68c06ce109b
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : monto desembolsado en la ventana fija de ejecutivos; 0 si no tuvo operaciones (P4).
+	measure 'Equipo Monto' =
+			VAR _Monto =
+			    COALESCE( CALCULATE( [Desembolsos Monto], DATESBETWEEN( Fecha[Fecha], [PA Ventana Equipo Inicio], [PA Ventana Equipo Fin] ) ), 0 )
+			
+			RETURN _Monto
+		formatString: #,0.0
+		displayFolder: Equipo
+		lineageTag: 1af24e40-c0d7-57e9-8c8e-6336610077df
+
+	/// Propósito : operaciones desembolsadas en la ventana fija de ejecutivos; 0 si no tuvo (P4).
+	measure 'Equipo Operaciones' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( [Desembolsos Cantidad], DATESBETWEEN( Fecha[Fecha], [PA Ventana Equipo Inicio], [PA Ventana Equipo Fin] ) ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Equipo
+		lineageTag: 6ca2a478-c79b-5eb0-9bdd-b39e719c5b32
+
+	/// Propósito : monto promedio por operación en la ventana fija de ejecutivos, en miles de soles (K2).
+	measure 'Equipo Ticket' =
+			// El monto es decimal fijo: se convierte a DOUBLE para que el cociente no quede en 4 decimales.
+			VAR _Ticket =
+			    DIVIDE( 1000 * CONVERT( [Equipo Monto], DOUBLE ), [Equipo Operaciones] )
+			
+			RETURN _Ticket
+		formatString: #,0.0
+		displayFolder: Equipo
+		lineageTag: 3620303f-5008-5788-985b-ce57b3b680b3
+
+	/// Propósito : número de ejecutivos de la misma cartera y zona, con el contexto incluido (D6).
+	measure 'Pares Ejecutivos' =
+			// Los pares son los ejecutivos de la misma cartera y de la misma zona que los del contexto; con una zona elegida, esa zona.
+			VAR _Carteras =
+			    VALUES( Ejecutivo[Cartera] )
+			
+			VAR _ZonasDelContexto =
+			    CALCULATETABLE( VALUES( Agencia[Zona] ), TREATAS( VALUES( Ejecutivo[IdAgencia] ), Agencia[IdAgencia] ), REMOVEFILTERS( SelectorZona ) )
+			
+			VAR _Zonas =
+			    UNION(
+			        FILTER( VALUES( SelectorZona[Zona] ), ISFILTERED( SelectorZona[Zona] ) )
+			        , FILTER( _ZonasDelContexto, NOT ISFILTERED( SelectorZona[Zona] ) )
+			    )
+			
+			VAR _Pares =
+			    FILTER(
+			        ALL( Ejecutivo )
+			        , Ejecutivo[Cartera] IN _Carteras
+			            && LOOKUPVALUE( Agencia[Zona], Agencia[IdAgencia], Ejecutivo[IdAgencia] ) IN _Zonas
+			    )
+			
+			VAR _Cantidad =
+			    COUNTROWS( _Pares )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		displayFolder: Equipo
+		lineageTag: eee3b7bb-503f-5fe3-a123-79bc4b2643a4
+
+	/// Propósito : mediana del monto desembolsado por los ejecutivos de la misma cartera y zona en la ventana (D6, D15).
+	measure 'Pares Mediana Monto' =
+			// La mediana se calcula en DOUBLE y se trunca al final a la precisión de la fuente.
+			// Los pares son los ejecutivos de la misma cartera y de la misma zona que los del contexto; con una zona elegida, esa zona.
+			VAR _Carteras =
+			    VALUES( Ejecutivo[Cartera] )
+			
+			VAR _ZonasDelContexto =
+			    CALCULATETABLE( VALUES( Agencia[Zona] ), TREATAS( VALUES( Ejecutivo[IdAgencia] ), Agencia[IdAgencia] ), REMOVEFILTERS( SelectorZona ) )
+			
+			VAR _Zonas =
+			    UNION(
+			        FILTER( VALUES( SelectorZona[Zona] ), ISFILTERED( SelectorZona[Zona] ) )
+			        , FILTER( _ZonasDelContexto, NOT ISFILTERED( SelectorZona[Zona] ) )
+			    )
+			
+			VAR _Pares =
+			    FILTER(
+			        ALL( Ejecutivo )
+			        , Ejecutivo[Cartera] IN _Carteras
+			            && LOOKUPVALUE( Agencia[Zona], Agencia[IdAgencia], Ejecutivo[IdAgencia] ) IN _Zonas
+			    )
+			
+			VAR _Mediana =
+			    MEDIANX( _Pares, CONVERT( [Equipo Monto], DOUBLE ) )
+			
+			// La fuente (DuckDB) trunca a 4 decimales la mediana de un decimal fijo; el redondeo previo evita el error binario.
+			RETURN TRUNC( ROUND( _Mediana, 6 ), 4 )
+		formatString: #,0.0
+		displayFolder: Equipo
+		lineageTag: f697e419-1636-537e-870c-a1f93b8900a4
+
+	/// Propósito : mediana de las operaciones de los ejecutivos de la misma cartera y zona en la ventana (D6, D15).
+	measure 'Pares Mediana Operaciones' =
+			// Los pares son los ejecutivos de la misma cartera y de la misma zona que los del contexto; con una zona elegida, esa zona.
+			VAR _Carteras =
+			    VALUES( Ejecutivo[Cartera] )
+			
+			VAR _ZonasDelContexto =
+			    CALCULATETABLE( VALUES( Agencia[Zona] ), TREATAS( VALUES( Ejecutivo[IdAgencia] ), Agencia[IdAgencia] ), REMOVEFILTERS( SelectorZona ) )
+			
+			VAR _Zonas =
+			    UNION(
+			        FILTER( VALUES( SelectorZona[Zona] ), ISFILTERED( SelectorZona[Zona] ) )
+			        , FILTER( _ZonasDelContexto, NOT ISFILTERED( SelectorZona[Zona] ) )
+			    )
+			
+			VAR _Pares =
+			    FILTER(
+			        ALL( Ejecutivo )
+			        , Ejecutivo[Cartera] IN _Carteras
+			            && LOOKUPVALUE( Agencia[Zona], Agencia[IdAgencia], Ejecutivo[IdAgencia] ) IN _Zonas
+			    )
+			
+			VAR _Mediana =
+			    MEDIANX( _Pares, [Equipo Operaciones] )
+			
+			RETURN _Mediana
+		formatString: #,0.0
+		displayFolder: Equipo
+		lineageTag: 50ad0a27-2b7d-5f1d-b95c-54c1ff49f278
+
+	/// Propósito : suma de saldos de la cartera; solo tiene sentido para un fin de mes.
+	measure 'Saldo Cartera' = SUM( Cartera[Saldo] )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Colocaciones
+		lineageTag: 3d9388ac-9a41-5ecb-bf43-7b7534f4b600
+
+	/// Propósito : saldo de colocaciones del plan en el período filtrado.
+	measure 'Meta Saldo Colocaciones' =
+			CALCULATE(
+			    SUM( 'Plan'[Monto] )
+			    , Escenario[CodigoEscenario] = "PL"
+			    , Rubro[CodigoRubro] = "meta_saldo_colocaciones"
+			)
+		formatString: #,0.0
+		isHidden
+		displayFolder: Colocaciones
+		lineageTag: f4e73e13-732f-5b1f-b6a5-d3749e5b73c0
+
+	/// Propósito : primer día del mes del corte, donde se mide el saldo de colocaciones.
+	measure 'PA Mes Colocaciones' =
+			VAR _Mes =
+			    DATE( YEAR( [PA Fecha Corte] ), MONTH( [PA Fecha Corte] ), 1 )
+			
+			RETURN _Mes
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 82f5304b-f1c8-5f4d-be1f-a6fa272d3dbf
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : saldo de colocaciones al fin del mes del corte de la zona elegida; sin selección, la red (K7).
+	measure 'Colocaciones Saldo' =
+			// El saldo de la red incluye la cartera que no tiene meta de agencia, como la sede central.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Mes =
+			    [PA Mes Colocaciones]
+			
+			VAR _Saldo =
+			    CALCULATE( [Saldo Cartera], Fecha[PrimerDiaMes] = _Mes, TREATAS( _Zonas, Agencia[Zona] ) )
+			
+			RETURN _Saldo
+		formatString: #,0.0
+		displayFolder: Colocaciones
+		lineageTag: 5a460663-ff2c-5bb5-8087-414c9267e13a
+
+	/// Propósito : meta de saldo de colocaciones al fin del mes del corte de la zona elegida; sin selección, la red (K7).
+	measure 'Colocaciones Meta' =
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Mes =
+			    [PA Mes Colocaciones]
+			
+			VAR _Meta =
+			    CALCULATE( [Meta Saldo Colocaciones], Fecha[PrimerDiaMes] = _Mes, TREATAS( _Zonas, Agencia[Zona] ) )
+			
+			RETURN _Meta
+		formatString: #,0.0
+		displayFolder: Colocaciones
+		lineageTag: ff09a6dd-fbbb-52cc-8f6c-74ecb96f3ffa
+
+	/// Propósito : saldo de colocaciones sobre su meta; vacío si la zona no tiene meta (K7).
+	measure 'Colocaciones Avance' =
+			VAR _Saldo =
+			    CONVERT( [Colocaciones Saldo], DOUBLE )
+			
+			VAR _Meta =
+			    CONVERT( [Colocaciones Meta], DOUBLE )
+			
+			VAR _Avance =
+			    IF( _Meta > 0, DIVIDE( _Saldo, _Meta ) )
+			
+			RETURN _Avance
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Colocaciones
+		lineageTag: a1a0fd4a-a7ca-5a58-9847-66959b286cd7
+
+	/// Propósito : menor avance de saldo contra meta entre las agencias de la zona elegida (K7).
+	measure 'Colocaciones Avance Agencia Mínimo' =
+			// Solo cuentan las agencias con meta; una con meta y sin saldo avanza 0.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    CALCULATETABLE( VALUES( Agencia[CodigoAgencia] ), TREATAS( _Zonas, Agencia[Zona] ) )
+			
+			VAR _Avances =
+			    ADDCOLUMNS(
+			        _Agencias
+			        , "@Avance"
+			        , VAR _Meta = CONVERT( [Colocaciones Meta], DOUBLE )
+			          RETURN IF( _Meta > 0, DIVIDE( CONVERT( COALESCE( [Colocaciones Saldo], 0 ), DOUBLE ), _Meta ) )
+			    )
+			
+			VAR _Minimo =
+			    MINX( _Avances, [@Avance] )
+			
+			RETURN _Minimo
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Colocaciones
+		lineageTag: ae4a8fe3-687b-5530-b311-50a7548d9676
+
+	/// Propósito : mayor avance de saldo contra meta entre las agencias de la zona elegida (K7).
+	measure 'Colocaciones Avance Agencia Máximo' =
+			// Solo cuentan las agencias con meta; una con meta y sin saldo avanza 0.
+			VAR _Zonas =
+			    FILTER(
+			        VALUES( Agencia[Zona] )
+			        , NOT ISFILTERED( SelectorZona[Zona] ) || Agencia[Zona] IN VALUES( SelectorZona[Zona] )
+			    )
+			
+			VAR _Agencias =
+			    CALCULATETABLE( VALUES( Agencia[CodigoAgencia] ), TREATAS( _Zonas, Agencia[Zona] ) )
+			
+			VAR _Avances =
+			    ADDCOLUMNS(
+			        _Agencias
+			        , "@Avance"
+			        , VAR _Meta = CONVERT( [Colocaciones Meta], DOUBLE )
+			          RETURN IF( _Meta > 0, DIVIDE( CONVERT( COALESCE( [Colocaciones Saldo], 0 ), DOUBLE ), _Meta ) )
+			    )
+			
+			VAR _Maximo =
+			    MAXX( _Avances, [@Avance] )
+			
+			RETURN _Maximo
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Colocaciones
+		lineageTag: 99e87aeb-8cdf-5b98-8f70-fd628297d0d6
+
+	/// Propósito : total de solicitudes del contexto, sin filtro de semana; base de las cifras de control C11 y C13.
+	measure 'Control Solicitudes Ingresadas' =
+			VAR _Cantidad =
+			    COALESCE( SUM( Solicitud[NumeroSolicitudes] ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: 49e6f346-a40c-5fbf-b92d-e3d2e045c700
+
+	/// Propósito : solicitudes en estado Desembolsada del contexto, sin filtro de semana.
+	measure 'Control Solicitudes Desembolsadas' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( SUM( Solicitud[NumeroSolicitudes] ), EstadoSolicitud[Estado] = "Desembolsada" ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: 6cb0feaf-af8d-592f-981a-a32e7899cdae
+
+	/// Propósito : solicitudes en estado Aprobada sin desembolso del contexto, sin filtro de semana.
+	measure 'Control Solicitudes Sin Desembolso' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( SUM( Solicitud[NumeroSolicitudes] ), EstadoSolicitud[Estado] = "Aprobada sin desembolso" ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: e508d45e-4f3b-5930-b0ec-375093646953
+
+	/// Propósito : solicitudes en estado Aprobada por desembolsar al corte del contexto, sin filtro de semana.
+	measure 'Control Solicitudes Por Desembolsar' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( SUM( Solicitud[NumeroSolicitudes] ), EstadoSolicitud[Estado] = "Aprobada por desembolsar al corte" ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: ee940ccc-dcab-53e2-9045-3b6a3579b3c8
+
+	/// Propósito : solicitudes en estado Rechazada del contexto, sin filtro de semana.
+	measure 'Control Solicitudes Rechazadas' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( SUM( Solicitud[NumeroSolicitudes] ), EstadoSolicitud[Estado] = "Rechazada" ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: d935de03-9077-5b9a-a72c-768e3cddfd08
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : solicitudes en estado Desistida en evaluación del contexto, sin filtro de semana.
+	measure 'Control Solicitudes Desistidas' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( SUM( Solicitud[NumeroSolicitudes] ), EstadoSolicitud[Estado] = "Desistida en evaluación" ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: c2117baf-acdb-5010-b64e-e9a56dc3eed2
+
+	/// Propósito : solicitudes en estado En evaluación al corte del contexto, sin filtro de semana.
+	measure 'Control Solicitudes En Evaluación' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( SUM( Solicitud[NumeroSolicitudes] ), EstadoSolicitud[Estado] = "En evaluación al corte" ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: 20b1f85f-150b-5a49-89af-56531ee3e033
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : solicitudes aprobadas o rechazadas del contexto, sin filtro de semana.
+	measure 'Control Solicitudes Decididas' =
+			VAR _Cantidad =
+			    COALESCE( CALCULATE( SUM( Solicitud[NumeroSolicitudes] ), EstadoSolicitud[EsDecidida] = 1 ), 0 )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: 404af2be-38d0-5ead-b60b-e6595d66a768
+
+	/// Propósito : monto desembolsado de las solicitudes en estado Desembolsada, en millones de soles.
+	measure 'Control Monto Desembolsado' =
+			VAR _Monto =
+			    CALCULATE( SUM( Solicitud[MontoDesembolsado] ), EstadoSolicitud[Estado] = "Desembolsada" )
+			
+			RETURN _Monto
+		formatString: #,0.0
+		isHidden
+		displayFolder: Control
+		lineageTag: 17f33e58-4557-51a1-8b08-fab10e2a9671
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : monto solicitado de todas las solicitudes del contexto, en millones de soles.
+	measure 'Control Monto Solicitado' =
+			VAR _Monto =
+			    SUM( Solicitud[MontoSolicitado] )
+			
+			RETURN _Monto
+		formatString: #,0.0
+		isHidden
+		displayFolder: Control
+		lineageTag: ab69a710-ed4a-51bc-ba7e-284486d498fc
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : suma de días hábiles de respuesta de las solicitudes del contexto, sin filtro de semana.
+	measure 'Control Días de Respuesta' =
+			VAR _Dias =
+			    SUM( Solicitud[DiasRespuestaTotal] )
+			
+			RETURN _Dias
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: 6755e0e3-79c5-55ee-badc-a02b1f755a93
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : solicitudes decididas dentro del estándar de respuesta del contexto, sin filtro de semana.
+	measure 'Control Decididas en Estándar' =
+			VAR _Cantidad =
+			    SUM( Solicitud[DecididasEnEstandar] )
+			
+			RETURN _Cantidad
+		formatString: #,0
+		isHidden
+		displayFolder: Control
+		lineageTag: 90747d84-af4f-54c6-82b6-632a6e543624
+
+	/// Propósito : porcentaje de decididas que se aprobaron en el contexto, sin filtro de semana (C13).
+	measure 'Control Aprobación %' =
+			VAR _Aprobadas =
+			    [Control Solicitudes Desembolsadas] + [Control Solicitudes Sin Desembolso] + [Control Solicitudes Por Desembolsar]
+			
+			RETURN
+			    100 * DIVIDE( CONVERT( _Aprobadas, DOUBLE ), [Control Solicitudes Decididas] )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Control
+		lineageTag: 4972a7d8-b6f5-5ec4-90d6-51dd89c19d4f
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : porcentaje de aprobadas con desembolso que se desembolsaron en el contexto, sin filtro de semana (C13).
+	measure 'Control Conversión %' =
+			VAR _Cierre =
+			    [Control Solicitudes Desembolsadas] + [Control Solicitudes Sin Desembolso]
+			
+			RETURN
+			    100 * DIVIDE( CONVERT( [Control Solicitudes Desembolsadas], DOUBLE ), _Cierre )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Control
+		lineageTag: 08667eef-2610-5eeb-adbd-37d36a3744e7
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : porcentaje de ingresadas que se desistieron en el contexto, sin filtro de semana (C13).
+	measure 'Control Desistimiento %' =
+			VAR _Porcentaje =
+			    100 * DIVIDE( CONVERT( [Control Solicitudes Desistidas], DOUBLE ), [Control Solicitudes Ingresadas] )
+			
+			RETURN _Porcentaje
+		formatString: #,0.0
+		isHidden
+		displayFolder: Control
+		lineageTag: c64df434-efd6-5401-9d32-73c13eb4cf94
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	/// Propósito : porcentaje de decididas dentro del estándar de respuesta en el contexto, sin filtro de semana (C13).
+	measure 'Control En Estándar %' =
+			VAR _Porcentaje =
+			    100 * DIVIDE( CONVERT( [Control Decididas en Estándar], DOUBLE ), [Control Solicitudes Decididas] )
+			
+			RETURN _Porcentaje
+		formatString: #,0.0
+		isHidden
+		displayFolder: Control
+		lineageTag: dcb8000b-e19e-5e46-bef9-9ba6fa2d7c99
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
+
+	column Columna1
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 0b6ae7f4-d6d2-4dc8-a797-75bfee321179
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Medidas = m
+		mode: import
+		source =
+				// Propósito : aloja las medidas del modelo; no trae datos.
+				// Entradas  : ninguna.
+				// Salidas   : una tabla vacía con la columna oculta Columna1.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Table.FromRows({}, type table [Columna1 = text])
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

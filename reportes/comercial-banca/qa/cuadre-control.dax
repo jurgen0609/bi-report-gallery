@@ -1,0 +1,73 @@
+// Propósito : devuelve las cifras de control C10 a C13 que calcula el modelo desde el agregado diario de solicitudes.
+// Entradas  : las medidas de la carpeta Control; las cohortes de C13 son 2025 completo y 2026 hasta agosto.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Totales =
+        ROW(
+            "c10_desembolsadas_filas", [Control Solicitudes Desembolsadas]
+            , "c10_desembolsadas_monto", [Control Monto Desembolsado]
+            , "c11_aprobadas_por_desembolsar", [Control Solicitudes Por Desembolsar]
+            , "c11_aprobadas_sin_desembolso", [Control Solicitudes Sin Desembolso]
+            , "c11_decididas", [Control Solicitudes Decididas]
+            , "c11_desembolsadas", [Control Solicitudes Desembolsadas]
+            , "c11_desistidas", [Control Solicitudes Desistidas]
+            , "c11_en_evaluacion", [Control Solicitudes En Evaluación]
+            , "c11_ingresadas", [Control Solicitudes Ingresadas]
+            , "c11_ingresadas_diciembre_2024", CALCULATE( [Control Solicitudes Ingresadas], Solicitud[IdFecha] <= 20241231 )
+            , "c11_rechazadas", [Control Solicitudes Rechazadas]
+            , "c12_decididas_en_estandar", [Control Decididas en Estándar]
+            , "c12_dias_respuesta", [Control Días de Respuesta]
+            , "c12_monto_solicitado", [Control Monto Solicitado]
+        )
+
+    VAR _CeldasTotales =
+        UNION(
+            SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c10_desembolsadas_filas", "Obtenido", CONVERT( MAXX( _Totales, [c10_desembolsadas_filas] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c10_desembolsadas_monto", "Obtenido", CONVERT( MAXX( _Totales, [c10_desembolsadas_monto] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_aprobadas_por_desembolsar", "Obtenido", CONVERT( MAXX( _Totales, [c11_aprobadas_por_desembolsar] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_aprobadas_sin_desembolso", "Obtenido", CONVERT( MAXX( _Totales, [c11_aprobadas_sin_desembolso] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_decididas", "Obtenido", CONVERT( MAXX( _Totales, [c11_decididas] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_desembolsadas", "Obtenido", CONVERT( MAXX( _Totales, [c11_desembolsadas] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_desistidas", "Obtenido", CONVERT( MAXX( _Totales, [c11_desistidas] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_en_evaluacion", "Obtenido", CONVERT( MAXX( _Totales, [c11_en_evaluacion] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_ingresadas", "Obtenido", CONVERT( MAXX( _Totales, [c11_ingresadas] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_ingresadas_diciembre_2024", "Obtenido", CONVERT( MAXX( _Totales, [c11_ingresadas_diciembre_2024] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c11_rechazadas", "Obtenido", CONVERT( MAXX( _Totales, [c11_rechazadas] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c12_decididas_en_estandar", "Obtenido", CONVERT( MAXX( _Totales, [c12_decididas_en_estandar] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c12_dias_respuesta", "Obtenido", CONVERT( MAXX( _Totales, [c12_dias_respuesta] ), DOUBLE ), "Texto", "" )
+            , SELECTCOLUMNS( ROW( "k", 1 ), "Codigo", "c12_monto_solicitado", "Obtenido", CONVERT( MAXX( _Totales, [c12_monto_solicitado] ), DOUBLE ), "Texto", "" )
+        )
+
+    VAR _Cohorte2025 =
+        SELECTCOLUMNS(
+            VALUES( Producto[NombreProducto] )
+            , "@Prefijo", "c13_" & LOWER( Producto[NombreProducto] ) & "_2025"
+            , "Aprobacion", CALCULATE( [Control Aprobación %], Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 )
+            , "Conversion", CALCULATE( [Control Conversión %], Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 )
+            , "Desistimiento", CALCULATE( [Control Desistimiento %], Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 )
+            , "EnEstandar", CALCULATE( [Control En Estándar %], Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 )
+        )
+
+    VAR _Cohorte2026 =
+        SELECTCOLUMNS(
+            VALUES( Producto[NombreProducto] )
+            , "@Prefijo", "c13_" & LOWER( Producto[NombreProducto] ) & "_2026"
+            , "Aprobacion", CALCULATE( [Control Aprobación %], Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 )
+            , "Conversion", CALCULATE( [Control Conversión %], Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 )
+            , "Desistimiento", CALCULATE( [Control Desistimiento %], Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 )
+            , "EnEstandar", CALCULATE( [Control En Estándar %], Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 )
+        )
+
+    VAR _Cohortes =
+        UNION( _Cohorte2025, _Cohorte2026 )
+
+    VAR _CeldasCohortes =
+        UNION(
+            SELECTCOLUMNS( _Cohortes, "Codigo", [@Prefijo] & "_aprobacion_pct", "Obtenido", [Aprobacion], "Texto", "" )
+            , SELECTCOLUMNS( _Cohortes, "Codigo", [@Prefijo] & "_conversion_pct", "Obtenido", [Conversion], "Texto", "" )
+            , SELECTCOLUMNS( _Cohortes, "Codigo", [@Prefijo] & "_desistimiento_pct", "Obtenido", [Desistimiento], "Texto", "" )
+            , SELECTCOLUMNS( _Cohortes, "Codigo", [@Prefijo] & "_en_estandar_pct", "Obtenido", [EnEstandar], "Texto", "" )
+        )
+
+EVALUATE
+    UNION( _CeldasTotales, _CeldasCohortes )

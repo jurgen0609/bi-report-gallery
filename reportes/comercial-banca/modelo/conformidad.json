@@ -1,0 +1,10 @@
+{
+  "base": "finanzas-banca",
+  "tablas": ["Fecha", "Producto", "Rubro", "Escenario", "Plan", "Cartera", "Desembolso"],
+  "agrega": {
+    "Plan": ["IdAgencia"],
+    "Cartera": ["IdAgencia"],
+    "Desembolso": ["IdAgencia", "IdEjecutivo"],
+    "Fecha": ["AnioIso", "SemanaIso", "ClaveSemana"]
+  }
+}

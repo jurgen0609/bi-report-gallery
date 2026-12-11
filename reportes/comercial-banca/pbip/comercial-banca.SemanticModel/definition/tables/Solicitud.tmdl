@@ -1,0 +1,130 @@
+/// Propósito : solicitudes de crédito agrupadas por día de ingreso, agencia, ejecutivo, producto y estado (el gold también las separa por segmento, que el modelo no importa); el día de ingreso es el de la cohorte (D2 y D11)
+table Solicitud
+	lineageTag: 18ea7128-842b-4707-aa1a-5a993c51fea0
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 0b1b3ee7-f6f1-418b-a932-045dacdb1f24
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdAgencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 793cc723-bc52-4359-9afe-52529c5ff56f
+		summarizeBy: none
+		sourceColumn: IdAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEjecutivo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: eab70ef4-f082-4bde-96b0-cde20c1c866e
+		summarizeBy: none
+		sourceColumn: IdEjecutivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: ff3d6312-09b1-45a2-9c04-155007e99da5
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: fd89a22f-9161-4f0e-9eeb-7c7902b21777
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	column NumeroSolicitudes
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e7228205-1550-4d22-9f0e-71ac3448109b
+		summarizeBy: none
+		sourceColumn: NumeroSolicitudes
+
+		annotation SummarizationSetBy = Automatic
+
+	column MontoSolicitado
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: ae6cb87a-f274-4687-b35f-e536eea54582
+		summarizeBy: none
+		sourceColumn: MontoSolicitado
+
+		annotation SummarizationSetBy = Automatic
+
+	column MontoDesembolsado
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: b29d1fda-83e4-453a-9463-3b198863ead1
+		summarizeBy: none
+		sourceColumn: MontoDesembolsado
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiasRespuestaTotal
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 1dc24928-8b2a-4ccc-a854-498812e4d09b
+		summarizeBy: none
+		sourceColumn: DiasRespuestaTotal
+
+		annotation SummarizationSetBy = Automatic
+
+	column DecididasEnEstandar
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 60eba6ba-a673-470a-a383-2bbe51e2259c
+		summarizeBy: none
+		sourceColumn: DecididasEnEstandar
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Solicitud = m
+		mode: import
+		source =
+				// Propósito : importa hecho_solicitud_dia a la tabla Solicitud del modelo.
+				// Entradas  : hecho_solicitud_dia.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Solicitud del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_solicitud_dia.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdSegmento"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"MontoSolicitado", Currency.Type}, {"MontoDesembolsado", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
