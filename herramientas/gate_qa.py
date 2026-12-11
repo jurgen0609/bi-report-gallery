@@ -26,6 +26,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any, NamedTuple
 from urllib.parse import unquote
 
+from herramientas.conformidad_modelos import ConformidadInvalidaError
+from herramientas.conformidad_modelos import evaluar_reporte as evaluar_conformidad
 from herramientas.construir_datos import CARPETA_HUELLAS, listar_carpetas_gold, listar_sectores
 from herramientas.cuadre_modelo import CuadreInvalidoError, evaluar_reporte
 from herramientas.entorno import cargar_entorno
@@ -598,6 +600,25 @@ def capa_cuadre_modelo(_modo: str) -> str | NoAplica:
     return "; ".join(detalles)
 
 
+def revisar_conformidad() -> str | None:
+    """Comprueba la conformidad de cada reporte que declara ``modelo/conformidad.json``.
+
+    Returns:
+        El detalle con las tablas y medidas comparadas; None si ningún reporte la declara.
+
+    Raises:
+        CapaFallidaError: si un modelo cambia lo que comparte con su base.
+    """
+    reportes = listar_reportes(CARPETA_REPORTES, "modelo/conformidad.json")
+    detalles = []
+    for carpeta in reportes:
+        try:
+            detalles.append(f"{carpeta.name} {evaluar_conformidad(RAIZ, carpeta)}")
+        except ConformidadInvalidaError as error:
+            raise CapaFallidaError(f"{carpeta.name}: {error.detalle}", error.salida) from error
+    return f"conformidad: {'; '.join(detalles)}" if detalles else None
+
+
 def capa_reporte(_modo: str) -> str | NoAplica:
     """Valida cada PBIP contra los esquemas que declara; los temas, además, tipados por visual.
 
@@ -608,7 +629,8 @@ def capa_reporte(_modo: str) -> str | NoAplica:
         El detalle, o no aplica mientras no haya un PBIP.
 
     Raises:
-        CapaFallidaError: si un archivo no cumple su esquema o el PBIP no declara ninguno.
+        CapaFallidaError: si un archivo no cumple su esquema, el PBIP no declara ninguno o un
+            modelo no es conforme con su base.
     """
     if not any(CARPETA_REPORTES.glob("**/*.pbip")):
         return NoAplica("Sin PBIP en reportes/")
@@ -627,7 +649,8 @@ def capa_reporte(_modo: str) -> str | NoAplica:
         f"AVISO: {declarada} no está publicado, se validó contra {usada}"
         for declarada, usada in validacion.sustituciones.items()
     ] + [f"AVISO: {aviso}" for aviso in validacion.avisos]
-    return "; ".join([detalle, *avisos])
+    conformidad = revisar_conformidad()
+    return "; ".join([detalle, *([conformidad] if conformidad else []), *avisos])
 
 
 def capa_seguridad(modo: str) -> str:

@@ -1,8 +1,9 @@
 """Cuadra las cifras de control del generador y del prototipo con las que calcula el modelo.
 
-Entradas  : ``reportes/<reporte>/qa/cuadre.json`` (manifiesto del sector, códigos de cifra y, si
-            el reporte tiene prototipo, su ``datos.json`` y las cifras de otros turnos), el TMDL
-            del PBIP y, para escribir la evidencia, la medición de ``cuadrar_modelo.ps1``.
+Entradas  : ``reportes/<reporte>/qa/cuadre.json`` (manifiesto del sector con sus secciones,
+            códigos de cifra y, si el reporte tiene prototipo, su ``datos.json``, las cifras de
+            otros turnos y las referencias escritas a mano), el TMDL del PBIP y, para escribir la
+            evidencia, la medición de ``cuadrar_modelo.ps1``.
 Salidas   : ``reportes/<reporte>/qa/cuadre-modelo.json``: esperado, obtenido y si cuadra por cifra,
             más la huella del TMDL medido. La capa ``cuadre_modelo`` del gate la vuelve a evaluar.
 Ejecución : lo llama ``herramientas/cuadrar_modelo.ps1``; sale con 0 si todo cuadra y con 1 si no.
@@ -26,6 +27,10 @@ DECIMALES_PROTOTIPO = 4
 # Decimales con que se guarda un número en datos.json: más que los 4 del gold, para no redondear
 # dos veces una razón, y pocos para que el archivo no dependa del último bit de un double.
 DECIMALES_DATOS = 6
+# Texto que reemplaza un vacío de la clave en el código de una cifra del prototipo.
+MARCA_TOTAL = "*"
+# Secciones del manifiesto de las que salen las ``cifras``, si cuadre.json no declara otras.
+SECCIONES_POR_DEFECTO = ["totales"]
 # Secciones opcionales de cuadre.json con celdas esperadas y el prefijo de sus códigos.
 SECCIONES_DE_DATOS = (("prototipo", ""), ("turnos", "turnos/"))
 
@@ -118,19 +123,30 @@ def leer_consulta(
         CuadreInvalidoError: si no hay filas o la clave no las identifica una a una.
     """
     columnas_clave = clave if isinstance(clave, list) else [clave]
-    claves = [tuple(fila.get(columna) for columna in columnas_clave) for fila in filas]
-    if not claves or any(None in valores for valores in claves) or len(set(claves)) != len(claves):
+    # Un vacío en la clave es el total de esa dimensión y se escribe ``*`` en el código.
+    claves = [
+        "|".join(
+            MARCA_TOTAL if fila.get(columna) is None else str(fila[columna])
+            for columna in columnas_clave
+        )
+        for fila in filas
+    ]
+    if (
+        not claves
+        or any(columna not in fila for fila in filas for columna in columnas_clave)
+        or len(set(claves)) != len(claves)
+    ):
         raise CuadreInvalidoError(
             f"Prototipo inválido: {consulta} no tiene filas o una clave única por fila"
         )
     return [
         CifraEsperada(
-            f"{prefijo}{consulta}/{'|'.join(map(str, valores))}/{columna}",
+            f"{prefijo}{consulta}/{codigo_clave}/{columna}",
             convertir_celda(valor),
             DECIMALES_PROTOTIPO,
             DECIMALES_DATOS,
         )
-        for fila, valores in zip(filas, claves, strict=True)
+        for fila, codigo_clave in zip(filas, claves, strict=True)
         for columna, valor in fila.items()
         if columna not in columnas_clave and columna not in omitir
     ]
@@ -163,16 +179,73 @@ def leer_prototipo(
     ]
 
 
+def leer_cifras_del_manifiesto(
+    manifiesto: Mapping[str, Any], secciones: Sequence[str], codigos: Sequence[str]
+) -> list[CifraEsperada]:
+    """Lee del manifiesto las cifras que el reporte cuadra.
+
+    Args:
+        manifiesto: contenido del manifiesto del sector.
+        secciones: secciones del manifiesto donde se buscan los códigos.
+        codigos: códigos de las cifras, en el orden en que se cuadran.
+
+    Returns:
+        Una cifra por código, con su valor y sus decimales.
+
+    Raises:
+        CuadreInvalidoError: si un código no está en las secciones o está en más de una.
+    """
+    por_codigo: dict[str, Mapping[str, Any]] = {}
+    repetidos = []
+    for seccion in secciones:
+        for codigo, cifra in manifiesto[seccion].items():
+            if codigo in por_codigo:
+                repetidos.append(codigo)
+            por_codigo[codigo] = cifra
+    faltantes = [codigo for codigo in codigos if codigo not in por_codigo]
+    if faltantes or repetidos or not codigos:
+        causa = ", ".join(faltantes + repetidos) or "la lista está vacía"
+        raise CuadreInvalidoError(
+            f"Cifra inválida en las secciones {', '.join(secciones)}: {causa}"
+        )
+    return [
+        CifraEsperada(
+            codigo, Decimal(por_codigo[codigo]["valor"]), por_codigo[codigo]["decimales"]
+        )
+        for codigo in codigos
+    ]
+
+
+def leer_referencias(referencias: Sequence[Mapping[str, Any]]) -> list[CifraEsperada]:
+    """Lee las cifras de referencia que cuadre.json declara a mano.
+
+    Args:
+        referencias: una entrada por cifra, con ``codigo``, ``valor`` y ``decimales``; un
+            ``valor`` nulo exige que el modelo la deje vacía.
+
+    Returns:
+        Una cifra por entrada.
+    """
+    return [
+        CifraEsperada(
+            referencia["codigo"],
+            None if referencia["valor"] is None else Decimal(str(referencia["valor"])),
+            referencia["decimales"],
+        )
+        for referencia in referencias
+    ]
+
+
 def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
-    """Lee las cifras que el reporte tiene que cuadrar: del manifiesto y del prototipo.
+    """Lee las cifras que el reporte tiene que cuadrar: del manifiesto, del prototipo y a mano.
 
     Args:
         raiz: raíz del repo.
         carpeta: ``reportes/<reporte>``.
 
     Returns:
-        Cada cifra por su código: las de ``cuadre.json`` en su orden, después las del prototipo y
-        al final las de ``turnos``.
+        Cada cifra por su código: las de ``cuadre.json`` en su orden, después las del prototipo,
+        las de ``turnos`` y al final las ``referencias``.
 
     Raises:
         CuadreInvalidoError: si falta la configuración, el manifiesto no trae una cifra, una
@@ -183,18 +256,12 @@ def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
         raise CuadreInvalidoError(f"Falta {carpeta.name}/qa/cuadre.json")
     configuracion = json.loads(ruta.read_text(encoding="utf-8"))
     manifiesto = json.loads((raiz / configuracion["manifiesto"]).read_text(encoding="utf-8"))
-    totales = manifiesto["totales"]
-    faltantes = [codigo for codigo in configuracion["cifras"] if codigo not in totales]
-    if faltantes or not configuracion["cifras"]:
-        causa = ", ".join(faltantes) or "la lista está vacía"
-        raise CuadreInvalidoError(f"Cifra inválida en {carpeta.name}: {causa}")
-    esperadas = [
-        CifraEsperada(codigo, Decimal(totales[codigo]["valor"]), totales[codigo]["decimales"])
-        for codigo in configuracion["cifras"]
-    ]
+    secciones = configuracion.get("secciones", SECCIONES_POR_DEFECTO)
+    esperadas = leer_cifras_del_manifiesto(manifiesto, secciones, configuracion["cifras"])
     for seccion, prefijo in SECCIONES_DE_DATOS:
         if seccion in configuracion:
             esperadas += leer_prototipo(raiz, configuracion[seccion], prefijo)
+    esperadas += leer_referencias(configuracion.get("referencias", []))
     por_codigo = {cifra.codigo: cifra for cifra in esperadas}
     if len(por_codigo) != len(esperadas):
         veces = Counter(cifra.codigo for cifra in esperadas)
