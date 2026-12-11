@@ -19,3 +19,5 @@ sources:
       - name: resultado
       - name: plan
       - name: patrimonio
+      - name: solicitud
+      - name: parametro_solicitud

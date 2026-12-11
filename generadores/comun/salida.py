@@ -104,6 +104,22 @@ def calcular_sha256(ruta: Path) -> str:
         return hashlib.file_digest(archivo, "sha256").hexdigest()
 
 
+def formatear_totales(totales: Mapping[str, int | Decimal]) -> dict[str, dict[str, object]]:
+    """Deja las cifras de control con la forma del manifiesto.
+
+    Args:
+        totales: cada cifra por su código.
+
+    Returns:
+        Por código, en orden, el valor como texto y sus decimales: un decimal en coma flotante
+        perdería céntimos.
+    """
+    return {
+        codigo: {"valor": str(valor), "decimales": max(-Decimal(valor).as_tuple().exponent, 0)}
+        for codigo, valor in sorted(totales.items())
+    }
+
+
 def escribir_sector(
     sector: str,
     semilla: int,
@@ -151,11 +167,7 @@ def escribir_sector(
         "sector": sector,
         "semilla": semilla,
         "archivos": archivos,
-        # El valor va como texto: un decimal en coma flotante perdería céntimos.
-        "totales": {
-            codigo: {"valor": str(valor), "decimales": max(-Decimal(valor).as_tuple().exponent, 0)}
-            for codigo, valor in sorted(totales.items())
-        },
+        "totales": formatear_totales(totales),
         **(extras or {}),
     }
     ruta_manifiesto.parent.mkdir(parents=True, exist_ok=True)

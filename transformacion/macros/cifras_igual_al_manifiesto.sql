@@ -1,10 +1,11 @@
 -- Propósito : compara las cifras calculadas en SQL con las que calculó el generador en Python.
--- Entradas  : un modelo con las columnas Codigo y Valor; generadores/<sector>/manifiesto.json.
+-- Entradas  : un modelo con las columnas Codigo y Valor; generadores/<sector>/manifiesto.json, en la
+--             sección que se compara (totales, si no se indica).
 -- Salidas   : una fila por cifra que falta o no coincide; sin filas, la prueba pasa.
-{% test cifras_igual_al_manifiesto(model, sector) %}
+{% test cifras_igual_al_manifiesto(model, sector, seccion='totales') %}
 
 WITH Manifiesto AS (
-    SELECT CAST(content AS JSON) -> 'totales' AS Totales
+    SELECT CAST(content AS JSON) -> '{{ seccion }}' AS Totales
     FROM read_text('{{ var("ruta_generadores") }}/{{ sector }}/manifiesto.json')
 ),
 

@@ -7,6 +7,11 @@
       "sha256": "b0ff0cb4770cc8a65f58493132e1bd77c99e9b123aa7951206af632cb13d0216"
     },
     {
+      "nombre": "dim_cartera_ejecutivo.parquet",
+      "filas": 1200,
+      "sha256": "1c1b0dcf567e6c10030244c57a63ea4edf4c9fe37495028bc3ca10ed4598619e"
+    },
+    {
       "nombre": "dim_ejecutivo.parquet",
       "filas": 1200,
       "sha256": "69ab2bbfb5313523606d182a87eb6921dce63c74a054d12941a37b7b4fe46f52"
@@ -60,6 +65,16 @@
       "nombre": "hecho_resultado.parquet",
       "filas": 78225,
       "sha256": "505f6994460951aa63378625221b4261075cd521fc0cc54b042e0c7895e956ac"
+    },
+    {
+      "nombre": "hecho_solicitud.parquet",
+      "filas": 2295967,
+      "sha256": "cec6fe40435c4061af7663c1749bc4f84abc1622e3cae28b38875d2328243dd2"
+    },
+    {
+      "nombre": "hecho_solicitud_dia.parquet",
+      "filas": 1160243,
+      "sha256": "bef4f4c9aef33e42d0a4746f9d5ad7fe44179dc026cd458d79085150581332e6"
     }
   ]
 }

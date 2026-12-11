@@ -1,6 +1,7 @@
 # Propósito : fija las magnitudes del banco ficticio Plenabank, calibradas o declaradas.
 # Entradas  : series del agregado «Empresas Bancarias» de BCRPData, consultadas el 2026-12-07 cada
-#             código por separado, y parámetros propios de la spec reportes/finanzas-banca/spec.md.
+#             código por separado, y parámetros propios de las specs de reportes/finanzas-banca y
+#             reportes/comercial-banca.
 # Salidas   : las lee generadores/banca/calibracion.py; los montos van en millones de soles y los
 #             porcentajes en puntos (2.5 es 2,5 %).
 
@@ -313,6 +314,50 @@ banda_hipotecario = 0.50
 # Peso de cada mes, de enero a diciembre, en el número de operaciones.
 estacionalidad_consumo = [0.80, 0.90, 1.00, 0.97, 1.02, 0.98, 1.10, 1.00, 0.98, 1.02, 1.03, 1.30]
 estacionalidad_resto = [0.88, 0.92, 1.02, 0.98, 1.03, 1.00, 0.97, 1.01, 1.00, 1.04, 1.04, 1.11]
+
+# Embudo de solicitudes de Comercial: supuestos de reportes/comercial-banca/spec.md, sección 8, sin
+# serie pública. Un bloque por producto, en el orden de [[producto]]. Los pares de aprobación y de
+# «dentro del estándar» son 2025 y 2026; los de respuesta y desembolso, mínimo y máximo en días
+# hábiles. Las tasas van en puntos porcentuales.
+[[solicitud.producto]]
+nombre = "Empresas"
+aprobacion = [82, 82]
+desistidas = 4
+conversion = 93
+respuesta = [3, 12]
+estandar = 8
+dentro_estandar = [88, 88]
+desembolso = [1, 10]
+
+[[solicitud.producto]]
+nombre = "MYPE"
+aprobacion = [70, 64]
+desistidas = 7
+conversion = 90
+respuesta = [0, 4]
+estandar = 2
+dentro_estandar = [88, 82]
+desembolso = [0, 3]
+
+[[solicitud.producto]]
+nombre = "Consumo"
+aprobacion = [66, 59]
+desistidas = 9
+conversion = 88
+respuesta = [0, 2]
+estandar = 1
+dentro_estandar = [88, 82]
+desembolso = [0, 2]
+
+[[solicitud.producto]]
+nombre = "Hipotecario"
+aprobacion = [74, 74]
+desistidas = 12
+conversion = 80
+respuesta = [5, 20]
+estandar = 15
+dentro_estandar = [88, 88]
+desembolso = [10, 40]
 
 [estacionalidad]
 # Peso de cada mes en el gasto: personal sube por las gratificaciones de julio y diciembre.

@@ -1,5 +1,5 @@
--- Propósito : avisa si el volumen de un hecho se aleja del documentado en el ADR 0007.
--- Entradas  : los cinco hechos de banca.
+-- Propósito : avisa si el volumen de un hecho se aleja del documentado en los ADR 0007 y 0018.
+-- Entradas  : los siete hechos de banca.
 -- Salidas   : una fila por hecho fuera de su banda; es un aviso, no detiene la construcción.
 {{ config(severity='warn') }}
 
@@ -10,6 +10,8 @@ WITH Banda (Hecho, Minimo, Maximo) AS (
     , ('resultado', 70000, 90000)
     , ('plan', 165000, 205000)
     , ('patrimonio', 55, 62)
+    , ('solicitud', 2100000, 2500000)
+    , ('solicitud_dia', 1000000, 2300000)
 )
 
 , Conteo AS (
@@ -37,6 +39,16 @@ WITH Banda (Hecho, Minimo, Maximo) AS (
         'patrimonio' AS Hecho
         , COUNT(*) AS Filas
     FROM {{ ref('banca_hecho_patrimonio') }}
+    UNION ALL
+    SELECT
+        'solicitud' AS Hecho
+        , COUNT(*) AS Filas
+    FROM {{ ref('banca_hecho_solicitud') }}
+    UNION ALL
+    SELECT
+        'solicitud_dia' AS Hecho
+        , COUNT(*) AS Filas
+    FROM {{ ref('banca_hecho_solicitud_dia') }}
 )
 
 SELECT

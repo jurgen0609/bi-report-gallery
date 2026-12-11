@@ -1,8 +1,9 @@
 """Genera el sector banca: el banco ficticio Plenabank de 2025 al corte de setiembre de 2026.
 
 Entradas  : ``generadores/banca/calibracion.toml`` y la semilla (``--semilla``).
-Salidas   : ``datos/banca/*.parquet``, las dimensiones y los hechos del reporte, y
-            ``generadores/banca/manifiesto.json`` con huellas, cifras de control y rangos.
+Salidas   : ``datos/banca/*.parquet``, las dimensiones y los hechos de los reportes, y
+            ``generadores/banca/manifiesto.json`` con huellas, cifras de control y rangos. Las de
+            Finanzas van en ``totales`` y las del embudo de Comercial, en ``totales_embudo``.
 Ejecución : ``.venv/Scripts/python -m generadores.banca``; reejecutable, reescribe la salida.
 """
 
@@ -21,6 +22,7 @@ from generadores.banca.calibracion import (
 )
 from generadores.banca.cartera import construir_cartera, construir_saldos
 from generadores.banca.cifras import calcular_cifras, calcular_rangos
+from generadores.banca.cifras_embudo import calcular_cifras_embudo
 from generadores.banca.cubo import RANURAS_META, RANURAS_RESULTADO, extraer_filas
 from generadores.banca.desembolsos import construir_desembolsos
 from generadores.banca.dimensiones import (
@@ -41,7 +43,8 @@ from generadores.banca.plan import (
     construir_patrimonio,
     construir_plan,
 )
-from generadores.comun.salida import Tabla, armar_decimal, escribir_sector
+from generadores.banca.solicitudes import construir_parametros, construir_solicitudes
+from generadores.comun.salida import Tabla, armar_decimal, escribir_sector, formatear_totales
 
 RAIZ = Path(__file__).resolve().parents[2]
 CARPETA_DATOS = RAIZ / "datos" / "banca"
@@ -59,6 +62,8 @@ CLAVES = {
     "resultado": ["IdFecha", "IdAgencia", "IdProducto", "IdRubro"],
     "plan": ["IdFecha", "IdEscenario", "IdAgencia", "IdProducto", "IdRubro"],
     "patrimonio": ["IdFecha", "IdEscenario"],
+    "solicitud": ["IdSolicitud"],
+    "parametro_solicitud": ["IdProducto"],
 }
 
 logger = logging.getLogger(__name__)
@@ -126,6 +131,8 @@ def construir_tablas(calibracion: Calibracion, semilla: int) -> dict[str, pa.Tab
         "patrimonio": construir_patrimonio(
             metas, real, plan, forecast, calibracion.datos["patrimonio"]["mes_dividendo"]
         ),
+        "solicitud": construir_solicitudes(calibracion, desembolsos.tabla, semilla),
+        "parametro_solicitud": construir_parametros(calibracion),
     }
 
 
@@ -142,6 +149,9 @@ def generar(semilla: int, carpeta: Path, ruta_manifiesto: Path) -> dict:
     """
     calibracion = cargar_calibracion()
     tablas = construir_tablas(calibracion, semilla)
+    embudo = calcular_cifras_embudo(
+        tablas["solicitud"], tablas["calendario"], calibracion.datos["solicitud"]["producto"]
+    )
     return escribir_sector(
         "banca",
         semilla,
@@ -149,7 +159,10 @@ def generar(semilla: int, carpeta: Path, ruta_manifiesto: Path) -> dict:
         calcular_cifras(tablas),
         carpeta,
         ruta_manifiesto,
-        extras={"rangos": calcular_rangos(calibracion)},
+        extras={
+            "rangos": calcular_rangos(calibracion),
+            "totales_embudo": formatear_totales(embudo),
+        },
     )
 
 
