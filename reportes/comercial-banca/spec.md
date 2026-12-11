@@ -1,6 +1,7 @@
 # Spec V3: Seguimiento comercial de Plenabank
 
-Estado: **firmada por Jurgen** (2026-12-11). Es el paso R1 de la receta de cada reporte de la vitrina;
+Estado: **firmada por Jurgen** (2026-12-11); enmienda de R2 (D18 a D20, arranque del embudo) aprobada el
+2026-12-11. Es el paso R1 de la receta de cada reporte de la vitrina;
 el siguiente es R2 (datos). Comercial reusa el gold de banca de V1 sin cambiar un byte y suma el embudo de
 solicitudes. Las cifras medidas salen del gold de `main` (`b4bd4d7`, con las 12 huellas de `a675fea`) y se
 recalcularon por script el 2026-12-11. Montos en millones de soles.
@@ -93,6 +94,10 @@ varianzas, que llevan además el signo. La semana en curso lleva la marca «en c
 - **Semana inicial (D5).** El reporte abre en la S39, la última cerrada. La S40 aparece como «en curso».
 - **Metas solo de 2026 (D9).** Una semana o un mes de 2025 muestra real y año anterior, sin meta.
 - **Corte.** 30/09/2026. Las solicitudes llevan su estado a esa fecha (sección 7).
+- **Primera semana (D19).** Los desembolsos de V1 empiezan el 02/01/2025, y el 30 y el 31/12/2024 son días hábiles
+  sin operaciones. La S01 de 2025 es parcial: 4,118 operaciones y 128.9, contra 12,772 y 377.1 en la S01 de 2026, con
+  4 días hábiles en cada una. Por eso K1 a K6 de la S01 de 2026 van sin ΔPY: la medida devuelve vacío y «¿Cómo leer?»
+  lo explica. El chip Semana empieza en la S01 de 2025, marcada «semana parcial»; las semanas de 2024 no se listan.
 
 ## 7. Hechos y grano
 
@@ -105,6 +110,11 @@ Matriz de bus: se suman 2 filas y ninguna dimensión cambia. Las 12 tablas de `g
 | `hecho_plan` | Mes, agencia, producto, rubro o meta, escenario | mes | ✓ | ✓ | | | los dos |
 | `hecho_solicitud` | Una fila por solicitud, con su estado al corte (se mide en R2, del orden de 2.3 M) | ingreso | ✓ | ✓ | ✓ | ✓ | gold y cifras de control |
 | `hecho_solicitud_dia` | Día de ingreso, agencia, ejecutivo, producto, segmento y estado | ingreso | ✓ | ✓ | ✓ | ✓ | Comercial |
+
+Además, una tabla derivada de apoyo, que no es dimensión nueva: `dim_cartera_ejecutivo` (D14).
+
+**Primera cohorte (D18).** Ninguna solicitud ingresa antes del 02/12/2024, el primer día hábil de `dim_fecha`. Las
+cohortes van del 02/12/2024 al corte.
 
 **Columnas principales**
 
@@ -131,7 +141,9 @@ es igual a las operaciones de K2 en la S39. «¿Cómo leer?» lo dice.
 
 **Cartera del ejecutivo (D14).** `dim_ejecutivo` no la trae y no puede cambiar (huella). Se deriva en dbt de los
 productos que coloca: 120 de empresa, 240 de pyme y 840 de personas (1, 2 y 7 por agencia). Cada zona tiene un
-grupo de pares por cartera, de 12 (empresa, Centro) a 182 (personas, Lima Centro).
+grupo de pares por cartera, de 12 (empresa, Centro) a 182 (personas, Lima Centro). Sale como tabla
+`dim_cartera_ejecutivo` (`IdEjecutivo`, `Cartera`) en `gold/banca/`: 1,200 filas, 1 a 1 con `dim_ejecutivo`. Sus
+pruebas de dbt piden una sola cartera por ejecutivo y 120, 240 y 840 por cartera.
 
 **Reglas de modelado**
 
@@ -158,7 +170,8 @@ No hay serie pública del embudo de la banca peruana: los parámetros son supues
 - Aprobación a desembolso: uniforme en su rango. Solo días hábiles en las tres fechas.
 - Monto solicitado: el de la operación en las desembolsadas; en el resto, el ticket de su producto con la lognormal
   acotada de `calibracion.toml` (V1).
-- Las tasas de 2026 rigen para las solicitudes que ingresan desde el 01/01/2026.
+- Las tasas de 2026 rigen para las solicitudes que ingresan desde el 01/01/2026. Las de 2025, para las que ingresan
+  antes, incluida la cohorte de diciembre de 2024 (D19).
 
 **Historia (D13).** Sale del dato de V1 y el embudo la explica. Enero a setiembre de 2026, el real es 14,755.3 contra
 una meta de 15,790.8 (93.4 %), y casi igual a 2025 (14,896.9). La brecha tiene dos causas:
@@ -198,10 +211,10 @@ tolerancia.
 | C8 | Colocaciones a setiembre de 2026 | exacta | 39,716.97 de 39,200.00: 101.3 %; por agencia, de 97.0 % a 106.2 % | K7; el total es la C4 de Finanzas |
 | C9 | Prorrateo semanal | igualdad | | En cada mes cerrado de 2026, por agencia y producto, las partes de las semanas que lo tocan suman su meta (4,224 celdas, 0 diferencias). Amplía la C9 de Finanzas |
 | C10 | Desembolsadas | igualdad | | Filas y monto de las solicitudes desembolsadas iguales a `hecho_desembolso` por mes, agencia y producto |
-| C11 | Identidades del embudo | igualdad | | Por cohorte: ingresadas = decididas + desistidas en evaluación + en evaluación al corte; decididas = aprobadas + rechazadas; aprobadas = desembolsadas + aprobadas sin desembolso + aprobadas por desembolsar al corte |
-| C12 | Agregado diario | igualdad | | `hecho_solicitud_dia` suma exacto `hecho_solicitud` en solicitudes, montos, días de respuesta y decididas dentro del estándar |
-| C13 | Embudo por producto y año | rango | Aprobación, desistimiento y conversión a ±1.0 punto del parámetro (±1.5 en Empresas e Hipotecario); dentro del estándar a ±2.0 | Cohortes de 2025 y de enero a agosto de 2026, que ya maduraron |
-| C14 | Fechas | igualdad | | Ingreso ≤ decisión ≤ desembolso, todas en días hábiles; ninguna solicitud con decisión o desembolso después del corte |
+| C11 | Identidades del embudo | igualdad | | Por cohorte, desde la de diciembre de 2024: ingresadas = decididas + desistidas en evaluación + en evaluación al corte; decididas = aprobadas + rechazadas; aprobadas = desembolsadas + aprobadas sin desembolso + aprobadas por desembolsar al corte |
+| C12 | Agregado diario | igualdad | | `hecho_solicitud_dia` suma exacto `hecho_solicitud` en solicitudes, montos, días de respuesta y decididas dentro del estándar, sin excepción de cohorte |
+| C13 | Embudo por producto y año | rango | Aprobación, desistimiento y conversión a ±1.0 punto del parámetro (±1.5 en Empresas e Hipotecario); dentro del estándar a ±2.0 | Cohortes de 2025 y de enero a agosto de 2026, que ya maduraron. La de diciembre de 2024 queda fuera (D19) |
+| C14 | Fechas | igualdad | | Ingreso ≤ decisión ≤ desembolso, todas en días hábiles; ningún ingreso antes del 02/12/2024; ninguna solicitud con decisión o desembolso después del corte |
 | C15 | Finanzas intacta | igualdad | | Los 12 Parquet de `gold/banca/` con el sha256 de `a675fea`, y C1 a C12 de Finanzas sin cambios |
 
 Además, una prueba de rangos: los días de respuesta y de aprobación a desembolso caen en los rangos de la sección 8.
@@ -236,7 +249,7 @@ setiembre): una operación de Empresas de cerca de 1 M mueve la semana de una ag
 agencias ordena por la semana o por el mes a la fecha, y lo escribe en el wireframe. El de zonas ordena por la semana.
 
 **Overlays.** «¿Cómo leer?» (semana ISO, meta prorrateada y meta a la fecha, cohorte de ingreso contra fecha de
-desembolso, por qué no hay meta por ejecutivo y los seis estados) y «Origen y cifras de control» (semilla, parámetros
+desembolso, por qué no hay meta por ejecutivo, los seis estados y la S01 de 2025 como semana parcial) y «Origen y cifras de control» (semilla, parámetros
 del embudo, C1 a C15 con su estado, la cita de HMDA y el corte).
 
 ## 11. Supuestos del generador
@@ -252,12 +265,26 @@ del embudo, C1 a C15 con su estado, la cita de HMDA y el corte).
   El generador las crea con el ritmo de setiembre de 2026 de cada ejecutivo y producto (operaciones por día hábil),
   hasta el plazo máximo del producto: quedan «Aprobada por desembolsar al corte» o «En evaluación al corte» según su
   fecha de decisión. Sin esto, las ingresadas de las últimas semanas caerían, sobre todo en Hipotecario.
-- Las rechazadas y desistidas con decisión después del corte quedan «En evaluación al corte».
+- **Arranque (D18).** Si el ingreso calculado hacia atrás desde una operación cae antes del 02/12/2024, el plazo de
+  aprobación a desembolso y la respuesta se sortean condicionados a caber, dentro de sus rangos; la regla exacta va
+  al ADR 0018. Medido con una sonda en R2: unas 448 solicitudes de Hipotecario, contra 8,386 operaciones de
+  Hipotecario en 2025 (5.3 %). En el peor caso, con todas dentro del estándar, ese porcentaje de Hipotecario 2025 sube
+  0.6 puntos, dentro del ±2.0 de C13. R2 mide el efecto real en K6 y C13.
+- **Cohorte de diciembre de 2024 (D19).** Sigue la regla de toda cohorte, con las tasas de 2025: sus aprobadas sin
+  desembolso, rechazadas y desistidas acompañan, en proporción, a las desembolsadas que tiene. Su cola no se completa:
+  las solicitudes que se habrían desembolsado en diciembre de 2024 serían «Desembolsada» sin operación en
+  `hecho_desembolso` y romperían C10. Su volumen queda corto y sus tasas no cambian.
+- **Fechas que no se guardan (D20).** La aprobada que no convierte sortea una fecha de desembolso hipotética, igual
+  que una desembolsada: si cae después del corte, queda «Aprobada por desembolsar al corte». La desistida sortea su
+  fecha de retiro como una respuesta: si cae después del corte, queda «En evaluación al corte», igual que la rechazada
+  con decisión después del corte. Ninguna de las dos fechas se guarda: `IdFechaDesembolso` va solo en las
+  desembolsadas, y la desistida lleva `IdFechaDecision` y `DiasRespuesta` vacíos.
 - El generador escribe el raw en Parquet con manifiesto sha256 (ADR 0002) y dos corridas dan los mismos bytes.
 
 ## 12. Decisiones
 
-D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec.
+D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec y D18 a
+D20, de su enmienda de R2.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -278,6 +305,9 @@ D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D
 | D15 | Ejecutivos sobre las 4 semanas cerradas hasta la elegida | Solo la semana elegida | Un ejecutivo de empresa coloca 1 o 2 operaciones por semana: la semana sola lo ordena al azar |
 | D16 | La S01 toma su parte de diciembre de 2025 | Cortar la S01 en el 01/01 | La medida es la misma para toda semana; el plan de diciembre de 2025 existe en el gold |
 | D17 | Aprobación sobre decididas, con los estados de HMDA | Aprobadas / ingresadas | Las desistidas y las pendientes no son una decisión del banco; mezclarlas mide otra cosa |
+| D18 | Ningún ingreso antes del 02/12/2024: los plazos de las operaciones afectadas se sortean condicionados a caber | Fechas anteriores a `dim_fecha` en `hecho_solicitud` | `dim_fecha` tiene huella fija; una fecha sin fila rompe la integridad con la dimensión conformada y acota C10 y C12. El sesgo cabe en C13 |
+| D19 | Cohorte de diciembre de 2024 con las tasas de 2025 y sin completar su cola; la S01 de 2025 es parcial y no sirve de año anterior | Solo desembolsadas, fuera del agregado | Las identidades y el agregado valen sin excepción. La S01 de 2025 ya es parcial en los desembolsos de V1 (desde el 02/01/2025), así que el embudo no la puede salvar |
+| D20 | Fechas hipotéticas, no guardadas, para la aprobada que no convierte y para la desistida | Decidir su estado sin fecha | Sin fecha, en las semanas recientes las que convierten quedan pendientes y las que no ya cuentan: K5 se hunde contra D12 |
 
 ## 13. Fuentes consultadas el 2026-12-11
 
