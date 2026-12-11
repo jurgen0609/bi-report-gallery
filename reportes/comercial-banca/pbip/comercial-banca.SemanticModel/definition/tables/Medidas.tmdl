@@ -1610,6 +1610,314 @@ table Medidas
 		lineageTag: dcb8000b-e19e-5e46-bef9-9ba6fa2d7c99
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_MEASURES"]}
 
+	/// Propósito : locale de las cifras escritas, con coma de miles y punto decimal.
+	measure 'PA Locale' = "es-PE"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f8019388-a98c-5ae6-bd74-cc450827205d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol tinta del tema táctico, modo claro.
+	measure 'CO Tinta' = "#1C2128"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: a3fdd1af-970a-5d3d-affe-0d8c65b0c71c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol tintaSuave del tema táctico, modo claro.
+	measure 'CO Tinta Suave' = "#59616E"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 48b1aa4a-a37f-50e9-a0c4-2204469b8de8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol panel del tema táctico, modo claro.
+	measure 'CO Panel' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 49674d96-a473-58ca-8769-9df6ed53d423
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol borde del tema táctico, modo claro.
+	measure 'CO Borde' = "#D5D9E0"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 16bd72ee-3363-5121-8a2f-cad7d9e398d8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol accion del tema táctico, modo claro.
+	measure 'CO Accion' = "#2952B8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 767bae32-eb5c-5da4-8694-9602ef5c63c2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol sobreAccion del tema táctico, modo claro.
+	measure 'CO Sobre Accion' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f7d7f49f-d611-5354-a2ba-353673f6f0e9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : chip Semana: la semana elegida con su rango y el año si es de 2025, siempre marcada.
+	measure 'HTML Chip Semana' =
+				VAR _Semana =
+				    LOOKUPVALUE( Semana[EtiquetaLista], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _Elegido =
+				    TRUE()
+				
+				VAR _Color =
+				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
+				
+				VAR _Peso =
+				    IF( _Elegido, "600", "400" )
+				
+				VAR _Html =
+				    "<div style='position:relative;width:212.8px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
+				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Semana & "</div>"
+				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 85ab67cf-7f7b-5074-a1e1-497a3182d356
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : chip Zona: la zona elegida o «Toda la red».
+	measure 'HTML Chip Zona' =
+				VAR _Zona =
+				    COALESCE( [PA Zona Elegida], "Toda la red" )
+				
+				VAR _Elegido =
+				    NOT ISBLANK( [PA Zona Elegida] )
+				
+				VAR _Color =
+				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
+				
+				VAR _Peso =
+				    IF( _Elegido, "600", "400" )
+				
+				VAR _Html =
+				    "<div style='position:relative;width:168.4px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
+				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Zona & "</div>"
+				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: de51e6e8-9557-5515-8ae9-f9a833d583c9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : chip Producto: el producto elegido o «Todos».
+	measure 'HTML Chip Producto' =
+				VAR _Producto =
+				    COALESCE( [PA Producto Elegido], "Todos" )
+				
+				VAR _Elegido =
+				    NOT ISBLANK( [PA Producto Elegido] )
+				
+				VAR _Color =
+				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
+				
+				VAR _Peso =
+				    IF( _Elegido, "600", "400" )
+				
+				VAR _Html =
+				    "<div style='position:relative;width:126.1px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
+				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Producto & "</div>"
+				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: b43ba242-ad9b-5d77-b1aa-2c01d30f4ee9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : chip Agencia: el código elegido, con su zona si no es la zona elegida, o «Todas».
+	measure 'HTML Chip Agencia' =
+				VAR _Agencia =
+				    [PA Agencia Elegida]
+				
+				VAR _ZonaAgencia =
+				    LOOKUPVALUE( SelectorAgencia[Zona], SelectorAgencia[CodigoAgencia], _Agencia )
+				
+				VAR _Sufijo =
+				    IF( NOT ISBLANK( [PA Zona Elegida] ) && _ZonaAgencia <> [PA Zona Elegida], ", de " & _ZonaAgencia, "" )
+				
+				VAR _Valor =
+				    IF( ISBLANK( _Agencia ), "Todas", _Agencia & _Sufijo )
+				
+				VAR _Elegido =
+				    NOT ISBLANK( [PA Agencia Elegida] )
+				
+				VAR _Color =
+				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
+				
+				VAR _Peso =
+				    IF( _Elegido, "600", "400" )
+				
+				VAR _Html =
+				    "<div style='position:relative;width:152.3px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
+				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Valor & "</div>"
+				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 32b3cace-42e5-5a67-8674-1a348208e0f5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel del chip Semana; el segmentador en lista y los botones van encima.
+	measure 'HTML Panel Semana' =
+				VAR _Cerrar =
+				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
+				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;position:relative;width:300px;height:892px;border-radius:10px;"
+				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
+				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
+				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Semana</div>" & _Cerrar
+				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
+				        & [CO Tinta Suave] & "'>Un segundo clic en la marcada vuelve a la S39.</div>"
+				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: d75854a2-40eb-553d-a494-fea6be9cae97
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel del chip Zona; el segmentador en lista y los botones van encima.
+	measure 'HTML Panel Zona' =
+				VAR _Cerrar =
+				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
+				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;position:relative;width:300px;height:236px;border-radius:10px;"
+				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
+				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
+				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Zona</div>" & _Cerrar
+				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
+				        & [CO Tinta Suave] & "'>Un segundo clic en la marcada la quita.</div>"
+				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: d00d6948-d442-5286-901d-28f90d1583b8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel del chip Producto; el segmentador en lista y los botones van encima.
+	measure 'HTML Panel Producto' =
+				VAR _Cerrar =
+				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
+				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;position:relative;width:300px;height:176px;border-radius:10px;"
+				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
+				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
+				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Producto</div>" & _Cerrar
+				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
+				        & [CO Tinta Suave] & "'>Un segundo clic en la marcada lo quita.</div>"
+				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: b4b81419-277a-57f0-8fe8-73ec96ae4f87
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel del chip Agencia; el segmentador en lista y los botones van encima.
+	measure 'HTML Panel Agencia' =
+				VAR _Cerrar =
+				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
+				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;position:relative;width:300px;height:892px;border-radius:10px;"
+				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
+				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
+				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Agencia</div>" & _Cerrar
+				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
+				        & [CO Tinta Suave] & "'>Sigue a la zona. Un segundo clic la quita.</div>"
+				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 0a404e32-e946-5af7-8645-864a33267520
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si no hay zona elegida o si la agencia de la fila es de esa zona; filtra la lista del panel de agencias.
+	measure 'FI Agencia En Zona' =
+				VAR _ZonaAgencia =
+				    SELECTEDVALUE( SelectorAgencia[Zona] )
+				
+				VAR _EnZona =
+				    NOT ISFILTERED( SelectorZona[Zona] ) || _ZonaAgencia IN VALUES( SelectorZona[Zona] )
+				
+				RETURN IF( _EnZona, 1, 0 )
+		formatString: #,0
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 6c9352d8-b4a0-593b-b2f2-ae3a229c6edd
+
+	/// Propósito : botón «¿Cómo leer?» de la cabecera; el clic lo recibe un botón transparente encima.
+	measure 'HTML Boton Ayuda' =
+				VAR _Icono =
+				    "<svg width='16' height='16' viewBox='0 0 16 16' style='vertical-align:-3px;margin-right:8px'>"
+				        & "<circle cx='8' cy='8' r='7' fill='none' stroke='" & [CO Sobre Accion] & "' stroke-width='1.5'/>"
+				        & "<path d='M8 7v5M8 4v1.5' stroke='" & [CO Sobre Accion] & "' stroke-width='1.8'/></svg>"
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;width:142.8px;height:44px;border-radius:22px;text-align:center;"
+				        & "font-family:Segoe UI;font-size:14px;font-weight:600;line-height:44px;white-space:nowrap;background:"
+				        & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>" & _Icono & "¿Cómo leer?</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: 64b49328-a48b-5dca-91d8-7fb7577d0e57
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : lado derecho del pie: enlace al overlay de origen y fecha de corte.
+	measure 'HTML Pie Comercial' =
+				VAR _Corte =
+				    FORMAT( [PA Fecha Corte], "dd/mm/yyyy", [PA Locale] )
+				
+				VAR _Html =
+				    "<div style='position:relative;width:524px;height:26px;font-family:Segoe UI;font-size:12px;line-height:26px;text-align:right;white-space:nowrap;color:"
+				        & [CO Tinta Suave] & "'>"
+				        & "<span style='font-weight:600;color:" & [CO Accion] & "'>Origen y cifras de control</span>"
+				        & "<span style='margin-left:24px'>Corte al " & _Corte & "</span></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Pie
+		lineageTag: 6eebfcb3-ceb4-5370-9712-41c96fe90a15
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
 	column Columna1
 		dataType: string
 		isHidden

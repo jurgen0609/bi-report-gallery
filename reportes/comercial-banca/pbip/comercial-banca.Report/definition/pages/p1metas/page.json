@@ -46,5 +46,137 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_como_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_pestana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_pie",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_chip_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_chip_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_velo_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_pnl_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_seg_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_cerrar_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_chip_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_chip_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_velo_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_pnl_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_seg_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_cerrar_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_chip_producto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_chip_producto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_velo_producto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_pnl_producto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_seg_producto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_cerrar_producto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_chip_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_velo_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_pnl_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_cerrar_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_ver_ejecutivos",
+      "type": "NoFilter"
+    }
+  ]
 }
