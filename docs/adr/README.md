@@ -21,3 +21,4 @@ agrega un ADR que la reemplaza.
 | [0013](0013-turno-y-corte-desconectados.md) | El turno y la hora de corte son una tabla desconectada | V2 Operaciones, R4 | 2026-12-08 | aceptada |
 | [0014](0014-redondeo-del-cuadre.md) | Lo que da el modelo se redondea por el mismo camino que la celda del prototipo | V2 Operaciones, R4 | 2026-12-08 | aceptada |
 | [0015](0015-selector-en-panel-y-navegacion-propia.md) | El turno y la hora se eligen en un panel propio y la navegación es propia | V2 Operaciones, R5 | 2026-12-09 | aceptada |
+| [0016](0016-marca-y-navegacion-propia.md) | Todo reporte lleva marca y navegación propia | V1 Finanzas, reajuste | 2026-12-10 | aceptada |

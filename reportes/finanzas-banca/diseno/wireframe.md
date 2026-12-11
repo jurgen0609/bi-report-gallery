@@ -12,13 +12,18 @@ Plantilla `estrategico` de layout-toolkit, modo claro, 1920x1080 con grilla de 1
 
 | Zona | Posición | Contenido | Estático en el SVG | Lo pinta Power BI |
 |---|---|---|---|---|
-| Cabecera | y 0 a 72 | título, subtítulo, hueco de 480 px y botón «¿Cómo leer?» | título y subtítulo | selector de mes, leyenda y botón |
+| Cabecera | y 0 a 72 | monograma, título, subtítulo, pestañas, hueco de 480 px y botón «¿Cómo leer?» | monograma, título, subtítulo y pestañas | selector de mes, leyenda, botón y un botón transparente sobre cada pestaña |
 | Titular | y 96, alto 32, ancho completo | titular de hallazgo de la página | nada | el titular, desde una medida |
 | Contenido | y 152 a 1020 | los visuales, sobre la grilla de [zonas.json](chrome/salida/zonas.json) | nada | todo |
 | Pie | y 1044 a 1080 | fuente, página n de 2, «Origen y cifras de control» y fecha de corte | fuente y número de página | el enlace al overlay y la fecha de corte |
 
 El hueco de cabecera del tema estratégico pasó de 180 a 480 px: la leyenda de la notación es del nivel, no de
 este reporte, y no cabía junto al selector. Ningún otro reporte del nivel usaba el hueco.
+
+Reajuste firmado por Jurgen el 2026-12-10 ([ADR 0016](../../../docs/adr/0016-marca-y-navegacion-propia.md)): la
+cabecera lleva el monograma «P», el título «Planeamiento financiero», el subtítulo «Plenabank. Acumulado del año,
+millones de soles» y las pestañas «Resultados frente al plan» y «Estado y cartera», iguales en las 2 páginas. La
+navegación nativa de Power BI queda apagada.
 
 Reglas comunes:
 
