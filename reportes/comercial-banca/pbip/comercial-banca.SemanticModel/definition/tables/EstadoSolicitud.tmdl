@@ -1,0 +1,72 @@
+/// Propósito : estados de la solicitud con su orden y sus marcas, una fila por estado
+table EstadoSolicitud
+	lineageTag: a4544592-c24c-4ac0-9bb5-c6a813e1f7ba
+
+	/// Estado de la solicitud, en el orden del embudo.
+	column Estado
+		dataType: string
+		isKey
+		lineageTag: a64bf184-00aa-4b1f-a9dc-c55a1d1cb3ef
+		summarizeBy: none
+		sourceColumn: [Estado]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE","HIDE_FOREIGN_KEYS"]}
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c72fbdf9-3904-4612-b431-451e4965689f
+		summarizeBy: none
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsDecidida
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 2a936689-8640-4f00-a237-f0ff721e2c7e
+		summarizeBy: none
+		sourceColumn: [EsDecidida]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsAprobada
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 76190fe4-cad8-417b-aeb4-6b8308e6bcb8
+		summarizeBy: none
+		sourceColumn: [EsAprobada]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EstadoSolicitud = calculated
+		mode: import
+		source =
+				// Propósito : lista los 6 estados de la solicitud con su orden y sus marcas de decidida y aprobada.
+				// Entradas  : ninguna; los estados son los de hecho_solicitud_dia.
+				// Salidas   : una fila por estado; se relaciona con Solicitud[Estado].
+				// Ejecución : en cada actualización del modelo.
+				DATATABLE(
+				    "Estado", STRING,
+				    "Orden", INTEGER,
+				    "EsDecidida", INTEGER,
+				    "EsAprobada", INTEGER,
+				    {
+				        { "Desembolsada", 1, 1, 1 },
+				        { "Aprobada sin desembolso", 2, 1, 1 },
+				        { "Aprobada por desembolsar al corte", 3, 1, 1 },
+				        { "Rechazada", 4, 1, 0 },
+				        { "Desistida en evaluación", 5, 0, 0 },
+				        { "En evaluación al corte", 6, 0, 0 }
+				    }
+				)
+
+	annotation PBI_Id = 549e2d40ca064c2387e292328bfebe06

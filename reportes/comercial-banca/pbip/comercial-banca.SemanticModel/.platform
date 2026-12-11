@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "comercial-banca"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4cd44600-f5e1-4057-b345-50823b8dbb6c"
+  }
+}

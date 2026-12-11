@@ -1,0 +1,69 @@
+/// Propósito : líneas y totales del estado de resultados y metas, una fila por rubro
+table Rubro
+	lineageTag: 462bc83e-c900-47c2-bb5e-ead5572ccebe
+
+	column IdRubro
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 4c264231-9e78-432d-9f99-8e34f78a6c28
+		summarizeBy: none
+		sourceColumn: IdRubro
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoRubro
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: f3c8f6f2-5501-407e-a25a-6a31d038548a
+		summarizeBy: none
+		sourceColumn: CodigoRubro
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Línea o total del estado de resultados, en su orden.
+	column NombreRubro
+		dataType: string
+		lineageTag: 6df5df71-97de-4eb0-91ec-2efc3002f93a
+		summarizeBy: none
+		sourceColumn: NombreRubro
+		sortByColumn: IdRubro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 113b84d2-fbaf-4601-91c6-057b74230916
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsTotal
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 81d77e25-dd6d-42e8-8c52-46392d01631f
+		summarizeBy: none
+		sourceColumn: EsTotal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rubro = m
+		mode: import
+		source =
+				// Propósito : importa dim_rubro a la tabla Rubro del modelo.
+				// Entradas  : dim_rubro.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Rubro del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_rubro.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"Signo", "NivelTotal", "EsSaldo"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table

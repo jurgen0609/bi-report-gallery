@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "comercial-banca"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eba3d5b2-0e93-47c4-b0de-9c8a2ca63a17"
+  }
+}

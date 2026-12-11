@@ -1,0 +1,31 @@
+/// Propósito : aloja las medidas del modelo.
+table Medidas
+	lineageTag: 00683db1-af12-405d-a6f1-4abdef83a94d
+
+	column Columna1
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 0b6ae7f4-d6d2-4dc8-a797-75bfee321179
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Medidas = m
+		mode: import
+		source =
+				// Propósito : aloja las medidas del modelo; no trae datos.
+				// Entradas  : ninguna.
+				// Salidas   : una tabla vacía con la columna oculta Columna1.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Table.FromRows({}, type table [Columna1 = text])
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

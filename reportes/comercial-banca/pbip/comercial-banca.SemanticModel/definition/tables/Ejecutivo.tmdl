@@ -1,0 +1,72 @@
+/// Propósito : ejecutivos de negocio con su cartera, una fila por ejecutivo
+table Ejecutivo
+	lineageTag: b7d2dafd-2615-466d-b5e7-311962483e40
+
+	column IdEjecutivo
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 38df5caf-313a-4769-8f05-fe0c51f7f1ea
+		summarizeBy: none
+		sourceColumn: IdEjecutivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Código del ejecutivo de negocio.
+	column CodigoEjecutivo
+		dataType: string
+		lineageTag: d3515693-e23f-4ce1-ad8f-8acb2439ca4e
+		summarizeBy: none
+		sourceColumn: CodigoEjecutivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdAgencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 0e85aab5-2579-4966-a34e-fd8b00515aed
+		summarizeBy: none
+		sourceColumn: IdAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cartera del ejecutivo: Empresa, Pyme o Personas.
+	column Cartera
+		dataType: string
+		lineageTag: 69bc129a-09d5-41dc-8ede-95f984c99e47
+		summarizeBy: none
+		sourceColumn: Cartera
+		sortByColumn: OrdenCartera
+
+		annotation SummarizationSetBy = Automatic
+	column OrdenCartera
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6cec67dc-d95a-4db3-ace3-b764b005fa54
+		summarizeBy: none
+		sourceColumn: OrdenCartera
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ejecutivo = m
+		mode: import
+		source =
+				// Propósito : importa dim_ejecutivo con su cartera a la tabla Ejecutivo del modelo.
+				// Entradas  : dim_ejecutivo.parquet y dim_cartera_ejecutivo.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Ejecutivo del modelo, con las columnas Cartera y OrdenCartera.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_ejecutivo.parquet")),
+				    Carteras = Parquet.Document(File.Contents(CarpetaGold & "\dim_cartera_ejecutivo.parquet")),
+				    CarteraUnida = Table.NestedJoin(Fuente, {"IdEjecutivo"}, Carteras, {"IdEjecutivo"}, "CarteraEjecutivo", JoinKind.LeftOuter),
+				    CarteraExpandida = Table.ExpandTableColumn(CarteraUnida, "CarteraEjecutivo", {"Cartera"}),
+				    OrdenAgregado = Table.AddColumn(CarteraExpandida, "OrdenCartera", each if [Cartera] = "Empresa" then 1 else if [Cartera] = "Pyme" then 2 else 3, Int64.Type)
+				in
+				    OrdenAgregado
+
+	annotation PBI_ResultType = Table

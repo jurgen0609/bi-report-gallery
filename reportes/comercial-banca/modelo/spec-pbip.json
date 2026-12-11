@@ -1,0 +1,185 @@
+{
+  "reporte": "comercial-banca",
+  "salidaDir": "reportes/comercial-banca/pbip",
+  "columnasDe": "reportes/comercial-banca/modelo/columnas.json",
+  "layoutDe": "reportes/comercial-banca/diseno/chrome/salida",
+  "temaBase": {
+    "nombre": "vitrina-tactico",
+    "archivo": "reportes/comercial-banca/diseno/tema-claro.json"
+  },
+  "cultura": "es-PE",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "origen": {
+    "tipo": "parquet",
+    "carpeta": "CarpetaGold"
+  },
+  "parametros": {
+    "CarpetaGold": "C:\\Projects\\portafolio\\vitrina-reportes\\gold\\banca"
+  },
+  "tablas": [
+    {
+      "nombre": "Fecha",
+      "archivo": "dim_fecha.parquet",
+      "tablaDeFechas": true,
+      "columnaClave": "Fecha",
+      "descripcion": "calendario, una fila por día",
+      "quitar": ["NumeroDiaSemana", "NombreDia"],
+      "ocultar": ["IdFecha", "NumeroMes", "EsDiaHabil"],
+      "ordenarPor": {
+        "NombreMes": "NumeroMes"
+      },
+      "formatos": {
+        "Fecha": "dd/mm/yyyy",
+        "PrimerDiaMes": "mmm yyyy"
+      },
+      "descripciones": {
+        "Fecha": "Día calendario.",
+        "Anio": "Año del día.",
+        "NombreMes": "Nombre del mes, en orden de calendario.",
+        "PrimerDiaMes": "Primer día del mes, para series mensuales."
+      }
+    },
+    {
+      "nombre": "Producto",
+      "archivo": "dim_producto.parquet",
+      "clavePrimaria": "IdProducto",
+      "descripcion": "productos de crédito, una fila por producto",
+      "quitar": ["DescripcionProducto"],
+      "ocultar": ["IdProducto"],
+      "ordenarPor": {
+        "NombreProducto": "IdProducto"
+      },
+      "descripciones": {
+        "NombreProducto": "Producto de crédito; «Sin producto» reúne el gasto que no es de uno."
+      }
+    },
+    {
+      "nombre": "Rubro",
+      "archivo": "dim_rubro.parquet",
+      "clavePrimaria": "IdRubro",
+      "descripcion": "líneas y totales del estado de resultados y metas, una fila por rubro",
+      "quitar": ["Signo", "NivelTotal", "EsSaldo"],
+      "ocultar": ["IdRubro", "CodigoRubro", "Tipo", "EsTotal"],
+      "ordenarPor": {
+        "NombreRubro": "IdRubro"
+      },
+      "descripciones": {
+        "NombreRubro": "Línea o total del estado de resultados, en su orden."
+      }
+    },
+    {
+      "nombre": "Escenario",
+      "archivo": "dim_escenario.parquet",
+      "clavePrimaria": "IdEscenario",
+      "descripcion": "escenarios de las cifras: real, plan y forecast",
+      "quitar": ["NombreEscenario"],
+      "ocultar": ["IdEscenario", "CodigoEscenario"]
+    },
+    {
+      "nombre": "Agencia",
+      "archivo": "dim_agencia.parquet",
+      "clavePrimaria": "IdAgencia",
+      "descripcion": "agencias de la red y su sede, una fila por agencia",
+      "ocultar": ["IdAgencia", "OrdenZona", "EsSede"],
+      "ordenarPor": {
+        "Zona": "OrdenZona"
+      },
+      "descripciones": {
+        "CodigoAgencia": "Código de la agencia, para ubicarla en la red.",
+        "NombreAgencia": "Nombre de la agencia.",
+        "Zona": "Zona comercial de la agencia, en el orden de la red."
+      }
+    },
+    {
+      "nombre": "Ejecutivo",
+      "archivo": "dim_ejecutivo.parquet",
+      "clavePrimaria": "IdEjecutivo",
+      "descripcion": "ejecutivos de negocio con su cartera, una fila por ejecutivo",
+      "ocultar": ["IdEjecutivo", "IdAgencia"],
+      "descripciones": {
+        "CodigoEjecutivo": "Código del ejecutivo de negocio."
+      }
+    },
+    {
+      "nombre": "Plan",
+      "archivo": "hecho_plan.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "plan y forecast, una fila por mes, escenario, agencia, producto y rubro o meta, en millones de soles",
+      "ocultar": ["IdFecha", "IdProducto", "IdRubro", "IdEscenario", "Monto", "IdAgencia"],
+      "formatos": {
+        "Monto": "#,0.0"
+      }
+    },
+    {
+      "nombre": "Cartera",
+      "archivo": "hecho_cartera.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "saldo de créditos a fin de mes, una fila por mes, ejecutivo, producto, segmento y estado, en millones de soles",
+      "quitar": ["IdEjecutivo", "IdSegmento", "NumeroCreditos"],
+      "ocultar": ["IdFecha", "IdProducto", "Estado", "Saldo", "SaldoProvisiones", "IdAgencia"],
+      "formatos": {
+        "Saldo": "#,0.0",
+        "SaldoProvisiones": "#,0.0"
+      }
+    },
+    {
+      "nombre": "Desembolso",
+      "archivo": "hecho_desembolso.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "créditos desembolsados, una fila por operación, en millones de soles",
+      "quitar": ["IdDesembolso", "CodigoOperacion", "IdSegmento", "TasaEfectivaAnual", "PlazoMeses"],
+      "ocultar": ["IdFecha", "IdProducto", "Monto", "IdAgencia", "IdEjecutivo"],
+      "formatos": {
+        "Monto": "#,0.0"
+      }
+    },
+    {
+      "nombre": "Solicitud",
+      "archivo": "hecho_solicitud_dia.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "solicitudes de crédito agrupadas por día de ingreso, agencia, ejecutivo, producto y estado (el gold también las separa por segmento, que el modelo no importa); el día de ingreso es el de la cohorte (D2 y D11)",
+      "quitar": ["IdSegmento"],
+      "ocultar": ["IdFecha", "IdAgencia", "IdEjecutivo", "IdProducto", "Estado", "NumeroSolicitudes", "MontoSolicitado", "MontoDesembolsado", "DiasRespuestaTotal", "DecididasEnEstandar"],
+      "formatos": {
+        "MontoSolicitado": "#,0.0",
+        "MontoDesembolsado": "#,0.0"
+      }
+    }
+  ],
+  "relaciones": [
+    { "desde": "Plan.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Plan.IdProducto", "hasta": "Producto.IdProducto" },
+    { "desde": "Plan.IdRubro", "hasta": "Rubro.IdRubro" },
+    { "desde": "Plan.IdEscenario", "hasta": "Escenario.IdEscenario" },
+    { "desde": "Cartera.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Cartera.IdProducto", "hasta": "Producto.IdProducto" },
+    { "desde": "Desembolso.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Desembolso.IdProducto", "hasta": "Producto.IdProducto" },
+    { "desde": "Plan.IdAgencia", "hasta": "Agencia.IdAgencia" },
+    { "desde": "Cartera.IdAgencia", "hasta": "Agencia.IdAgencia" },
+    { "desde": "Desembolso.IdAgencia", "hasta": "Agencia.IdAgencia" },
+    { "desde": "Solicitud.IdAgencia", "hasta": "Agencia.IdAgencia" },
+    { "desde": "Desembolso.IdEjecutivo", "hasta": "Ejecutivo.IdEjecutivo" },
+    { "desde": "Solicitud.IdEjecutivo", "hasta": "Ejecutivo.IdEjecutivo" },
+    { "desde": "Solicitud.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Solicitud.IdProducto", "hasta": "Producto.IdProducto" }
+  ],
+  "medidas": [],
+  "paginas": [
+    {
+      "id": "p1metas",
+      "displayName": "01 Metas de la semana",
+      "fondo": "p1.svg",
+      "slicers": []
+    },
+    {
+      "id": "p2tendencia",
+      "displayName": "02 Tendencia y equipo",
+      "fondo": "p2.svg",
+      "slicers": []
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+/// Propósito : plan y forecast, una fila por mes, escenario, agencia, producto y rubro o meta, en millones de soles
+table Plan
+	lineageTag: 1d5f234b-4564-48ad-baf0-e5445f6a9c6a
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 6dd7c53f-530d-434d-9b3a-54659565b1ea
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdAgencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e1300c9f-b4d7-4920-98c2-1577f4f3c7f5
+		summarizeBy: none
+		sourceColumn: IdAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 6e90d460-a579-48cf-9307-b1da72b55f7c
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdRubro
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 2d4642dd-edeb-4f7e-8447-27a372d86255
+		summarizeBy: none
+		sourceColumn: IdRubro
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEscenario
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: f8024709-9d7a-4a47-a6c2-543b0f43a29b
+		summarizeBy: none
+		sourceColumn: IdEscenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: 62fb3b2e-a5ec-4ebf-b476-d16896731ec4
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Plan = m
+		mode: import
+		source =
+				// Propósito : importa hecho_plan a la tabla Plan del modelo.
+				// Entradas  : hecho_plan.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Plan del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_plan.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"Monto", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table

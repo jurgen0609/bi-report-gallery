@@ -1,0 +1,48 @@
+/// Propósito : agencias que el ranking ofrece, una fila por agencia, sin relaciones
+table SelectorAgencia
+	lineageTag: 2690bd34-e4cc-4560-be77-05dd643bc469
+
+	/// Código de la agencia que se elige en el ranking.
+	column CodigoAgencia
+		dataType: string
+		lineageTag: b98a53a1-31b9-4a33-bc1c-f261c456681f
+		summarizeBy: none
+		sourceColumn: [CodigoAgencia]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre de la agencia que se elige en el ranking.
+	column NombreAgencia
+		dataType: string
+		lineageTag: a088f5dc-b16a-48c2-b7eb-861a538efff9
+		summarizeBy: none
+		sourceColumn: [NombreAgencia]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Zona comercial de la agencia.
+	column Zona
+		dataType: string
+		lineageTag: e1f6358d-67b1-429e-bae5-d88ac9818e1a
+		summarizeBy: none
+		sourceColumn: [Zona]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SelectorAgencia = calculated
+		mode: import
+		source =
+				// Propósito : lista las agencias de la red, sin la sede central.
+				// Entradas  : la tabla Agencia.
+				// Salidas   : una fila por agencia; tabla desconectada que alimenta el ranking y el drill-through.
+				// Ejecución : en cada actualización del modelo.
+				SELECTCOLUMNS(
+				    FILTER( Agencia, NOT Agencia[EsSede] ),
+				    "CodigoAgencia", Agencia[CodigoAgencia],
+				    "NombreAgencia", Agencia[NombreAgencia],
+				    "Zona", Agencia[Zona]
+				)
+
+	annotation PBI_Id = b623e34c79114690b012291e220b93c7
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

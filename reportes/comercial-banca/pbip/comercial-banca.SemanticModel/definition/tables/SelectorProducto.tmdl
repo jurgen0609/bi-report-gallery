@@ -1,0 +1,40 @@
+/// Propósito : productos con colocación que el segmentador ofrece, una fila por producto, sin relaciones
+table SelectorProducto
+	lineageTag: 00c441d5-3314-43c1-bace-adc12ca200dd
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae2db5a3-377e-4323-b558-8ed6832d31bd
+		summarizeBy: none
+		sourceColumn: [IdProducto]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Producto de crédito con desembolsos, en el orden de Finanzas.
+	column NombreProducto
+		dataType: string
+		lineageTag: e4814b3c-013a-4079-a0fc-be426f4006a9
+		summarizeBy: none
+		sourceColumn: [NombreProducto]
+		sortByColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SelectorProducto = calculated
+		mode: import
+		source =
+				// Propósito : lista los productos que tienen desembolsos.
+				// Entradas  : las tablas Producto y Desembolso.
+				// Salidas   : una fila por producto; tabla desconectada que alimenta el segmentador Producto.
+				// Ejecución : en cada actualización del modelo.
+				SELECTCOLUMNS(
+				    FILTER( Producto, CALCULATE( COUNTROWS( Desembolso ) ) > 0 ),
+				    "IdProducto", Producto[IdProducto],
+				    "NombreProducto", Producto[NombreProducto]
+				)
+
+	annotation PBI_Id = bd81c5588e534f04b583cb568a3213b7
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

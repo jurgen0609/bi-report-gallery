@@ -1,0 +1,74 @@
+/// Propósito : créditos desembolsados, una fila por operación, en millones de soles
+table Desembolso
+	lineageTag: db7f2f77-ced0-4060-9572-30d82e149d55
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: ea6576c1-7189-4545-90c2-566005e8720c
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdAgencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 1bf1bbdc-4e37-418c-a701-f4cddae28c80
+		summarizeBy: none
+		sourceColumn: IdAgencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEjecutivo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 1a73025a-2bf0-4418-92e7-0c6143d1e316
+		summarizeBy: none
+		sourceColumn: IdEjecutivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: fa8a1291-e53b-4b6d-a51e-d41421eab626
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: decimal
+		isHidden
+		formatString: #,0.0
+		isAvailableInMdx: false
+		lineageTag: b51bf764-56c2-4d13-80e3-5a21e07d523b
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Desembolso = m
+		mode: import
+		source =
+				// Propósito : importa hecho_desembolso a la tabla Desembolso del modelo.
+				// Entradas  : hecho_desembolso.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Desembolso del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_desembolso.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdDesembolso", "CodigoOperacion", "IdSegmento", "TasaEfectivaAnual", "PlazoMeses"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"Monto", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table

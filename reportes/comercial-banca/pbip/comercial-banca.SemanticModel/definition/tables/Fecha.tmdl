@@ -1,0 +1,119 @@
+/// Propósito : calendario, una fila por día
+table Fecha
+	lineageTag: bdde50c5-5da3-4de9-9ebe-7352290b533a
+	dataCategory: Time
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 7f9136d0-5bd9-4fa3-a03e-9ddc4b71652e
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Día calendario.
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: df1fd708-50e2-433f-ad89-a99d003d462b
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año del día.
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: af839b6b-e544-4493-835b-caf02de4bc5d
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b88c4b2-1656-45d0-b4f2-97bd459c40c0
+		summarizeBy: none
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mes, en orden de calendario.
+	column NombreMes
+		dataType: string
+		lineageTag: 69b4b610-3534-46cc-9f56-3f6a6371c3d6
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Primer día del mes, para series mensuales.
+	column PrimerDiaMes
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: ef9585bd-911d-46d0-b868-1f3bc6f3d60b
+		summarizeBy: none
+		sourceColumn: PrimerDiaMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsDiaHabil
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 9f63f180-a77f-425c-8930-7b42778f95ed
+		summarizeBy: none
+		sourceColumn: EsDiaHabil
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnioIso = YEAR( Fecha[Fecha] - WEEKDAY( Fecha[Fecha], 2 ) + 4 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e76b9c0d-44af-4317-9d0b-782a9312f221
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaIso = WEEKNUM( Fecha[Fecha], 21 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 340dfb4d-fff3-4769-8101-91b024e32558
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Semana ISO del día, con el año ISO y el número de semana (2026-S39).
+	column ClaveSemana = Fecha[AnioIso] & "-S" & FORMAT( Fecha[SemanaIso], "00" )
+		dataType: string
+		lineageTag: 6e8ad48e-a0eb-4cbf-b76c-2cc33f44e498
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fecha = m
+		mode: import
+		source =
+				// Propósito : importa dim_fecha a la tabla Fecha del modelo.
+				// Entradas  : dim_fecha.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Fecha del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_fecha.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"NumeroDiaSemana", "NombreDia"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table

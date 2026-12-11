@@ -1,0 +1,40 @@
+/// Propósito : escenarios de las cifras: real, plan y forecast
+table Escenario
+	lineageTag: 966d053b-c3cc-4ffd-8608-83f87275153a
+
+	column IdEscenario
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e0e141c2-7320-46f5-8c1d-09f7dae00c24
+		summarizeBy: none
+		sourceColumn: IdEscenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoEscenario
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 3bea4a72-7c4d-4ae4-b870-b7deb5d57645
+		summarizeBy: none
+		sourceColumn: CodigoEscenario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Escenario = m
+		mode: import
+		source =
+				// Propósito : importa dim_escenario a la tabla Escenario del modelo.
+				// Entradas  : dim_escenario.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Escenario del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_escenario.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"NombreEscenario"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table

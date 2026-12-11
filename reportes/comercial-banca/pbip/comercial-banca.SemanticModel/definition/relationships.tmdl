@@ -1,0 +1,67 @@
+relationship 6496d34a-3d7b-4027-82d5-c46b883a63a7
+	fromColumn: Plan.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship f5dd2609-629e-4b65-a5e4-976a8796b834
+	fromColumn: Plan.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 3a0a1886-0e0f-4c90-aa7b-0a0662e18205
+	fromColumn: Plan.IdRubro
+	toColumn: Rubro.IdRubro
+
+relationship 699edc5d-7253-4bbf-8c8f-5f3afccf8727
+	fromColumn: Plan.IdEscenario
+	toColumn: Escenario.IdEscenario
+
+relationship d59aa16d-8377-4a28-8d95-e1367af3fcca
+	fromColumn: Cartera.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship e8707b4d-020a-49da-aaad-7fefdfa191b3
+	fromColumn: Cartera.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 43de0d41-68a0-4a28-97b1-2ab918c4bf70
+	fromColumn: Desembolso.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 710b84ab-ea4b-4c3b-ac6d-7d93c2ae4125
+	fromColumn: Desembolso.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 758e50cf-c41b-47eb-b28e-fc3997dd011d
+	fromColumn: Plan.IdAgencia
+	toColumn: Agencia.IdAgencia
+
+relationship 1d3971ef-6242-41fb-9495-94c8d08793a3
+	fromColumn: Cartera.IdAgencia
+	toColumn: Agencia.IdAgencia
+
+relationship ded33094-d25d-4633-b38f-85b9674e1965
+	fromColumn: Desembolso.IdAgencia
+	toColumn: Agencia.IdAgencia
+
+relationship 142ec13f-95bd-4733-b5b7-b2cd17afce94
+	fromColumn: Solicitud.IdAgencia
+	toColumn: Agencia.IdAgencia
+
+relationship 7a60e53b-4267-41d6-b836-0b5e301bfab7
+	fromColumn: Desembolso.IdEjecutivo
+	toColumn: Ejecutivo.IdEjecutivo
+
+relationship 5133d507-00fa-4890-a3b4-020167dcb62b
+	fromColumn: Solicitud.IdEjecutivo
+	toColumn: Ejecutivo.IdEjecutivo
+
+relationship d19d875f-9f65-4f76-b865-d5044ebaeff8
+	fromColumn: Solicitud.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 6dec475f-b0bb-4cb5-ab78-bb479f85de7f
+	fromColumn: Solicitud.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship 967cb1c6-3231-46dd-9ce4-bee6659ad13c
+	fromColumn: Solicitud.Estado
+	toColumn: EstadoSolicitud.Estado
