@@ -1,5 +1,5 @@
 {
-  "reporte": "Planeamiento financiero de Plenabank",
+  "reporte": "Planeamiento financiero",
   "generadoDe": "reportes\\finanzas-banca\\diseno\\chrome\\spec.json",
   "paginas": [
     {
@@ -124,7 +124,27 @@
         "y": 18,
         "w": 480,
         "h": 36
-      }
+      },
+      "navegacion": [
+        {
+          "pagina": "p1",
+          "texto": "Resultados frente al plan",
+          "x": 773.7,
+          "y": 16,
+          "w": 214.6,
+          "h": 40,
+          "activa": true
+        },
+        {
+          "pagina": "p2",
+          "texto": "Estado y cartera",
+          "x": 996.3,
+          "y": 16,
+          "w": 148.6,
+          "h": 40,
+          "activa": false
+        }
+      ]
     },
     {
       "id": "p2",
@@ -248,7 +268,27 @@
         "y": 18,
         "w": 480,
         "h": 36
-      }
+      },
+      "navegacion": [
+        {
+          "pagina": "p1",
+          "texto": "Resultados frente al plan",
+          "x": 773.7,
+          "y": 16,
+          "w": 214.6,
+          "h": 40,
+          "activa": false
+        },
+        {
+          "pagina": "p2",
+          "texto": "Estado y cartera",
+          "x": 996.3,
+          "y": 16,
+          "w": 148.6,
+          "h": 40,
+          "activa": true
+        }
+      ]
     }
   ]
 }

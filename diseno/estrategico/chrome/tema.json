@@ -6,6 +6,10 @@
   },
   "tokens": "diseno/estrategico/tokens.json",
   "fuente": "{tipo.familia}",
+  "assets": {
+    "logoDataUrl": "diseno/estrategico/chrome/marca/marca.dataurl.txt",
+    "logoMeta": "diseno/estrategico/chrome/marca/marca.meta.json"
+  },
   "colores": {
     "fondoPagina": "{color.claro.lienzo}",
     "cabecera": "{color.claro.cabecera}",
@@ -13,7 +17,11 @@
     "subtituloTexto": "{color.claro.cabeceraSuave}",
     "pieTexto": "{color.claro.tintaSuave}",
     "lineaPie": "{color.claro.borde}",
-    "titularTexto": "{color.claro.tinta}"
+    "titularTexto": "{color.claro.tinta}",
+    "logoFondo": "{color.claro.cabeceraTexto}",
+    "navegacionTexto": "{color.claro.cabeceraSuave}",
+    "navegacionTextoActivo": "{color.claro.cabeceraTexto}",
+    "navegacionMarcaActiva": "{color.claro.cabeceraSuave}"
   },
   "geometria": {
     "margenContenido": "{dimension.margen}",
@@ -22,8 +30,21 @@
     "cabecera": {
       "h": "{dimension.cabecera}"
     },
+    "logo": {
+      "circulo": {
+        "cx": 70,
+        "cy": 36,
+        "r": 22
+      },
+      "imagen": {
+        "x": 55,
+        "y": 21,
+        "w": 30,
+        "h": 30
+      }
+    },
     "titulo": {
-      "x": 48,
+      "x": 108,
       "baselineY": 45,
       "fontSize": "{tipo.tamano.titulo}",
       "fontWeight": 600
@@ -35,6 +56,20 @@
       "fontWeight": 400,
       "mayusculas": false,
       "letterSpacingEm": 0
+    },
+    "navegacion": {
+      "separacion": 48,
+      "y": 16,
+      "h": 40,
+      "baselineY": 42,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "paddingX": 12,
+      "gap": 8,
+      "marcaActiva": {
+        "y": 52,
+        "h": 3
+      }
     },
     "titular": {
       "y": 96,

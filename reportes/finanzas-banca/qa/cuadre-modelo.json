@@ -1,1675 +1,285 @@
 {
-  "medido": "2026-12-08 03:30",
+  "medido": "2026-12-10 19:34",
   "desktop": "2.160.1233.0 (26.11)+c7736d51e1221b7978546b3998b0728e3c283091",
   "huella": "45b27b162486f15cb69e0139800af99fa0bcee6d52a8b2deb021377a3b652dea",
   "cifras": [
-    {
-      "codigo": "c01_utilidad_ac_ene_set_2026",
-      "esperado": "1237.61",
-      "obtenido": 1237.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "c02_utilidad_ac_ene_set_2025",
-      "esperado": "1067.41",
-      "obtenido": 1067.41,
-      "cuadra": true
-    },
-    {
-      "codigo": "c03_utilidad_ac_2025",
-      "esperado": "1414.71",
-      "obtenido": 1414.71,
-      "cuadra": true
-    },
-    {
-      "codigo": "c04_colocaciones_set_2026",
-      "esperado": "39716.97",
-      "obtenido": 39716.97,
-      "cuadra": true
-    },
-    {
-      "codigo": "c05_cartera_atrasada_set_2026",
-      "esperado": "1096.19",
-      "obtenido": 1096.19,
-      "cuadra": true
-    },
-    {
-      "codigo": "c06_eficiencia_ac_pct",
-      "esperado": "41.27",
-      "obtenido": 41.27000038738724,
-      "cuadra": true
-    },
-    {
-      "codigo": "c07_utilidad_pl_ene_set_2026",
-      "esperado": "1190.00",
-      "obtenido": 1190,
-      "cuadra": true
-    },
-    {
-      "codigo": "c07_colocaciones_pl_set_2026",
-      "esperado": "39200.00",
-      "obtenido": 39200,
-      "cuadra": true
-    },
-    {
-      "codigo": "c07_morosidad_pl_pct",
-      "esperado": "2.50",
-      "obtenido": 2.5,
-      "cuadra": true
-    },
-    {
-      "codigo": "c07_eficiencia_pl_pct",
-      "esperado": "42.00",
-      "obtenido": 41.999999947022225,
-      "cuadra": true
-    },
-    {
-      "codigo": "c07_utilidad_pl_2026",
-      "esperado": "1620.00",
-      "obtenido": 1620,
-      "cuadra": true
-    },
-    {
-      "codigo": "c07_utilidad_pl_2025",
-      "esperado": "1380.00",
-      "obtenido": 1380,
-      "cuadra": true
-    },
-    {
-      "codigo": "c08_patrimonio_ac_set_2026",
-      "esperado": "9230.25",
-      "obtenido": 9230.25,
-      "cuadra": true
-    },
-    {
-      "codigo": "c09_plan_prorrateado_ene_set_2026",
-      "esperado": "1190.00",
-      "obtenido": 1190,
-      "cuadra": true
-    },
-    {
-      "codigo": "c10_volumen",
-      "esperado": "-14.50",
-      "obtenido": -14.502772961598323,
-      "cuadra": true
-    },
-    {
-      "codigo": "c10_mix",
-      "esperado": "4.42",
-      "obtenido": 4.424055159437069,
-      "cuadra": true
-    },
-    {
-      "codigo": "c10_tasa",
-      "esperado": "126.86",
-      "obtenido": 126.85791780216127,
-      "cuadra": true
-    },
-    {
-      "codigo": "c10_riesgo",
-      "esperado": "-60.05",
-      "obtenido": -60.0529,
-      "cuadra": true
-    },
-    {
-      "codigo": "c10_gastos",
-      "esperado": "-42.27",
-      "obtenido": -42.2724,
-      "cuadra": true
-    },
-    {
-      "codigo": "c10_otros",
-      "esperado": "33.16",
-      "obtenido": 33.1561,
-      "cuadra": true
-    },
-    {
-      "codigo": "c10_brecha_utilidad",
-      "esperado": "47.61",
-      "obtenido": 47.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "c11_desembolsos_monto_ene_set_2026",
-      "esperado": "14755.3222",
-      "obtenido": 14755.3222,
-      "cuadra": true
-    },
-    {
-      "codigo": "c11_desembolsos_filas_ene_set_2026",
-      "esperado": "502712",
-      "obtenido": 502712,
-      "cuadra": true
-    },
-    {
-      "codigo": "c12_utilidad_fc_ene_set_2026",
-      "esperado": "1237.61",
-      "obtenido": 1237.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "cierre/cierre_forecast/Valor",
-      "esperado": "1676.6610",
-      "obtenido": 1676.661,
-      "cuadra": true
-    },
-    {
-      "codigo": "cierre/plan_anual/Valor",
-      "esperado": "1620.0000",
-      "obtenido": 1620,
-      "cuadra": true
-    },
-    {
-      "codigo": "cierre/anio_anterior/Valor",
-      "esperado": "1414.7100",
-      "obtenido": 1414.71,
-      "cuadra": true
-    },
-    {
-      "codigo": "cierre/otros_t4_forecast/Valor",
-      "esperado": "63.5957",
-      "obtenido": 63.5957,
-      "cuadra": true
-    },
-    {
-      "codigo": "cierre/otros_t4_plan/Valor",
-      "esperado": "65.3999",
-      "obtenido": 65.3999,
-      "cuadra": true
-    },
-    {
-      "codigo": "cierre/otros_ene_set_real/Valor",
-      "esperado": "-22.9729",
-      "obtenido": -22.9729,
-      "cuadra": true
-    },
-    {
-      "codigo": "cierre/cierre_sin_otros_t4/Valor",
-      "esperado": "1613.0653",
-      "obtenido": 1613.0653,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/gasto_operativo/Ejecutado",
-      "esperado": "1627.8430",
-      "obtenido": 1627.843,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/gasto_operativo/Plan",
-      "esperado": "1585.5706",
-      "obtenido": 1585.5706,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/ingreso_operativo/Ejecutado",
-      "esperado": "3944.3736",
-      "obtenido": 3944.3736,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/ingreso_operativo/Plan",
-      "esperado": "3775.1681",
-      "obtenido": 3775.1681,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/servicios/Ejecutado",
-      "esperado": "779.1588",
-      "obtenido": 779.1588,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/servicios/Plan",
-      "esperado": "726.7325",
-      "obtenido": 726.7325,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/otros_ingresos_gastos/Ejecutado",
-      "esperado": "-22.9729",
-      "obtenido": -22.9729,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/otros_ingresos_gastos/Plan",
-      "esperado": "-23.6246",
-      "obtenido": -23.6246,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/impuesto/Ejecutado",
-      "esperado": "-517.8652",
-      "obtenido": -517.8652,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/impuesto/Plan",
-      "esperado": "-497.9433",
-      "obtenido": -497.9433,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/saldo_promedio/Ejecutado",
-      "esperado": "38509.6471",
-      "obtenido": 38509.6471,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/saldo_promedio/Plan",
-      "esperado": "38693.7307",
-      "obtenido": 38693.7307,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/saldo_cierre/Ejecutado",
-      "esperado": "39716.9700",
-      "obtenido": 39716.97,
-      "cuadra": true
-    },
-    {
-      "codigo": "contexto_puente/saldo_cierre/Plan",
-      "esperado": "39200.0000",
-      "obtenido": 39200,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/1/Ejecutado",
-      "esperado": "1413.9350",
-      "obtenido": 1413.935,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/1/Meta",
-      "esperado": "1488.1585",
-      "obtenido": 1488.1585,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/1/EjecutadoAcumulado",
-      "esperado": "1413.9350",
-      "obtenido": 1413.935,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/1/MetaAcumulada",
-      "esperado": "1488.1585",
-      "obtenido": 1488.1585,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/2/Ejecutado",
-      "esperado": "1559.6061",
-      "obtenido": 1559.6061,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/2/Meta",
-      "esperado": "1626.4151",
-      "obtenido": 1626.4151,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/2/EjecutadoAcumulado",
-      "esperado": "2973.5411",
-      "obtenido": 2973.5411,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/2/MetaAcumulada",
-      "esperado": "3114.5736",
-      "obtenido": 3114.5736,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/3/Ejecutado",
-      "esperado": "1656.8737",
-      "obtenido": 1656.8737,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/3/Meta",
-      "esperado": "1808.9106",
-      "obtenido": 1808.9106,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/3/EjecutadoAcumulado",
-      "esperado": "4630.4148",
-      "obtenido": 4630.4148,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/3/MetaAcumulada",
-      "esperado": "4923.4842",
-      "obtenido": 4923.4842,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/4/Ejecutado",
-      "esperado": "1649.8314",
-      "obtenido": 1649.8314,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/4/Meta",
-      "esperado": "1791.0547",
-      "obtenido": 1791.0547,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/4/EjecutadoAcumulado",
-      "esperado": "6280.2462",
-      "obtenido": 6280.2462,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/4/MetaAcumulada",
-      "esperado": "6714.5389",
-      "obtenido": 6714.5389,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/5/Ejecutado",
-      "esperado": "1810.2578",
-      "obtenido": 1810.2578,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/5/Meta",
-      "esperado": "1859.8503",
-      "obtenido": 1859.8503,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/5/EjecutadoAcumulado",
-      "esperado": "8090.5040",
-      "obtenido": 8090.504,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/5/MetaAcumulada",
-      "esperado": "8574.3892",
-      "obtenido": 8574.3892,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/6/Ejecutado",
-      "esperado": "1664.0665",
-      "obtenido": 1664.0665,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/6/Meta",
-      "esperado": "1820.2689",
-      "obtenido": 1820.2689,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/6/EjecutadoAcumulado",
-      "esperado": "9754.5705",
-      "obtenido": 9754.5705,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/6/MetaAcumulada",
-      "esperado": "10394.6581",
-      "obtenido": 10394.6581,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/7/Ejecutado",
-      "esperado": "1688.3186",
-      "obtenido": 1688.3186,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/7/Meta",
-      "esperado": "1844.5797",
-      "obtenido": 1844.5797,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/7/EjecutadoAcumulado",
-      "esperado": "11442.8891",
-      "obtenido": 11442.8891,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/7/MetaAcumulada",
-      "esperado": "12239.2378",
-      "obtenido": 12239.2378,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/8/Ejecutado",
-      "esperado": "1652.3317",
-      "obtenido": 1652.3317,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/8/Meta",
-      "esperado": "1802.9490",
-      "obtenido": 1802.949,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/8/EjecutadoAcumulado",
-      "esperado": "13095.2208",
-      "obtenido": 13095.2208,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/8/MetaAcumulada",
-      "esperado": "14042.1868",
-      "obtenido": 14042.1868,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/9/Ejecutado",
-      "esperado": "1660.1014",
-      "obtenido": 1660.1014,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/9/Meta",
-      "esperado": "1748.5733",
-      "obtenido": 1748.5733,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/9/EjecutadoAcumulado",
-      "esperado": "14755.3222",
-      "obtenido": 14755.3222,
-      "cuadra": true
-    },
-    {
-      "codigo": "desembolsos_mensual/9/MetaAcumulada",
-      "esperado": "15790.7601",
-      "obtenido": 15790.7601,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/utilidad/Ejecutado",
-      "esperado": "1237.6100",
-      "obtenido": 1237.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/utilidad/Plan",
-      "esperado": "1190.0000",
-      "obtenido": 1190,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/utilidad/AnioAnterior",
-      "esperado": "1067.4100",
-      "obtenido": 1067.41,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/roe/Ejecutado",
-      "esperado": "18.6483",
-      "obtenido": 18.648314905557903,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/roe/Plan",
-      "esperado": "18.0448",
-      "obtenido": 18.04476136402562,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/roe/AnioAnterior",
-      "esperado": "17.8319",
-      "obtenido": 17.831866739064306,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/colocaciones/Ejecutado",
-      "esperado": "39716.9700",
-      "obtenido": 39716.97,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/colocaciones/Plan",
-      "esperado": "39200.0000",
-      "obtenido": 39200,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/colocaciones/AnioAnterior",
-      "esperado": "37383.6083",
-      "obtenido": 37383.6083,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/morosidad/Ejecutado",
-      "esperado": "2.7600",
-      "obtenido": 2.760004099003524,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/morosidad/Plan",
-      "esperado": "2.5000",
-      "obtenido": 2.5,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/morosidad/AnioAnterior",
-      "esperado": "3.4200",
-      "obtenido": 3.4199999896746194,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/eficiencia/Ejecutado",
-      "esperado": "41.2700",
-      "obtenido": 41.27000038738724,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/eficiencia/Plan",
-      "esperado": "42.0000",
-      "obtenido": 41.999999947022225,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/eficiencia/AnioAnterior",
-      "esperado": "40.4200",
-      "obtenido": 40.41999969811227,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/cartera_atrasada/Ejecutado",
-      "esperado": "1096.1900",
-      "obtenido": 1096.19,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/cartera_atrasada/Plan",
-      "esperado": "980.0000",
-      "obtenido": 980,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/cartera_atrasada/AnioAnterior",
-      "esperado": "1278.5194",
-      "obtenido": 1278.5194,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/cobertura/Ejecutado",
-      "esperado": "160.0000",
-      "obtenido": 160,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/cobertura/Plan",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/cobertura/AnioAnterior",
-      "esperado": "155.4286",
-      "obtenido": 155.4285683893416,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/patrimonio/Ejecutado",
-      "esperado": "9230.2500",
-      "obtenido": 9230.25,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/patrimonio/Plan",
-      "esperado": "9182.6400",
-      "obtenido": 9182.64,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/patrimonio/AnioAnterior",
-      "esperado": "8352.7000",
-      "obtenido": 8352.7,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/desembolsos_monto/Ejecutado",
-      "esperado": "14755.3222",
-      "obtenido": 14755.3222,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/desembolsos_monto/Plan",
-      "esperado": "15790.7601",
-      "obtenido": 15790.7601,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/desembolsos_monto/AnioAnterior",
-      "esperado": "14896.9447",
-      "obtenido": 14896.9447,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/desembolsos_filas/Ejecutado",
-      "esperado": "502712.0000",
-      "obtenido": 502712,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/desembolsos_filas/Plan",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "indicadores/desembolsos_filas/AnioAnterior",
-      "esperado": "500347.0000",
-      "obtenido": 500347,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Empresas/Ejecutado",
-      "esperado": "1.3359",
-      "obtenido": 1.3359166608975472,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Empresas/Plan",
-      "esperado": "1.2138",
-      "obtenido": 1.2138442659053275,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Empresas/AnioAnterior",
-      "esperado": "1.6654",
-      "obtenido": 1.6654406706098566,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/MYPE/Ejecutado",
-      "esperado": "6.4887",
-      "obtenido": 6.488736758024831,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/MYPE/Plan",
-      "esperado": "5.8958",
-      "obtenido": 5.895815295815296,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/MYPE/AnioAnterior",
-      "esperado": "8.0893",
-      "obtenido": 8.08928375047164,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Consumo/Ejecutado",
-      "esperado": "4.0078",
-      "obtenido": 4.007751580590867,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Consumo/Plan",
-      "esperado": "3.6415",
-      "obtenido": 3.6415369505807074,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Consumo/AnioAnterior",
-      "esperado": "4.9963",
-      "obtenido": 4.996324380349221,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Hipotecario/Ejecutado",
-      "esperado": "2.7673",
-      "obtenido": 2.767256031812838,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Hipotecario/Plan",
-      "esperado": "2.5144",
-      "obtenido": 2.514391488302638,
-      "cuadra": true
-    },
-    {
-      "codigo": "mora_producto/Hipotecario/AnioAnterior",
-      "esperado": "3.4498",
-      "obtenido": 3.4498411439304286,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/plan/Valor",
-      "esperado": "1190.0000",
-      "obtenido": 1190,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/volumen/Valor",
-      "esperado": "-14.5028",
-      "obtenido": -14.502772961598323,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/mix/Valor",
-      "esperado": "4.4241",
-      "obtenido": 4.424055159437069,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/tasa/Valor",
-      "esperado": "126.8579",
-      "obtenido": 126.85791780216127,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/riesgo/Valor",
-      "esperado": "-60.0529",
-      "obtenido": -60.0529,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/gastos/Valor",
-      "esperado": "-42.2724",
-      "obtenido": -42.2724,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/otros/Valor",
-      "esperado": "33.1561",
-      "obtenido": 33.1561,
-      "cuadra": true
-    },
-    {
-      "codigo": "puente/real/Valor",
-      "esperado": "1237.6100",
-      "obtenido": 1237.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Ingresos financieros/AnioAnterior",
-      "esperado": "3550.1140",
-      "obtenido": 3550.114,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Ingresos financieros/Plan",
-      "esperado": "3642.3840",
-      "obtenido": 3642.384,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Ingresos financieros/Ejecutado",
-      "esperado": "3743.7947",
-      "obtenido": 3743.7947,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos financieros/AnioAnterior",
-      "esperado": "-552.0741",
-      "obtenido": -552.0741,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos financieros/Plan",
-      "esperado": "-593.9484",
-      "obtenido": -593.9484,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos financieros/Ejecutado",
-      "esperado": "-578.5799",
-      "obtenido": -578.5799,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Margen financiero bruto/AnioAnterior",
-      "esperado": "2998.0399",
-      "obtenido": 2998.0399,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Margen financiero bruto/Plan",
-      "esperado": "3048.4356",
-      "obtenido": 3048.4356,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Margen financiero bruto/Ejecutado",
-      "esperado": "3165.2148",
-      "obtenido": 3165.2148,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Provisiones para créditos directos/AnioAnterior",
-      "esperado": "-691.9327",
-      "obtenido": -691.9327,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Provisiones para créditos directos/Plan",
-      "esperado": "-478.0296",
-      "obtenido": -478.0296,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Provisiones para créditos directos/Ejecutado",
-      "esperado": "-538.0825",
-      "obtenido": -538.0825,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Margen financiero neto/AnioAnterior",
-      "esperado": "2306.1072",
-      "obtenido": 2306.1072,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Margen financiero neto/Plan",
-      "esperado": "2570.4060",
-      "obtenido": 2570.406,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Margen financiero neto/Ejecutado",
-      "esperado": "2627.1323",
-      "obtenido": 2627.1323,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Ingresos netos por servicios/AnioAnterior",
-      "esperado": "738.4485",
-      "obtenido": 738.4485,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Ingresos netos por servicios/Plan",
-      "esperado": "726.7325",
-      "obtenido": 726.7325,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Ingresos netos por servicios/Ejecutado",
-      "esperado": "779.1588",
-      "obtenido": 779.1588,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos de personal/AnioAnterior",
-      "esperado": "-836.2286",
-      "obtenido": -836.2286,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos de personal/Plan",
-      "esperado": "-877.9112",
-      "obtenido": -877.9112,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos de personal/Ejecutado",
-      "esperado": "-901.3166",
-      "obtenido": -901.3166,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos generales/AnioAnterior",
-      "esperado": "-552.5627",
-      "obtenido": -552.5627,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos generales/Plan",
-      "esperado": "-580.1060",
-      "obtenido": -580.106,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Gastos generales/Ejecutado",
-      "esperado": "-595.5719",
-      "obtenido": -595.5719,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Depreciación y amortización/AnioAnterior",
-      "esperado": "-121.4973",
-      "obtenido": -121.4973,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Depreciación y amortización/Plan",
-      "esperado": "-127.5534",
-      "obtenido": -127.5534,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Depreciación y amortización/Ejecutado",
-      "esperado": "-130.9545",
-      "obtenido": -130.9545,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Resultado de operación/AnioAnterior",
-      "esperado": "1534.2671",
-      "obtenido": 1534.2671,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Resultado de operación/Plan",
-      "esperado": "1711.5679",
-      "obtenido": 1711.5679,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Resultado de operación/Ejecutado",
-      "esperado": "1778.4481",
-      "obtenido": 1778.4481,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Otros ingresos y gastos/AnioAnterior",
-      "esperado": "-20.2104",
-      "obtenido": -20.2104,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Otros ingresos y gastos/Plan",
-      "esperado": "-23.6246",
-      "obtenido": -23.6246,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Otros ingresos y gastos/Ejecutado",
-      "esperado": "-22.9729",
-      "obtenido": -22.9729,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Impuesto a la renta/AnioAnterior",
-      "esperado": "-446.6467",
-      "obtenido": -446.6467,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Impuesto a la renta/Plan",
-      "esperado": "-497.9433",
-      "obtenido": -497.9433,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Impuesto a la renta/Ejecutado",
-      "esperado": "-517.8652",
-      "obtenido": -517.8652,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Utilidad neta/AnioAnterior",
-      "esperado": "1067.4100",
-      "obtenido": 1067.41,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Utilidad neta/Plan",
-      "esperado": "1190.0000",
-      "obtenido": 1190,
-      "cuadra": true
-    },
-    {
-      "codigo": "resultado/Utilidad neta/Ejecutado",
-      "esperado": "1237.6100",
-      "obtenido": 1237.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/Ejecutado",
-      "esperado": "154.4008",
-      "obtenido": 154.4008,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/Plan",
-      "esperado": "130.0933",
-      "obtenido": 130.0933,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/Forecast",
-      "esperado": "154.4008",
-      "obtenido": 154.4008,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/OtrosEjecutado",
-      "esperado": "-2.5529",
-      "obtenido": -2.5529,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/OtrosPlan",
-      "esperado": "-2.6254",
-      "obtenido": -2.6254,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/OtrosForecast",
-      "esperado": "-2.5529",
-      "obtenido": -2.5529,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/EjecutadoAcumulado",
-      "esperado": "154.4008",
-      "obtenido": 154.4008,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/PlanAcumulado",
-      "esperado": "130.0933",
-      "obtenido": 130.0933,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/1/ForecastAcumulado",
-      "esperado": "154.4008",
-      "obtenido": 154.4008,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/Ejecutado",
-      "esperado": "150.8260",
-      "obtenido": 150.826,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/Plan",
-      "esperado": "132.7143",
-      "obtenido": 132.7143,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/Forecast",
-      "esperado": "150.8260",
-      "obtenido": 150.826,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/EjecutadoAcumulado",
-      "esperado": "305.2268",
-      "obtenido": 305.2268,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/PlanAcumulado",
-      "esperado": "262.8076",
-      "obtenido": 262.8076,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/2/ForecastAcumulado",
-      "esperado": "305.2268",
-      "obtenido": 305.2268,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/Ejecutado",
-      "esperado": "161.1984",
-      "obtenido": 161.1984,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/Plan",
-      "esperado": "129.9901",
-      "obtenido": 129.9901,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/Forecast",
-      "esperado": "161.1984",
-      "obtenido": 161.1984,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/EjecutadoAcumulado",
-      "esperado": "466.4252",
-      "obtenido": 466.4252,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/PlanAcumulado",
-      "esperado": "392.7977",
-      "obtenido": 392.7977,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/3/ForecastAcumulado",
-      "esperado": "466.4252",
-      "obtenido": 466.4252,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/Ejecutado",
-      "esperado": "151.8674",
-      "obtenido": 151.8674,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/Plan",
-      "esperado": "133.4966",
-      "obtenido": 133.4966,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/Forecast",
-      "esperado": "151.8674",
-      "obtenido": 151.8674,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/EjecutadoAcumulado",
-      "esperado": "618.2926",
-      "obtenido": 618.2926,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/PlanAcumulado",
-      "esperado": "526.2943",
-      "obtenido": 526.2943,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/4/ForecastAcumulado",
-      "esperado": "618.2926",
-      "obtenido": 618.2926,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/Ejecutado",
-      "esperado": "135.6579",
-      "obtenido": 135.6579,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/Plan",
-      "esperado": "133.7910",
-      "obtenido": 133.791,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/Forecast",
-      "esperado": "135.6579",
-      "obtenido": 135.6579,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/EjecutadoAcumulado",
-      "esperado": "753.9505",
-      "obtenido": 753.9505,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/PlanAcumulado",
-      "esperado": "660.0853",
-      "obtenido": 660.0853,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/5/ForecastAcumulado",
-      "esperado": "753.9505",
-      "obtenido": 753.9505,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/Ejecutado",
-      "esperado": "109.4792",
-      "obtenido": 109.4792,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/Plan",
-      "esperado": "135.2452",
-      "obtenido": 135.2452,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/Forecast",
-      "esperado": "109.4792",
-      "obtenido": 109.4792,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/EjecutadoAcumulado",
-      "esperado": "863.4297",
-      "obtenido": 863.4297,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/PlanAcumulado",
-      "esperado": "795.3305",
-      "obtenido": 795.3305,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/6/ForecastAcumulado",
-      "esperado": "863.4297",
-      "obtenido": 863.4297,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/Ejecutado",
-      "esperado": "88.0918",
-      "obtenido": 88.0918,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/Plan",
-      "esperado": "114.0400",
-      "obtenido": 114.04,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/Forecast",
-      "esperado": "88.0918",
-      "obtenido": 88.0918,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/EjecutadoAcumulado",
-      "esperado": "951.5215",
-      "obtenido": 951.5215,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/PlanAcumulado",
-      "esperado": "909.3705",
-      "obtenido": 909.3705,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/7/ForecastAcumulado",
-      "esperado": "951.5215",
-      "obtenido": 951.5215,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/Ejecutado",
-      "esperado": "136.8527",
-      "obtenido": 136.8527,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/Plan",
-      "esperado": "139.5721",
-      "obtenido": 139.5721,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/Forecast",
-      "esperado": "136.8527",
-      "obtenido": 136.8527,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/EjecutadoAcumulado",
-      "esperado": "1088.3742",
-      "obtenido": 1088.3742,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/PlanAcumulado",
-      "esperado": "1048.9426",
-      "obtenido": 1048.9426,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/8/ForecastAcumulado",
-      "esperado": "1088.3742",
-      "obtenido": 1088.3742,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/Ejecutado",
-      "esperado": "149.2358",
-      "obtenido": 149.2358,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/Plan",
-      "esperado": "141.0574",
-      "obtenido": 141.0574,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/Forecast",
-      "esperado": "149.2358",
-      "obtenido": 149.2358,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/OtrosEjecutado",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/OtrosPlan",
-      "esperado": "-2.6249",
-      "obtenido": -2.6249,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/OtrosForecast",
-      "esperado": "-2.5525",
-      "obtenido": -2.5525,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/EjecutadoAcumulado",
-      "esperado": "1237.6100",
-      "obtenido": 1237.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/PlanAcumulado",
-      "esperado": "1190.0000",
-      "obtenido": 1190,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/9/ForecastAcumulado",
-      "esperado": "1237.6100",
-      "obtenido": 1237.61,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/Ejecutado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/Plan",
-      "esperado": "153.8762",
-      "obtenido": 153.8762,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/Forecast",
-      "esperado": "157.1135",
-      "obtenido": 157.1135,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/OtrosEjecutado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/OtrosPlan",
-      "esperado": "21.8001",
-      "obtenido": 21.8001,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/OtrosForecast",
-      "esperado": "21.1987",
-      "obtenido": 21.1987,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/EjecutadoAcumulado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/PlanAcumulado",
-      "esperado": "1343.8762",
-      "obtenido": 1343.8762,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/10/ForecastAcumulado",
-      "esperado": "1394.7235",
-      "obtenido": 1394.7235,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/Ejecutado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/Plan",
-      "esperado": "153.6500",
-      "obtenido": 153.65,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/Forecast",
-      "esperado": "156.8822",
-      "obtenido": 156.8822,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/OtrosEjecutado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/OtrosPlan",
-      "esperado": "21.7999",
-      "obtenido": 21.7999,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/OtrosForecast",
-      "esperado": "21.1985",
-      "obtenido": 21.1985,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/EjecutadoAcumulado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/PlanAcumulado",
-      "esperado": "1497.5262",
-      "obtenido": 1497.5262,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/11/ForecastAcumulado",
-      "esperado": "1551.6057",
-      "obtenido": 1551.6057,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/Ejecutado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/Plan",
-      "esperado": "122.4738",
-      "obtenido": 122.4738,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/Forecast",
-      "esperado": "125.0553",
-      "obtenido": 125.0553,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/OtrosEjecutado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/OtrosPlan",
-      "esperado": "21.7999",
-      "obtenido": 21.7999,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/OtrosForecast",
-      "esperado": "21.1985",
-      "obtenido": 21.1985,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/EjecutadoAcumulado",
-      "esperado": null,
-      "obtenido": null,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/PlanAcumulado",
-      "esperado": "1620.0000",
-      "obtenido": 1620,
-      "cuadra": true
-    },
-    {
-      "codigo": "utilidad_mensual/12/ForecastAcumulado",
-      "esperado": "1676.6610",
-      "obtenido": 1676.661,
-      "cuadra": true
-    }
+    {"codigo": "c01_utilidad_ac_ene_set_2026", "esperado": "1237.61", "obtenido": 1237.61, "cuadra": true},
+    {"codigo": "c02_utilidad_ac_ene_set_2025", "esperado": "1067.41", "obtenido": 1067.41, "cuadra": true},
+    {"codigo": "c03_utilidad_ac_2025", "esperado": "1414.71", "obtenido": 1414.71, "cuadra": true},
+    {"codigo": "c04_colocaciones_set_2026", "esperado": "39716.97", "obtenido": 39716.97, "cuadra": true},
+    {"codigo": "c05_cartera_atrasada_set_2026", "esperado": "1096.19", "obtenido": 1096.19, "cuadra": true},
+    {"codigo": "c06_eficiencia_ac_pct", "esperado": "41.27", "obtenido": 41.27000038738724, "cuadra": true},
+    {"codigo": "c07_utilidad_pl_ene_set_2026", "esperado": "1190.00", "obtenido": 1190, "cuadra": true},
+    {"codigo": "c07_colocaciones_pl_set_2026", "esperado": "39200.00", "obtenido": 39200, "cuadra": true},
+    {"codigo": "c07_morosidad_pl_pct", "esperado": "2.50", "obtenido": 2.5, "cuadra": true},
+    {"codigo": "c07_eficiencia_pl_pct", "esperado": "42.00", "obtenido": 41.999999947022225, "cuadra": true},
+    {"codigo": "c07_utilidad_pl_2026", "esperado": "1620.00", "obtenido": 1620, "cuadra": true},
+    {"codigo": "c07_utilidad_pl_2025", "esperado": "1380.00", "obtenido": 1380, "cuadra": true},
+    {"codigo": "c08_patrimonio_ac_set_2026", "esperado": "9230.25", "obtenido": 9230.25, "cuadra": true},
+    {"codigo": "c09_plan_prorrateado_ene_set_2026", "esperado": "1190.00", "obtenido": 1190, "cuadra": true},
+    {"codigo": "c10_volumen", "esperado": "-14.50", "obtenido": -14.502772961598323, "cuadra": true},
+    {"codigo": "c10_mix", "esperado": "4.42", "obtenido": 4.424055159437069, "cuadra": true},
+    {"codigo": "c10_tasa", "esperado": "126.86", "obtenido": 126.85791780216127, "cuadra": true},
+    {"codigo": "c10_riesgo", "esperado": "-60.05", "obtenido": -60.0529, "cuadra": true},
+    {"codigo": "c10_gastos", "esperado": "-42.27", "obtenido": -42.2724, "cuadra": true},
+    {"codigo": "c10_otros", "esperado": "33.16", "obtenido": 33.1561, "cuadra": true},
+    {"codigo": "c10_brecha_utilidad", "esperado": "47.61", "obtenido": 47.61, "cuadra": true},
+    {"codigo": "c11_desembolsos_monto_ene_set_2026", "esperado": "14755.3222", "obtenido": 14755.3222, "cuadra": true},
+    {"codigo": "c11_desembolsos_filas_ene_set_2026", "esperado": "502712", "obtenido": 502712, "cuadra": true},
+    {"codigo": "c12_utilidad_fc_ene_set_2026", "esperado": "1237.61", "obtenido": 1237.61, "cuadra": true},
+    {"codigo": "cierre/cierre_forecast/Valor", "esperado": "1676.6610", "obtenido": 1676.661, "cuadra": true},
+    {"codigo": "cierre/plan_anual/Valor", "esperado": "1620.0000", "obtenido": 1620, "cuadra": true},
+    {"codigo": "cierre/anio_anterior/Valor", "esperado": "1414.7100", "obtenido": 1414.71, "cuadra": true},
+    {"codigo": "cierre/otros_t4_forecast/Valor", "esperado": "63.5957", "obtenido": 63.5957, "cuadra": true},
+    {"codigo": "cierre/otros_t4_plan/Valor", "esperado": "65.3999", "obtenido": 65.3999, "cuadra": true},
+    {"codigo": "cierre/otros_ene_set_real/Valor", "esperado": "-22.9729", "obtenido": -22.9729, "cuadra": true},
+    {"codigo": "cierre/cierre_sin_otros_t4/Valor", "esperado": "1613.0653", "obtenido": 1613.0653, "cuadra": true},
+    {"codigo": "contexto_puente/gasto_operativo/Ejecutado", "esperado": "1627.8430", "obtenido": 1627.843, "cuadra": true},
+    {"codigo": "contexto_puente/gasto_operativo/Plan", "esperado": "1585.5706", "obtenido": 1585.5706, "cuadra": true},
+    {"codigo": "contexto_puente/ingreso_operativo/Ejecutado", "esperado": "3944.3736", "obtenido": 3944.3736, "cuadra": true},
+    {"codigo": "contexto_puente/ingreso_operativo/Plan", "esperado": "3775.1681", "obtenido": 3775.1681, "cuadra": true},
+    {"codigo": "contexto_puente/servicios/Ejecutado", "esperado": "779.1588", "obtenido": 779.1588, "cuadra": true},
+    {"codigo": "contexto_puente/servicios/Plan", "esperado": "726.7325", "obtenido": 726.7325, "cuadra": true},
+    {"codigo": "contexto_puente/otros_ingresos_gastos/Ejecutado", "esperado": "-22.9729", "obtenido": -22.9729, "cuadra": true},
+    {"codigo": "contexto_puente/otros_ingresos_gastos/Plan", "esperado": "-23.6246", "obtenido": -23.6246, "cuadra": true},
+    {"codigo": "contexto_puente/impuesto/Ejecutado", "esperado": "-517.8652", "obtenido": -517.8652, "cuadra": true},
+    {"codigo": "contexto_puente/impuesto/Plan", "esperado": "-497.9433", "obtenido": -497.9433, "cuadra": true},
+    {"codigo": "contexto_puente/saldo_promedio/Ejecutado", "esperado": "38509.6471", "obtenido": 38509.6471, "cuadra": true},
+    {"codigo": "contexto_puente/saldo_promedio/Plan", "esperado": "38693.7307", "obtenido": 38693.7307, "cuadra": true},
+    {"codigo": "contexto_puente/saldo_cierre/Ejecutado", "esperado": "39716.9700", "obtenido": 39716.97, "cuadra": true},
+    {"codigo": "contexto_puente/saldo_cierre/Plan", "esperado": "39200.0000", "obtenido": 39200, "cuadra": true},
+    {"codigo": "desembolsos_mensual/1/Ejecutado", "esperado": "1413.9350", "obtenido": 1413.935, "cuadra": true},
+    {"codigo": "desembolsos_mensual/1/Meta", "esperado": "1488.1585", "obtenido": 1488.1585, "cuadra": true},
+    {"codigo": "desembolsos_mensual/1/EjecutadoAcumulado", "esperado": "1413.9350", "obtenido": 1413.935, "cuadra": true},
+    {"codigo": "desembolsos_mensual/1/MetaAcumulada", "esperado": "1488.1585", "obtenido": 1488.1585, "cuadra": true},
+    {"codigo": "desembolsos_mensual/2/Ejecutado", "esperado": "1559.6061", "obtenido": 1559.6061, "cuadra": true},
+    {"codigo": "desembolsos_mensual/2/Meta", "esperado": "1626.4151", "obtenido": 1626.4151, "cuadra": true},
+    {"codigo": "desembolsos_mensual/2/EjecutadoAcumulado", "esperado": "2973.5411", "obtenido": 2973.5411, "cuadra": true},
+    {"codigo": "desembolsos_mensual/2/MetaAcumulada", "esperado": "3114.5736", "obtenido": 3114.5736, "cuadra": true},
+    {"codigo": "desembolsos_mensual/3/Ejecutado", "esperado": "1656.8737", "obtenido": 1656.8737, "cuadra": true},
+    {"codigo": "desembolsos_mensual/3/Meta", "esperado": "1808.9106", "obtenido": 1808.9106, "cuadra": true},
+    {"codigo": "desembolsos_mensual/3/EjecutadoAcumulado", "esperado": "4630.4148", "obtenido": 4630.4148, "cuadra": true},
+    {"codigo": "desembolsos_mensual/3/MetaAcumulada", "esperado": "4923.4842", "obtenido": 4923.4842, "cuadra": true},
+    {"codigo": "desembolsos_mensual/4/Ejecutado", "esperado": "1649.8314", "obtenido": 1649.8314, "cuadra": true},
+    {"codigo": "desembolsos_mensual/4/Meta", "esperado": "1791.0547", "obtenido": 1791.0547, "cuadra": true},
+    {"codigo": "desembolsos_mensual/4/EjecutadoAcumulado", "esperado": "6280.2462", "obtenido": 6280.2462, "cuadra": true},
+    {"codigo": "desembolsos_mensual/4/MetaAcumulada", "esperado": "6714.5389", "obtenido": 6714.5389, "cuadra": true},
+    {"codigo": "desembolsos_mensual/5/Ejecutado", "esperado": "1810.2578", "obtenido": 1810.2578, "cuadra": true},
+    {"codigo": "desembolsos_mensual/5/Meta", "esperado": "1859.8503", "obtenido": 1859.8503, "cuadra": true},
+    {"codigo": "desembolsos_mensual/5/EjecutadoAcumulado", "esperado": "8090.5040", "obtenido": 8090.504, "cuadra": true},
+    {"codigo": "desembolsos_mensual/5/MetaAcumulada", "esperado": "8574.3892", "obtenido": 8574.3892, "cuadra": true},
+    {"codigo": "desembolsos_mensual/6/Ejecutado", "esperado": "1664.0665", "obtenido": 1664.0665, "cuadra": true},
+    {"codigo": "desembolsos_mensual/6/Meta", "esperado": "1820.2689", "obtenido": 1820.2689, "cuadra": true},
+    {"codigo": "desembolsos_mensual/6/EjecutadoAcumulado", "esperado": "9754.5705", "obtenido": 9754.5705, "cuadra": true},
+    {"codigo": "desembolsos_mensual/6/MetaAcumulada", "esperado": "10394.6581", "obtenido": 10394.6581, "cuadra": true},
+    {"codigo": "desembolsos_mensual/7/Ejecutado", "esperado": "1688.3186", "obtenido": 1688.3186, "cuadra": true},
+    {"codigo": "desembolsos_mensual/7/Meta", "esperado": "1844.5797", "obtenido": 1844.5797, "cuadra": true},
+    {"codigo": "desembolsos_mensual/7/EjecutadoAcumulado", "esperado": "11442.8891", "obtenido": 11442.8891, "cuadra": true},
+    {"codigo": "desembolsos_mensual/7/MetaAcumulada", "esperado": "12239.2378", "obtenido": 12239.2378, "cuadra": true},
+    {"codigo": "desembolsos_mensual/8/Ejecutado", "esperado": "1652.3317", "obtenido": 1652.3317, "cuadra": true},
+    {"codigo": "desembolsos_mensual/8/Meta", "esperado": "1802.9490", "obtenido": 1802.949, "cuadra": true},
+    {"codigo": "desembolsos_mensual/8/EjecutadoAcumulado", "esperado": "13095.2208", "obtenido": 13095.2208, "cuadra": true},
+    {"codigo": "desembolsos_mensual/8/MetaAcumulada", "esperado": "14042.1868", "obtenido": 14042.1868, "cuadra": true},
+    {"codigo": "desembolsos_mensual/9/Ejecutado", "esperado": "1660.1014", "obtenido": 1660.1014, "cuadra": true},
+    {"codigo": "desembolsos_mensual/9/Meta", "esperado": "1748.5733", "obtenido": 1748.5733, "cuadra": true},
+    {"codigo": "desembolsos_mensual/9/EjecutadoAcumulado", "esperado": "14755.3222", "obtenido": 14755.3222, "cuadra": true},
+    {"codigo": "desembolsos_mensual/9/MetaAcumulada", "esperado": "15790.7601", "obtenido": 15790.7601, "cuadra": true},
+    {"codigo": "indicadores/utilidad/Ejecutado", "esperado": "1237.6100", "obtenido": 1237.61, "cuadra": true},
+    {"codigo": "indicadores/utilidad/Plan", "esperado": "1190.0000", "obtenido": 1190, "cuadra": true},
+    {"codigo": "indicadores/utilidad/AnioAnterior", "esperado": "1067.4100", "obtenido": 1067.41, "cuadra": true},
+    {"codigo": "indicadores/roe/Ejecutado", "esperado": "18.6483", "obtenido": 18.648314905557903, "cuadra": true},
+    {"codigo": "indicadores/roe/Plan", "esperado": "18.0448", "obtenido": 18.04476136402562, "cuadra": true},
+    {"codigo": "indicadores/roe/AnioAnterior", "esperado": "17.8319", "obtenido": 17.831866739064306, "cuadra": true},
+    {"codigo": "indicadores/colocaciones/Ejecutado", "esperado": "39716.9700", "obtenido": 39716.97, "cuadra": true},
+    {"codigo": "indicadores/colocaciones/Plan", "esperado": "39200.0000", "obtenido": 39200, "cuadra": true},
+    {"codigo": "indicadores/colocaciones/AnioAnterior", "esperado": "37383.6083", "obtenido": 37383.6083, "cuadra": true},
+    {"codigo": "indicadores/morosidad/Ejecutado", "esperado": "2.7600", "obtenido": 2.760004099003524, "cuadra": true},
+    {"codigo": "indicadores/morosidad/Plan", "esperado": "2.5000", "obtenido": 2.5, "cuadra": true},
+    {"codigo": "indicadores/morosidad/AnioAnterior", "esperado": "3.4200", "obtenido": 3.4199999896746194, "cuadra": true},
+    {"codigo": "indicadores/eficiencia/Ejecutado", "esperado": "41.2700", "obtenido": 41.27000038738724, "cuadra": true},
+    {"codigo": "indicadores/eficiencia/Plan", "esperado": "42.0000", "obtenido": 41.999999947022225, "cuadra": true},
+    {"codigo": "indicadores/eficiencia/AnioAnterior", "esperado": "40.4200", "obtenido": 40.41999969811227, "cuadra": true},
+    {"codigo": "indicadores/cartera_atrasada/Ejecutado", "esperado": "1096.1900", "obtenido": 1096.19, "cuadra": true},
+    {"codigo": "indicadores/cartera_atrasada/Plan", "esperado": "980.0000", "obtenido": 980, "cuadra": true},
+    {"codigo": "indicadores/cartera_atrasada/AnioAnterior", "esperado": "1278.5194", "obtenido": 1278.5194, "cuadra": true},
+    {"codigo": "indicadores/cobertura/Ejecutado", "esperado": "160.0000", "obtenido": 160, "cuadra": true},
+    {"codigo": "indicadores/cobertura/Plan", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "indicadores/cobertura/AnioAnterior", "esperado": "155.4286", "obtenido": 155.4285683893416, "cuadra": true},
+    {"codigo": "indicadores/patrimonio/Ejecutado", "esperado": "9230.2500", "obtenido": 9230.25, "cuadra": true},
+    {"codigo": "indicadores/patrimonio/Plan", "esperado": "9182.6400", "obtenido": 9182.64, "cuadra": true},
+    {"codigo": "indicadores/patrimonio/AnioAnterior", "esperado": "8352.7000", "obtenido": 8352.7, "cuadra": true},
+    {"codigo": "indicadores/desembolsos_monto/Ejecutado", "esperado": "14755.3222", "obtenido": 14755.3222, "cuadra": true},
+    {"codigo": "indicadores/desembolsos_monto/Plan", "esperado": "15790.7601", "obtenido": 15790.7601, "cuadra": true},
+    {"codigo": "indicadores/desembolsos_monto/AnioAnterior", "esperado": "14896.9447", "obtenido": 14896.9447, "cuadra": true},
+    {"codigo": "indicadores/desembolsos_filas/Ejecutado", "esperado": "502712.0000", "obtenido": 502712, "cuadra": true},
+    {"codigo": "indicadores/desembolsos_filas/Plan", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "indicadores/desembolsos_filas/AnioAnterior", "esperado": "500347.0000", "obtenido": 500347, "cuadra": true},
+    {"codigo": "mora_producto/Empresas/Ejecutado", "esperado": "1.3359", "obtenido": 1.3359166608975472, "cuadra": true},
+    {"codigo": "mora_producto/Empresas/Plan", "esperado": "1.2138", "obtenido": 1.2138442659053275, "cuadra": true},
+    {"codigo": "mora_producto/Empresas/AnioAnterior", "esperado": "1.6654", "obtenido": 1.6654406706098566, "cuadra": true},
+    {"codigo": "mora_producto/MYPE/Ejecutado", "esperado": "6.4887", "obtenido": 6.488736758024831, "cuadra": true},
+    {"codigo": "mora_producto/MYPE/Plan", "esperado": "5.8958", "obtenido": 5.895815295815296, "cuadra": true},
+    {"codigo": "mora_producto/MYPE/AnioAnterior", "esperado": "8.0893", "obtenido": 8.08928375047164, "cuadra": true},
+    {"codigo": "mora_producto/Consumo/Ejecutado", "esperado": "4.0078", "obtenido": 4.007751580590867, "cuadra": true},
+    {"codigo": "mora_producto/Consumo/Plan", "esperado": "3.6415", "obtenido": 3.6415369505807074, "cuadra": true},
+    {"codigo": "mora_producto/Consumo/AnioAnterior", "esperado": "4.9963", "obtenido": 4.996324380349221, "cuadra": true},
+    {"codigo": "mora_producto/Hipotecario/Ejecutado", "esperado": "2.7673", "obtenido": 2.767256031812838, "cuadra": true},
+    {"codigo": "mora_producto/Hipotecario/Plan", "esperado": "2.5144", "obtenido": 2.514391488302638, "cuadra": true},
+    {"codigo": "mora_producto/Hipotecario/AnioAnterior", "esperado": "3.4498", "obtenido": 3.4498411439304286, "cuadra": true},
+    {"codigo": "puente/plan/Valor", "esperado": "1190.0000", "obtenido": 1190, "cuadra": true},
+    {"codigo": "puente/volumen/Valor", "esperado": "-14.5028", "obtenido": -14.502772961598323, "cuadra": true},
+    {"codigo": "puente/mix/Valor", "esperado": "4.4241", "obtenido": 4.424055159437069, "cuadra": true},
+    {"codigo": "puente/tasa/Valor", "esperado": "126.8579", "obtenido": 126.85791780216127, "cuadra": true},
+    {"codigo": "puente/riesgo/Valor", "esperado": "-60.0529", "obtenido": -60.0529, "cuadra": true},
+    {"codigo": "puente/gastos/Valor", "esperado": "-42.2724", "obtenido": -42.2724, "cuadra": true},
+    {"codigo": "puente/otros/Valor", "esperado": "33.1561", "obtenido": 33.1561, "cuadra": true},
+    {"codigo": "puente/real/Valor", "esperado": "1237.6100", "obtenido": 1237.61, "cuadra": true},
+    {"codigo": "resultado/Ingresos financieros/AnioAnterior", "esperado": "3550.1140", "obtenido": 3550.114, "cuadra": true},
+    {"codigo": "resultado/Ingresos financieros/Plan", "esperado": "3642.3840", "obtenido": 3642.384, "cuadra": true},
+    {"codigo": "resultado/Ingresos financieros/Ejecutado", "esperado": "3743.7947", "obtenido": 3743.7947, "cuadra": true},
+    {"codigo": "resultado/Gastos financieros/AnioAnterior", "esperado": "-552.0741", "obtenido": -552.0741, "cuadra": true},
+    {"codigo": "resultado/Gastos financieros/Plan", "esperado": "-593.9484", "obtenido": -593.9484, "cuadra": true},
+    {"codigo": "resultado/Gastos financieros/Ejecutado", "esperado": "-578.5799", "obtenido": -578.5799, "cuadra": true},
+    {"codigo": "resultado/Margen financiero bruto/AnioAnterior", "esperado": "2998.0399", "obtenido": 2998.0399, "cuadra": true},
+    {"codigo": "resultado/Margen financiero bruto/Plan", "esperado": "3048.4356", "obtenido": 3048.4356, "cuadra": true},
+    {"codigo": "resultado/Margen financiero bruto/Ejecutado", "esperado": "3165.2148", "obtenido": 3165.2148, "cuadra": true},
+    {"codigo": "resultado/Provisiones para créditos directos/AnioAnterior", "esperado": "-691.9327", "obtenido": -691.9327, "cuadra": true},
+    {"codigo": "resultado/Provisiones para créditos directos/Plan", "esperado": "-478.0296", "obtenido": -478.0296, "cuadra": true},
+    {"codigo": "resultado/Provisiones para créditos directos/Ejecutado", "esperado": "-538.0825", "obtenido": -538.0825, "cuadra": true},
+    {"codigo": "resultado/Margen financiero neto/AnioAnterior", "esperado": "2306.1072", "obtenido": 2306.1072, "cuadra": true},
+    {"codigo": "resultado/Margen financiero neto/Plan", "esperado": "2570.4060", "obtenido": 2570.406, "cuadra": true},
+    {"codigo": "resultado/Margen financiero neto/Ejecutado", "esperado": "2627.1323", "obtenido": 2627.1323, "cuadra": true},
+    {"codigo": "resultado/Ingresos netos por servicios/AnioAnterior", "esperado": "738.4485", "obtenido": 738.4485, "cuadra": true},
+    {"codigo": "resultado/Ingresos netos por servicios/Plan", "esperado": "726.7325", "obtenido": 726.7325, "cuadra": true},
+    {"codigo": "resultado/Ingresos netos por servicios/Ejecutado", "esperado": "779.1588", "obtenido": 779.1588, "cuadra": true},
+    {"codigo": "resultado/Gastos de personal/AnioAnterior", "esperado": "-836.2286", "obtenido": -836.2286, "cuadra": true},
+    {"codigo": "resultado/Gastos de personal/Plan", "esperado": "-877.9112", "obtenido": -877.9112, "cuadra": true},
+    {"codigo": "resultado/Gastos de personal/Ejecutado", "esperado": "-901.3166", "obtenido": -901.3166, "cuadra": true},
+    {"codigo": "resultado/Gastos generales/AnioAnterior", "esperado": "-552.5627", "obtenido": -552.5627, "cuadra": true},
+    {"codigo": "resultado/Gastos generales/Plan", "esperado": "-580.1060", "obtenido": -580.106, "cuadra": true},
+    {"codigo": "resultado/Gastos generales/Ejecutado", "esperado": "-595.5719", "obtenido": -595.5719, "cuadra": true},
+    {"codigo": "resultado/Depreciación y amortización/AnioAnterior", "esperado": "-121.4973", "obtenido": -121.4973, "cuadra": true},
+    {"codigo": "resultado/Depreciación y amortización/Plan", "esperado": "-127.5534", "obtenido": -127.5534, "cuadra": true},
+    {"codigo": "resultado/Depreciación y amortización/Ejecutado", "esperado": "-130.9545", "obtenido": -130.9545, "cuadra": true},
+    {"codigo": "resultado/Resultado de operación/AnioAnterior", "esperado": "1534.2671", "obtenido": 1534.2671, "cuadra": true},
+    {"codigo": "resultado/Resultado de operación/Plan", "esperado": "1711.5679", "obtenido": 1711.5679, "cuadra": true},
+    {"codigo": "resultado/Resultado de operación/Ejecutado", "esperado": "1778.4481", "obtenido": 1778.4481, "cuadra": true},
+    {"codigo": "resultado/Otros ingresos y gastos/AnioAnterior", "esperado": "-20.2104", "obtenido": -20.2104, "cuadra": true},
+    {"codigo": "resultado/Otros ingresos y gastos/Plan", "esperado": "-23.6246", "obtenido": -23.6246, "cuadra": true},
+    {"codigo": "resultado/Otros ingresos y gastos/Ejecutado", "esperado": "-22.9729", "obtenido": -22.9729, "cuadra": true},
+    {"codigo": "resultado/Impuesto a la renta/AnioAnterior", "esperado": "-446.6467", "obtenido": -446.6467, "cuadra": true},
+    {"codigo": "resultado/Impuesto a la renta/Plan", "esperado": "-497.9433", "obtenido": -497.9433, "cuadra": true},
+    {"codigo": "resultado/Impuesto a la renta/Ejecutado", "esperado": "-517.8652", "obtenido": -517.8652, "cuadra": true},
+    {"codigo": "resultado/Utilidad neta/AnioAnterior", "esperado": "1067.4100", "obtenido": 1067.41, "cuadra": true},
+    {"codigo": "resultado/Utilidad neta/Plan", "esperado": "1190.0000", "obtenido": 1190, "cuadra": true},
+    {"codigo": "resultado/Utilidad neta/Ejecutado", "esperado": "1237.6100", "obtenido": 1237.61, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/Ejecutado", "esperado": "154.4008", "obtenido": 154.4008, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/Plan", "esperado": "130.0933", "obtenido": 130.0933, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/Forecast", "esperado": "154.4008", "obtenido": 154.4008, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/OtrosEjecutado", "esperado": "-2.5529", "obtenido": -2.5529, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/OtrosPlan", "esperado": "-2.6254", "obtenido": -2.6254, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/OtrosForecast", "esperado": "-2.5529", "obtenido": -2.5529, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/EjecutadoAcumulado", "esperado": "154.4008", "obtenido": 154.4008, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/PlanAcumulado", "esperado": "130.0933", "obtenido": 130.0933, "cuadra": true},
+    {"codigo": "utilidad_mensual/1/ForecastAcumulado", "esperado": "154.4008", "obtenido": 154.4008, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/Ejecutado", "esperado": "150.8260", "obtenido": 150.826, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/Plan", "esperado": "132.7143", "obtenido": 132.7143, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/Forecast", "esperado": "150.8260", "obtenido": 150.826, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/EjecutadoAcumulado", "esperado": "305.2268", "obtenido": 305.2268, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/PlanAcumulado", "esperado": "262.8076", "obtenido": 262.8076, "cuadra": true},
+    {"codigo": "utilidad_mensual/2/ForecastAcumulado", "esperado": "305.2268", "obtenido": 305.2268, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/Ejecutado", "esperado": "161.1984", "obtenido": 161.1984, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/Plan", "esperado": "129.9901", "obtenido": 129.9901, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/Forecast", "esperado": "161.1984", "obtenido": 161.1984, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/EjecutadoAcumulado", "esperado": "466.4252", "obtenido": 466.4252, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/PlanAcumulado", "esperado": "392.7977", "obtenido": 392.7977, "cuadra": true},
+    {"codigo": "utilidad_mensual/3/ForecastAcumulado", "esperado": "466.4252", "obtenido": 466.4252, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/Ejecutado", "esperado": "151.8674", "obtenido": 151.8674, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/Plan", "esperado": "133.4966", "obtenido": 133.4966, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/Forecast", "esperado": "151.8674", "obtenido": 151.8674, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/EjecutadoAcumulado", "esperado": "618.2926", "obtenido": 618.2926, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/PlanAcumulado", "esperado": "526.2943", "obtenido": 526.2943, "cuadra": true},
+    {"codigo": "utilidad_mensual/4/ForecastAcumulado", "esperado": "618.2926", "obtenido": 618.2926, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/Ejecutado", "esperado": "135.6579", "obtenido": 135.6579, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/Plan", "esperado": "133.7910", "obtenido": 133.791, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/Forecast", "esperado": "135.6579", "obtenido": 135.6579, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/EjecutadoAcumulado", "esperado": "753.9505", "obtenido": 753.9505, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/PlanAcumulado", "esperado": "660.0853", "obtenido": 660.0853, "cuadra": true},
+    {"codigo": "utilidad_mensual/5/ForecastAcumulado", "esperado": "753.9505", "obtenido": 753.9505, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/Ejecutado", "esperado": "109.4792", "obtenido": 109.4792, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/Plan", "esperado": "135.2452", "obtenido": 135.2452, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/Forecast", "esperado": "109.4792", "obtenido": 109.4792, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/EjecutadoAcumulado", "esperado": "863.4297", "obtenido": 863.4297, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/PlanAcumulado", "esperado": "795.3305", "obtenido": 795.3305, "cuadra": true},
+    {"codigo": "utilidad_mensual/6/ForecastAcumulado", "esperado": "863.4297", "obtenido": 863.4297, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/Ejecutado", "esperado": "88.0918", "obtenido": 88.0918, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/Plan", "esperado": "114.0400", "obtenido": 114.04, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/Forecast", "esperado": "88.0918", "obtenido": 88.0918, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/EjecutadoAcumulado", "esperado": "951.5215", "obtenido": 951.5215, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/PlanAcumulado", "esperado": "909.3705", "obtenido": 909.3705, "cuadra": true},
+    {"codigo": "utilidad_mensual/7/ForecastAcumulado", "esperado": "951.5215", "obtenido": 951.5215, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/Ejecutado", "esperado": "136.8527", "obtenido": 136.8527, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/Plan", "esperado": "139.5721", "obtenido": 139.5721, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/Forecast", "esperado": "136.8527", "obtenido": 136.8527, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/EjecutadoAcumulado", "esperado": "1088.3742", "obtenido": 1088.3742, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/PlanAcumulado", "esperado": "1048.9426", "obtenido": 1048.9426, "cuadra": true},
+    {"codigo": "utilidad_mensual/8/ForecastAcumulado", "esperado": "1088.3742", "obtenido": 1088.3742, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/Ejecutado", "esperado": "149.2358", "obtenido": 149.2358, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/Plan", "esperado": "141.0574", "obtenido": 141.0574, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/Forecast", "esperado": "149.2358", "obtenido": 149.2358, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/OtrosEjecutado", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/OtrosPlan", "esperado": "-2.6249", "obtenido": -2.6249, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/OtrosForecast", "esperado": "-2.5525", "obtenido": -2.5525, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/EjecutadoAcumulado", "esperado": "1237.6100", "obtenido": 1237.61, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/PlanAcumulado", "esperado": "1190.0000", "obtenido": 1190, "cuadra": true},
+    {"codigo": "utilidad_mensual/9/ForecastAcumulado", "esperado": "1237.6100", "obtenido": 1237.61, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/Ejecutado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/Plan", "esperado": "153.8762", "obtenido": 153.8762, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/Forecast", "esperado": "157.1135", "obtenido": 157.1135, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/OtrosEjecutado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/OtrosPlan", "esperado": "21.8001", "obtenido": 21.8001, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/OtrosForecast", "esperado": "21.1987", "obtenido": 21.1987, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/EjecutadoAcumulado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/PlanAcumulado", "esperado": "1343.8762", "obtenido": 1343.8762, "cuadra": true},
+    {"codigo": "utilidad_mensual/10/ForecastAcumulado", "esperado": "1394.7235", "obtenido": 1394.7235, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/Ejecutado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/Plan", "esperado": "153.6500", "obtenido": 153.65, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/Forecast", "esperado": "156.8822", "obtenido": 156.8822, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/OtrosEjecutado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/OtrosPlan", "esperado": "21.7999", "obtenido": 21.7999, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/OtrosForecast", "esperado": "21.1985", "obtenido": 21.1985, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/EjecutadoAcumulado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/PlanAcumulado", "esperado": "1497.5262", "obtenido": 1497.5262, "cuadra": true},
+    {"codigo": "utilidad_mensual/11/ForecastAcumulado", "esperado": "1551.6057", "obtenido": 1551.6057, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/Ejecutado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/Plan", "esperado": "122.4738", "obtenido": 122.4738, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/Forecast", "esperado": "125.0553", "obtenido": 125.0553, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/OtrosEjecutado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/OtrosPlan", "esperado": "21.7999", "obtenido": 21.7999, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/OtrosForecast", "esperado": "21.1985", "obtenido": 21.1985, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/EjecutadoAcumulado", "esperado": null, "obtenido": null, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/PlanAcumulado", "esperado": "1620.0000", "obtenido": 1620, "cuadra": true},
+    {"codigo": "utilidad_mensual/12/ForecastAcumulado", "esperado": "1676.6610", "obtenido": 1676.661, "cuadra": true}
   ]
 }

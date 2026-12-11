@@ -1,8 +1,12 @@
 {
   "plantilla": "estrategico",
   "tema": "diseno/estrategico/chrome/tema.json",
-  "reporte": "Planeamiento financiero de Plenabank",
+  "reporte": "Planeamiento financiero",
   "salidaDir": "reportes/finanzas-banca/diseno/chrome/salida",
+  "assets": {
+    "logoDataUrl": "reportes/finanzas-banca/diseno/chrome/marca/marca.dataurl.txt",
+    "logoMeta": "reportes/finanzas-banca/diseno/chrome/marca/marca.meta.json"
+  },
   "fileteFijo": true,
   "botonComoLeer": true,
   "huecoCabecera": true,
@@ -13,14 +17,16 @@
     {
       "id": "p1",
       "archivo": "p1.svg",
-      "titulo": "Resultados frente al plan",
-      "subtitulo": "Plenabank, acumulado del año contra plan y año anterior, millones de soles"
+      "titulo": "Planeamiento financiero",
+      "subtitulo": "Plenabank. Acumulado del año, millones de soles",
+      "nombreNavegacion": "Resultados frente al plan"
     },
     {
       "id": "p2",
       "archivo": "p2.svg",
-      "titulo": "Estado de resultados y cartera",
-      "subtitulo": "Plenabank, de enero al mes de cierre, millones de soles"
+      "titulo": "Planeamiento financiero",
+      "subtitulo": "Plenabank. Acumulado del año, millones de soles",
+      "nombreNavegacion": "Estado y cartera"
     }
   ]
 }

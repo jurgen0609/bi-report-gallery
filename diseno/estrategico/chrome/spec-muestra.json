@@ -13,13 +13,15 @@
       "id": "p1",
       "archivo": "p1.svg",
       "titulo": "Resultados a setiembre de 2026",
-      "subtitulo": "Banco ficticio, informe al directorio, millones de PEN"
+      "subtitulo": "Banco ficticio, informe al directorio, millones de PEN",
+      "nombreNavegacion": "Resultados"
     },
     {
       "id": "p2",
       "archivo": "p2.svg",
       "titulo": "Estado de resultados",
-      "subtitulo": "Real contra plan y año anterior, millones de PEN"
+      "subtitulo": "Real contra plan y año anterior, millones de PEN",
+      "nombreNavegacion": "Estado"
     }
   ]
 }

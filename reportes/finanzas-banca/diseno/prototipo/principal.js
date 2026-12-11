@@ -1,5 +1,6 @@
 // Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, mes de cierre,
-//             leyenda, «¿Cómo leer?», origen y fecha de corte), dibuja la página pedida y abre los overlays.
+//             leyenda, «¿Cómo leer?», origen, fecha de corte y los botones sobre las pestañas), dibuja la página
+//             pedida y abre los overlays.
 // Entradas  : prototipo/datos.json, los tokens del nivel estratégico, chrome/salida/zonas.json y los SVG de
 //             chrome/salida/svg/.
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?ayuda=leer u
@@ -63,7 +64,22 @@ function armarLeyenda(colores) {
 }
 
 /**
- * El chrome que pinta el BI encima del SVG: titular, hueco de cabecera, botón de ayuda y pie derecho.
+ * Los botones de navegación sobre las pestañas del SVG: transparentes, porque la pestaña ya está dibujada. Son los
+ * que en Power BI llevan la acción de navegar a la página, con la navegación nativa apagada.
+ * @param {object[]} pestanas - zonas.json[].navegacion de la página.
+ * @returns {string} un enlace por pestaña.
+ */
+function armarPestanas(pestanas) {
+  return pestanas
+    .map((pestana) => {
+      const actual = pestana.activa ? ' aria-current="page"' : "";
+      return caja(pestana, `<a class="pestana" href="#${pestana.pagina}"${actual}>${escapar(pestana.texto)}</a>`);
+    })
+    .join("");
+}
+
+/**
+ * El chrome que pinta el BI encima del SVG: titular, hueco de cabecera, pestañas, botón de ayuda y pie derecho.
  * @param {object} zonas - la página de zonas.json.
  * @param {string} titular - el titular de hallazgo.
  * @param {Record<string, string>} colores - colores de los tokens.
@@ -83,7 +99,13 @@ function armarChrome(zonas, titular, colores) {
     `<a class="enlace-pie" href="?ayuda=origen${location.hash}">Origen y cifras de control</a><span>Corte al ${FECHA_CORTE}</span>`,
     "pie-derecho",
   );
-  return caja(zonas.titular, `<p>${escapar(titular)}</p>`, "titular") + hueco + boton + pie;
+  return (
+    caja(zonas.titular, `<p>${escapar(titular)}</p>`, "titular") +
+    hueco +
+    armarPestanas(zonas.navegacion ?? []) +
+    boton +
+    pie
+  );
 }
 
 /**
