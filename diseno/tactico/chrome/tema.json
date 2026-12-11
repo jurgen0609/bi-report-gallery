@@ -40,7 +40,10 @@
     "panelTituloTexto": "{color.claro.cabeceraTexto}",
     "bordePanel": "{color.claro.borde}",
     "textoPrincipal": "{color.claro.tinta}",
-    "textoSecundario": "{color.claro.tintaSuave}"
+    "textoSecundario": "{color.claro.tintaSuave}",
+    "navegacionTexto": "{color.claro.cabeceraSuave}",
+    "navegacionTextoActivo": "{color.claro.cabeceraTexto}",
+    "navegacionMarcaActiva": "{color.claro.cabeceraSuave}"
   },
   "geometria": {
     "margenContenido": "{dimension.margen}",
@@ -90,6 +93,20 @@
       "y2": 74,
       "offsetDesdeFinSubtitulo": 32,
       "strokeWidth": 1
+    },
+    "navegacion": {
+      "separacion": 40,
+      "y": 28,
+      "h": 40,
+      "baselineY": 54,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "paddingX": 12,
+      "gap": 8,
+      "marcaActiva": {
+        "y": 64,
+        "h": 3
+      }
     },
     "titular": {
       "offsetDesdeFilete": 24,

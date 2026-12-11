@@ -1,0 +1,43 @@
+{
+  "plantilla": "ejecutivo-84",
+  "tema": "diseno/tactico/chrome/tema.json",
+  "reporte": "Seguimiento comercial",
+  "salidaDir": "reportes/comercial-banca/diseno/chrome/salida",
+  "assets": {
+    "logoDataUrl": "reportes/comercial-banca/diseno/chrome/marca/marca.dataurl.txt",
+    "logoMeta": "reportes/comercial-banca/diseno/chrome/marca/marca.meta.json"
+  },
+  "fileteFijo": true,
+  "botonComoLeer": true,
+  "pie": {
+    "izquierda": "Fuente: generador sintético de banca, semilla fija, calibrado con el agregado «Empresas Bancarias» de BCRPData. Datos sintéticos."
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Seguimiento comercial",
+      "subtitulo": "Plenabank. Semana ISO, millones de soles",
+      "nombreNavegacion": "Metas de la semana",
+      "filtros": [
+        { "etiqueta": "Semana", "ancho": 300 },
+        { "etiqueta": "Zona", "ancho": 240 },
+        { "etiqueta": "Producto", "ancho": 220 },
+        { "etiqueta": "Agencia", "ancho": 240 }
+      ]
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Seguimiento comercial",
+      "subtitulo": "Plenabank. Semana ISO, millones de soles",
+      "nombreNavegacion": "Tendencia y equipo",
+      "filtros": [
+        { "etiqueta": "Semana", "ancho": 300 },
+        { "etiqueta": "Zona", "ancho": 240 },
+        { "etiqueta": "Producto", "ancho": 220 },
+        { "etiqueta": "Agencia", "ancho": 240 }
+      ]
+    }
+  ]
+}

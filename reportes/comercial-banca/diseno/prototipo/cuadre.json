@@ -1,0 +1,816 @@
+{
+  "$comment": "Dónde lee el prototipo cada cifra de control que muestra; extraer_prototipo la compara con el manifiesto.",
+  "manifiesto": "generadores/banca/manifiesto.json",
+  "secciones": [
+    "totales_comercial",
+    "totales_embudo"
+  ],
+  "cifras": [
+    {
+      "cifra": "c01_meta_s40",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "Meta"
+    },
+    {
+      "cifra": "c01_meta_s40_octubre",
+      "consulta": "prorrateo",
+      "donde": {
+        "Clave": "2026-S40",
+        "Mes": 202610
+      },
+      "columna": "Parte"
+    },
+    {
+      "cifra": "c01_meta_s40_setiembre",
+      "consulta": "prorrateo",
+      "donde": {
+        "Clave": "2026-S40",
+        "Mes": 202609
+      },
+      "columna": "Parte"
+    },
+    {
+      "cifra": "c02_avance_s39_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c02_desembolsos_s39",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "Monto"
+    },
+    {
+      "cifra": "c02_desembolsos_s39_2025",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "MontoPy"
+    },
+    {
+      "cifra": "c02_meta_s39",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "Meta"
+    },
+    {
+      "cifra": "c02_operaciones_s39",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "Operaciones"
+    },
+    {
+      "cifra": "c02_variacion_py_s39_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "VariacionPyPct"
+    },
+    {
+      "cifra": "c03_avance_s40_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c03_desembolsos_s40",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "Monto"
+    },
+    {
+      "cifra": "c03_meta_a_la_fecha_s40",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "MetaCorte"
+    },
+    {
+      "cifra": "c03_operaciones_s40",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "Operaciones"
+    },
+    {
+      "cifra": "c04_avance_set_2026_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvanceMesPct"
+    },
+    {
+      "cifra": "c04_desembolsos_set_2026",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "MontoMes"
+    },
+    {
+      "cifra": "c04_meta_set_2026",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "MetaMes"
+    },
+    {
+      "cifra": "c04_operaciones_set_2026",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "OperacionesMes"
+    },
+    {
+      "cifra": "c05_avance_s39_centro_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": "Centro",
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c05_avance_s39_lima_centro_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": "Lima Centro",
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c05_avance_s39_lima_norte_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": "Lima Norte",
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c05_avance_s39_lima_sur_y_este_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": "Lima Sur y Este",
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c05_avance_s39_norte_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": "Norte",
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c05_avance_s39_sur_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": "Sur",
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c06_avance_s39_consumo_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": "Consumo"
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c06_avance_s39_empresas_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": "Empresas"
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c06_avance_s39_hipotecario_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": "Hipotecario"
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c06_avance_s39_mype_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": "MYPE"
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s28_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S28",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s29_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S29",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s30_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S30",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s31_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S31",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s32_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S32",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s33_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S33",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s34_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S34",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s35_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S35",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s36_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S36",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s37_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S37",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s38_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S38",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s39_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S39",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c07_avance_s40_pct",
+      "consulta": "avance",
+      "donde": {
+        "Clave": "2026-S40",
+        "Zona": null,
+        "Producto": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c08_avance_agencia_maximo_pct",
+      "consulta": "colocaciones",
+      "donde": {
+        "Zona": null
+      },
+      "columna": "AvanceAgenciaMaximoPct"
+    },
+    {
+      "cifra": "c08_avance_agencia_minimo_pct",
+      "consulta": "colocaciones",
+      "donde": {
+        "Zona": null
+      },
+      "columna": "AvanceAgenciaMinimoPct"
+    },
+    {
+      "cifra": "c08_avance_colocaciones_pct",
+      "consulta": "colocaciones",
+      "donde": {
+        "Zona": null
+      },
+      "columna": "AvancePct"
+    },
+    {
+      "cifra": "c08_colocaciones_set_2026",
+      "consulta": "colocaciones",
+      "donde": {
+        "Zona": null
+      },
+      "columna": "Saldo"
+    },
+    {
+      "cifra": "c08_meta_colocaciones_set_2026",
+      "consulta": "colocaciones",
+      "donde": {
+        "Zona": null
+      },
+      "columna": "Meta"
+    },
+    {
+      "cifra": "c10_desembolsadas_filas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c10_desembolsadas_filas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c10_desembolsadas_monto",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c10_desembolsadas_monto"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_aprobadas_por_desembolsar",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_aprobadas_por_desembolsar"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_aprobadas_sin_desembolso",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_aprobadas_sin_desembolso"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_decididas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_decididas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_desembolsadas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_desembolsadas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_desistidas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_desistidas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_en_evaluacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_en_evaluacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_ingresadas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_ingresadas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_ingresadas_diciembre_2024",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_ingresadas_diciembre_2024"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c11_rechazadas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c11_rechazadas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c12_decididas_en_estandar",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c12_decididas_en_estandar"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c12_dias_respuesta",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c12_dias_respuesta"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c12_monto_solicitado",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c12_monto_solicitado"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2025_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2025_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2025_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2025_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2025_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2025_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2025_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2025_en_estandar_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2026_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2026_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2026_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2026_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2026_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2026_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_consumo_2026_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_consumo_2026_en_estandar_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2025_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2025_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2025_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2025_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2025_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2025_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2025_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2025_en_estandar_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2026_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2026_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2026_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2026_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2026_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2026_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_empresas_2026_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_empresas_2026_en_estandar_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2025_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2025_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2025_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2025_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2025_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2025_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2025_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2025_en_estandar_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2026_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2026_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2026_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2026_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2026_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2026_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_hipotecario_2026_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_hipotecario_2026_en_estandar_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2025_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2025_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2025_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2025_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2025_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2025_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2025_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2025_en_estandar_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2026_aprobacion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2026_aprobacion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2026_conversion_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2026_conversion_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2026_desistimiento_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2026_desistimiento_pct"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_mype_2026_en_estandar_pct",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_mype_2026_en_estandar_pct"
+      },
+      "columna": "Valor"
+    }
+  ]
+}
