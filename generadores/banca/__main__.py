@@ -3,7 +3,8 @@
 Entradas  : ``generadores/banca/calibracion.toml`` y la semilla (``--semilla``).
 Salidas   : ``datos/banca/*.parquet``, las dimensiones y los hechos de los reportes, y
             ``generadores/banca/manifiesto.json`` con huellas, cifras de control y rangos. Las de
-            Finanzas van en ``totales`` y las del embudo de Comercial, en ``totales_embudo``.
+            Finanzas van en ``totales``; las de Comercial, en ``totales_comercial`` (C1 a C8)
+            y ``totales_embudo`` (C10 a C14).
 Ejecución : ``.venv/Scripts/python -m generadores.banca``; reejecutable, reescribe la salida.
 """
 
@@ -22,6 +23,7 @@ from generadores.banca.calibracion import (
 )
 from generadores.banca.cartera import construir_cartera, construir_saldos
 from generadores.banca.cifras import calcular_cifras, calcular_rangos
+from generadores.banca.cifras_comercial import calcular_cifras_comercial
 from generadores.banca.cifras_embudo import calcular_cifras_embudo
 from generadores.banca.cubo import RANURAS_META, RANURAS_RESULTADO, extraer_filas
 from generadores.banca.desembolsos import construir_desembolsos
@@ -162,6 +164,7 @@ def generar(semilla: int, carpeta: Path, ruta_manifiesto: Path) -> dict:
         extras={
             "rangos": calcular_rangos(calibracion),
             "totales_embudo": formatear_totales(embudo),
+            "totales_comercial": formatear_totales(calcular_cifras_comercial(tablas)),
         },
     )
 
