@@ -1,7 +1,8 @@
 # Spec V3: Seguimiento comercial de Plenabank
 
 Estado: **firmada por Jurgen** (2026-12-11); enmienda de R2 (D18 a D20, arranque del embudo) aprobada el
-2026-12-11. Es el paso R1 de la receta de cada reporte de la vitrina;
+2026-12-11; enmienda de R3 (D21 a D24: ranking de agencias, alcance, ventana de ejecutivos y madurez) firmada con el
+prototipo el 2026-12-11. Es el paso R1 de la receta de cada reporte de la vitrina;
 el siguiente es R2 (datos). Comercial reusa el gold de banca de V1 sin cambiar un byte y suma el embudo de
 solicitudes. Las cifras medidas salen del gold de `main` (`b4bd4d7`, con las 12 huellas de `a675fea`) y se
 recalcularon por script el 2026-12-11. Montos en millones de soles.
@@ -240,13 +241,16 @@ miles y punto decimal, M y K. Pie: «Fuente: generador sintético de banca, semi
 **Página 2. Tendencia y equipo (dirección T1).**
 
 - Trece semanas de desembolsos contra meta, con la S40 marcada «en curso» y el año anterior en gris.
-- Ejecutivos de la agencia elegida contra la mediana de sus pares (D15): monto y operaciones de las 4 semanas
-  cerradas hasta la semana elegida. Sin agencia elegida, la tabla muestra las zonas con K7.
+- Ejecutivos de la agencia elegida contra la mediana de sus pares (D15, D23): monto y operaciones de la ventana fija
+  S36 a S39, que es la de la S39 y la S40; con otra semana elegida, el panel dice que la ventana es fija. Sin agencia
+  elegida, la tabla muestra las zonas con K7.
 - Tiempo de respuesta por producto (K6): promedio y % dentro del estándar, contra el año anterior.
 
-**Lo que R3 decide con este dato.** En la S39 el avance por agencia va de 14.9 % a 544.1 % (de 33.2 % a 235.6 % en
-setiembre): una operación de Empresas de cerca de 1 M mueve la semana de una agencia. R3 decide si el ranking de
-agencias ordena por la semana o por el mes a la fecha, y lo escribe en el wireframe. El de zonas ordena por la semana.
+**Lo que R3 decidió con este dato (D21).** En la S39 el avance por agencia va de 14.9 % a 544.1 % (de 33.2 % a
+235.6 % en setiembre): una operación de Empresas de cerca de 1 M mueve la semana de una agencia. El ranking de
+agencias ordena por el mes a la fecha, con la semana como punto y las dos etiquetas; el de zonas ordena por la
+semana. La página 1 baja hasta zona y producto (D22) y las tasas de una cohorte sin madurar van atenuadas (D24). El
+detalle de cada bloque está en el [wireframe](diseno/wireframe.md).
 
 **Overlays.** «¿Cómo leer?» (semana ISO, meta prorrateada y meta a la fecha, cohorte de ingreso contra fecha de
 desembolso, por qué no hay meta por ejecutivo, los seis estados y la S01 de 2025 como semana parcial) y «Origen y cifras de control» (semilla, parámetros
@@ -283,8 +287,8 @@ del embudo, C1 a C15 con su estado, la cita de HMDA y el corte).
 
 ## 12. Decisiones
 
-D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec y D18 a
-D20, de su enmienda de R2.
+D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec, D18 a
+D20 de su enmienda de R2 y D21 a D24 de su enmienda de R3.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -302,12 +306,16 @@ D20, de su enmienda de R2.
 | D12 | Seis estados al corte | Los cinco del pitch, con lo pendiente dentro de «Aprobada sin desembolso» | Lo pendiente al corte no es un desistimiento: mezclarlo baja K5 en las últimas semanas sin motivo de negocio |
 | D13 | Historia con dos causas: aprobación en Consumo y MYPE, ticket en Empresas | Solo la aprobación de Consumo y MYPE | El dato de V1 pone la brecha mayor en Empresas, con las mismas operaciones y menor ticket; contar solo la aprobación la contradice |
 | D14 | Cartera del ejecutivo derivada en dbt | Una columna nueva en `dim_ejecutivo` | La dimensión tiene huella fija; la cartera sale sin ambigüedad de los productos que coloca |
-| D15 | Ejecutivos sobre las 4 semanas cerradas hasta la elegida | Solo la semana elegida | Un ejecutivo de empresa coloca 1 o 2 operaciones por semana: la semana sola lo ordena al azar |
+| D15 | Ejecutivos sobre 4 semanas cerradas; la ventana la fija D23 | Solo la semana elegida | Un ejecutivo de empresa coloca 1 o 2 operaciones por semana: la semana sola lo ordena al azar |
 | D16 | La S01 toma su parte de diciembre de 2025 | Cortar la S01 en el 01/01 | La medida es la misma para toda semana; el plan de diciembre de 2025 existe en el gold |
 | D17 | Aprobación sobre decididas, con los estados de HMDA | Aprobadas / ingresadas | Las desistidas y las pendientes no son una decisión del banco; mezclarlas mide otra cosa |
 | D18 | Ningún ingreso antes del 02/12/2024: los plazos de las operaciones afectadas se sortean condicionados a caber | Fechas anteriores a `dim_fecha` en `hecho_solicitud` | `dim_fecha` tiene huella fija; una fecha sin fila rompe la integridad con la dimensión conformada y acota C10 y C12. El sesgo cabe en C13 |
 | D19 | Cohorte de diciembre de 2024 con las tasas de 2025 y sin completar su cola; la S01 de 2025 es parcial y no sirve de año anterior | Solo desembolsadas, fuera del agregado | Las identidades y el agregado valen sin excepción. La S01 de 2025 ya es parcial en los desembolsos de V1 (desde el 02/01/2025), así que el embudo no la puede salvar |
 | D20 | Fechas hipotéticas, no guardadas, para la aprobada que no convierte y para la desistida | Decidir su estado sin fecha | Sin fecha, en las semanas recientes las que convierten quedan pendientes y las que no ya cuentan: K5 se hunde contra D12 |
+| D21 | Ranking de agencias por el avance del mes a la fecha, con la semana como punto | Por el avance de la semana | En la S39 la semana va de 14.9 % a 544.1 % por agencia: una operación de Empresas ordena el ranking. El mes a la fecha de la S39 va de 35.5 % a 256.5 % y la semana sigue a la vista |
+| D22 | La página 1 baja hasta zona y producto; el detalle de una agencia está en la página 2 | Cada cifra de la página 1 por agencia y producto | En una agencia, la semana de un producto son pocas operaciones y no ordena nada; el chip Agencia lleva a la página 2 y marca la agencia en el ranking |
+| D23 | Ejecutivos en la ventana fija S36 a S39, la de la S39 y la S40 | Una ventana móvil de 4 semanas hasta la elegida | La reunión del lunes mira a los ejecutivos con lo último cerrado; otra semana elegida no mueve la ventana y el panel lo dice |
+| D24 | Con menos de 80 % de la cohorte decidida, la tasa va atenuada, con el aviso «Cohorte en evaluación: N % decidida» y sin ΔPY (tarjetas de solicitudes y aprobación, embudo y K6). K4 a K6 no cambian de definición | Comparar a la misma edad de la cohorte | En la S39 están decididas el 40 % de Empresas y el 8 % de Hipotecario: su aprobación sale cerca de 100 % contra un año anterior ya maduro. Comparar a la misma edad pide fechas por solicitud en el modelo, contra D2 |
 
 ## 13. Fuentes consultadas el 2026-12-11
 

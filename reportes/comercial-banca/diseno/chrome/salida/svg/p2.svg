@@ -1,0 +1,30 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="1920" height="1080" fill="#F3F4F6"/>
+<rect width="1920" height="96" fill="#1C2128"/>
+<rect x="0" y="96" width="1920" height="60" fill="#F3F4F6"/>
+<circle cx="44" cy="48" r="20" fill="#FFFFFF"/>
+<rect x="32" y="36" width="24" height="24" fill="url(#logo_p2)"/>
+<text x="80" y="45" font-family="Segoe UI" font-size="24" font-weight="700" fill="#FFFFFF">Seguimiento comercial</text>
+<text x="80" y="70" font-family="Segoe UI Semibold" font-size="13" font-weight="600" letter-spacing="0em" fill="#A9BCEB">Plenabank. Semana ISO, millones de soles</text>
+<text x="406.1" y="54" text-anchor="start" font-family="Segoe UI Semibold" font-size="16" font-weight="600" fill="#A9BCEB">Metas de la semana</text>
+<rect x="591.5" y="64" width="151.6" height="3" fill="#A9BCEB"/>
+<text x="591.5" y="54" text-anchor="start" font-family="Segoe UI Semibold" font-size="16" font-weight="600" fill="#FFFFFF">Tendencia y equipo</text>
+<line x1="787.1" y1="22" x2="787.1" y2="74" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+<text x="24" y="131" font-family="Segoe UI" font-size="13" font-weight="700" letter-spacing="0em" fill="#59616E"></text>
+<rect x="24" y="106" width="300" height="40" rx="20" fill="#FFFFFF" stroke="#848D9A"/>
+<text x="40" y="130" font-family="Segoe UI" font-size="12" font-weight="400" fill="#59616E">Semana</text>
+<rect x="332" y="106" width="240" height="40" rx="20" fill="#FFFFFF" stroke="#848D9A"/>
+<text x="348" y="130" font-family="Segoe UI" font-size="12" font-weight="400" fill="#59616E">Zona</text>
+<rect x="580" y="106" width="220" height="40" rx="20" fill="#FFFFFF" stroke="#848D9A"/>
+<text x="596" y="130" font-family="Segoe UI" font-size="12" font-weight="400" fill="#59616E">Producto</text>
+<rect x="808" y="106" width="240" height="40" rx="20" fill="#FFFFFF" stroke="#848D9A"/>
+<text x="824" y="130" font-family="Segoe UI" font-size="12" font-weight="400" fill="#59616E">Agencia</text>
+<text x="24" y="1064" font-family="Segoe UI" font-size="12" font-weight="400" fill="#59616E">Fuente: generador sintético de banca, semilla fija, calibrado con el agregado «Empresas Bancarias» de BCRPData. Datos sintéticos.</text>
+<text x="960" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="400" fill="#59616E">Página 2 de 2</text>
+<defs>
+<pattern id="logo_p2" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#logo_p2_img" transform="matrix(0.00694444 0 0 0.00694444 0 0)"/>
+</pattern>
+<image id="logo_p2_img" width="144" height="144" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPsSURBVHhe7d0hcNRAFMbxSiQSmmOWmGZbAxKJrERWIpFIZB0SebKyEomsrKysRCKRlWVeLu2Udzd3t/d2r3nZ/2/m2XuX3De5bLKbHBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAArs3C0emsjVdjqKaNP5u2O39ab0L3uQndxxC6t/q7YwTkB5q18d5DNW38uwhadz4Lx58I1Qh4CtCqGkI1Pwwn7/W2YQ+8B0jV7WHovoRw8kpvJwqZWIAeq2m7y9fhKOrtRWZTDZBU08a7JsRvepuR0ZQD9KRumhA/6G1HBpUEaKjuu95+GNUVIClClFV9AYr3nBdlVGOApGS79b7ADmoNkIzQ5DaO3h9IVGuApJq2+xNCeKH3CRLUHCCpJsSvep8gQfUBauMdtz4Mag/Qoo5/6P2CLRUK0IXM4VlXMh3j/7k/8Zeck6z4rOLFUcigRIAkELrPtkJ493IW4pkESn9uybJ856qNLUBPyYQxOZrpzy9UV7o/tjDmAD2Q6zXDxLGlXrlq8TfGkD6ZhwAJmXFYOkRyXqb7YgMvARL9CbhcQV7RM08xGkvmKUBCfmTdL2Pd6H7YwFuAZLhd8iik+2EDbwESJY9CchlB98MaHgPUX4hc0TdHsdYskccAyXC71IhMwqn7YQ2PARLDcuil3uZiKJ/GcYCKXKGW/aF7YQ3HAZrrvjlqH999UrwGSHrovjmKCWaJvAao2FA+xDPdC2v4DVCZcyBGYYm8BqjUfCGuAyXyGqBZG3/rvjmKK9GJPAZomGi21Ndaco9N98IGHgMkIyXdM1Pd6l7YwGOAZNqF7pmnePBCMm8BklsNul+uYgS2A08BkpuopY4+sqRI98MWPAVIniOte2WsC90PW/ASoFIXDh+LJ3XsZuwBkietztruWvfIWTylw2CsAZKHYvZLpAvOf34opnAYjCVA/ZEmxDMZSsv1GP2Z5aq71t8FCUoEaLjNsPQylRVVZESVUrwiwahQgLzUXO8PJKo1QIsTZx7pYlZjgGRFB39dmdQWIJ7OmllNASI8BdQUIOY7F1BDgPpVrISnjOkHqLvmxXMFTTVAvGxuTyYaoFuOOnsysQANL93lzvreTCFA/RoxhufPw2uAhmkecxYCPjNHAZIpHheypIcX6I7IiAIkUzv6aR4y91nmFPVP4AhHp6wWHbESAdplQhmcIkAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAwIUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAj8w/GdaHHyhmLtgAAAABJRU5ErkJggg=="/>
+</defs>
+</svg>

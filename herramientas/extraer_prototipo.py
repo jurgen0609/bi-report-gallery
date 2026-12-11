@@ -2,7 +2,8 @@
 
 Entradas  : las vistas de dbt en ``datos/galeria.duckdb``, las consultas
             ``reportes/<reporte>/diseno/prototipo/consultas/*.sql`` y ``prototipo/cuadre.json``,
-            que nombra el manifiesto del generador y dónde se lee cada cifra de control.
+            que nombra el manifiesto del generador, las secciones de cifras que se cuadran
+            (``secciones``; por defecto, ``totales``) y dónde se lee cada cifra de control.
 Salidas   : ``reportes/<reporte>/diseno/prototipo/datos.json``, con las filas de cada consulta y el
             cuadre de cada cifra; código de salida 1 si alguna cifra no cuadra. Con
             ``--por-turno``, solo el archivo que declara ``porTurno``: una fila por turno que no
@@ -27,12 +28,13 @@ RAIZ = Path(__file__).resolve().parents[1]
 RUTA_BASE = Path("datos") / "galeria.duckdb"
 CARPETA_REPORTES = Path("reportes")
 CARPETA_PROTOTIPO = Path("diseno") / "prototipo"
+SECCIONES_POR_DEFECTO = ("totales",)
 
 logger = logging.getLogger(__name__)
 
 
 class PunteroInvalidoError(Exception):
-    """Un puntero de cuadre.json no apunta a exactamente una fila con la columna pedida."""
+    """Una entrada de cuadre.json no apunta a una fila con su columna o a una sección única."""
 
 
 def normalizar_valor(valor: Any) -> Any:
@@ -214,6 +216,30 @@ def leer_puntero(consultas: dict[str, list[dict[str, Any]]], puntero: dict[str, 
     return filas[0][puntero["columna"]]
 
 
+def juntar_totales(manifiesto: dict[str, Any], secciones: list[str]) -> dict[str, Any]:
+    """Junta las cifras de control de las secciones del manifiesto que cuadra un reporte.
+
+    Args:
+        manifiesto: el manifiesto del generador.
+        secciones: las secciones, como ``totales`` o ``totales_comercial``.
+
+    Returns:
+        Cada cifra por su código, con ``valor`` y ``decimales``, en el orden de las secciones.
+
+    Raises:
+        PunteroInvalidoError: si una sección no existe o un código se repite entre secciones.
+    """
+    totales: dict[str, Any] = {}
+    for seccion in secciones:
+        if seccion not in manifiesto:
+            raise PunteroInvalidoError(f"Sección inexistente en el manifiesto: {seccion}")
+        repetidas = sorted(totales.keys() & manifiesto[seccion].keys())
+        if repetidas:
+            raise PunteroInvalidoError(f"Cifras repetidas en la sección {seccion}: {repetidas}")
+        totales.update(manifiesto[seccion])
+    return totales
+
+
 def cuadrar(
     consultas: dict[str, list[dict[str, Any]]],
     punteros: list[dict[str, Any]],
@@ -224,7 +250,7 @@ def cuadrar(
     Args:
         consultas: las filas de cada consulta.
         punteros: las entradas ``cifras`` de cuadre.json, con su clave ``cifra``.
-        totales: los ``totales`` del manifiesto, con ``valor`` y ``decimales`` por cifra.
+        totales: las cifras de las secciones del manifiesto, con ``valor`` y ``decimales``.
 
     Returns:
         Una entrada por puntero, con la cifra, el valor esperado, el obtenido y si cuadra.
@@ -283,7 +309,7 @@ def extraer(raiz: Path, reporte: str) -> dict[str, Any]:
 
     Raises:
         FileNotFoundError: si falta la base de dbt, las consultas o cuadre.json.
-        PunteroInvalidoError: si un puntero de cuadre.json no es válido.
+        PunteroInvalidoError: si un puntero o una sección de cuadre.json no es válido.
     """
     carpeta = raiz / CARPETA_REPORTES / reporte / CARPETA_PROTOTIPO
     # La base se abre primero: sin ella, el aviso es construir los datos.
@@ -291,13 +317,14 @@ def extraer(raiz: Path, reporte: str) -> dict[str, Any]:
         cuadre = json.loads((carpeta / "cuadre.json").read_text(encoding="utf-8"))
         manifiesto = json.loads((raiz / cuadre["manifiesto"]).read_text(encoding="utf-8"))
         consultas = correr_consultas(conexion, carpeta / "consultas")
+    totales = juntar_totales(manifiesto, cuadre.get("secciones", list(SECCIONES_POR_DEFECTO)))
     return {
         "consultas": consultas,
-        "cuadre": cuadrar(consultas, cuadre["cifras"], manifiesto["totales"]),
+        "cuadre": cuadrar(consultas, cuadre["cifras"], totales),
         "origen": {
             "manifiesto": cuadre["manifiesto"],
             "semilla": manifiesto["semilla"],
-            "totales": {cifra: total["valor"] for cifra, total in manifiesto["totales"].items()},
+            "totales": {cifra: total["valor"] for cifra, total in totales.items()},
         },
     }
 

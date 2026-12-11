@@ -1,8 +1,8 @@
 """Pruebas del extractor de cifras del prototipo.
 
 Entradas  : ``herramientas.extraer_prototipo`` y una raíz temporal con una base DuckDB mínima.
-Salidas   : una prueba por el archivo escrito, la corrida por turno, el cuadre que falla, cada
-            puntero inválido y el redondeo.
+Salidas   : una prueba por el archivo escrito, la corrida por turno, el cuadre que falla, las
+            secciones del manifiesto, cada puntero inválido y el redondeo.
 """
 
 import json
@@ -16,6 +16,7 @@ from herramientas.extraer_prototipo import (
     PunteroInvalidoError,
     correr_por_turno,
     cuadrar,
+    juntar_totales,
     leer_puntero,
     main,
     normalizar_valor,
@@ -165,6 +166,57 @@ def test_una_cifra_fuera_del_manifiesto_falla():
     punteros = [{"cifra": "c99", "consulta": "montos", "columna": "Monto"}]
     with pytest.raises(PunteroInvalidoError, match="c99"):
         cuadrar(consultas, punteros, {})
+
+
+def agregar_seccion(raiz: Path, prototipo: Path, secciones: list[str] | None) -> None:
+    ruta_manifiesto = raiz / "manifiesto.json"
+    manifiesto = json.loads(ruta_manifiesto.read_text(encoding="utf-8"))
+    manifiesto["totales_comercial"] = {"c02": {"valor": "2.5", "decimales": 1}}
+    ruta_manifiesto.write_text(json.dumps(manifiesto), encoding="utf-8")
+    ruta_cuadre = prototipo / "cuadre.json"
+    cuadre = json.loads(ruta_cuadre.read_text(encoding="utf-8"))
+    cuadre["cifras"].append(
+        {"cifra": "c02", "consulta": "montos", "donde": {"Clave": "b"}, "columna": "Monto"}
+    )
+    if secciones is not None:
+        cuadre["secciones"] = secciones
+    ruta_cuadre.write_text(json.dumps(cuadre), encoding="utf-8")
+
+
+def test_las_secciones_de_cuadre_json_se_juntan_en_el_cuadre_y_el_origen(tmp_path: Path):
+    prototipo = armar_raiz(tmp_path, "10.13")
+    agregar_seccion(tmp_path, prototipo, ["totales", "totales_comercial"])
+    assert main(["--reporte", "demo", "--raiz", str(tmp_path)]) == 0
+    datos = json.loads((prototipo / "datos.json").read_text(encoding="utf-8"))
+    assert [entrada["cifra"] for entrada in datos["cuadre"]] == ["c01", "c02"]
+    assert all(entrada["cuadra"] for entrada in datos["cuadre"])
+    assert datos["origen"]["totales"] == {"c01": "10.13", "c02": "2.5"}
+
+
+def test_sin_secciones_solo_cuadra_los_totales(tmp_path: Path):
+    prototipo = armar_raiz(tmp_path, "10.13")
+    agregar_seccion(tmp_path, prototipo, None)
+    with pytest.raises(PunteroInvalidoError, match="c02"):
+        main(["--reporte", "demo", "--raiz", str(tmp_path)])
+
+
+@pytest.mark.parametrize(
+    ("secciones", "mensaje"),
+    [
+        (["totales", "totales_otra"], "Sección inexistente en el manifiesto: totales_otra"),
+        (
+            ["totales", "totales_comercial"],
+            r"repetidas en la sección totales_comercial: \['c01'\]",
+        ),
+    ],
+)
+def test_una_seccion_invalida_falla(secciones: list[str], mensaje: str):
+    manifiesto = {
+        "totales": {"c01": {"valor": "1", "decimales": 0}},
+        "totales_comercial": {"c01": {"valor": "2", "decimales": 0}},
+    }
+    with pytest.raises(PunteroInvalidoError, match=mensaje):
+        juntar_totales(manifiesto, secciones)
 
 
 def test_el_redondeo_es_hacia_arriba_en_la_mitad():

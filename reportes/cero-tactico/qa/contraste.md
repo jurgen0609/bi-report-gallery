@@ -15,8 +15,9 @@ Resultado: **cumple**.
 | claro | `bien` | `panel` | #1C7355 sobre #FFFFFF | 5.78 | 4.5 | AA | Varianza favorable, con signo y lado de barra |
 | claro | `falla` | `panel` | #B83A28 sobre #FFFFFF | 5.72 | 4.5 | AA | Varianza desfavorable, con signo y lado de barra |
 | claro | `aviso` | `panel` | #946000 sobre #FFFFFF | 5.34 | 4.5 | AA | Valor cerca de la meta |
-| claro | `cabeceraTexto` | `cabecera` | #FFFFFF sobre #1C2128 | 16.18 | 4.5 | AA | Título de la cabecera |
-| claro | `cabeceraSuave` | `cabecera` | #A9BCEB sobre #1C2128 | 8.54 | 4.5 | AA | Subtítulo de la cabecera |
+| claro | `cabeceraTexto` | `cabecera` | #FFFFFF sobre #1C2128 | 16.18 | 4.5 | AA | Título de la cabecera y pestaña activa |
+| claro | `cabeceraSuave` | `cabecera` | #A9BCEB sobre #1C2128 | 8.54 | 4.5 | AA | Subtítulo de la cabecera y pestañas inactivas |
+| claro | `cabeceraSuave` | `cabecera` | #A9BCEB sobre #1C2128 | 8.54 | 3.0 | AA | Marca de la pestaña activa |
 | claro | `sobreAccion` | `accion` | #FFFFFF sobre #2952B8 | 7.02 | 4.5 | AA | Texto de los botones |
 | claro | `principal` | `panel` | #2952B8 sobre #FFFFFF | 7.02 | 3.0 | AA | Serie principal |
 | claro | `serieSecundaria` | `panel` | #7088C8 sobre #FFFFFF | 3.47 | 3.0 | AA | Serie de referencia |

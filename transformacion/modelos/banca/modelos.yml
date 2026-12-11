@@ -237,6 +237,17 @@ models:
             sector: banca
             seccion: totales_embudo
 
+  - name: banca_cifras_comercial
+    columns:
+      - name: Codigo
+        data_tests: [unique, not_null]
+    data_tests:
+      - cifras_igual_al_manifiesto:
+          name: cifras_comerciales_iguales_al_manifiesto
+          arguments:
+            sector: banca
+            seccion: totales_comercial
+
   - name: banca_cifras
     columns:
       - name: Codigo

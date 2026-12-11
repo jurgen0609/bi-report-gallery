@@ -450,5 +450,187 @@
       "valor": "0",
       "decimales": 0
     }
+  },
+  "totales_comercial": {
+    "c01_meta_s40": {
+      "valor": "409.4",
+      "decimales": 1
+    },
+    "c01_meta_s40_octubre": {
+      "valor": "170.95",
+      "decimales": 2
+    },
+    "c01_meta_s40_setiembre": {
+      "valor": "238.44",
+      "decimales": 2
+    },
+    "c02_avance_s39_pct": {
+      "valor": "87.5",
+      "decimales": 1
+    },
+    "c02_desembolsos_s39": {
+      "valor": "347.6",
+      "decimales": 1
+    },
+    "c02_desembolsos_s39_2025": {
+      "valor": "376.1",
+      "decimales": 1
+    },
+    "c02_meta_s39": {
+      "valor": "397.4",
+      "decimales": 1
+    },
+    "c02_operaciones_s39": {
+      "valor": "12924",
+      "decimales": 0
+    },
+    "c02_variacion_py_s39_pct": {
+      "valor": "-7.6",
+      "decimales": 1
+    },
+    "c03_avance_s40_pct": {
+      "valor": "95.3",
+      "decimales": 1
+    },
+    "c03_desembolsos_s40": {
+      "valor": "227.2",
+      "decimales": 1
+    },
+    "c03_meta_a_la_fecha_s40": {
+      "valor": "238.4",
+      "decimales": 1
+    },
+    "c03_operaciones_s40": {
+      "valor": "7700",
+      "decimales": 0
+    },
+    "c04_avance_set_2026_pct": {
+      "valor": "94.9",
+      "decimales": 1
+    },
+    "c04_desembolsos_set_2026": {
+      "valor": "1660.1",
+      "decimales": 1
+    },
+    "c04_meta_set_2026": {
+      "valor": "1748.6",
+      "decimales": 1
+    },
+    "c04_operaciones_set_2026": {
+      "valor": "56820",
+      "decimales": 0
+    },
+    "c05_avance_s39_centro_pct": {
+      "valor": "61.0",
+      "decimales": 1
+    },
+    "c05_avance_s39_lima_centro_pct": {
+      "valor": "82.1",
+      "decimales": 1
+    },
+    "c05_avance_s39_lima_norte_pct": {
+      "valor": "84.4",
+      "decimales": 1
+    },
+    "c05_avance_s39_lima_sur_y_este_pct": {
+      "valor": "98.4",
+      "decimales": 1
+    },
+    "c05_avance_s39_norte_pct": {
+      "valor": "104.5",
+      "decimales": 1
+    },
+    "c05_avance_s39_sur_pct": {
+      "valor": "86.7",
+      "decimales": 1
+    },
+    "c06_avance_s39_consumo_pct": {
+      "valor": "94.5",
+      "decimales": 1
+    },
+    "c06_avance_s39_empresas_pct": {
+      "valor": "76.0",
+      "decimales": 1
+    },
+    "c06_avance_s39_hipotecario_pct": {
+      "valor": "86.7",
+      "decimales": 1
+    },
+    "c06_avance_s39_mype_pct": {
+      "valor": "97.8",
+      "decimales": 1
+    },
+    "c07_avance_s28_pct": {
+      "valor": "91.9",
+      "decimales": 1
+    },
+    "c07_avance_s29_pct": {
+      "valor": "94.8",
+      "decimales": 1
+    },
+    "c07_avance_s30_pct": {
+      "valor": "91.6",
+      "decimales": 1
+    },
+    "c07_avance_s31_pct": {
+      "valor": "83.3",
+      "decimales": 1
+    },
+    "c07_avance_s32_pct": {
+      "valor": "92.0",
+      "decimales": 1
+    },
+    "c07_avance_s33_pct": {
+      "valor": "81.8",
+      "decimales": 1
+    },
+    "c07_avance_s34_pct": {
+      "valor": "95.2",
+      "decimales": 1
+    },
+    "c07_avance_s35_pct": {
+      "valor": "95.5",
+      "decimales": 1
+    },
+    "c07_avance_s36_pct": {
+      "valor": "93.7",
+      "decimales": 1
+    },
+    "c07_avance_s37_pct": {
+      "valor": "93.1",
+      "decimales": 1
+    },
+    "c07_avance_s38_pct": {
+      "valor": "107.1",
+      "decimales": 1
+    },
+    "c07_avance_s39_pct": {
+      "valor": "87.5",
+      "decimales": 1
+    },
+    "c07_avance_s40_pct": {
+      "valor": "95.3",
+      "decimales": 1
+    },
+    "c08_avance_agencia_maximo_pct": {
+      "valor": "106.2",
+      "decimales": 1
+    },
+    "c08_avance_agencia_minimo_pct": {
+      "valor": "97.0",
+      "decimales": 1
+    },
+    "c08_avance_colocaciones_pct": {
+      "valor": "101.3",
+      "decimales": 1
+    },
+    "c08_colocaciones_set_2026": {
+      "valor": "39716.97",
+      "decimales": 2
+    },
+    "c08_meta_colocaciones_set_2026": {
+      "valor": "39200.00",
+      "decimales": 2
+    }
   }
 }
