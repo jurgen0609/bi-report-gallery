@@ -1,0 +1,292 @@
+# Spec V3: Seguimiento comercial de Plenabank
+
+Estado: **firmada por Jurgen** (2026-12-11). Es el paso R1 de la receta de cada reporte de la vitrina;
+el siguiente es R2 (datos). Comercial reusa el gold de banca de V1 sin cambiar un byte y suma el embudo de
+solicitudes. Las cifras medidas salen del gold de `main` (`b4bd4d7`, con las 12 huellas de `a675fea`) y se
+recalcularon por script el 2026-12-11. Montos en millones de soles.
+
+## 1. Problema y alcance
+
+La gerencia comercial de un banco se reúne cada lunes a revisar la semana que cerró: si se llegó a la meta de
+desembolsos, quién se quedó atrás y por qué. La meta vive al mes, la reunión es por semana y las semanas no
+respetan el borde del mes. El dato existe en los desembolsos, las solicitudes y el plan, pero cada jefe arma su
+propio corte en una hoja de cálculo.
+
+**Dentro del alcance**
+
+- El mismo banco sintético de V1: generador nuevo de solicitudes, staging y marts en dbt, gold en Parquet con sus
+  cifras de control, modelo de Power BI propio (ADR 0017) y un reporte de 2 páginas con nivel táctico.
+- Desembolsos contra la meta semanal y mensual de 2026, embudo de solicitudes, ejecutivos contra sus pares, tiempo
+  de respuesta y colocaciones contra la meta de saldo por agencia.
+- Real de enero de 2025 a setiembre de 2026, con corte fijo el miércoles 30/09/2026.
+
+**Fuera del alcance (camino de crecimiento, se documenta y no se construye)**
+
+- Tarjeta de crédito (D7 de Finanzas) y metas de 2025 (D9).
+- Meta por ejecutivo o por segmento: el plan no baja a ese nivel (spec de V1, sección 7).
+- Seguridad por agencia o por zona: Publish to Web no admite RLS. En producción, roles sobre `dim_agencia`.
+- Refresco diario: el reporte es la foto del corte. La medida de prorrateo ya calcula la meta a la fecha.
+
+## 2. Empresa ficticia
+
+**Plenabank S.A.**, la de V1 (sección 2 de su spec, con la comprobación del nombre del 2026-12-07). Mismas 120
+agencias en 6 zonas, 1,200 ejecutivos y 4 productos con colocación. Ninguna cifra, estructura ni nombre viene de un
+banco real.
+
+## 3. Audiencia, nivel y ritmo
+
+| Aspecto | Definición |
+|---|---|
+| Audiencia | Gerencia comercial, jefes zonales y jefes de agencia |
+| Nivel | Táctico: pocas cifras con su meta, un ranking que dice a quién llamar y el detalle a un clic |
+| Ritmo | Semanal: la reunión del lunes revisa la semana cerrada; la semana en curso se mira como avance |
+| Interacción | Chips Semana, Zona, Producto y Agencia en la cabecera, cada uno con su panel; drill-through de la agencia a la página 2 |
+| Prueba de los 5 segundos | «¿Llegamos a la meta de la semana y quién nos dejó atrás?» se responde sin hacer un clic |
+
+## 4. Preguntas de negocio
+
+| # | Pregunta | Decisión que habilita | KPIs (sección 5) | Página |
+|---|---|---|---|---|
+| P1 | ¿Llegamos a la meta de desembolsos de la semana y cómo va el mes? | Pedir un cierre de mes con campaña o mantener el ritmo | K1, K2 | Metas de la semana |
+| P2 | ¿Qué zona, agencia o producto se quedó atrás? | A quién llama la gerencia el lunes y dónde se pone el apoyo de la semana | K1, K7 | Metas de la semana |
+| P3 | ¿Falta demanda o falta aprobación? | Campaña de captación, o revisar con Riesgos la política y la evaluación del producto | K3, K4, K5 | Metas de la semana |
+| P4 | ¿Qué ejecutivos van bajo sus pares? | Acompañamiento del jefe de agencia o reasignación de cartera | K2 por ejecutivo | Tendencia y equipo |
+| P5 | ¿Respondemos a tiempo? | Escalar la cola de evaluación del producto que pasa su estándar | K6 | Tendencia y equipo |
+
+## 5. KPIs
+
+Cada definición cita su base pública. Donde la vitrina fija una convención propia, lo dice. Los estados del embudo
+siguen las categorías de «action taken» de HMDA (sección 13), adaptadas a un banco que coloca créditos de consumo y
+de empresa.
+
+| # | KPI | Definición | Fuente pública |
+|---|---|---|---|
+| K1 | Avance de desembolsos | Monto desembolsado / meta de desembolsos del mismo período. La meta de una semana, o de un mes a la fecha, es el plan de cada mes que toca repartido por sus días hábiles (sección 6) | Plan: rubro `meta_desembolsos` de `hecho_plan` (V1). Prorrateo por días hábiles: convención propia, la regla del plan de V1 |
+| K2 | Operaciones y ticket | Operaciones desembolsadas y monto promedio por operación | Convención propia sobre `hecho_desembolso` |
+| K3 | Solicitudes ingresadas | Solicitudes con fecha de ingreso en el período (cohorte) | Convención propia; «application» de HMDA |
+| K4 | Tasa de aprobación | Aprobadas / decididas. Decididas = aprobadas + rechazadas; las desistidas y las que siguen en evaluación no entran | Categorías 1, 2 y 3 de «action taken» de HMDA («Loan originated», «Application approved but not accepted», «Application denied»). Dejar fuera el retiro es convención propia |
+| K5 | Conversión a desembolso | Desembolsadas / (desembolsadas + aprobadas sin desembolso). Las aprobadas por desembolsar al corte no entran | Categorías 1 y 2 de HMDA; convención propia |
+| K6 | Tiempo de respuesta | Días hábiles de la fecha de ingreso a la de decisión: promedio y % de decididas dentro del estándar del producto (sección 8) | Convención propia; HMDA pública no trae fechas |
+| K7 | Colocaciones contra meta | Saldo de colocaciones a fin de mes de la agencia / meta de saldo (`meta_saldo_colocaciones` de `hecho_plan`). Es la K3 de Finanzas por agencia | Series PN00552MM y PN00573MM del BCRP (spec de V1, sección 5) |
+
+**Pares de un ejecutivo (D6).** La mediana de los ejecutivos de la misma cartera y la misma zona. La cartera sale de
+los productos que coloca: empresa (Empresas), pyme (MYPE) y personas (Consumo e Hipotecario). No hay meta por
+ejecutivo: el visual dice «contra la mediana de sus pares», nunca «contra su meta».
+
+**Notación.** Real sólido, meta en contorno y año anterior en gris, como en Finanzas. Verde y rojo solo en las
+varianzas, que llevan además el signo. La semana en curso lleva la marca «en curso» y su meta a la fecha.
+
+## 6. Escenarios y tiempo
+
+| Escenario | Qué es | Origen |
+|---|---|---|
+| Real | Desembolsos, solicitudes y saldos hasta el corte | `hecho_desembolso`, `hecho_solicitud_dia`, `hecho_cartera` |
+| Meta | Plan de 2026 tal como se aprobó, al mes | `hecho_plan`, escenario PL |
+| Año anterior | El real de la misma semana ISO, o del mismo mes, de 2025 | El real de 2025; no es un dato aparte |
+
+- **Semana ISO 8601 (D4).** De lunes a domingo; la semana 1 es la que contiene el primer jueves del año. La S40 de
+  2026 va del lunes 28/09 al domingo 04/10. El chip dice «S39, 21 al 27/09».
+- **Meta semanal.** Una medida: la meta de cada mes repartida por día hábil, sumada en los días de la semana. Nunca
+  se guarda. S40 = 1,748.57 × 3/22 + 1,794.93 × 2/21 = 238.44 + 170.95 = **409.4**. La S01 de 2026 toma 3 días
+  hábiles de diciembre de 2025 y 1 de enero.
+- **Meta a la fecha.** En la semana en curso, solo los días hábiles hasta el corte: 238.4 en la S40.
+- **Semana inicial (D5).** El reporte abre en la S39, la última cerrada. La S40 aparece como «en curso».
+- **Metas solo de 2026 (D9).** Una semana o un mes de 2025 muestra real y año anterior, sin meta.
+- **Corte.** 30/09/2026. Las solicitudes llevan su estado a esa fecha (sección 7).
+
+## 7. Hechos y grano
+
+Matriz de bus: se suman 2 filas y ninguna dimensión cambia. Las 12 tablas de `gold/banca/` conservan su sha256.
+
+| Hecho | Grano | Fecha | Agencia | Producto | Segmento | Ejecutivo | Lo usa |
+|---|---|---|---|---|---|---|---|
+| `hecho_desembolso` | Una fila por operación (1,191,776) | desembolso | ✓ | ✓ | ✓ | ✓ | los dos |
+| `hecho_cartera` | Foto de fin de mes (312,480) | mes | ✓ | ✓ | ✓ | ✓ | los dos |
+| `hecho_plan` | Mes, agencia, producto, rubro o meta, escenario | mes | ✓ | ✓ | | | los dos |
+| `hecho_solicitud` | Una fila por solicitud, con su estado al corte (se mide en R2, del orden de 2.3 M) | ingreso | ✓ | ✓ | ✓ | ✓ | gold y cifras de control |
+| `hecho_solicitud_dia` | Día de ingreso, agencia, ejecutivo, producto, segmento y estado | ingreso | ✓ | ✓ | ✓ | ✓ | Comercial |
+
+**Columnas principales**
+
+- `hecho_solicitud`: `IdSolicitud`, `CodigoSolicitud` sintético, claves de agencia, ejecutivo, producto y segmento,
+  `IdFechaIngreso`, `IdFechaDecision` (vacía si no hay decisión al corte), `IdFechaDesembolso` e `IdDesembolso`
+  (solo en las desembolsadas), `Estado`, `MontoSolicitado` y `DiasRespuesta` (días hábiles, vacío sin decisión).
+- `hecho_solicitud_dia`: las claves del grano, número de solicitudes, monto solicitado, monto desembolsado y suma de
+  días de respuesta de las decididas, más el número de decididas dentro del estándar. Con esto K3 a K6 son sumas.
+
+**Estados al corte (D12).** Seis, cada uno con su categoría de HMDA:
+
+| Estado | Grupo | HMDA |
+|---|---|---|
+| Desembolsada | aprobada, decidida | 1, Loan originated |
+| Aprobada sin desembolso | aprobada, decidida | 2, Application approved but not accepted |
+| Aprobada por desembolsar al corte | aprobada, decidida | sin equivalente: la acción final todavía no ocurre |
+| Rechazada | decidida | 3, Application denied |
+| Desistida en evaluación | no decidida | 4, Application withdrawn by applicant |
+| En evaluación al corte | no decidida | sin equivalente: la acción final todavía no ocurre |
+
+**Embudo por cohorte de ingreso (D11).** El día de `hecho_solicitud_dia` es el de ingreso. K3 a K6 cuentan la
+cohorte de la semana; K1 y K2 cuentan los desembolsos por su fecha. Por eso «desembolsadas» del embudo de la S39 no
+es igual a las operaciones de K2 en la S39. «¿Cómo leer?» lo dice.
+
+**Cartera del ejecutivo (D14).** `dim_ejecutivo` no la trae y no puede cambiar (huella). Se deriva en dbt de los
+productos que coloca: 120 de empresa, 240 de pyme y 840 de personas (1, 2 y 7 por agencia). Cada zona tiene un
+grupo de pares por cartera, de 12 (empresa, Centro) a 182 (personas, Lima Centro).
+
+**Reglas de modelado**
+
+- **El plan vive al mes** (V1). La meta semanal es una medida; el gold guarda el plan aprobado.
+- **El plan no baja a ejecutivo ni a segmento** (V1). Filtrar por segmento muestra el real sin meta y lo dice.
+- **Un saldo no se suma en el tiempo** (V1): K7 toma el último mes del período.
+- **Una solicitud desembolsada enlaza a una sola operación** por `IdDesembolso`, con la misma agencia, ejecutivo,
+  producto, segmento y monto. Cada operación de `hecho_desembolso` tiene su solicitud.
+
+## 8. Parámetros del embudo e historia
+
+No hay serie pública del embudo de la banca peruana: los parámetros son supuestos escritos y van al bloque
+`[solicitud]` de `generadores/banca/calibracion.toml`. Ninguno viene de un banco real.
+
+| Producto | Aprobación 2025 | Aprobación 2026 | Desistidas en evaluación (de las ingresadas) | Conversión | Respuesta en días hábiles | Estándar | Dentro del estándar 2025 / 2026 | Aprobación a desembolso, días hábiles |
+|---|---|---|---|---|---|---|---|---|
+| Empresas | 82 % | 82 % | 4 % | 93 % | 3 a 12 | 8 | 88 % / 88 % | 1 a 10 |
+| MYPE | 70 % | 64 % | 7 % | 90 % | 0 a 4 | 2 | 88 % / 82 % | 0 a 3 |
+| Consumo | 66 % | 59 % | 9 % | 88 % | 0 a 2 | 1 | 88 % / 82 % | 0 a 2 |
+| Hipotecario | 74 % | 74 % | 12 % | 80 % | 5 a 20 | 15 | 88 % / 88 % | 10 a 40 |
+
+- La respuesta es uniforme entre el mínimo y el estándar con la probabilidad de «dentro del estándar», y uniforme
+  entre el estándar más 1 y el máximo con el resto. El día 0 es el mismo día del ingreso.
+- Aprobación a desembolso: uniforme en su rango. Solo días hábiles en las tres fechas.
+- Monto solicitado: el de la operación en las desembolsadas; en el resto, el ticket de su producto con la lognormal
+  acotada de `calibracion.toml` (V1).
+- Las tasas de 2026 rigen para las solicitudes que ingresan desde el 01/01/2026.
+
+**Historia (D13).** Sale del dato de V1 y el embudo la explica. Enero a setiembre de 2026, el real es 14,755.3 contra
+una meta de 15,790.8 (93.4 %), y casi igual a 2025 (14,896.9). La brecha tiene dos causas:
+
+1. **Consumo y MYPE: se aprueba menos.** En 2026 la aprobación baja 7 puntos en Consumo y 6 en MYPE. Las solicitudes
+   crecen, pero los desembolsos quedan como en 2025 (Consumo 4,225.3, MYPE 3,319.0) y la mora de los dos baja
+   (Consumo de 5.00 % a 4.01 %, MYPE de 8.09 % a 6.49 %, a setiembre). Con la aprobación de 2025, por construcción,
+   Consumo habría desembolsado 4,726.6 contra su meta de 4,432.6 y MYPE 3,630.2 contra 3,515.3. La respuesta se
+   alarga: menos decididas dentro del estándar. Une los dos reportes: Finanzas ve la mora bajar y Comercial ve por
+   qué no llega la meta.
+2. **Empresas: el ticket.** El embudo no cambia. Las operaciones son casi las mismas (5,315 contra 5,299, +0.3 %) y el
+   ticket baja 3.2 %: 159.8 menos que en 2025 y la brecha más grande, 495.0 contra la meta (91.6 %).
+
+Hipotecario queda estable (92.9 %). Consumo (95.3 %) y MYPE (94.4 %) son los productos más cerca de su meta: la
+historia no dice que vayan peor, sino que con la aprobación de antes la habrían pasado.
+
+**Lo que R2 puede mover.** Si el generador no deja las cifras de rango de la sección 9 dentro de su rango, R2 mueve
+solo la regla de reparto de las solicitudes no desembolsadas entre ejecutivos y días, y la declara en el ADR 0018.
+Las tasas de esta tabla quedan fijas.
+
+## 9. Cifras de control
+
+Se acuerdan antes de construir. Python, dbt y DAX las calculan por separado y coinciden sin tolerancia. Las de tipo
+**exacta** salen del gold de V1 y valen desde ya; las de **igualdad** se prueban en cada corrida; las de **rango**
+salen del generador nuevo: la spec fija el rango, R2 congela el valor en el manifiesto y desde ahí cuadran sin
+tolerancia.
+
+| # | Cifra | Tipo | Valor | Derivación |
+|---|---|---|---|---|
+| C1 | Meta de la S40 | exacta | 409.4 (238.44 de setiembre y 170.95 de octubre) | 1,748.57 × 3/22 + 1,794.93 × 2/21 |
+| C2 | S39, del 21 al 27/09/2026 | exacta | 347.6 de 397.4: 87.5 %; 12,924 operaciones; −7.6 % contra la S39 de 2025 (376.1) | `hecho_desembolso` y meta prorrateada |
+| C3 | S40 al corte, del 28 al 30/09 | exacta | 227.2 de 238.4: 95.3 %; 7,700 operaciones | Meta a la fecha, solo setiembre |
+| C4 | Setiembre de 2026 | exacta | 1,660.1 de 1,748.6: 94.9 %; 56,820 operaciones | Mes cerrado |
+| C5 | Avance de la S39 por zona | exacta | Centro 61.0 %, Lima Centro 82.1 %, Lima Norte 84.4 %, Sur 86.7 %, Lima Sur y Este 98.4 %, Norte 104.5 % | Ranking de «Toda la red» |
+| C6 | Avance de la S39 por producto | exacta | Empresas 76.0 %, MYPE 97.8 %, Consumo 94.5 %, Hipotecario 86.7 % | Avance por producto |
+| C7 | Trece semanas, S28 a S40 | exacta | De 81.8 % (S33) a 107.1 % (S38); S40 al corte 95.3 % | Tendencia de la página 2 |
+| C8 | Colocaciones a setiembre de 2026 | exacta | 39,716.97 de 39,200.00: 101.3 %; por agencia, de 97.0 % a 106.2 % | K7; el total es la C4 de Finanzas |
+| C9 | Prorrateo semanal | igualdad | | En cada mes cerrado de 2026, por agencia y producto, las partes de las semanas que lo tocan suman su meta (4,224 celdas, 0 diferencias). Amplía la C9 de Finanzas |
+| C10 | Desembolsadas | igualdad | | Filas y monto de las solicitudes desembolsadas iguales a `hecho_desembolso` por mes, agencia y producto |
+| C11 | Identidades del embudo | igualdad | | Por cohorte: ingresadas = decididas + desistidas en evaluación + en evaluación al corte; decididas = aprobadas + rechazadas; aprobadas = desembolsadas + aprobadas sin desembolso + aprobadas por desembolsar al corte |
+| C12 | Agregado diario | igualdad | | `hecho_solicitud_dia` suma exacto `hecho_solicitud` en solicitudes, montos, días de respuesta y decididas dentro del estándar |
+| C13 | Embudo por producto y año | rango | Aprobación, desistimiento y conversión a ±1.0 punto del parámetro (±1.5 en Empresas e Hipotecario); dentro del estándar a ±2.0 | Cohortes de 2025 y de enero a agosto de 2026, que ya maduraron |
+| C14 | Fechas | igualdad | | Ingreso ≤ decisión ≤ desembolso, todas en días hábiles; ninguna solicitud con decisión o desembolso después del corte |
+| C15 | Finanzas intacta | igualdad | | Los 12 Parquet de `gold/banca/` con el sha256 de `a675fea`, y C1 a C12 de Finanzas sin cambios |
+
+Además, una prueba de rangos: los días de respuesta y de aprobación a desembolso caen en los rangos de la sección 8.
+
+## 10. Páginas
+
+Plantilla de chrome `ejecutivo-84` en claro, lienzo de 1920 × 1080 en la grilla de 12 px. Cabecera con el monograma
+«P», el título «Seguimiento comercial», el subtítulo común y 2 pestañas propias; la navegación de Power BI va apagada
+(ADR 0016). Fila de chips: Semana, Zona, Producto y Agencia, cada uno con su panel por bookmark. Cifras con coma de
+miles y punto decimal, M y K. Pie: «Fuente: generador sintético de banca, semilla fija, calibrado con el agregado
+«Empresas Bancarias» de BCRPData. Datos sintéticos.» y el corte, 30/09/2026.
+
+**Página 1. Metas de la semana (dirección T2).**
+
+- Titular de hallazgo dinámico, por ejemplo: «La red cerró la S39 en 87.5 % de su meta; Centro quedó en 61.0 %».
+- Cuatro cifras: desembolsos de la semana contra meta con su ΔPY (K1, K2), mes a la fecha contra meta (K1),
+  solicitudes ingresadas de la semana con su ΔPY (K3) y tasa de aprobación con la del año anterior (K4).
+- Ranking de avance de menor a mayor: 6 zonas con «Toda la red»; las agencias de la zona al elegirla (D7).
+  Drill-through de la agencia a la página 2 (D10).
+- Embudo de la cohorte de la semana: ingresadas, decididas, aprobadas y desembolsadas, con K4 y K5.
+- Avance por producto.
+
+**Página 2. Tendencia y equipo (dirección T1).**
+
+- Trece semanas de desembolsos contra meta, con la S40 marcada «en curso» y el año anterior en gris.
+- Ejecutivos de la agencia elegida contra la mediana de sus pares (D15): monto y operaciones de las 4 semanas
+  cerradas hasta la semana elegida. Sin agencia elegida, la tabla muestra las zonas con K7.
+- Tiempo de respuesta por producto (K6): promedio y % dentro del estándar, contra el año anterior.
+
+**Lo que R3 decide con este dato.** En la S39 el avance por agencia va de 14.9 % a 544.1 % (de 33.2 % a 235.6 % en
+setiembre): una operación de Empresas de cerca de 1 M mueve la semana de una agencia. R3 decide si el ranking de
+agencias ordena por la semana o por el mes a la fecha, y lo escribe en el wireframe. El de zonas ordena por la semana.
+
+**Overlays.** «¿Cómo leer?» (semana ISO, meta prorrateada y meta a la fecha, cohorte de ingreso contra fecha de
+desembolso, por qué no hay meta por ejecutivo y los seis estados) y «Origen y cifras de control» (semilla, parámetros
+del embudo, C1 a C15 con su estado, la cita de HMDA y el corte).
+
+## 11. Supuestos del generador
+
+- `generadores/banca/solicitudes.py` lee los desembolsos ya generados y nunca reescribe los 12 Parquet de V1. Su
+  flujo aleatorio se deriva de la semilla del sector con una etiqueta propia (D3).
+- **Hacia atrás desde cada desembolso.** Cada operación crea su solicitud desembolsada: fecha de decisión = fecha
+  de desembolso menos los días de aprobación a desembolso; fecha de ingreso = decisión menos los días de respuesta.
+- **El resto del embudo, por cohorte.** Por producto y año, las tasas de la sección 8 fijan cuántas solicitudes
+  aprobadas sin desembolso, rechazadas y desistidas acompañan a las desembolsadas. Se reparten entre los ejecutivos y
+  los días con peso igual a sus desembolsadas del mes; la regla exacta va al ADR 0018.
+- **Cohortes del final.** Las solicitudes que se habrían desembolsado después del corte no tienen operación en V1.
+  El generador las crea con el ritmo de setiembre de 2026 de cada ejecutivo y producto (operaciones por día hábil),
+  hasta el plazo máximo del producto: quedan «Aprobada por desembolsar al corte» o «En evaluación al corte» según su
+  fecha de decisión. Sin esto, las ingresadas de las últimas semanas caerían, sobre todo en Hipotecario.
+- Las rechazadas y desistidas con decisión después del corte quedan «En evaluación al corte».
+- El generador escribe el raw en Parquet con manifiesto sha256 (ADR 0002) y dos corridas dan los mismos bytes.
+
+## 12. Decisiones
+
+D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec.
+
+| # | Decisión | Alternativa descartada | Por qué |
+|---|---|---|---|
+| D1 | Un modelo por reporte, con copia del TMDL común y prueba de conformidad (ADR 0017) | Modelo `plenabank` compartido | La prueba 3 del paso 0 no pasó: Finanzas no se puede pasar a delgado sin cambiar su URL |
+| D2 | `hecho_solicitud` en el gold y `hecho_solicitud_dia` en el modelo | Importar cada solicitud | Ninguna pregunta táctica abre una solicitud, y Desktop en el asiento topa con 4 GB |
+| D3 | `solicitudes.py` parte de los desembolsos, con flujo aleatorio propio | Regenerar el sector | Un sorteo nuevo en el flujo común movería los 12 Parquet y obligaría a recuadrar Finanzas |
+| D4 | Semana ISO y meta semanal en una medida | Semanas 1 a 5 de cada mes | La semana del mes rompe la serie de 13 semanas y esconde el reto de la meta partida |
+| D5 | Abre en la S39; la S40 como en curso | Abrir en la semana en curso | La reunión del lunes revisa la semana cerrada; 3 días de 5 no bastan para juzgar una agencia |
+| D6 | Ejecutivos contra la mediana de sus pares de cartera y zona | Repartir la meta de la agencia | El plan no baja a ejecutivo: repartirlo inventa un dato |
+| D7 | Ranking de 6 zonas, o de las agencias de la zona elegida | Las 120 agencias | 120 barras no caben en 1080 px ni se leen |
+| D8 | Embudo con parámetros declarados y una historia | Ruido sin historia | No hay serie pública del embudo; la historia une los dos reportes |
+| D9 | Metas solo de 2026; 2025 como año anterior | Rehacer el plan de 2025 | La meta de 2025 es su propio real más 6 %; rehacerla cambia el gold de Finanzas |
+| D10 | Drill-through de la agencia a la página 2 | Chip de agencia | Pasó la prueba 4 del paso 0 en el enlace público |
+| D11 | Embudo por cohorte de ingreso | Cada estado contado en la fecha de su evento | Las identidades de C11 son de cohorte, y un solo día en el agregado cumple D2. La fecha de desembolso ya la tiene K1 |
+| D12 | Seis estados al corte | Los cinco del pitch, con lo pendiente dentro de «Aprobada sin desembolso» | Lo pendiente al corte no es un desistimiento: mezclarlo baja K5 en las últimas semanas sin motivo de negocio |
+| D13 | Historia con dos causas: aprobación en Consumo y MYPE, ticket en Empresas | Solo la aprobación de Consumo y MYPE | El dato de V1 pone la brecha mayor en Empresas, con las mismas operaciones y menor ticket; contar solo la aprobación la contradice |
+| D14 | Cartera del ejecutivo derivada en dbt | Una columna nueva en `dim_ejecutivo` | La dimensión tiene huella fija; la cartera sale sin ambigüedad de los productos que coloca |
+| D15 | Ejecutivos sobre las 4 semanas cerradas hasta la elegida | Solo la semana elegida | Un ejecutivo de empresa coloca 1 o 2 operaciones por semana: la semana sola lo ordena al azar |
+| D16 | La S01 toma su parte de diciembre de 2025 | Cortar la S01 en el 01/01 | La medida es la misma para toda semana; el plan de diciembre de 2025 existe en el gold |
+| D17 | Aprobación sobre decididas, con los estados de HMDA | Aprobadas / ingresadas | Las desistidas y las pendientes no son una decisión del banco; mezclarlas mide otra cosa |
+
+## 13. Fuentes consultadas el 2026-12-11
+
+- CFPB y FFIEC, «Public HMDA - LAR Data Fields», campo `action_taken` (1 «Loan originated», 2 «Application approved
+  but not accepted», 3 «Application denied», 4 «Application withdrawn by applicant», 5 «File closed for
+  incompleteness»): https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields/
+- CFPB, Regulation C, 12 CFR 1003.4, y su interpretación oficial (cómo se reporta la acción tomada):
+  https://www.consumerfinance.gov/rules-policy/regulations/1003/4/
+- ISO 8601: semana de lunes a domingo y semana 1 con el primer jueves del año. La norma es de pago y no se leyó su
+  texto; la regla se aplica con las funciones ISO de DuckDB, y el script comprueba que la S40 de 2026 va del 28/09 al
+  04/10.
+- BCRPData: las series de colocaciones de la spec de V1 (sección 14 de esa spec).
