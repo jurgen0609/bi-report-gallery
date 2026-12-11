@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Entradas  : el PBIP de reportes/<Reporte>/pbip (abierto en Desktop o cerrado: el script lo abre),
-                la consulta reportes/<Reporte>/qa/cuadre.dax, que devuelve Codigo, Obtenido y,
+                las consultas reportes/<Reporte>/qa/cuadre*.dax (una o varias, en orden de nombre), que devuelven Codigo, Obtenido y,
                 opcional, Texto, la DLL de ADOMD del GAC y pbip-estado.ps1 de pbi-toolkit.
     Salidas   : reportes/<Reporte>/qa/cuadre-modelo.json, que escribe herramientas.cuadre_modelo. El
                 código de salida es el de ese módulo: 0 si todo cuadra, 1 si no.
@@ -18,6 +18,9 @@
 
 .PARAMETER RutaPbipEstado
     Ruta de pbip-estado.ps1 (carpeta tools del plugin pbi-toolkit).
+
+.PARAMETER IntentosPorConsulta
+    Veces que se intenta cada consulta antes de dar el cuadre por fallido.
 
 .PARAMETER EsperaPuertoSegundos
     Segundos que se espera a que el motor de Desktop publique su puerto.
@@ -34,7 +37,9 @@ param(
     [ValidateScript({ Test-Path -LiteralPath $_ -PathType Leaf })]
     [string] $RutaPbipEstado,
 
-    [int] $EsperaPuertoSegundos = 120
+    [int] $EsperaPuertoSegundos = 120,
+
+    [int] $IntentosPorConsulta = 2
 )
 
 Set-StrictMode -Version Latest
@@ -43,7 +48,7 @@ $ErrorActionPreference = 'Stop'
 $RaizRepo = Split-Path -Path $PSScriptRoot -Parent
 $CarpetaReporte = Join-Path -Path $RaizRepo -ChildPath "reportes\$Reporte"
 $CarpetaPbip = Join-Path -Path $CarpetaReporte -ChildPath 'pbip'
-$RutaConsulta = Join-Path -Path $CarpetaReporte -ChildPath 'qa\cuadre.dax'
+$CarpetaQa = Join-Path -Path $CarpetaReporte -ChildPath 'qa'
 $RutaPython = Join-Path -Path $RaizRepo -ChildPath '.venv\Scripts\python.exe'
 # Tabular Editor de esta PC no trae el cliente ADOMD; el del GAC lo instala Desktop.
 $RutaAdomd = Join-Path -Path $env:WINDIR -ChildPath ('Microsoft.NET\assembly\GAC_MSIL\Microsoft.AnalysisServices.AdomdClient\' +
@@ -132,6 +137,15 @@ function Get-CifraModelo {
     $conexion = New-Object -TypeName Microsoft.AnalysisServices.AdomdClient.AdomdConnection -ArgumentList "Data Source=localhost:$Puerto"
     $conexion.Open()
     try {
+        # El motor de Desktop acumula memoria entre consultas: se vacía su caché antes de cada una.
+        try {
+            $limpieza = $conexion.CreateCommand()
+            $limpieza.CommandText = "<ClearCache xmlns=`"http://schemas.microsoft.com/analysisservices/2003/engine`"><Object><DatabaseID>$($conexion.Database)</DatabaseID></Object></ClearCache>"
+            $null = $limpieza.ExecuteNonQuery()
+        }
+        catch {
+            Write-Verbose "No se pudo vaciar la caché del motor: $($_.Exception.Message)"
+        }
         $comando = $conexion.CreateCommand()
         $comando.CommandText = $Consulta
         $lector = $comando.ExecuteReader()
@@ -177,11 +191,32 @@ $rutaMedicion = Join-Path -Path $env:TEMP -ChildPath "cuadre-medicion-$([guid]::
 
 try {
     $puerto = Get-PuertoMotor -IdDesktop $idDesktop -EsperaSegundos $EsperaPuertoSegundos
-    $consulta = Get-Content -LiteralPath $RutaConsulta -Raw -Encoding UTF8
+    # Un modelo grande no cabe en una sola consulta (el motor de Desktop topa con 4 GB): se parte en archivos.
+    $archivosConsulta = @(Get-ChildItem -LiteralPath $CarpetaQa -Filter 'cuadre*.dax' | Sort-Object -Property Name)
+    if ($archivosConsulta.Count -eq 0) {
+        throw "Falta la consulta del cuadre: $CarpetaQa\cuadre.dax"
+    }
+    $cifrasMedidas = @()
+    foreach ($archivo in $archivosConsulta) {
+        $consulta = Get-Content -LiteralPath $archivo.FullName -Raw -Encoding UTF8
+        for ($intento = 1; $intento -le $IntentosPorConsulta; $intento++) {
+            try {
+                $cifrasMedidas += @(Get-CifraModelo -Puerto $puerto -Consulta $consulta)
+                break
+            }
+            catch {
+                if ($intento -eq $IntentosPorConsulta) {
+                    throw "Falló la consulta $($archivo.Name): $($_.Exception.Message)"
+                }
+                Write-Warning "Reintento de $($archivo.Name) por: $($_.Exception.Message)"
+                Start-Sleep -Seconds 10
+            }
+        }
+    }
     $medicion = [ordered]@{
         medido = (Get-Date).ToString('yyyy-MM-dd HH:mm')
         desktop = (Get-Process -Id $idDesktop).MainModule.FileVersionInfo.ProductVersion
-        cifras = @(Get-CifraModelo -Puerto $puerto -Consulta $consulta)
+        cifras = $cifrasMedidas
     }
     $medicion | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $rutaMedicion -Encoding UTF8
     Write-Verbose "Medidas $($medicion.cifras.Count) cifras en Desktop $($medicion.desktop)"

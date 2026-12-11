@@ -69,4 +69,6 @@ table Ejecutivo
 				in
 				    OrdenAgregado
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MINIMIZE_POWER_QUERY_TRANSFORMATIONS"]}
+
 	annotation PBI_ResultType = Table

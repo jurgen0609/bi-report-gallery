@@ -1,0 +1,236 @@
+// Propósito : devuelve las cifras de control y las celdas del prototipo que calcula el modelo de Comercial.
+// Entradas  : las medidas del modelo; la selección entra por Semana, SelectorZona y SelectorProducto.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Semanas =
+        FILTER(
+            Semana
+            , ( Semana[AnioIso] = 2026 && ( Semana[SemanaIso] = 1 || Semana[SemanaIso] >= 28 ) )
+                || ( Semana[AnioIso] = 2025 && Semana[SemanaIso] = 39 )
+        )
+
+    VAR _Semanas2026 =
+        FILTER( _Semanas, Semana[AnioIso] = 2026 )
+
+    VAR _NivelRed =
+        SELECTCOLUMNS(
+            _Semanas
+            , "@Codigo", Semana[Clave] & "|*|*"
+            , "Monto", [Desembolsos Semana]
+            , "Operaciones", [Desembolsos Operaciones Semana]
+            , "MontoMes", [Desembolsos Mes a la Fecha]
+            , "OperacionesMes", [Desembolsos Operaciones Mes a la Fecha]
+            , "Meta", [Meta Semana]
+            , "MetaCorte", [Meta Semana a la Fecha]
+            , "AvancePct", [Desembolsos Avance Semana] * 100
+            , "MontoPy", [Desembolsos Semana Año Anterior]
+            , "OperacionesPy", [Desembolsos Operaciones Semana Año Anterior]
+            , "VariacionPyPct", [Desembolsos Variación Año Anterior] * 100
+            , "MetaMes", [Meta Mes a la Fecha]
+            , "AvanceMesPct", [Desembolsos Avance Mes] * 100
+        )
+
+    VAR _NivelZona =
+        SELECTCOLUMNS(
+            GENERATE( _Semanas, SelectorZona )
+            , "@Codigo", Semana[Clave] & "|" & SelectorZona[Zona] & "|*"
+            , "Monto", [Desembolsos Semana]
+            , "Operaciones", [Desembolsos Operaciones Semana]
+            , "MontoMes", [Desembolsos Mes a la Fecha]
+            , "OperacionesMes", [Desembolsos Operaciones Mes a la Fecha]
+            , "Meta", [Meta Semana]
+            , "MetaCorte", [Meta Semana a la Fecha]
+            , "AvancePct", [Desembolsos Avance Semana] * 100
+            , "MontoPy", [Desembolsos Semana Año Anterior]
+            , "OperacionesPy", [Desembolsos Operaciones Semana Año Anterior]
+            , "VariacionPyPct", [Desembolsos Variación Año Anterior] * 100
+            , "MetaMes", [Meta Mes a la Fecha]
+            , "AvanceMesPct", [Desembolsos Avance Mes] * 100
+        )
+
+    VAR _NivelProducto =
+        SELECTCOLUMNS(
+            GENERATE( _Semanas, SelectorProducto )
+            , "@Codigo", Semana[Clave] & "|*|" & SelectorProducto[NombreProducto]
+            , "Monto", [Desembolsos Semana]
+            , "Operaciones", [Desembolsos Operaciones Semana]
+            , "MontoMes", [Desembolsos Mes a la Fecha]
+            , "OperacionesMes", [Desembolsos Operaciones Mes a la Fecha]
+            , "Meta", [Meta Semana]
+            , "MetaCorte", [Meta Semana a la Fecha]
+            , "AvancePct", [Desembolsos Avance Semana] * 100
+            , "MontoPy", [Desembolsos Semana Año Anterior]
+            , "OperacionesPy", [Desembolsos Operaciones Semana Año Anterior]
+            , "VariacionPyPct", [Desembolsos Variación Año Anterior] * 100
+            , "MetaMes", [Meta Mes a la Fecha]
+            , "AvanceMesPct", [Desembolsos Avance Mes] * 100
+        )
+
+    VAR _NivelZonaProducto =
+        SELECTCOLUMNS(
+            GENERATE( _Semanas, CROSSJOIN( SelectorZona, SelectorProducto ) )
+            , "@Codigo", Semana[Clave] & "|" & SelectorZona[Zona] & "|" & SelectorProducto[NombreProducto]
+            , "Monto", [Desembolsos Semana]
+            , "Operaciones", [Desembolsos Operaciones Semana]
+            , "MontoMes", [Desembolsos Mes a la Fecha]
+            , "OperacionesMes", [Desembolsos Operaciones Mes a la Fecha]
+            , "Meta", [Meta Semana]
+            , "MetaCorte", [Meta Semana a la Fecha]
+            , "AvancePct", [Desembolsos Avance Semana] * 100
+            , "MontoPy", [Desembolsos Semana Año Anterior]
+            , "OperacionesPy", [Desembolsos Operaciones Semana Año Anterior]
+            , "VariacionPyPct", [Desembolsos Variación Año Anterior] * 100
+            , "MetaMes", [Meta Mes a la Fecha]
+            , "AvanceMesPct", [Desembolsos Avance Mes] * 100
+        )
+
+    VAR _Avance =
+        UNION( _NivelRed, _NivelZona, _NivelProducto, _NivelZonaProducto )
+
+    VAR _CeldasAvance =
+        UNION(
+            SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/Monto", "Obtenido", [Monto], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/Operaciones", "Obtenido", [Operaciones], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/MontoMes", "Obtenido", [MontoMes], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/OperacionesMes", "Obtenido", [OperacionesMes], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/Meta", "Obtenido", [Meta], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/MetaCorte", "Obtenido", [MetaCorte], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/AvancePct", "Obtenido", [AvancePct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/MontoPy", "Obtenido", [MontoPy], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/OperacionesPy", "Obtenido", [OperacionesPy], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/VariacionPyPct", "Obtenido", [VariacionPyPct], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/MetaMes", "Obtenido", [MetaMes], "Texto", "" )
+            , SELECTCOLUMNS( _Avance, "Codigo", "avance/" & [@Codigo] & "/AvanceMesPct", "Obtenido", [AvanceMesPct], "Texto", "" )
+        )
+
+    VAR _Agencias =
+        SELECTCOLUMNS(
+            GENERATE( _Semanas2026, SelectorAgencia )
+            , "@Codigo", Semana[Clave] & "|" & SelectorAgencia[CodigoAgencia]
+            , "Monto", [Agencias Desembolsos Semana]
+            , "AvanceSemanaPct", [Agencias Avance Semana] * 100
+            , "AvanceMesPct", [Agencias Avance Mes] * 100
+        )
+
+    VAR _CeldasAgencias =
+        UNION(
+            SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/Monto", "Obtenido", [Monto], "Texto", "" )
+            , SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/AvanceSemanaPct", "Obtenido", [AvanceSemanaPct], "Texto", "" )
+            , SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/AvanceMesPct", "Obtenido", [AvanceMesPct], "Texto", "" )
+        )
+
+    VAR _Prorrateo =
+        SELECTCOLUMNS(
+            GENERATE(
+                _Semanas2026
+                , CALCULATETABLE( VALUES( Fecha[PrimerDiaMes] ), DATESBETWEEN( Fecha[Fecha], Semana[Inicio], Semana[Fin] ) )
+            )
+            , "@Codigo", Semana[Clave] & "|" & ( YEAR( Fecha[PrimerDiaMes] ) * 100 + MONTH( Fecha[PrimerDiaMes] ) )
+            , "MetaMes", [Meta Mes Completo]
+            , "HabilesMes", [Días Hábiles del Mes]
+            , "HabilesSemana", [Días Hábiles de la Semana en el Mes]
+            , "Parte", [Meta Parte de la Semana en el Mes]
+        )
+
+    VAR _CeldasProrrateo =
+        UNION(
+            SELECTCOLUMNS( _Prorrateo, "Codigo", "prorrateo/" & [@Codigo] & "/MetaMes", "Obtenido", [MetaMes], "Texto", "" )
+            , SELECTCOLUMNS( _Prorrateo, "Codigo", "prorrateo/" & [@Codigo] & "/HabilesMes", "Obtenido", [HabilesMes], "Texto", "" )
+            , SELECTCOLUMNS( _Prorrateo, "Codigo", "prorrateo/" & [@Codigo] & "/HabilesSemana", "Obtenido", [HabilesSemana], "Texto", "" )
+            , SELECTCOLUMNS( _Prorrateo, "Codigo", "prorrateo/" & [@Codigo] & "/Parte", "Obtenido", [Parte], "Texto", "" )
+        )
+
+    VAR _Calendario =
+        SELECTCOLUMNS(
+            _Semanas
+            , "@Codigo", Semana[Clave]
+            , "Habiles", [PA Semana Hábiles]
+            , "EnCurso", [PA Semana En Curso]
+            , "ConMeta", [PA Semana Con Meta]
+            , "ConPy", [PA Semana Con Año Anterior]
+            , "Etiqueta", [LA Semana Etiqueta]
+            , "Inicio", FORMAT( [PA Semana Inicio], "yyyy-MM-dd" )
+            , "Fin", FORMAT( [PA Semana Fin], "yyyy-MM-dd" )
+            , "InicioMes", FORMAT( [PA Mes Inicio], "yyyy-MM-dd" )
+            , "FinMes", FORMAT( [PA Mes Fin], "yyyy-MM-dd" )
+        )
+
+    VAR _CeldasSemanas =
+        UNION(
+            SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/Habiles", "Obtenido", [Habiles], "Texto", "" )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/EnCurso", "Obtenido", [EnCurso], "Texto", "" )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/ConMeta", "Obtenido", [ConMeta], "Texto", "" )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/ConPy", "Obtenido", [ConPy], "Texto", "" )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/Etiqueta", "Obtenido", BLANK(), "Texto", [Etiqueta] )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/Inicio", "Obtenido", BLANK(), "Texto", [Inicio] )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/Fin", "Obtenido", BLANK(), "Texto", [Fin] )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/InicioMes", "Obtenido", BLANK(), "Texto", [InicioMes] )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/FinMes", "Obtenido", BLANK(), "Texto", [FinMes] )
+        )
+
+    VAR _CifrasPorZona =
+        SELECTCOLUMNS(
+            GENERATE( FILTER( Semana, Semana[Clave] = "2026-S39" ), SelectorZona )
+            , "Codigo", "c05_avance_s39_" & SUBSTITUTE( LOWER( SelectorZona[Zona] ), " ", "_" ) & "_pct"
+            , "Obtenido", [Desembolsos Avance Semana] * 100
+            , "Texto", ""
+        )
+
+    VAR _CifrasPorProducto =
+        SELECTCOLUMNS(
+            GENERATE( FILTER( Semana, Semana[Clave] = "2026-S39" ), SelectorProducto )
+            , "Codigo", "c06_avance_s39_" & LOWER( SelectorProducto[NombreProducto] ) & "_pct"
+            , "Obtenido", [Desembolsos Avance Semana] * 100
+            , "Texto", ""
+        )
+
+    VAR _CifrasPorSemana =
+        SELECTCOLUMNS(
+            FILTER( _Semanas2026, Semana[SemanaIso] >= 28 )
+            , "Codigo", "c07_avance_s" & FORMAT( Semana[SemanaIso], "00" ) & "_pct"
+            , "Obtenido", [Desembolsos Avance Semana] * 100
+            , "Texto", ""
+        )
+
+    VAR _Cifras =
+        UNION(
+            _CifrasPorZona
+            , _CifrasPorProducto
+            , _CifrasPorSemana
+            , ROW( "Codigo", "c02_avance_s39_pct", "Obtenido", CALCULATE( [Desembolsos Avance Semana], TREATAS( { "2026-S39" }, Semana[Clave] ) ) * 100, "Texto", "" )
+            , ROW( "Codigo", "c02_desembolsos_s39", "Obtenido", CALCULATE( [Desembolsos Semana], TREATAS( { "2026-S39" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c02_desembolsos_s39_2025", "Obtenido", CALCULATE( [Desembolsos Semana Año Anterior], TREATAS( { "2026-S39" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c02_operaciones_s39", "Obtenido", CALCULATE( [Desembolsos Operaciones Semana], TREATAS( { "2026-S39" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c02_variacion_py_s39_pct", "Obtenido", CALCULATE( [Desembolsos Variación Año Anterior], TREATAS( { "2026-S39" }, Semana[Clave] ) ) * 100, "Texto", "" )
+            , ROW( "Codigo", "c03_avance_s40_pct", "Obtenido", CALCULATE( [Desembolsos Avance Semana], TREATAS( { "2026-S40" }, Semana[Clave] ) ) * 100, "Texto", "" )
+            , ROW( "Codigo", "c03_desembolsos_s40", "Obtenido", CALCULATE( [Desembolsos Semana], TREATAS( { "2026-S40" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c03_operaciones_s40", "Obtenido", CALCULATE( [Desembolsos Operaciones Semana], TREATAS( { "2026-S40" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c04_avance_set_2026_pct", "Obtenido", CALCULATE( [Desembolsos Avance Mes], TREATAS( { "2026-S40" }, Semana[Clave] ) ) * 100, "Texto", "" )
+            , ROW( "Codigo", "c04_desembolsos_set_2026", "Obtenido", CALCULATE( [Desembolsos Mes a la Fecha], TREATAS( { "2026-S40" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c04_operaciones_set_2026", "Obtenido", CALCULATE( [Desembolsos Operaciones Mes a la Fecha], TREATAS( { "2026-S40" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c01_meta_s40", "Obtenido", CALCULATE( [Meta Semana], TREATAS( { "2026-S40" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW(
+                "Codigo", "c01_meta_s40_octubre"
+                , "Obtenido", CALCULATE(
+                    [Meta Parte de la Semana en el Mes]
+                    , TREATAS( { "2026-S40" }, Semana[Clave] )
+                    , Fecha[PrimerDiaMes] = DATE( 2026, 10, 1 )
+                )
+                , "Texto", ""
+            )
+            , ROW(
+                "Codigo", "c01_meta_s40_setiembre"
+                , "Obtenido", CALCULATE(
+                    [Meta Parte de la Semana en el Mes]
+                    , TREATAS( { "2026-S40" }, Semana[Clave] )
+                    , Fecha[PrimerDiaMes] = DATE( 2026, 9, 1 )
+                )
+                , "Texto", ""
+            )
+            , ROW( "Codigo", "c02_meta_s39", "Obtenido", CALCULATE( [Meta Semana], TREATAS( { "2026-S39" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c03_meta_a_la_fecha_s40", "Obtenido", CALCULATE( [Meta Semana a la Fecha], TREATAS( { "2026-S40" }, Semana[Clave] ) ), "Texto", "" )
+            , ROW( "Codigo", "c04_meta_set_2026", "Obtenido", CALCULATE( [Meta Mes a la Fecha], TREATAS( { "2026-S40" }, Semana[Clave] ) ), "Texto", "" )
+        )
+
+EVALUATE
+    UNION( _Cifras, _CeldasAvance, _CeldasAgencias, _CeldasProrrateo, _CeldasSemanas )

@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1612.5061562436681,
+            "y": 423.83243162824135
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "00683db1-af12-405d-a6f1-4abdef83a94d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 693.80254822610493,
+            "y": 596.78200637617556
+          },
+          "nodeIndex": "Agencia",
+          "nodeLineageTag": "d87f675a-3553-49f2-9328-24d8a87bce50",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 907.90621524115613,
+            "y": 873.66486325648259
+          },
+          "nodeIndex": "Cartera",
+          "nodeLineageTag": "2e11df5b-31aa-4a14-ac98-620b395b400e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 393.75187179609986,
+            "y": 509.85541540252507
+          },
+          "nodeIndex": "Desembolso",
+          "nodeLineageTag": "db7f2f77-ced0-4060-9572-30d82e149d55",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.020997024995609,
+            "y": 385.11805238120996
+          },
+          "nodeIndex": "Ejecutivo",
+          "nodeLineageTag": "b7d2dafd-2615-466d-b5e7-311962483e40",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1378.5061562436683,
+            "y": 738.73894903254245
+          },
+          "nodeIndex": "Escenario",
+          "nodeLineageTag": "966d053b-c3cc-4ffd-8608-83f87275153a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "EstadoSolicitud",
+          "nodeLineageTag": "a4544592-c24c-4ac0-9bb5-c6a813e1f7ba",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 680.78321481706166,
+            "y": 243.57164861544584
+          },
+          "nodeIndex": "Fecha",
+          "nodeLineageTag": "bdde50c5-5da3-4de9-9ebe-7352290b533a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1091.3896969058214,
+            "y": 596.71959718360586
+          },
+          "nodeIndex": "Plan",
+          "nodeLineageTag": "1d5f234b-4564-48ad-baf0-e5445f6a9c6a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 588.65376031168785,
+            "y": 872.34342959437151
+          },
+          "nodeIndex": "Producto",
+          "nodeLineageTag": "19b4f94b-e5a3-4f3f-9ec1-9307538eb2cf",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1378.4447205044817,
+            "y": 384.7321161580353
+          },
+          "nodeIndex": "Rubro",
+          "nodeLineageTag": "462bc83e-c900-47c2-bb5e-ead5572ccebe",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1896.5061562436681,
+            "y": 497.83243162824135
+          },
+          "nodeIndex": "SelectorAgencia",
+          "nodeLineageTag": "2690bd34-e4cc-4560-be77-05dd643bc469",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2180.5061562436681,
+            "y": 509.83243162824135
+          },
+          "nodeIndex": "SelectorProducto",
+          "nodeLineageTag": "00c441d5-3314-43c1-bace-adc12ca200dd",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2464.5061562436681,
+            "y": 509.83243162824135
+          },
+          "nodeIndex": "SelectorZona",
+          "nodeLineageTag": "4deb179e-e390-4886-acda-4ec152c53ee8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2748.5061562436681,
+            "y": 423.83243162824135
+          },
+          "nodeIndex": "Semana",
+          "nodeLineageTag": "7a1a2ba1-f2ff-4668-98cf-732be0d020da",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.05586990464872,
+            "y": 156.70121383108608
+          },
+          "nodeIndex": "Solicitud",
+          "nodeLineageTag": "18ea7128-842b-4707-aa1a-5a993c51fea0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

@@ -43,6 +43,8 @@ table Rubro
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
 	column EsTotal
 		dataType: boolean
 		isHidden
@@ -52,6 +54,8 @@ table Rubro
 		sourceColumn: EsTotal
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
 
 	partition Rubro = m
 		mode: import

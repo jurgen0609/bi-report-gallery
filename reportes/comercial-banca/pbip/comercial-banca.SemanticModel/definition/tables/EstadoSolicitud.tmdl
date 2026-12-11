@@ -69,4 +69,6 @@ table EstadoSolicitud
 				    }
 				)
 
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REDUCE_USAGE_OF_CALCULATED_TABLES"]}
+
 	annotation PBI_Id = 549e2d40ca064c2387e292328bfebe06

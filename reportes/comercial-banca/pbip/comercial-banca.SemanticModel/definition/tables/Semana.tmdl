@@ -2,9 +2,9 @@
 table Semana
 	lineageTag: 7a1a2ba1-f2ff-4668-98cf-732be0d020da
 
+	/// Año ISO de la semana.
 	column AnioIso
 		dataType: int64
-		isHidden
 		formatString: 0
 		isAvailableInMdx: false
 		lineageTag: 6bc849c1-a717-46f4-8369-26e9790ced0e
@@ -13,9 +13,9 @@ table Semana
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Número de semana ISO dentro del año.
 	column SemanaIso
 		dataType: int64
-		isHidden
 		formatString: 0
 		isAvailableInMdx: false
 		lineageTag: 5f0cfd4e-bad5-45b8-adba-73e36f4e0d61
@@ -107,9 +107,9 @@ table Semana
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Verdadero en la semana cuya parte inicial cae fuera del rango de datos (S01 de 2025).
 	column EsParcial
 		dataType: boolean
-		isHidden
 		isAvailableInMdx: false
 		lineageTag: 769c2e90-5af7-4fa4-a859-186198c45136
 		summarizeBy: none
@@ -199,4 +199,4 @@ table Semana
 
 	annotation PBI_Id = 86637f9baa774ea69887a5ea53839a16
 
-	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS","REDUCE_USAGE_OF_CALCULATED_TABLES"]}

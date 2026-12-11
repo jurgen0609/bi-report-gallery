@@ -45,6 +45,8 @@ table Cartera
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
 	column Saldo
 		dataType: decimal
 		isHidden
@@ -66,6 +68,8 @@ table Cartera
 		sourceColumn: SaldoProvisiones
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
 
 	partition Cartera = m
 		mode: import

@@ -1,0 +1,22 @@
+// Propósito : devuelve las celdas de pares por zona y cartera que calcula el modelo.
+// Entradas  : las medidas de Pares; la zona entra por SelectorZona.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Pares =
+        SELECTCOLUMNS(
+            GENERATE( SelectorZona, VALUES( Ejecutivo[Cartera] ) )
+            , "@Codigo", SelectorZona[Zona] & "|" & Ejecutivo[Cartera]
+            , "Ejecutivos", [Pares Ejecutivos]
+            , "MedianaMonto", [Pares Mediana Monto]
+            , "MedianaOperaciones", [Pares Mediana Operaciones]
+        )
+
+    VAR _CeldasPares =
+        UNION(
+            SELECTCOLUMNS( _Pares, "Codigo", "pares/" & [@Codigo] & "/Ejecutivos", "Obtenido", [Ejecutivos], "Texto", "" )
+            , SELECTCOLUMNS( _Pares, "Codigo", "pares/" & [@Codigo] & "/MedianaMonto", "Obtenido", [MedianaMonto], "Texto", "" )
+            , SELECTCOLUMNS( _Pares, "Codigo", "pares/" & [@Codigo] & "/MedianaOperaciones", "Obtenido", [MedianaOperaciones], "Texto", "" )
+        )
+
+EVALUATE
+    _CeldasPares
