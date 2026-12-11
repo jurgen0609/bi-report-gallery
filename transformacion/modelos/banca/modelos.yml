@@ -144,6 +144,99 @@ models:
       - name: PatrimonioCierre
         data_tests: [not_null]
 
+  - name: banca_dim_cartera_ejecutivo
+    columns:
+      - name: IdEjecutivo
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_ejecutivo'), field: IdEjecutivo}}
+      - name: Cartera
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [Empresa, Pyme, Personas]}}
+  - name: banca_hecho_solicitud
+    columns:
+      - name: IdSolicitud
+        data_tests: [unique, not_null]
+      - name: CodigoSolicitud
+        data_tests: [unique, not_null]
+      - name: IdFechaIngreso
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdFechaDecision
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdFechaDesembolso
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdAgencia
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_agencia'), field: IdAgencia}}
+      - name: IdEjecutivo
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_ejecutivo'), field: IdEjecutivo}}
+      - name: IdProducto
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_producto'), field: IdProducto}}
+      - name: IdSegmento
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_segmento'), field: IdSegmento}}
+      - name: IdDesembolso
+        data_tests:
+          - unique
+          - relationships: {arguments: {to: ref('banca_hecho_desembolso'), field: IdDesembolso}}
+      - name: Estado
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Desembolsada
+                  - Aprobada sin desembolso
+                  - Aprobada por desembolsar al corte
+                  - Rechazada
+                  - Desistida en evaluación
+                  - En evaluación al corte
+      - name: MontoSolicitado
+        data_tests: [not_null]
+  - name: banca_hecho_solicitud_dia
+    columns:
+      - name: IdFecha
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('banca_dim_fecha'), field: IdFecha}}
+      - name: IdAgencia
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_agencia'), field: IdAgencia}}
+      - name: IdEjecutivo
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_ejecutivo'), field: IdEjecutivo}}
+      - name: IdProducto
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_producto'), field: IdProducto}}
+      - name: IdSegmento
+        data_tests:
+          - relationships: {arguments: {to: ref('banca_dim_segmento'), field: IdSegmento}}
+      - name: NumeroSolicitudes
+        data_tests: [not_null]
+
+  - name: banca_cifras_embudo
+    columns:
+      - name: Codigo
+        data_tests: [unique, not_null]
+    data_tests:
+      - cifras_igual_al_manifiesto:
+          name: cifras_del_embudo_iguales_al_manifiesto
+          arguments:
+            sector: banca
+            seccion: totales_embudo
+
   - name: banca_cifras
     columns:
       - name: Codigo

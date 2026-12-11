@@ -55,6 +55,14 @@
       "sha256": "b889ae5edf8e742144b3bb7c47d9d56e62a75db9327717a9372c52c208a9370c"
     },
     {
+      "nombre": "parametro_solicitud.parquet",
+      "filas": 4,
+      "clave": [
+        "IdProducto"
+      ],
+      "sha256": "207cec70bc63f18c879b72865802545fab879bd8cd101452e82928c696714fbf"
+    },
+    {
       "nombre": "patrimonio.parquet",
       "filas": 58,
       "clave": [
@@ -109,6 +117,14 @@
         "IdSegmento"
       ],
       "sha256": "532cc598ec7203e5d3cf9b2c49ad10bb52d831d6c05445bdf0dc761fefeba518"
+    },
+    {
+      "nombre": "solicitud.parquet",
+      "filas": 2295967,
+      "clave": [
+        "IdSolicitud"
+      ],
+      "sha256": "07227b2e30e3420ba29f57af31b4738d98091536ac34547eb38becf39294149b"
     }
   ],
   "totales": {
@@ -243,6 +259,196 @@
     "roe_anual": {
       "minimo": "3.95794729934796",
       "maximo": "18.3418422170748"
+    }
+  },
+  "totales_embudo": {
+    "c10_desembolsadas_filas": {
+      "valor": "1191776",
+      "decimales": 0
+    },
+    "c10_desembolsadas_monto": {
+      "valor": "35055.5543",
+      "decimales": 4
+    },
+    "c11_aprobadas_por_desembolsar": {
+      "valor": "4368",
+      "decimales": 0
+    },
+    "c11_aprobadas_sin_desembolso": {
+      "valor": "154459",
+      "decimales": 0
+    },
+    "c11_decididas": {
+      "valor": "2096694",
+      "decimales": 0
+    },
+    "c11_desembolsadas": {
+      "valor": "1191776",
+      "decimales": 0
+    },
+    "c11_desistidas": {
+      "valor": "193451",
+      "decimales": 0
+    },
+    "c11_en_evaluacion": {
+      "valor": "5822",
+      "decimales": 0
+    },
+    "c11_ingresadas": {
+      "valor": "2295967",
+      "decimales": 0
+    },
+    "c11_ingresadas_diciembre_2024": {
+      "valor": "9998",
+      "decimales": 0
+    },
+    "c11_rechazadas": {
+      "valor": "746091",
+      "decimales": 0
+    },
+    "c12_decididas_en_estandar": {
+      "valor": "1791701",
+      "decimales": 0
+    },
+    "c12_dias_respuesta": {
+      "valor": "2238000",
+      "decimales": 0
+    },
+    "c12_monto_solicitado": {
+      "valor": "60910.7012",
+      "decimales": 4
+    },
+    "c13_consumo_2025_aprobacion_pct": {
+      "valor": "66.00",
+      "decimales": 2
+    },
+    "c13_consumo_2025_conversion_pct": {
+      "valor": "88.00",
+      "decimales": 2
+    },
+    "c13_consumo_2025_desistimiento_pct": {
+      "valor": "9.00",
+      "decimales": 2
+    },
+    "c13_consumo_2025_en_estandar_pct": {
+      "valor": "88.01",
+      "decimales": 2
+    },
+    "c13_consumo_2026_aprobacion_pct": {
+      "valor": "59.00",
+      "decimales": 2
+    },
+    "c13_consumo_2026_conversion_pct": {
+      "valor": "88.00",
+      "decimales": 2
+    },
+    "c13_consumo_2026_desistimiento_pct": {
+      "valor": "9.00",
+      "decimales": 2
+    },
+    "c13_consumo_2026_en_estandar_pct": {
+      "valor": "82.06",
+      "decimales": 2
+    },
+    "c13_empresas_2025_aprobacion_pct": {
+      "valor": "82.01",
+      "decimales": 2
+    },
+    "c13_empresas_2025_conversion_pct": {
+      "valor": "93.02",
+      "decimales": 2
+    },
+    "c13_empresas_2025_desistimiento_pct": {
+      "valor": "4.00",
+      "decimales": 2
+    },
+    "c13_empresas_2025_en_estandar_pct": {
+      "valor": "88.03",
+      "decimales": 2
+    },
+    "c13_empresas_2026_aprobacion_pct": {
+      "valor": "82.00",
+      "decimales": 2
+    },
+    "c13_empresas_2026_conversion_pct": {
+      "valor": "93.01",
+      "decimales": 2
+    },
+    "c13_empresas_2026_desistimiento_pct": {
+      "valor": "4.00",
+      "decimales": 2
+    },
+    "c13_empresas_2026_en_estandar_pct": {
+      "valor": "88.09",
+      "decimales": 2
+    },
+    "c13_hipotecario_2025_aprobacion_pct": {
+      "valor": "74.00",
+      "decimales": 2
+    },
+    "c13_hipotecario_2025_conversion_pct": {
+      "valor": "80.01",
+      "decimales": 2
+    },
+    "c13_hipotecario_2025_desistimiento_pct": {
+      "valor": "12.00",
+      "decimales": 2
+    },
+    "c13_hipotecario_2025_en_estandar_pct": {
+      "valor": "88.10",
+      "decimales": 2
+    },
+    "c13_hipotecario_2026_aprobacion_pct": {
+      "valor": "74.00",
+      "decimales": 2
+    },
+    "c13_hipotecario_2026_conversion_pct": {
+      "valor": "79.88",
+      "decimales": 2
+    },
+    "c13_hipotecario_2026_desistimiento_pct": {
+      "valor": "12.00",
+      "decimales": 2
+    },
+    "c13_hipotecario_2026_en_estandar_pct": {
+      "valor": "88.01",
+      "decimales": 2
+    },
+    "c13_mype_2025_aprobacion_pct": {
+      "valor": "70.00",
+      "decimales": 2
+    },
+    "c13_mype_2025_conversion_pct": {
+      "valor": "90.00",
+      "decimales": 2
+    },
+    "c13_mype_2025_desistimiento_pct": {
+      "valor": "7.00",
+      "decimales": 2
+    },
+    "c13_mype_2025_en_estandar_pct": {
+      "valor": "87.99",
+      "decimales": 2
+    },
+    "c13_mype_2026_aprobacion_pct": {
+      "valor": "64.00",
+      "decimales": 2
+    },
+    "c13_mype_2026_conversion_pct": {
+      "valor": "90.00",
+      "decimales": 2
+    },
+    "c13_mype_2026_desistimiento_pct": {
+      "valor": "7.00",
+      "decimales": 2
+    },
+    "c13_mype_2026_en_estandar_pct": {
+      "valor": "82.12",
+      "decimales": 2
+    },
+    "c14_fechas_invalidas": {
+      "valor": "0",
+      "decimales": 0
     }
   }
 }

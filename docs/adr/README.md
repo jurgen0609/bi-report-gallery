@@ -23,3 +23,4 @@ agrega un ADR que la reemplaza.
 | [0015](0015-selector-en-panel-y-navegacion-propia.md) | El turno y la hora se eligen en un panel propio y la navegación es propia | V2 Operaciones, R5 | 2026-12-09 | aceptada |
 | [0016](0016-marca-y-navegacion-propia.md) | Todo reporte lleva marca y navegación propia | V1 Finanzas, reajuste | 2026-12-10 | aceptada |
 | [0017](0017-un-modelo-por-reporte.md) | Finanzas y Comercial usan cada uno su modelo, con las tablas comunes copiadas | V3 Comercial, paso 0 | 2026-12-11 | aceptada |
+| [0018](0018-embudo-derivado-de-los-desembolsos.md) | El embudo de solicitudes se deriva de los desembolsos de V1, que no cambian | V3 Comercial, R2 | 2026-12-11 | aceptada |

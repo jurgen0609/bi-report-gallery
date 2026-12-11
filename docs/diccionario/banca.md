@@ -1,19 +1,19 @@
 # Diccionario de datos: gold de banca
 
 Gold de Plenabank, un banco ficticio: datos sintéticos con semilla fija, calibrados con el agregado «Empresas
-Bancarias» de BCRPData. Lo usa [Planeamiento financiero](../../reportes/finanzas-banca/spec.md) y lo comparte el
-reporte Comercial. Son 12 archivos Parquet en `gold/banca/`, que se reproducen con
-`python -m herramientas.construir_datos`.
+Bancarias» de BCRPData. Lo usan [Planeamiento financiero](../../reportes/finanzas-banca/spec.md) y
+[Seguimiento comercial](../../reportes/comercial-banca/spec.md). Son 15 archivos Parquet en `gold/banca/`, que se
+reproducen con `python -m herramientas.construir_datos`; Finanzas usa 12 y Comercial suma los 3 del embudo.
 
 Convenciones:
 
 - Los montos van en millones de soles, `DECIMAL(18,4)`: la unidad mínima es 100 soles.
 - En el estado de resultados, un ingreso es positivo y un gasto, negativo.
 - `IdFecha` es `AAAAMMDD`. En los hechos mensuales es el primer día del mes.
-- El real va de enero de 2025 a setiembre de 2026.
+- El real va de enero de 2025 a setiembre de 2026. Las solicitudes ingresan desde el 02/12/2024.
 
 Cada columna nace en el [generador](../../generadores/banca/__main__.py) y pasa por un modelo de dbt sin cambiar de
-nombre ni de valor. `pruebas/integracion/test_diccionario.py` comprueba que estas tablas nombren exactamente las
+nombre ni de valor, salvo `hecho_solicitud_dia` y `dim_cartera_ejecutivo`, que dbt calcula. `pruebas/integracion/test_diccionario.py` comprueba que estas tablas nombren exactamente las
 columnas de los Parquet.
 
 ## `dim_fecha`
@@ -190,6 +190,59 @@ Una fila por mes y escenario. Generador: [plan](../../generadores/banca/plan.py)
 | `IdEscenario` | `TINYINT` | 1 real, 2 plan, 3 forecast | Fijo por bloque |
 | `PatrimonioCierre` | `DECIMAL(18,4)` | Patrimonio al cierre del mes, en millones de soles | Apertura más utilidad menos dividendos |
 | `Dividendo` | `DECIMAL(18,4)` | Dividendo pagado en el mes, en millones de soles | Calibración; se paga una vez al año |
+
+## `dim_cartera_ejecutivo`
+
+1,200 filas, una por ejecutivo, 1 a 1 con `dim_ejecutivo`. Modelo:
+[banca_dim_cartera_ejecutivo](../../transformacion/modelos/banca/marts/banca_dim_cartera_ejecutivo.sql).
+
+| Columna | Tipo | Qué es | De dónde sale |
+|---|---|---|---|
+| `IdEjecutivo` | `SMALLINT` | Clave del ejecutivo | `dim_ejecutivo` |
+| `Cartera` | `VARCHAR` | `Empresa` (120), `Pyme` (240) o `Personas` (840) | Productos que coloca en `hecho_desembolso` |
+
+## `hecho_solicitud`
+
+Una fila por solicitud de crédito, con su estado al 30/09/2026. Generador:
+[solicitudes](../../generadores/banca/solicitudes.py). Modelo:
+[banca_hecho_solicitud](../../transformacion/modelos/banca/marts/banca_hecho_solicitud.sql). La regla está en el
+[ADR 0018](../adr/0018-embudo-derivado-de-los-desembolsos.md).
+
+| Columna | Tipo | Qué es | De dónde sale |
+|---|---|---|---|
+| `IdSolicitud` | `INTEGER` | Clave de la solicitud, en orden de ingreso | Correlativo |
+| `CodigoSolicitud` | `VARCHAR` | `SOL` y siete dígitos | De la clave |
+| `IdAgencia` | `SMALLINT` | Agencia | La de la operación, o la de una convertida de su mes |
+| `IdEjecutivo` | `SMALLINT` | Ejecutivo a cargo | Igual que la agencia |
+| `IdProducto` | `TINYINT` | Producto | Igual que la agencia |
+| `IdSegmento` | `TINYINT` | Segmento del cliente | Igual que la agencia |
+| `IdFechaIngreso` | `INTEGER` | Día hábil en que ingresa | Hacia atrás desde el desembolso |
+| `IdFechaDecision` | `INTEGER` | Día de la aprobación o el rechazo; vacío sin decisión al corte | Ingreso más la respuesta |
+| `IdFechaDesembolso` | `INTEGER` | Día del desembolso; solo en las desembolsadas | Fecha de la operación |
+| `IdDesembolso` | `INTEGER` | Operación que resulta; solo en las desembolsadas | `hecho_desembolso` |
+| `Estado` | `VARCHAR` | Uno de seis: `Desembolsada`, `Aprobada sin desembolso`, `Aprobada por desembolsar al corte`, `Rechazada`, `Desistida en evaluación` o `En evaluación al corte` | Tasas de la spec y fechas contra el corte |
+| `MontoSolicitado` | `DECIMAL(18,4)` | Monto, en millones de soles | El de la operación, o la distribución de su producto |
+| `DiasRespuesta` | `SMALLINT` | Días hábiles del ingreso a la decisión; vacío sin decisión | Rango y estándar de cada producto |
+
+## `hecho_solicitud_dia`
+
+El embudo agregado, que es lo que importa el modelo: una fila por día de ingreso, agencia, ejecutivo, producto,
+segmento y estado. Modelo:
+[banca_hecho_solicitud_dia](../../transformacion/modelos/banca/marts/banca_hecho_solicitud_dia.sql).
+
+| Columna | Tipo | Qué es | De dónde sale |
+|---|---|---|---|
+| `IdFecha` | `INTEGER` | Día de ingreso de las solicitudes | `IdFechaIngreso` |
+| `IdAgencia` | `SMALLINT` | Agencia | Grano |
+| `IdEjecutivo` | `SMALLINT` | Ejecutivo | Grano |
+| `IdProducto` | `TINYINT` | Producto | Grano |
+| `IdSegmento` | `TINYINT` | Segmento | Grano |
+| `Estado` | `VARCHAR` | Estado al corte | Grano |
+| `NumeroSolicitudes` | `INTEGER` | Solicitudes de la fila | Conteo |
+| `MontoSolicitado` | `DECIMAL(18,4)` | Monto solicitado, en millones de soles | Suma |
+| `MontoDesembolsado` | `DECIMAL(18,4)` | Monto de las operaciones, en millones de soles | Suma de `hecho_desembolso` |
+| `DiasRespuestaTotal` | `INTEGER` | Días de respuesta de las decididas | Suma |
+| `DecididasEnEstandar` | `INTEGER` | Decididas dentro del estándar de su producto | Conteo |
 
 ## KPI y medidas
 
