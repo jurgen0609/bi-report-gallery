@@ -55,6 +55,16 @@
     },
     {
       "source": "p1_seg_agencia",
+      "target": "p1_btn_como_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_origen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
       "target": "p1_btn_pestana",
       "type": "NoFilter"
     },
@@ -176,6 +186,36 @@
     {
       "source": "p1_seg_agencia",
       "target": "p1_btn_ver_ejecutivos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_velo_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_pnl_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_cerrar_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_velo_origen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_pnl_origen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_btn_cerrar_origen",
       "type": "NoFilter"
     },
     {
