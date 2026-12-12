@@ -1,0 +1,430 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p2_grf_ejecutivos",
+  "position": {
+    "x": 24,
+    "y": 560,
+    "z": 1030,
+    "height": 484,
+    "width": 1401,
+    "tabOrder": 1030
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ejecutivo"
+                    }
+                  },
+                  "Property": "CodigoEjecutivo"
+                }
+              },
+              "queryRef": "Ejecutivo.CodigoEjecutivo",
+              "nativeQueryRef": "CodigoEjecutivo",
+              "displayName": "Ejecutivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ejecutivo"
+                    }
+                  },
+                  "Property": "Cartera"
+                }
+              },
+              "queryRef": "Ejecutivo.Cartera",
+              "nativeQueryRef": "Cartera",
+              "displayName": "Cartera"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Equipo Fila"
+                }
+              },
+              "queryRef": "Medidas.DN Equipo Fila",
+              "nativeQueryRef": "DN Equipo Fila",
+              "displayName": "Fila"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Equipo Monto"
+                }
+              },
+              "queryRef": "Medidas.DN Equipo Monto",
+              "nativeQueryRef": "DN Equipo Monto",
+              "displayName": "Monto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Equipo Mediana Monto"
+                }
+              },
+              "queryRef": "Medidas.DN Equipo Mediana Monto",
+              "nativeQueryRef": "DN Equipo Mediana Monto",
+              "displayName": "MedianaMonto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Equipo Operaciones"
+                }
+              },
+              "queryRef": "Medidas.DN Equipo Operaciones",
+              "nativeQueryRef": "DN Equipo Operaciones",
+              "displayName": "Operaciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Equipo Mediana Operaciones"
+                }
+              },
+              "queryRef": "Medidas.DN Equipo Mediana Operaciones",
+              "nativeQueryRef": "DN Equipo Mediana Operaciones",
+              "displayName": "MedianaOperaciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Equipo Contexto"
+                }
+              },
+              "queryRef": "Medidas.DN Equipo Contexto",
+              "nativeQueryRef": "DN Equipo Contexto",
+              "displayName": "Contexto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Equipo Paleta"
+                }
+              },
+              "queryRef": "Medidas.DN Equipo Paleta",
+              "nativeQueryRef": "DN Equipo Paleta",
+              "displayName": "Paleta"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Ejecutivo"
+                  }
+                },
+                "Property": "CodigoEjecutivo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Ejecutivos de la agencia elegida contra la mediana de sus pares en la ventana fija de cuatro semanas: punto de monto y de operaciones sobre un eje con la mediana en 100.\",\"padding\":0,\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila0\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 ? split(fila0.Paleta, \\u0027;\\u0027) : [\\u0027#22262B\\u0027, \\u0027#5B6573\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#D5DAE0\\u0027, \\u0027#F2F4F7\\u0027, \\u0027#2E6F9E\\u0027, \\u0027#9AA5B1\\u0027, \\u0027#0B5CAD\\u0027, \\u0027#1F7A4D\\u0027, \\u0027#B3261E\\u0027]\"},{\"name\":\"ctx\",\"update\":\"fila0 ? split(fila0.Contexto, \\u0027|\\u0027) : [\\u0027\\u0027, \\u0027\\u0027]\"},{\"name\":\"indiceMaximo\",\"update\":\"length(data(\\u0027extremo\\u0027)) > 0 ? max(data(\\u0027extremo\\u0027)[0].maxMonto, data(\\u0027extremo\\u0027)[0].maxOperaciones) : 0\"},{\"name\":\"techo\",\"update\":\"min(400, max(200, ceil(indiceMaximo / 50) * 50))\"},{\"name\":\"escala\",\"update\":\"(360 - 12) / techo\"},{\"name\":\"filas_n\",\"update\":\"length(data(\\u0027filas\\u0027))\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"cabeza\",\"source\":\"dataset\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"count\"],\"as\":[\"n\"]},{\"type\":\"filter\",\"expr\":\"datum.n > 0\"}]},{\"name\":\"filas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"formula\",\"as\":\"orden\",\"expr\":\"indexof([\\u0027Empresa\\u0027, \\u0027Pyme\\u0027, \\u0027Personas\\u0027], datum.Cartera)\"},{\"type\":\"formula\",\"as\":\"negativo\",\"expr\":\"-datum.Monto\"},{\"type\":\"collect\",\"sort\":{\"field\":[\"orden\",\"negativo\"]}},{\"type\":\"window\",\"ops\":[\"row_number\"],\"as\":[\"k\"]},{\"type\":\"formula\",\"as\":\"indiceMonto\",\"expr\":\"100 * datum.Monto / datum.MedianaMonto\"},{\"type\":\"formula\",\"as\":\"indiceOperaciones\",\"expr\":\"100 * datum.Operaciones / datum.MedianaOperaciones\"},{\"type\":\"formula\",\"as\":\"centro\",\"expr\":\"102 + 34 * (datum.k - 1) + 17.5\"}]},{\"name\":\"extremo\",\"source\":\"filas\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"max\",\"max\"],\"fields\":[\"indiceMonto\",\"indiceOperaciones\"],\"as\":[\"maxMonto\",\"maxOperaciones\"]}]},{\"name\":\"filas_punto_indiceMonto\",\"source\":\"filas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.indiceMonto <= techo\"}]},{\"name\":\"filas_flecha_indiceMonto\",\"source\":\"filas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.indiceMonto > techo\"}]},{\"name\":\"filas_punto_indiceOperaciones\",\"source\":\"filas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.indiceOperaciones <= techo\"}]},{\"name\":\"filas_flecha_indiceOperaciones\",\"source\":\"filas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.indiceOperaciones > techo\"}]}],\"marks\":[{\"type\":\"rect\",\"name\":\"panel\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":0.5},\"y\":{\"value\":0.5},\"x2\":{\"signal\":\"width - 0.5\"},\"y2\":{\"signal\":\"height - 0.5\"},\"cornerRadius\":{\"value\":12},\"fill\":{\"signal\":\"pal[2]\"},\"stroke\":{\"signal\":\"pal[3]\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"name\":\"titulo\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"y\":{\"value\":30},\"text\":{\"signal\":\"ctx[0]\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":16},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"value\":600}}}},{\"type\":\"text\",\"name\":\"sub\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"y\":{\"value\":53},\"text\":{\"signal\":\"ctx[1]\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"h_codigo\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Ejecutivo\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"h_cartera\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":121},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Cartera\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"h_monto\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":223},\"y\":{\"value\":89.0},\"text\":{\"signal\":\"\\u0027Monto, mediana = 100 (eje hasta \\u0027 + techo + \\u0027)\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"h_cifra_monto\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":731},\"y\":{\"value\":89.0},\"text\":{\"value\":\"M / mediana\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"h_operaciones\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":753},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Operaciones, mediana = 100\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"h_cifra_operaciones\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":1261},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Ops. / mediana\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rule\",\"name\":\"separador\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"x2\":{\"value\":1376},\"y\":{\"signal\":\"datum.centro - 17.5 + 0.5\"},\"stroke\":{\"signal\":\"pal[3]\"}}}},{\"type\":\"text\",\"name\":\"codigo\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"datum.Ejecutivo\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"value\":600}}}},{\"type\":\"text\",\"name\":\"cartera\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":121},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"datum.Cartera\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"rule\",\"name\":\"eje_indiceMonto\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":229},\"x2\":{\"value\":577},\"y\":{\"signal\":\"datum.centro\"},\"stroke\":{\"signal\":\"pal[3]\"}}}},{\"type\":\"rule\",\"name\":\"mediana_indiceMonto\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"223 + 100 * escala + 6\"},\"y\":{\"signal\":\"datum.centro - 12\"},\"y2\":{\"signal\":\"datum.centro + 12\"},\"stroke\":{\"signal\":\"pal[0]\"},\"strokeWidth\":{\"value\":2}}}},{\"type\":\"symbol\",\"name\":\"punto_indiceMonto\",\"from\":{\"data\":\"filas_punto_indiceMonto\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"223 + min(datum.indiceMonto, techo) * escala + 6\"},\"y\":{\"signal\":\"datum.centro\"},\"shape\":{\"value\":\"circle\"},\"size\":{\"value\":113.0973},\"fill\":{\"signal\":\"pal[5]\"},\"stroke\":{\"value\":\"#FFFFFF\"},\"strokeWidth\":{\"value\":2},\"tooltip\":{\"signal\":\"{\\u0027Ejecutivo\\u0027: datum.Ejecutivo, \\u0027Cartera\\u0027: datum.Cartera, \\u0027Contra la mediana\\u0027: format(datum.indiceMonto, \\u0027,.0f\\u0027) + \\u0027 %\\u0027}\"}}}},{\"type\":\"path\",\"name\":\"flecha_indiceMonto\",\"from\":{\"data\":\"filas_flecha_indiceMonto\"},\"encode\":{\"update\":{\"path\":{\"signal\":\"\\u0027M\\u0027 + (223 + min(datum.indiceMonto, techo) * escala + 6 - 9) + \\u0027 \\u0027 + (datum.centro - 6) + \\u0027L\\u0027 + (223 + min(datum.indiceMonto, techo) * escala + 6) + \\u0027 \\u0027 + datum.centro + \\u0027L\\u0027 + (223 + min(datum.indiceMonto, techo) * escala + 6 - 9) + \\u0027 \\u0027 + (datum.centro + 6) + \\u0027Z\\u0027\"},\"fill\":{\"signal\":\"pal[5]\"}}}},{\"type\":\"rule\",\"name\":\"eje_indiceOperaciones\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":759},\"x2\":{\"value\":1107},\"y\":{\"signal\":\"datum.centro\"},\"stroke\":{\"signal\":\"pal[3]\"}}}},{\"type\":\"rule\",\"name\":\"mediana_indiceOperaciones\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"753 + 100 * escala + 6\"},\"y\":{\"signal\":\"datum.centro - 12\"},\"y2\":{\"signal\":\"datum.centro + 12\"},\"stroke\":{\"signal\":\"pal[0]\"},\"strokeWidth\":{\"value\":2}}}},{\"type\":\"symbol\",\"name\":\"punto_indiceOperaciones\",\"from\":{\"data\":\"filas_punto_indiceOperaciones\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"753 + min(datum.indiceOperaciones, techo) * escala + 6\"},\"y\":{\"signal\":\"datum.centro\"},\"shape\":{\"value\":\"circle\"},\"size\":{\"value\":113.0973},\"fill\":{\"signal\":\"pal[5]\"},\"stroke\":{\"value\":\"#FFFFFF\"},\"strokeWidth\":{\"value\":2},\"tooltip\":{\"signal\":\"{\\u0027Ejecutivo\\u0027: datum.Ejecutivo, \\u0027Cartera\\u0027: datum.Cartera, \\u0027Contra la mediana\\u0027: format(datum.indiceOperaciones, \\u0027,.0f\\u0027) + \\u0027 %\\u0027}\"}}}},{\"type\":\"path\",\"name\":\"flecha_indiceOperaciones\",\"from\":{\"data\":\"filas_flecha_indiceOperaciones\"},\"encode\":{\"update\":{\"path\":{\"signal\":\"\\u0027M\\u0027 + (753 + min(datum.indiceOperaciones, techo) * escala + 6 - 9) + \\u0027 \\u0027 + (datum.centro - 6) + \\u0027L\\u0027 + (753 + min(datum.indiceOperaciones, techo) * escala + 6) + \\u0027 \\u0027 + datum.centro + \\u0027L\\u0027 + (753 + min(datum.indiceOperaciones, techo) * escala + 6 - 9) + \\u0027 \\u0027 + (datum.centro + 6) + \\u0027Z\\u0027\"},\"fill\":{\"signal\":\"pal[5]\"}}}},{\"type\":\"text\",\"name\":\"c_monto\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":668},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"format(datum.Monto, \\u0027,.2f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"m_mediana\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":673},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"\\u0027/ \\u0027 + format(datum.MedianaMonto, \\u0027,.2f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"c_operaciones\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":1198},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"format(datum.Operaciones, \\u0027,.0f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"o_mediana\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":1203},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"\\u0027/ \\u0027 + format(datum.MedianaOperaciones, \\u0027,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"aviso\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"y\":{\"signal\":\"102 + 34 * filas_n + 19\"},\"text\":{\"value\":\"Para volver a las colocaciones por zona, quita la agencia en el chip Agencia.\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.2.0'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "484D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1401D"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GRF Ejecutivos'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

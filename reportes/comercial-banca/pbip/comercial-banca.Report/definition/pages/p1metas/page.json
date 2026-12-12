@@ -177,6 +177,46 @@
       "source": "p1_seg_agencia",
       "target": "p1_btn_ver_ejecutivos",
       "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_kpi_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_kpi_mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_kpi_solicitudes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_kpi_aprobacion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_grf_embudo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_tasas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_grf_producto",
+      "type": "NoFilter"
     }
   ]
 }

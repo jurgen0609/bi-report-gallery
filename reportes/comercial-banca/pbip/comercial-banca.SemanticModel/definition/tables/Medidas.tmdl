@@ -1656,13 +1656,69 @@ table Medidas
 		displayFolder: Diseño
 		lineageTag: 767bae32-eb5c-5da4-8694-9602ef5c63c2
 
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
 
 	/// Propósito : color del rol sobreAccion del tema táctico, modo claro.
 	measure 'CO Sobre Accion' = "#FFFFFF"
 		isHidden
 		displayFolder: Diseño
 		lineageTag: f7d7f49f-d611-5354-a2ba-353673f6f0e9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol lienzo del tema táctico, modo claro.
+	measure 'CO Lienzo' = "#F3F4F6"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 6c66a247-3356-5070-82a4-d1c4eb5abf3e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol principal del tema táctico, modo claro.
+	measure 'CO Barra Real' = "#2952B8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: ceb8955e-b123-5252-aca7-385df93e4bde
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol serieSecundaria del tema táctico, modo claro.
+	measure 'CO Barra Previa' = "#7088C8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 0e43d8bd-2b39-58f6-a2bd-e1c5697c0d60
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol bien del tema táctico, modo claro.
+	measure 'CO Bien' = "#1C7355"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: a37aa429-eb9c-51cb-ad13-8b30705a0141
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol falla del tema táctico, modo claro.
+	measure 'CO Falla' = "#B83A28"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: d1a52a94-d807-5a15-879b-d8dc244279ab
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol aviso del tema táctico, modo claro.
+	measure 'CO Aviso' = "#946000"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 6bdc9311-4c6c-5479-8858-c27af35a8873
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol cabeceraTexto del tema táctico, modo claro.
+	measure 'CO Cabecera Texto' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 22c280eb-4a90-5f50-8091-014f1150b620
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
 
@@ -1915,6 +1971,1425 @@ table Medidas
 		isHidden
 		displayFolder: Pie
 		lineageTag: 6eebfcb3-ceb4-5370-9712-41c96fe90a15
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : nombre de la semana elegida: «S39», o «S39 de 2025» si es de 2025.
+	measure 'LA Semana Nombre' =
+				VAR _Anio =
+				    LOOKUPVALUE( Semana[AnioIso], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _Numero =
+				    LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _Nombre =
+				    "S" & FORMAT( _Numero, "00" ) & IF( _Anio = 2026, "", " de " & _Anio )
+				
+				RETURN _Nombre
+		isHidden
+		displayFolder: Titulares
+		lineageTag: c3876be6-e4fb-5f9d-8545-78f880eda4ae
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : días hábiles de la semana elegida que ya pasaron al corte; los de la semana si ya cerró.
+	measure 'PA Habiles Corte' =
+				VAR _Habiles =
+				    CALCULATE(
+				        COUNTROWS( Fecha )
+				        , DATESBETWEEN( Fecha[Fecha], [PA Semana Inicio], [PA Semana Fin Efectivo] )
+				        , Fecha[EsDiaHabil] = TRUE()
+				    )
+				
+				RETURN COALESCE( _Habiles, 0 )
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: cc274666-e058-50ff-9dd5-ea7486d43da9
+
+	/// Propósito : tarjeta de desembolsos de la semana contra su meta, con operaciones, ticket y ΔPY (K1, K2).
+	measure 'HTML Tarjeta Semana' =
+				VAR _AnioIso =
+				    LOOKUPVALUE( Semana[AnioIso], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _ConMeta =
+				    [PA Semana Con Meta] = 1
+				
+				VAR _ConPy =
+				    [PA Semana Con Año Anterior] = 1
+				
+				VAR _EnCurso =
+				    [PA Semana En Curso] = 1
+				
+				VAR _Monto =
+				    CONVERT( [Desembolsos Semana], DOUBLE )
+				
+				VAR _Meta =
+				    CONVERT( [Meta Semana a la Fecha], DOUBLE )
+				
+				VAR _Operaciones =
+				    [Desembolsos Operaciones Semana]
+				
+				VAR _Ticket =
+				    DIVIDE( 1000 * _Monto, _Operaciones )
+				
+				VAR _MontoPy =
+				    [Desembolsos Semana Año Anterior]
+				
+				VAR _VariacionPct =
+				    [Desembolsos Variación Año Anterior] * 100
+				
+				VAR _DeQue =
+				    IF(
+				        _EnCurso
+				        , "de la meta a la fecha, " & [PA Habiles Corte] & " de " & [PA Semana Hábiles] & " días"
+				        , "de la meta"
+				    )
+				
+				VAR _Atenuada =
+				    FALSE()
+				
+				VAR _ConBarra =
+				    _ConMeta
+				
+				VAR _YLinea =
+				    IF( _ConBarra, 116, 87 )
+				
+				VAR _L0 =
+				    IF( _ConMeta, "<span style='font-weight:600'>" & FORMAT( [Desembolsos Avance Semana] * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " " & _DeQue & ": " & FORMAT( _Meta, "#,0.0", [PA Locale] ), "<span style='color:" & [CO Tinta Suave] & "'>" & "2025 no tiene meta" & "</span>" )
+				
+				VAR _L1 =
+				    FORMAT( _Operaciones, "#,0", [PA Locale] ) & " operaciones, ticket " & FORMAT( _Ticket, "#,0.0", [PA Locale] ) & " K"
+				
+				VAR _L2 =
+				    IF( _ConPy, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>ΔPY</span> " & "<span style='font-weight:600;color:" & IF( _VariacionPct >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _VariacionPct, 1 ) = 0, FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ), IF( _VariacionPct > 0, "+", "−" ) & FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ) ) & " % contra " & FORMAT( _MontoPy, "#,0.0", [PA Locale] ) & "</span>", "<span style='color:" & [CO Tinta Suave] & "'>" & "Sin ΔPY: " & IF( _AnioIso = 2026, "la S01 de 2025 es parcial", "2024 no está en el reporte" ) & "</span>" )
+				
+				VAR _Barra =
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _Monto * 419 / ( 1.15 * MAX( _Monto, _Meta ) ), 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _Meta ), "<div style='position:absolute;left:" & FORMAT( MIN( _Meta * 419 / ( 1.15 * MAX( _Monto, _Meta ) ), 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
+				
+				VAR _Html =
+				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
+				        & ";border-radius:12px;background:" & [CO Panel] & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+				        & "<div style='position:absolute;left:20px;top:16px;font-size:14px;line-height:19px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
+				        & "Desembolsos de la semana" & IF( _EnCurso, ", en curso" ) & "</div>"
+				        & "<div style='position:absolute;left:20px;top:38px;font-size:38px;font-weight:600;line-height:46px;white-space:nowrap;color:"
+				        & IF( _Atenuada, [CO Tinta Suave], [CO Tinta] ) & "'>" & FORMAT( _Monto, "#,0.0", [PA Locale] ) & " M" & "</div>"
+				        & _Barra
+				        & IF( NOT ISBLANK( _L0 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 0 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L0 & "</div>" )
+				        & IF( NOT ISBLANK( _L1 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 23 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L1 & "</div>" )
+				        & IF( NOT ISBLANK( _L2 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 46 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L2 & "</div>" )
+				        & "</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: c2662878-dcca-5bab-9d9c-184f32c8b0f1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tarjeta del mes a la fecha contra su meta, con las operaciones del mes (K1).
+	measure 'HTML Tarjeta Mes' =
+				VAR _AnioIso =
+				    LOOKUPVALUE( Semana[AnioIso], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _ConMeta =
+				    [PA Semana Con Meta] = 1
+				
+				VAR _ConPy =
+				    [PA Semana Con Año Anterior] = 1
+				
+				VAR _FinMes =
+				    LOOKUPVALUE( Semana[FinMes], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _Mes =
+				    SWITCH( MONTH( _FinMes ), 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio", 8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", 12, "diciembre", "" )
+				
+				VAR _MontoMes =
+				    CONVERT( [Desembolsos Mes a la Fecha], DOUBLE )
+				
+				VAR _MetaMes =
+				    CONVERT( [Meta Mes a la Fecha], DOUBLE )
+				
+				VAR _Atenuada =
+				    FALSE()
+				
+				VAR _ConBarra =
+				    _ConMeta
+				
+				VAR _YLinea =
+				    IF( _ConBarra, 116, 87 )
+				
+				VAR _L0 =
+				    IF( _ConMeta, "<span style='font-weight:600'>" & FORMAT( [Desembolsos Avance Mes] * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " de la meta a la fecha: " & FORMAT( _MetaMes, "#,0.0", [PA Locale] ), "<span style='color:" & [CO Tinta Suave] & "'>" & "2025 no tiene meta" & "</span>" )
+				
+				VAR _L1 =
+				    FORMAT( [Desembolsos Operaciones Mes a la Fecha], "#,0", [PA Locale] ) & " operaciones"
+				
+				VAR _L2 =
+				    "<span style='color:" & [CO Tinta Suave] & "'>" & "Meta del mes repartida por días hábiles" & "</span>"
+				
+				VAR _Barra =
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _MontoMes * 419 / ( 1.15 * MAX( _MontoMes, _MetaMes ) ), 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _MetaMes ), "<div style='position:absolute;left:" & FORMAT( MIN( _MetaMes * 419 / ( 1.15 * MAX( _MontoMes, _MetaMes ) ), 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
+				
+				VAR _Html =
+				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
+				        & ";border-radius:12px;background:" & [CO Panel] & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+				        & "<div style='position:absolute;left:20px;top:16px;font-size:14px;line-height:19px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
+				        & "Mes a la fecha: " & _Mes & ", al " & FORMAT( _FinMes, "dd/mm" ) & "</div>"
+				        & "<div style='position:absolute;left:20px;top:38px;font-size:38px;font-weight:600;line-height:46px;white-space:nowrap;color:"
+				        & IF( _Atenuada, [CO Tinta Suave], [CO Tinta] ) & "'>" & FORMAT( _MontoMes, "#,0.0", [PA Locale] ) & " M" & "</div>"
+				        & _Barra
+				        & IF( NOT ISBLANK( _L0 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 0 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L0 & "</div>" )
+				        & IF( NOT ISBLANK( _L1 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 23 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L1 & "</div>" )
+				        & IF( NOT ISBLANK( _L2 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 46 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L2 & "</div>" )
+				        & "</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: dd95e09b-b8e9-5bbe-8faa-1315a7536531
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tarjeta de solicitudes ingresadas en la semana, con su parte ya decidida y la ΔPY (K3).
+	measure 'HTML Tarjeta Solicitudes' =
+				VAR _AnioIso =
+				    LOOKUPVALUE( Semana[AnioIso], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _ConMeta =
+				    [PA Semana Con Meta] = 1
+				
+				VAR _ConPy =
+				    [PA Semana Con Año Anterior] = 1
+				
+				VAR _DecididaPct =
+				    COALESCE( [Solicitudes Decidida %], 0 ) * 100
+				
+				VAR _Umbral =
+				    [Umbral Madurez] * 100
+				
+				VAR _VariacionPct =
+				    [Solicitudes Variación Año Anterior Bruta] * 100
+				
+				VAR _Atenuada =
+				    FALSE()
+				
+				VAR _ConBarra =
+				    TRUE()
+				
+				VAR _YLinea =
+				    IF( _ConBarra, 116, 87 )
+				
+				VAR _L0 =
+				    "<span style='font-weight:600'>" & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " %" & "</span>" & " ya decidida; se compara desde " & FORMAT( _Umbral, "#,0", [PA Locale] ) & " %"
+				
+				VAR _L1 =
+				    FORMAT( [Solicitudes Decididas], "#,0", [PA Locale] ) & " decididas al " & FORMAT( [PA Fecha Corte], "dd/mm/yyyy" )
+				
+				VAR _L2 =
+				    IF( _ConPy, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>ΔPY</span> " & "<span style='font-weight:600;color:" & IF( _VariacionPct >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _VariacionPct, 1 ) = 0, FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ), IF( _VariacionPct > 0, "+", "−" ) & FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ) ) & " % contra " & FORMAT( [Solicitudes Ingresadas Año Anterior], "#,0", [PA Locale] ) & "</span>", "<span style='color:" & [CO Tinta Suave] & "'>" & "Sin ΔPY: " & IF( _AnioIso = 2026, "la S01 de 2025 es parcial", "2024 no está en el reporte" ) & "</span>" )
+				
+				VAR _Barra =
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _DecididaPct * 419 / 100, 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _Umbral ), "<div style='position:absolute;left:" & FORMAT( MIN( _Umbral * 419 / 100, 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
+				
+				VAR _Html =
+				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
+				        & ";border-radius:12px;background:" & [CO Panel] & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+				        & "<div style='position:absolute;left:20px;top:16px;font-size:14px;line-height:19px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
+				        & "Solicitudes ingresadas en la semana" & "</div>"
+				        & "<div style='position:absolute;left:20px;top:38px;font-size:38px;font-weight:600;line-height:46px;white-space:nowrap;color:"
+				        & IF( _Atenuada, [CO Tinta Suave], [CO Tinta] ) & "'>" & FORMAT( [Solicitudes Ingresadas], "#,0", [PA Locale] ) & "</div>"
+				        & _Barra
+				        & IF( NOT ISBLANK( _L0 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 0 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L0 & "</div>" )
+				        & IF( NOT ISBLANK( _L1 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 23 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L1 & "</div>" )
+				        & IF( NOT ISBLANK( _L2 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 46 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L2 & "</div>" )
+				        & "</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: cf7adb3d-6121-5fd7-bbf0-354047d301ab
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tarjeta de la tasa de aprobación de la cohorte (K4), atenuada si no maduró y con la ΔPY si se compara.
+	measure 'HTML Tarjeta Aprobacion' =
+				VAR _AnioIso =
+				    LOOKUPVALUE( Semana[AnioIso], Semana[Orden], [PA Semana Orden] )
+				
+				VAR _ConMeta =
+				    [PA Semana Con Meta] = 1
+				
+				VAR _ConPy =
+				    [PA Semana Con Año Anterior] = 1
+				
+				VAR _EsMadura =
+				    [Solicitudes Es Madura] = 1
+				
+				VAR _DecididaPct =
+				    COALESCE( [Solicitudes Decidida %], 0 ) * 100
+				
+				VAR _Tasa =
+				    [Solicitudes Aprobación]
+				
+				VAR _TasaPy =
+				    [Solicitudes Aprobación Año Anterior]
+				
+				VAR _HayComparacion =
+				    _EsMadura && _ConPy && NOT ISBLANK( _Tasa )
+				
+				VAR _DeltaPp =
+				    ( _Tasa - _TasaPy ) * 100
+				
+				VAR _Referencia =
+				    IF( _HayComparacion, _TasaPy * 100 )
+				
+				VAR _Atenuada =
+				    NOT _EsMadura
+				
+				VAR _ConBarra =
+				    TRUE()
+				
+				VAR _YLinea =
+				    IF( _ConBarra, 116, 87 )
+				
+				VAR _L0 =
+				    FORMAT( [Solicitudes Aprobadas], "#,0", [PA Locale] ) & " aprobadas de " & FORMAT( [Solicitudes Decididas], "#,0", [PA Locale] ) & " decididas"
+				
+				VAR _L1 =
+				    IF( _HayComparacion, "Año anterior " & "<span style='font-weight:600'>" & FORMAT( _TasaPy * 100, "#,0.0", [PA Locale] ) & " %" & "</span>", IF( _EsMadura, "<span style='color:" & [CO Tinta Suave] & "'>" & "Sin ΔPY: " & IF( _AnioIso = 2026, "la S01 de 2025 es parcial", "2024 no está en el reporte" ) & "</span>", "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % decidida</span>" ) )
+				
+				VAR _L2 =
+				    IF( _HayComparacion, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>ΔPY</span> " & "<span style='font-weight:600;color:" & IF( _DeltaPp >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _DeltaPp, 1 ) = 0, FORMAT( ABS( _DeltaPp ), "#,0.0", [PA Locale] ), IF( _DeltaPp > 0, "+", "−" ) & FORMAT( ABS( _DeltaPp ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>" )
+				
+				VAR _Barra =
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( ( COALESCE( _Tasa, 0 ) * 100 ) * 419 / 100, 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _Referencia ), "<div style='position:absolute;left:" & FORMAT( MIN( _Referencia * 419 / 100, 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" )
+				
+				VAR _Html =
+				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
+				        & ";border-radius:12px;background:" & [CO Panel] & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+				        & "<div style='position:absolute;left:20px;top:16px;font-size:14px;line-height:19px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
+				        & "Tasa de aprobación de la cohorte" & "</div>"
+				        & "<div style='position:absolute;left:20px;top:38px;font-size:38px;font-weight:600;line-height:46px;white-space:nowrap;color:"
+				        & IF( _Atenuada, [CO Tinta Suave], [CO Tinta] ) & "'>" & IF( ISBLANK( _Tasa ), "Sin decididas", FORMAT( _Tasa * 100, "#,0.0", [PA Locale] ) & " %" ) & "</div>"
+				        & _Barra
+				        & IF( NOT ISBLANK( _L0 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 0 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L0 & "</div>" )
+				        & IF( NOT ISBLANK( _L1 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 23 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L1 & "</div>" )
+				        & IF( NOT ISBLANK( _L2 ), "<div style='position:absolute;left:20px;top:" & ( _YLinea + 46 ) & "px;font-size:14px;line-height:20px;white-space:nowrap;color:" & [CO Tinta] & "'>" & _L2 & "</div>" )
+				        & "</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: cafe9956-61fb-5fe0-98a8-0c521aeb9c97
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de la página 1 según la semana y los filtros; la fila más atrás sale de las zonas o de las agencias.
+	measure 'TX Titular Metas' =
+				VAR _Zona =
+				    [PA Zona Elegida]
+				
+				VAR _Producto =
+				    [PA Producto Elegido]
+				
+				VAR _Sujeto =
+				    IF(
+				        NOT ISBLANK( _Zona ) && NOT ISBLANK( _Producto )
+				        , _Producto & " en " & _Zona
+				        , COALESCE( _Zona, _Producto, "La red" )
+				    )
+				
+				VAR _Nombre =
+				    [LA Semana Nombre]
+				
+				VAR _Avance =
+				    [Desembolsos Avance Semana]
+				
+				VAR _Zonas =
+				    ADDCOLUMNS( ALL( SelectorZona[Zona] ), "@Avance", [Desembolsos Avance Semana] )
+				
+				VAR _PeorZona =
+				    TOPN( 1, FILTER( _Zonas, NOT ISBLANK( [@Avance] ) ), [@Avance], ASC )
+				
+				VAR _Agencias =
+				    ADDCOLUMNS( FILTER( ALL( SelectorAgencia ), SelectorAgencia[Zona] = _Zona ), "@Mes", [Agencias Avance Mes] )
+				
+				VAR _PeorAgencia =
+				    TOPN( 1, FILTER( _Agencias, NOT ISBLANK( [@Mes] ) ), [@Mes], ASC )
+				
+				VAR _Texto =
+				    SWITCH(
+				        TRUE()
+				        , [PA Semana Con Meta] <> 1
+				        , _Sujeto & " desembolsó " & FORMAT( [Desembolsos Semana], "#,0.0", [PA Locale] ) & " M en la " & _Nombre & "; 2025 no tiene meta"
+				        , [PA Semana En Curso] = 1
+				        , IF( _Sujeto = "La red", "La " & _Nombre, _Sujeto & ", en la " & _Nombre & "," )
+				            & " va en " & FORMAT( _Avance * 100, "#,0.0", [PA Locale] ) & " %" & " de su meta a la fecha, con " & [PA Habiles Corte] & " de "
+				            & [PA Semana Hábiles] & " días hábiles"
+				        , NOT ISBLANK( _Zona )
+				        , _Sujeto & " cerró la " & _Nombre & " en " & FORMAT( _Avance * 100, "#,0.0", [PA Locale] ) & " %" & " de su meta; "
+				            & MAXX( _PeorAgencia, SelectorAgencia[CodigoAgencia] ) & " es la agencia más atrás en el mes, con "
+				            & FORMAT( MAXX( _PeorAgencia, [@Mes] ) * 100, "#,0.0", [PA Locale] ) & " %"
+				        , _Sujeto & " cerró la " & _Nombre & " en " & FORMAT( _Avance * 100, "#,0.0", [PA Locale] ) & " %" & " de su meta; "
+				            & MAXX( _PeorZona, SelectorZona[Zona] ) & " quedó en " & FORMAT( MAXX( _PeorZona, [@Avance] ) * 100, "#,0.0", [PA Locale] ) & " %"
+				    )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Titulares
+		lineageTag: 2d9ad559-6146-541d-b7c5-a34fafd0e5d8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de la página 1 en la cabecera: blanco, 20 px, hasta dos líneas y centrado a lo alto.
+	measure 'HTML Titular Metas' =
+				VAR _Html =
+				    "<div style='display:table;width:918px;height:56px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
+				        & "<div style='font-size:20px;font-weight:600;line-height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:"
+				        & [CO Cabecera Texto] & "'>" & [TX Titular Metas] & "</div></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Titulares
+		lineageTag: 73d27e4a-cfd2-5036-92cb-65b894146a28
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : colores de los gráficos de Deneb en un texto separado por punto y coma: tinta, suave, panel, borde, lienzo, principal, serie secundaria, acción, bien y falla.
+	measure 'CO Paleta Metas' =
+				VAR _Paleta =
+				    [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Panel] & ";" & [CO Borde] & ";" & [CO Lienzo]
+				        & ";" & [CO Barra Real] & ";" & [CO Barra Previa] & ";" & [CO Accion] & ";" & [CO Bien] & ";" & [CO Falla]
+				
+				RETURN _Paleta
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 37b56596-1e86-565c-95a5-865963e0bc42
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 en la fila que el ranking dibuja: la primera agencia de cada zona sin zona elegida, o cada agencia de la zona elegida.
+	measure 'DN Ranking Fila' =
+				VAR _Zona =
+				    SELECTEDVALUE( Agencia[Zona] )
+				
+				VAR _Codigo =
+				    SELECTEDVALUE( Agencia[CodigoAgencia] )
+				
+				VAR _EsSede =
+				    SELECTEDVALUE( Agencia[EsSede] )
+				
+				VAR _Primera =
+				    MINX( FILTER( ALL( Agencia ), Agencia[Zona] = _Zona && NOT Agencia[EsSede] ), Agencia[CodigoAgencia] )
+				
+				VAR _ZonaElegida =
+				    [PA Zona Elegida]
+				
+				VAR _EsFila =
+				    IF( ISBLANK( _ZonaElegida ), _Codigo = _Primera, _Zona = _ZonaElegida )
+				
+				RETURN IF( NOT _EsSede && _EsFila, 1 )
+		formatString: #,0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: f1e77434-9b9d-5a88-9081-d3cb0cbd4e2c
+
+	/// Propósito : valor de la barra: avance de la semana por zona, avance del mes por agencia o, sin meta, el monto.
+	measure 'DN Ranking Barra' =
+				VAR _PorZona =
+				    ISBLANK( [PA Zona Elegida] )
+				
+				VAR _Valor =
+				    IF(
+				        _PorZona
+				        , CALCULATE( IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Semana] * 100, CONVERT( [Desembolsos Semana], DOUBLE ) ), REMOVEFILTERS( Agencia[CodigoAgencia] ), REMOVEFILTERS( SelectorAgencia ) )
+				        , CALCULATE( IF( [PA Semana Con Meta] = 1, [Agencias Avance Mes] * 100, CONVERT( [Agencias Desembolsos Semana], DOUBLE ) ), REMOVEFILTERS( SelectorAgencia ) )
+				    )
+				
+				RETURN IF( [DN Ranking Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 62639b86-f42b-5550-8691-fc97959efce8
+
+	/// Propósito : punto de la semana de una agencia; vacío por zona y en una semana sin meta.
+	measure 'DN Ranking Punto' =
+				VAR _PorZona =
+				    ISBLANK( [PA Zona Elegida] )
+				
+				VAR _Valor =
+				    IF(
+				        _PorZona
+				        , CALCULATE( BLANK(), REMOVEFILTERS( Agencia[CodigoAgencia] ), REMOVEFILTERS( SelectorAgencia ) )
+				        , CALCULATE( IF( [PA Semana Con Meta] = 1, [Agencias Avance Semana] * 100 ), REMOVEFILTERS( SelectorAgencia ) )
+				    )
+				
+				RETURN IF( [DN Ranking Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: dd994d5f-35e4-5ef0-8c11-14b0bcaa4d0a
+
+	/// Propósito : segunda columna de cifras: el mes de una zona o la semana de una agencia; vacía en una semana sin meta.
+	measure 'DN Ranking Segunda' =
+				VAR _PorZona =
+				    ISBLANK( [PA Zona Elegida] )
+				
+				VAR _Valor =
+				    IF(
+				        _PorZona
+				        , CALCULATE( IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Mes] * 100 ), REMOVEFILTERS( Agencia[CodigoAgencia] ), REMOVEFILTERS( SelectorAgencia ) )
+				        , CALCULATE( IF( [PA Semana Con Meta] = 1, [Agencias Avance Semana] * 100 ), REMOVEFILTERS( SelectorAgencia ) )
+				    )
+				
+				RETURN IF( [DN Ranking Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 88423117-0f48-545f-8afa-00786314e32f
+
+	/// Propósito : barra de la fila de referencia: toda la red o toda la zona, con el mismo criterio que las filas.
+	measure 'DN Ranking Ref Barra' =
+				VAR _PorZona =
+				    ISBLANK( [PA Zona Elegida] )
+				
+				VAR _Valor =
+				    IF(
+				        _PorZona
+				        , CALCULATE( IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Semana] * 100, CONVERT( [Desembolsos Semana], DOUBLE ) ), REMOVEFILTERS( Agencia ), REMOVEFILTERS( SelectorAgencia ) )
+				        , CALCULATE(
+				            IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Mes] * 100, CONVERT( [Desembolsos Semana], DOUBLE ) )
+				            , REMOVEFILTERS( Agencia )
+				            , REMOVEFILTERS( SelectorAgencia )
+				            , REMOVEFILTERS( SelectorProducto )
+				        )
+				    )
+				
+				RETURN IF( [DN Ranking Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 2fb233d1-1fb3-5fa8-8406-499f7a80eeb5
+
+	/// Propósito : punto de la semana de la fila de referencia por zona; vacío por zona y en una semana sin meta.
+	measure 'DN Ranking Ref Punto' =
+				VAR _PorZona =
+				    ISBLANK( [PA Zona Elegida] )
+				
+				VAR _Valor =
+				    IF(
+				        _PorZona
+				        , CALCULATE( BLANK(), REMOVEFILTERS( Agencia ), REMOVEFILTERS( SelectorAgencia ) )
+				        , CALCULATE(
+				            IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Semana] * 100 )
+				            , REMOVEFILTERS( Agencia )
+				            , REMOVEFILTERS( SelectorAgencia )
+				            , REMOVEFILTERS( SelectorProducto )
+				        )
+				    )
+				
+				RETURN IF( [DN Ranking Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 14637a77-990a-5680-b1c4-1a41248a59cd
+
+	/// Propósito : segunda columna de la fila de referencia; vacía en una semana sin meta.
+	measure 'DN Ranking Ref Segunda' =
+				VAR _PorZona =
+				    ISBLANK( [PA Zona Elegida] )
+				
+				VAR _Valor =
+				    IF(
+				        _PorZona
+				        , CALCULATE( IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Mes] * 100 ), REMOVEFILTERS( Agencia ), REMOVEFILTERS( SelectorAgencia ) )
+				        , CALCULATE(
+				            IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Semana] * 100 )
+				            , REMOVEFILTERS( Agencia )
+				            , REMOVEFILTERS( SelectorAgencia )
+				            , REMOVEFILTERS( SelectorProducto )
+				        )
+				    )
+				
+				RETURN IF( [DN Ranking Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 3d7f4697-1377-5371-8be1-a348cc6c6c8b
+
+	/// Propósito : colores del ranking solo en las filas que dibuja: sin ella, una columna constante dejaría todas las filas en el dataset.
+	measure 'DN Ranking Paleta' = IF( [DN Ranking Fila] = 1, [CO Paleta Metas] )
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 694a9f2e-5b2d-5d59-8a18-782d3b8255bb
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si la fila es la agencia elegida en el chip Agencia, solo cuando el ranking lista las agencias de la zona.
+	measure 'DN Ranking Elegida' =
+				VAR _Elegida =
+				    NOT ISBLANK( [PA Zona Elegida] ) && [PA Agencia Elegida] = SELECTEDVALUE( Agencia[CodigoAgencia] )
+				
+				RETURN IF( [DN Ranking Fila] = 1, IF( _Elegida, 1, 0 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 3983ed7c-4ea9-5e78-8886-120ef88c54dd
+
+	/// Propósito : textos y marcas del ranking en una sola línea separada por barras: modo, con meta, título, subtítulo, dos encabezados de columna y nombre de la referencia.
+	measure 'DN Ranking Contexto' =
+				VAR _Zona =
+				    [PA Zona Elegida]
+				
+				VAR _Producto =
+				    [PA Producto Elegido]
+				
+				VAR _PorZona =
+				    ISBLANK( _Zona )
+				
+				VAR _ConMeta =
+				    [PA Semana Con Meta] = 1
+				
+				VAR _Titulo =
+				    SWITCH(
+				        TRUE()
+				        , NOT _ConMeta
+				        , "Desembolsos de la semana por " & IF( _PorZona, "zonas", "agencias de " & _Zona )
+				        , _PorZona
+				        , "Avance de la semana contra meta por zona" & IF( ISBLANK( _Producto ), "", ", " & _Producto )
+				        , "Avance contra meta de las agencias de " & _Zona
+				    )
+				
+				VAR _Subtitulo =
+				    SWITCH(
+				        TRUE()
+				        , NOT _ConMeta
+				        , "2025 no tiene meta: el ranking ordena por el monto, de menor a mayor."
+				        , _PorZona
+				        , "De menor a mayor; la línea marca el 100 %. Elige una zona en el chip Zona para ver sus agencias."
+				        , "Barra: mes a la fecha. Punto: la semana. "
+				            & IF( ISBLANK( _Producto ), "", "Sin filtro de producto. " )
+				            & "Elige una agencia en el chip Agencia para ver sus ejecutivos."
+				    )
+				
+				VAR _Columna1 =
+				    SWITCH( TRUE(), NOT _ConMeta, "Real", _PorZona, "Semana", "Mes" )
+				
+				VAR _Columna2 =
+				    SWITCH( TRUE(), NOT _ConMeta, "", _PorZona, "Mes", "Semana" )
+				
+				VAR _Referencia =
+				    IF( _PorZona, "Toda la red", "Toda " & _Zona )
+				
+				VAR _Texto =
+				    IF( _PorZona, "zonas", "agencias" ) & "|" & IF( _ConMeta, 1, 0 ) & "|" & _Titulo & "|"
+				        & _Subtitulo & "|" & _Columna1 & "|" & _Columna2 & "|" & _Referencia
+				
+				RETURN IF( [DN Ranking Fila] = 1, _Texto )
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 3fb96c2f-3a9e-5518-8783-26c8885c297a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : porcentaje de la cohorte ya decidida, de 0 a 100, que va como nota de la segunda barra del embudo.
+	measure 'DN Embudo Decidida' = COALESCE( [Solicitudes Decidida %], 0 ) * 100
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: dd7234d0-8366-56d0-81ab-5e8a5e5677d7
+
+	/// Propósito : nombre de la semana y fecha de corte del embudo, separados por una barra.
+	measure 'DN Embudo Contexto' =
+				VAR _Texto =
+				    [LA Semana Nombre] & "|" & FORMAT( [PA Fecha Corte], "dd/mm/yyyy", [PA Locale] )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 1f57cc50-2374-5a43-848f-8fcc163f9480
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tasas de aprobación y de conversión de la cohorte (K4, K5) con su ΔPY, o el aviso de madurez (D24).
+	measure 'HTML Tasas Embudo' =
+				VAR _EsMadura =
+				    [Solicitudes Es Madura] = 1
+				
+				VAR _ConPy =
+				    [PA Semana Con Año Anterior] = 1
+				
+				VAR _HayComparacion =
+				    _EsMadura && _ConPy
+				
+				VAR _DecididaPct =
+				    COALESCE( [Solicitudes Decidida %], 0 ) * 100
+				
+				VAR _Umbral =
+				    [Umbral Madurez] * 100
+				
+				VAR _Tasa1 =
+				    [Solicitudes Aprobación]
+				
+				VAR _Previa1 =
+				    [Solicitudes Aprobación Año Anterior]
+				
+				VAR _Delta1 =
+				    ( _Tasa1 - _Previa1 ) * 100
+				
+				VAR _Tasa2 =
+				    [Solicitudes Conversión]
+				
+				VAR _Previa2 =
+				    [Solicitudes Conversión Año Anterior]
+				
+				VAR _Delta2 =
+				    ( _Tasa2 - _Previa2 ) * 100
+				
+				VAR _Madurez =
+				    IF(
+				        _EsMadura
+				        , "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % decidida"
+				            & IF( _ConPy, ": la cohorte ya se compara", "" ) & ".</div>"
+				        , "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta] & "'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>"
+				            & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Sin ΔPY hasta " & FORMAT( _Umbral, "#,0", [PA Locale] ) & " % decidida.</div>"
+				    )
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;width:284px;font-family:Segoe UI'>"
+				        & "<div style='margin-bottom:12px'>" & "<div style='font-size:13px;line-height:17px;color:" & [CO Tinta Suave] & "'>Aprobación: aprobadas sobre decididas</div>" & "<div style='font-size:30px;font-weight:600;line-height:36px;color:" & IF( _EsMadura, [CO Tinta], [CO Tinta Suave] ) & "'>" & IF( ISBLANK( _Tasa1 ), "Sin casos", FORMAT( _Tasa1 * 100, "#,0.0", [PA Locale] ) & " %" ) & "</div>" & IF( _HayComparacion && NOT ISBLANK( _Tasa1 ) && NOT ISBLANK( _Previa1 ), "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta] & "'>Año anterior " & FORMAT( _Previa1 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( _Delta1 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _Delta1, 1 ) = 0, FORMAT( ABS( _Delta1 ), "#,0.0", [PA Locale] ), IF( _Delta1 > 0, "+", "−" ) & FORMAT( ABS( _Delta1 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>" & "</div>" ) & "</div>"
+				        & "<div style='margin-bottom:12px'>" & "<div style='font-size:13px;line-height:17px;color:" & [CO Tinta Suave] & "'>Conversión: desembolsadas sobre aprobadas resueltas</div>" & "<div style='font-size:30px;font-weight:600;line-height:36px;color:" & IF( _EsMadura, [CO Tinta], [CO Tinta Suave] ) & "'>" & IF( ISBLANK( _Tasa2 ), "Sin casos", FORMAT( _Tasa2 * 100, "#,0.0", [PA Locale] ) & " %" ) & "</div>" & IF( _HayComparacion && NOT ISBLANK( _Tasa2 ) && NOT ISBLANK( _Previa2 ), "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta] & "'>Año anterior " & FORMAT( _Previa2 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( _Delta2 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _Delta2, 1 ) = 0, FORMAT( ABS( _Delta2 ), "#,0.0", [PA Locale] ), IF( _Delta2 > 0, "+", "−" ) & FORMAT( ABS( _Delta2 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>" & "</div>" ) & "</div>"
+				        & _Madurez & "</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 3decf4dd-5151-59b7-bd08-befb928c77bb
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 en cada producto de la lista del chip; el avance por producto muestra los cuatro aunque haya uno elegido.
+	measure 'DN Producto Fila' = IF( SELECTEDVALUE( Producto[NombreProducto] ) IN ALL( SelectorProducto[NombreProducto] ), 1 )
+		formatString: #,0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 098a44b5-6736-56ca-b275-ce2ff7e59bb2
+
+	/// Propósito : monto desembolsado del producto en la semana elegida, con 0 si no hubo.
+	measure 'DN Producto Real' =
+				VAR _Valor =
+				    CALCULATE( COALESCE( CONVERT( [Desembolsos Semana], DOUBLE ), 0 ), REMOVEFILTERS( SelectorProducto ) )
+				
+				RETURN IF( [DN Producto Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: e5b3ef97-7c5a-5d0a-a941-e94b0db06548
+
+	/// Propósito : meta del producto en la semana elegida hasta el corte; vacía en una semana sin meta.
+	measure 'DN Producto Meta' =
+				VAR _Valor =
+				    CALCULATE( CONVERT( [Meta Semana a la Fecha], DOUBLE ), REMOVEFILTERS( SelectorProducto ) )
+				
+				RETURN IF( [DN Producto Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 6ca827b0-21c2-5260-8e48-b8aed8429527
+
+	/// Propósito : monto del producto en los mismos días del año anterior; vacío si no se compara.
+	measure 'DN Producto Previo' =
+				VAR _Valor =
+				    CALCULATE( CONVERT( [Desembolsos Semana Año Anterior], DOUBLE ), REMOVEFILTERS( SelectorProducto ) )
+				
+				RETURN IF( [DN Producto Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: f8275934-36b5-5a17-995c-8cf10e76e0a4
+
+	/// Propósito : avance del producto contra su meta, de 0 a 100 o más; vacío en una semana sin meta.
+	measure 'DN Producto Avance' =
+				VAR _Valor =
+				    CALCULATE( IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Semana] * 100 ), REMOVEFILTERS( SelectorProducto ) )
+				
+				RETURN IF( [DN Producto Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 9907d18d-556d-561b-a59d-f9f590186535
+
+	/// Propósito : variación del producto contra el año anterior, en porcentaje con signo; vacía si no se compara.
+	measure 'DN Producto Variacion' =
+				VAR _Valor =
+				    CALCULATE( [Desembolsos Variación Año Anterior] * 100, REMOVEFILTERS( SelectorProducto ) )
+				
+				RETURN IF( [DN Producto Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 2d4aa358-fd2e-5e41-92fd-fc6dea39e264
+
+	/// Propósito : colores del avance por producto solo en las filas de la lista del chip.
+	measure 'DN Producto Paleta' = IF( [DN Producto Fila] = 1, [CO Paleta Metas] )
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: ab930b9b-ce52-57bd-b691-4f4cca85e27e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si el producto de la fila es el elegido en el chip Producto; 0 si hay otro elegido o ninguno.
+	measure 'DN Producto Elegido' =
+				VAR _Elegido =
+				    [PA Producto Elegido]
+				
+				RETURN IF( [DN Producto Fila] = 1, IF( _Elegido = SELECTEDVALUE( Producto[NombreProducto] ), 1, 0 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 053ce721-2bc3-5193-9814-6f530c284deb
+
+	/// Propósito : marcas y textos del avance por producto separados por barras: con meta, con año anterior, en curso, título y subtítulo.
+	measure 'DN Producto Contexto' =
+				VAR _ConMeta =
+				    [PA Semana Con Meta] = 1
+				
+				VAR _Zona =
+				    [PA Zona Elegida]
+				
+				VAR _Meta =
+				    IF( [PA Semana En Curso] = 1, "meta a la fecha en contorno", "meta en contorno" )
+				
+				VAR _Titulo =
+				    "Avance de la semana por producto" & IF( ISBLANK( _Zona ), "", ", " & _Zona )
+				
+				VAR _Subtitulo =
+				    IF(
+				        _ConMeta
+				        , "Millones de soles. Real sólido, " & _Meta & "; la línea es el año anterior."
+				        , "Millones de soles. 2025 no tiene meta ni año anterior en el reporte."
+				    )
+				
+				VAR _Texto =
+				    IF( _ConMeta, 1, 0 ) & "|" & IF( [PA Semana Con Año Anterior] = 1, 1, 0 ) & "|"
+				        & IF( [PA Semana En Curso] = 1, 1, 0 ) & "|" & _Titulo & "|" & _Subtitulo
+				
+				RETURN IF( [DN Producto Fila] = 1, _Texto )
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: ca6df1cb-8db2-57d6-9e9e-0701044bd473
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : orden de la primera semana de la tendencia, la S28 de 2026 (año ISO por 100 más semana).
+	measure 'PA Tendencia Primera' = 202628
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 36fdaad8-a093-57a0-a78c-45de0fd21515
+
+	/// Propósito : orden de la última semana de la tendencia, la S40 de 2026, que va en curso al corte.
+	measure 'PA Tendencia Ultima' = 202640
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 3a32d218-db1f-524c-922c-c7c99e745120
+
+	/// Propósito : titular de la página 2: el rango del avance de las semanas cerradas y la semana en curso, por zona y producto.
+	measure 'TX Titular Tendencia' =
+				VAR _Zona =
+				    [PA Zona Elegida]
+				
+				VAR _Producto =
+				    [PA Producto Elegido]
+				
+				VAR _Lugar =
+				    IF(
+				        NOT ISBLANK( _Zona ) && NOT ISBLANK( _Producto )
+				        , _Zona & ", " & _Producto
+				        , COALESCE( _Zona, _Producto, "" )
+				    )
+				
+				VAR _Primera =
+				    [PA Tendencia Primera]
+				
+				VAR _Ultima =
+				    [PA Tendencia Ultima]
+				
+				VAR _Cerradas =
+				    ADDCOLUMNS(
+				        FILTER( ALL( Semana ), Semana[Orden] >= _Primera && Semana[Orden] <= _Ultima && NOT Semana[EnCurso] )
+				        , "@Avance", CALCULATE( [Desembolsos Avance Semana], REMOVEFILTERS( SelectorAgencia ) )
+				    )
+				
+				VAR _Minima =
+				    TOPN( 1, _Cerradas, [@Avance], ASC, Semana[Orden], ASC )
+				
+				VAR _Maxima =
+				    TOPN( 1, _Cerradas, [@Avance], DESC, Semana[Orden], DESC )
+				
+				VAR _UltimaCerrada =
+				    MAXX( _Cerradas, Semana[Orden] )
+				
+				VAR _AvanceEnCurso =
+				    CALCULATE( [Desembolsos Avance Semana], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { _Ultima }, Semana[Orden] ) )
+				
+				VAR _Texto =
+				    IF( _Lugar = "", "De ", _Lugar & ": de " ) & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _Primera ), "00" ) & " a " & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _UltimaCerrada ), "00" )
+				        & ", el avance fue de " & FORMAT( MAXX( _Minima, [@Avance] ) * 100, "#,0.0", [PA Locale] ) & " %" & " ("
+				        & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], MAXX( _Minima, Semana[Orden] ) ), "00" ) & ") a " & FORMAT( MAXX( _Maxima, [@Avance] ) * 100, "#,0.0", [PA Locale] ) & " %" & " ("
+				        & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], MAXX( _Maxima, Semana[Orden] ) ), "00" ) & "); la " & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _Ultima ), "00" ) & " va en "
+				        & FORMAT( _AvanceEnCurso * 100, "#,0.0", [PA Locale] ) & " %" & " a la fecha"
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Titulares
+		lineageTag: be919361-ed73-5f9a-b07c-5c8464c12237
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de la página 2 en la cabecera: blanco, 20 px, hasta dos líneas y centrado a lo alto.
+	measure 'HTML Titular Tendencia' =
+				VAR _Html =
+				    "<div style='display:table;width:918px;height:56px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
+				        & "<div style='font-size:20px;font-weight:600;line-height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:"
+				        & [CO Cabecera Texto] & "'>" & [TX Titular Tendencia] & "</div></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Titulares
+		lineageTag: fdd56aab-8f05-5937-90bd-5d3a57875c93
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 en cada una de las trece semanas de la tendencia, de la S28 a la S40 de 2026.
+	measure 'DN Tendencia Fila' =
+				VAR _Orden =
+				    LOOKUPVALUE( Semana[Orden], Semana[Clave], SELECTEDVALUE( Fecha[ClaveSemana] ) )
+				
+				RETURN IF( _Orden >= [PA Tendencia Primera] && _Orden <= [PA Tendencia Ultima], 1 )
+		formatString: #,0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: ea1dfa24-a928-54f9-bd39-54bc14d190fd
+
+	/// Propósito : monto desembolsado en la semana de la fila, con 0 si no hubo.
+	measure 'DN Tendencia Real' =
+				VAR _Orden =
+				    LOOKUPVALUE( Semana[Orden], Semana[Clave], SELECTEDVALUE( Fecha[ClaveSemana] ) )
+				
+				RETURN IF( [DN Tendencia Fila] = 1, CALCULATE( COALESCE( CONVERT( [Desembolsos Semana], DOUBLE ), 0 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { _Orden }, Semana[Orden] ) ) )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 0c93ddd9-ce4b-5e55-8176-7d58136e8906
+
+	/// Propósito : meta de la semana de la fila hasta el corte; vacía en una semana sin meta.
+	measure 'DN Tendencia Meta' =
+				VAR _Orden =
+				    LOOKUPVALUE( Semana[Orden], Semana[Clave], SELECTEDVALUE( Fecha[ClaveSemana] ) )
+				
+				RETURN IF( [DN Tendencia Fila] = 1, CALCULATE( CONVERT( [Meta Semana a la Fecha], DOUBLE ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { _Orden }, Semana[Orden] ) ) )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: ed1e95d9-1400-5d45-9844-bafe102a7a80
+
+	/// Propósito : monto de los mismos días del año anterior; vacío si no se compara.
+	measure 'DN Tendencia Previo' =
+				VAR _Orden =
+				    LOOKUPVALUE( Semana[Orden], Semana[Clave], SELECTEDVALUE( Fecha[ClaveSemana] ) )
+				
+				RETURN IF( [DN Tendencia Fila] = 1, CALCULATE( CONVERT( [Desembolsos Semana Año Anterior], DOUBLE ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { _Orden }, Semana[Orden] ) ) )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: f1051be2-655a-5d94-a9d9-b48384861700
+
+	/// Propósito : avance de la semana de la fila contra su meta, de 0 a 100 o más.
+	measure 'DN Tendencia Avance' =
+				VAR _Orden =
+				    LOOKUPVALUE( Semana[Orden], Semana[Clave], SELECTEDVALUE( Fecha[ClaveSemana] ) )
+				
+				RETURN IF( [DN Tendencia Fila] = 1, CALCULATE( IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Semana] * 100 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { _Orden }, Semana[Orden] ) ) )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 99bf7f04-3b5b-59bf-bdc5-9a5b543ee92d
+
+	/// Propósito : nombre, rango de días y marca de semana en curso de la fila, separados por barras.
+	measure 'DN Tendencia Rotulo' =
+				VAR _Orden =
+				    LOOKUPVALUE( Semana[Orden], Semana[Clave], SELECTEDVALUE( Fecha[ClaveSemana] ) )
+				
+				VAR _Fila =
+				    LOOKUPVALUE( Semana[Clave], Semana[Orden], _Orden )
+				
+				VAR _Inicio =
+				    LOOKUPVALUE( Semana[Inicio], Semana[Orden], _Orden )
+				
+				VAR _Fin =
+				    LOOKUPVALUE( Semana[Fin], Semana[Orden], _Orden )
+				
+				VAR _EnCurso =
+				    LOOKUPVALUE( Semana[EnCurso], Semana[Orden], _Orden )
+				
+				VAR _Texto =
+				    "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _Orden ), "00" ) & "|" & FORMAT( _Inicio, "dd/mm" ) & " al " & FORMAT( _Fin, "dd/mm" )
+				        & "|" & IF( _EnCurso, 1, 0 ) & "|" & _Fila
+				
+				RETURN IF( [DN Tendencia Fila] = 1, _Texto )
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 6c48339b-a07f-5d8a-97ff-04ae2a086f35
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si la semana de la fila es la elegida en el chip Semana; la tendencia la marca con una banda.
+	measure 'DN Tendencia Elegida' =
+				VAR _Elegida =
+				    [PA Semana Clave] = SELECTEDVALUE( Fecha[ClaveSemana] )
+				
+				RETURN IF( [DN Tendencia Fila] = 1, IF( _Elegida, 1, 0 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 66b2f141-dee0-5a9b-b42c-4e1ceb655250
+
+	/// Propósito : colores de la tendencia solo en las filas que dibuja.
+	measure 'DN Tendencia Paleta' = IF( [DN Tendencia Fila] = 1, [CO Paleta Metas] )
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: cf09bdfe-258b-5c74-ae27-62a9c054402d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : título y subtítulo de la tendencia separados por una barra; el subtítulo avisa si la semana elegida queda fuera.
+	measure 'DN Tendencia Contexto' =
+				VAR _Zona =
+				    [PA Zona Elegida]
+				
+				VAR _Producto =
+				    [PA Producto Elegido]
+				
+				VAR _Lugar =
+				    IF(
+				        NOT ISBLANK( _Zona ) && NOT ISBLANK( _Producto )
+				        , _Zona & ", " & _Producto
+				        , COALESCE( _Zona, _Producto, "" )
+				    )
+				
+				VAR _Primera =
+				    [PA Tendencia Primera]
+				
+				VAR _Ultima =
+				    [PA Tendencia Ultima]
+				
+				VAR _Rango =
+				    "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _Primera ), "00" ) & " a " & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _Ultima ), "00" )
+				
+				VAR _Fuera =
+				    [PA Semana Orden] < _Primera || [PA Semana Orden] > _Ultima
+				
+				VAR _Titulo =
+				    "Desembolsos por semana contra meta, " & _Rango & IF( _Lugar = "", "", ": " & _Lugar )
+				
+				VAR _Subtitulo =
+				    "Millones de soles. Real sólido, meta en contorno, año anterior en raya; la " & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _Ultima ), "00" )
+				        & " va rayada, contra su meta a la fecha del " & FORMAT( [PA Fecha Corte], "dd/mm/yyyy", [PA Locale] ) & "."
+				        & IF( _Fuera, " La semana elegida queda fuera: la tendencia es fija, de " & _Rango & ".", "" )
+				
+				RETURN IF( [DN Tendencia Fila] = 1, _Titulo & "|" & _Subtitulo )
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: f1cab514-13a7-55cf-8e9b-7770f183d8f9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 en cada ejecutivo de la agencia elegida en el chip Agencia; vacío si no hay agencia elegida.
+	measure 'DN Equipo Fila' =
+				VAR _Elegida =
+				    [PA Agencia Elegida]
+				
+				VAR _Codigo =
+				    LOOKUPVALUE( Agencia[CodigoAgencia], Agencia[IdAgencia], SELECTEDVALUE( Ejecutivo[IdAgencia] ) )
+				
+				RETURN IF( NOT ISBLANK( _Elegida ) && _Codigo = _Elegida, 1 )
+		formatString: #,0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 83e58d9d-369c-5a9e-9d20-1b42826dbee9
+
+	/// Propósito : monto desembolsado por el ejecutivo en la ventana fija, en millones de soles.
+	measure 'DN Equipo Monto' =
+				VAR _Valor =
+				    CALCULATE( CONVERT( [Equipo Monto], DOUBLE ), REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Equipo Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: e12587d0-6743-5bd4-82e8-c0be63c17271
+
+	/// Propósito : mediana del monto de los pares del ejecutivo (misma cartera y zona) en la ventana fija.
+	measure 'DN Equipo Mediana Monto' =
+				VAR _Valor =
+				    CALCULATE( [Pares Mediana Monto], REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Equipo Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 1f1120f2-bbac-5293-af77-3257de61339a
+
+	/// Propósito : operaciones del ejecutivo en la ventana fija.
+	measure 'DN Equipo Operaciones' =
+				VAR _Valor =
+				    CALCULATE( [Equipo Operaciones], REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Equipo Fila] = 1, _Valor )
+		formatString: #,0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 8aaeee86-0dd4-54b2-a4cd-e48d5886bc0e
+
+	/// Propósito : mediana de las operaciones de los pares del ejecutivo en la ventana fija.
+	measure 'DN Equipo Mediana Operaciones' =
+				VAR _Valor =
+				    CALCULATE( [Pares Mediana Operaciones], REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Equipo Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: de6f10d9-597d-599c-9959-24575b08f60d
+
+	/// Propósito : colores de los ejecutivos solo en las filas que dibuja.
+	measure 'DN Equipo Paleta' = IF( [DN Equipo Fila] = 1, [CO Paleta Metas] )
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 4f743a2e-4903-56fb-9643-6fe285fb6f4c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : título y subtítulo del panel de ejecutivos separados por una barra; el subtítulo avisa si la ventana no es la de la semana.
+	measure 'DN Equipo Contexto' =
+				VAR _Elegida =
+				    [PA Agencia Elegida]
+				
+				VAR _Zona =
+				    LOOKUPVALUE( Agencia[Zona], Agencia[CodigoAgencia], _Elegida )
+				
+				VAR _OrdenFin =
+				    LOOKUPVALUE( Semana[Orden], Semana[Fin], [PA Ventana Equipo Fin] )
+				
+				VAR _VentanaVale =
+				    [PA Semana Orden] IN { _OrdenFin, _OrdenFin + 1 }
+				
+				VAR _Titulo =
+				    "Ejecutivos de " & _Elegida & " contra la mediana de sus pares, "
+				        & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], LOOKUPVALUE( Semana[Orden], Semana[Inicio], [PA Ventana Equipo Inicio] ) ), "00" ) & " a "
+				        & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _OrdenFin ), "00" )
+				
+				VAR _Subtitulo =
+				    "Pares: los ejecutivos de la misma cartera en " & _Zona
+				        & ". No hay meta por ejecutivo: la raya es la mediana."
+				        & IF(
+				            _VentanaVale
+				            , ""
+				            , " La ventana es fija: vale para la " & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _OrdenFin ), "00" ) & " y la " & "S" & FORMAT( LOOKUPVALUE( Semana[SemanaIso], Semana[Orden], _OrdenFin + 1 ), "00" ) & "."
+				        )
+				
+				RETURN IF( [DN Equipo Fila] = 1, _Titulo & "|" & _Subtitulo )
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: e5189a21-88ff-5e32-89c5-ad9d009b5a16
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 en cada zona de la lista, solo si no hay una agencia elegida (con agencia, el panel muestra sus ejecutivos).
+	measure 'DN Colocaciones Fila' = IF( ISBLANK( [PA Agencia Elegida] ) && SELECTEDVALUE( Agencia[Zona] ) IN ALL( SelectorZona[Zona] ), 1 )
+		formatString: #,0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: ea7bfdb6-2d13-5244-9959-4189d3049669
+
+	/// Propósito : saldo de colocaciones de la zona de la fila.
+	measure 'DN Colocaciones Saldo' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Saldo], REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 5566bff4-25be-54de-ae61-a9329fb51047
+
+	/// Propósito : saldo de colocaciones de toda la red, igual en cada fila: es la fila de referencia.
+	measure 'DN Colocaciones Red Saldo' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Saldo], REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( Agencia ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 75efd8f6-026c-5c36-a728-50163118ce4f
+
+	/// Propósito : meta de saldo de la zona de la fila.
+	measure 'DN Colocaciones Meta' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Meta], REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 4d4d7c11-d260-5b44-a0f6-9dfaffe0e30d
+
+	/// Propósito : meta de saldo de toda la red, igual en cada fila: es la fila de referencia.
+	measure 'DN Colocaciones Red Meta' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Meta], REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( Agencia ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: cc9bb927-d092-59b2-8539-0ae889561dc4
+
+	/// Propósito : avance del saldo contra su meta, de 0 a 100 o más de la zona de la fila.
+	measure 'DN Colocaciones Avance' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Avance] * 100, REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: e9a16be5-8d21-55f7-8218-da3b3604a50f
+
+	/// Propósito : avance del saldo contra su meta, de 0 a 100 o más de toda la red, igual en cada fila: es la fila de referencia.
+	measure 'DN Colocaciones Red Avance' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Avance] * 100, REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( Agencia ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: d432db36-6863-5689-bb72-54cf557d3ffd
+
+	/// Propósito : avance de su agencia más baja de la zona de la fila.
+	measure 'DN Colocaciones Minimo' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Avance Agencia Mínimo] * 100, REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 2d3a9f01-307b-5781-be81-156e3b7c1ae8
+
+	/// Propósito : avance de su agencia más baja de toda la red, igual en cada fila: es la fila de referencia.
+	measure 'DN Colocaciones Red Minimo' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Avance Agencia Mínimo] * 100, REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( Agencia ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 3ffd2e2e-044c-5822-a60c-bbb67508d9f3
+
+	/// Propósito : avance de su agencia más alta de la zona de la fila.
+	measure 'DN Colocaciones Maximo' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Avance Agencia Máximo] * 100, REMOVEFILTERS( SelectorZona ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 0d155a53-5d4e-5ab9-9852-a1673678f414
+
+	/// Propósito : avance de su agencia más alta de toda la red, igual en cada fila: es la fila de referencia.
+	measure 'DN Colocaciones Red Maximo' =
+				VAR _Valor =
+				    CALCULATE( [Colocaciones Avance Agencia Máximo] * 100, REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( Agencia ) )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Valor )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: cf28977a-6659-5a63-a2dd-ae142e8394f0
+
+	/// Propósito : 1 si la zona de la fila es la elegida en el chip Zona.
+	measure 'DN Colocaciones Elegida' =
+				VAR _Elegida =
+				    [PA Zona Elegida] = SELECTEDVALUE( Agencia[Zona] )
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, IF( _Elegida, 1, 0 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: e28eecb8-f8e1-544d-a824-d46f4f28bf6e
+
+	/// Propósito : colores de las colocaciones solo en las filas que dibuja.
+	measure 'DN Colocaciones Paleta' = IF( [DN Colocaciones Fila] = 1, [CO Paleta Metas] )
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 9166d427-1642-50e2-b200-15efa5a6f70c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : título y subtítulo del panel de colocaciones separados por una barra.
+	measure 'DN Colocaciones Contexto' =
+				VAR _Mes =
+				    SWITCH( MONTH( [PA Mes Colocaciones] ), 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio", 8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", 12, "diciembre", "" )
+				
+				VAR _Anio =
+				    YEAR( [PA Mes Colocaciones] )
+				
+				VAR _Titulo =
+				    "Colocaciones a fin de " & _Mes & " contra meta, por zona"
+				
+				VAR _Subtitulo =
+				    "Saldo de " & _Mes & " de " & _Anio & " sobre su meta de saldo, millones de soles; no cambia con la semana. "
+				        & "Punto: la zona. Franja: de su agencia más baja a la más alta. "
+				        & "Elige una agencia en el chip Agencia para ver sus ejecutivos."
+				
+				RETURN IF( [DN Colocaciones Fila] = 1, _Titulo & "|" & _Subtitulo )
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: f03c83b2-17d3-5143-b1be-09daf0df02b4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel de tiempo de respuesta por producto (K6): % en estándar contra el año anterior, promedio de días y madurez (D24); la diferencia va en puntos (pp).
+	measure 'HTML Respuesta' =
+				VAR _Zona =
+				    [PA Zona Elegida]
+				
+				VAR _Elegido =
+				    [PA Producto Elegido]
+				
+				VAR _ConPy =
+				    [PA Semana Con Año Anterior] = 1
+				
+				VAR _Atenuada1 =
+				    NOT ISBLANK( _Elegido ) && _Elegido <> "Empresas"
+				
+				VAR _Atenuada2 =
+				    NOT ISBLANK( _Elegido ) && _Elegido <> "MYPE"
+				
+				VAR _Atenuada3 =
+				    NOT ISBLANK( _Elegido ) && _Elegido <> "Consumo"
+				
+				VAR _Atenuada4 =
+				    NOT ISBLANK( _Elegido ) && _Elegido <> "Hipotecario"
+				
+				VAR _Decida1 =
+				    CALCULATE( COALESCE( [Solicitudes Decidida %], 0 ) * 100, REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Empresas" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Madura1 =
+				    CALCULATE( [Solicitudes Es Madura], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Empresas" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Estandar1 =
+				    CALCULATE( [Solicitudes En Estándar], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Empresas" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Previo1 =
+				    CALCULATE( [Solicitudes En Estándar Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Empresas" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Dias1 =
+				    CALCULATE( [Solicitudes Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Empresas" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _DiasPrevios1 =
+				    CALCULATE( [Solicitudes Respuesta Días Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Empresas" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Limite1 =
+				    CALCULATE( [Estándar Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Empresas" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Decida2 =
+				    CALCULATE( COALESCE( [Solicitudes Decidida %], 0 ) * 100, REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "MYPE" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Madura2 =
+				    CALCULATE( [Solicitudes Es Madura], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "MYPE" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Estandar2 =
+				    CALCULATE( [Solicitudes En Estándar], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "MYPE" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Previo2 =
+				    CALCULATE( [Solicitudes En Estándar Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "MYPE" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Dias2 =
+				    CALCULATE( [Solicitudes Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "MYPE" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _DiasPrevios2 =
+				    CALCULATE( [Solicitudes Respuesta Días Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "MYPE" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Limite2 =
+				    CALCULATE( [Estándar Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "MYPE" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Decida3 =
+				    CALCULATE( COALESCE( [Solicitudes Decidida %], 0 ) * 100, REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Consumo" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Madura3 =
+				    CALCULATE( [Solicitudes Es Madura], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Consumo" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Estandar3 =
+				    CALCULATE( [Solicitudes En Estándar], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Consumo" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Previo3 =
+				    CALCULATE( [Solicitudes En Estándar Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Consumo" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Dias3 =
+				    CALCULATE( [Solicitudes Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Consumo" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _DiasPrevios3 =
+				    CALCULATE( [Solicitudes Respuesta Días Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Consumo" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Limite3 =
+				    CALCULATE( [Estándar Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Consumo" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Decida4 =
+				    CALCULATE( COALESCE( [Solicitudes Decidida %], 0 ) * 100, REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Hipotecario" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Madura4 =
+				    CALCULATE( [Solicitudes Es Madura], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Hipotecario" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Estandar4 =
+				    CALCULATE( [Solicitudes En Estándar], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Hipotecario" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Previo4 =
+				    CALCULATE( [Solicitudes En Estándar Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Hipotecario" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Dias4 =
+				    CALCULATE( [Solicitudes Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Hipotecario" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _DiasPrevios4 =
+				    CALCULATE( [Solicitudes Respuesta Días Año Anterior], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Hipotecario" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Limite4 =
+				    CALCULATE( [Estándar Respuesta Días], REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ), TREATAS( { "Hipotecario" }, SelectorProducto[NombreProducto] ) )
+				
+				VAR _Html =
+				    "<div style='box-sizing:border-box;position:relative;width:459px;height:484px;overflow:hidden;padding:18px 24px;border:1px solid " & [CO Borde]
+				        & ";border-radius:12px;background:" & [CO Panel] & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+				        & "<div style='font-size:16px;font-weight:600;line-height:22px'>Tiempo de respuesta por producto"
+				        & IF( ISBLANK( _Zona ), "", ", " & _Zona ) & "</div>"
+				        & "<div style='font-size:13px;line-height:18px;margin-top:3px;color:" & [CO Tinta Suave] & "'>Cohorte de la "
+				        & [LA Semana Nombre] & ": decididas dentro del estándar del producto; la raya es el año anterior.</div>"
+				        & "<div style='margin-top:10px'>" & "<div style='color:" & IF( _Atenuada1, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Empresas</span>" & "<span>" & IF( _Limite1 = 1, "estándar 1 día hábil", "estándar " & _Limite1 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada1 || _Madura1 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar1, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo1 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura1 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar1 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), "; año anterior " & FORMAT( _Previo1 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar1 - _Previo1 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar1 - _Previo1 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar1 - _Previo1 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar1 - _Previo1 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar1 - _Previo1 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar1 ), "Sin decididas", FORMAT( _Estandar1 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias1, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura1 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias1, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), " (año anterior " & FORMAT( _DiasPrevios1, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida1, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
+				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada2, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>MYPE</span>" & "<span>" & IF( _Limite2 = 1, "estándar 1 día hábil", "estándar " & _Limite2 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada2 || _Madura2 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar2, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo2 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura2 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar2 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), "; año anterior " & FORMAT( _Previo2 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar2 - _Previo2 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar2 - _Previo2 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar2 - _Previo2 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar2 - _Previo2 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar2 - _Previo2 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar2 ), "Sin decididas", FORMAT( _Estandar2 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias2, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura2 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias2, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), " (año anterior " & FORMAT( _DiasPrevios2, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida2, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
+				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada3, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Consumo</span>" & "<span>" & IF( _Limite3 = 1, "estándar 1 día hábil", "estándar " & _Limite3 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada3 || _Madura3 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar3, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo3 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura3 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar3 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), "; año anterior " & FORMAT( _Previo3 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar3 - _Previo3 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar3 - _Previo3 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar3 - _Previo3 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar3 - _Previo3 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar3 - _Previo3 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar3 ), "Sin decididas", FORMAT( _Estandar3 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias3, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura3 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias3, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), " (año anterior " & FORMAT( _DiasPrevios3, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida3, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
+				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada4, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Hipotecario</span>" & "<span>" & IF( _Limite4 = 1, "estándar 1 día hábil", "estándar " & _Limite4 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada4 || _Madura4 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar4, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo4 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura4 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar4 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), "; año anterior " & FORMAT( _Previo4 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar4 - _Previo4 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar4 - _Previo4 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar4 - _Previo4 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar4 - _Previo4 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar4 - _Previo4 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar4 ), "Sin decididas", FORMAT( _Estandar4 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias4, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura4 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias4, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), " (año anterior " & FORMAT( _DiasPrevios4, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida4, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>" & "</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Tendencia y equipo
+		lineageTag: 8ce6330d-7f82-5d37-85b8-6f3d9fc52f22
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
