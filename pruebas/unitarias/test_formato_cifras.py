@@ -1,7 +1,7 @@
 """Pruebas de la convención de formato de las cifras de cada reporte (wireframe del reporte).
 
-Entradas  : las medidas y los visuales Deneb del PBIP de ``finanzas-banca`` y de
-            ``operaciones-mineria``.
+Entradas  : las medidas y los visuales Deneb del PBIP de ``finanzas-banca``, de
+            ``operaciones-mineria`` y de ``comercial-banca``.
 Salidas   : una prueba por regla y por reporte: locale de las medidas, separadores,
             abreviaturas y unidad de los tooltips.
 """
@@ -51,6 +51,7 @@ class Reporte:
 REPORTES = [
     Reporte("finanzas-banca", graficos_deneb=5, unidades="M|K|%|pp"),
     Reporte("operaciones-mineria", graficos_deneb=1, unidades="t"),
+    Reporte("comercial-banca", graficos_deneb=6, unidades="M|K|%|pp|solicitudes"),
 ]
 CASOS_DENEB = [
     pytest.param(reporte, ruta, id=f"{reporte.nombre}-{ruta.parent.name}")

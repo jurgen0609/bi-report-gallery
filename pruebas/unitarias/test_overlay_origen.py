@@ -1,8 +1,8 @@
 """Pruebas de los literales del overlay «Origen y cifras de control» de cada reporte.
 
-Entradas  : la medida ``HTML Origen`` del PBIP, ``generadores/<sector>/manifiesto.json`` y la
-            consulta de cifras de ``diseno/prototipo/datos.json``, de ``finanzas-banca`` y de
-            ``operaciones-mineria``.
+Entradas  : la medida del overlay de origen del PBIP, ``generadores/<sector>/manifiesto.json`` y
+            la consulta de cifras de ``diseno/prototipo/datos.json``, de ``finanzas-banca``, de
+            ``operaciones-mineria`` y de ``comercial-banca``.
 Salidas   : una prueba por columna escrita en la medida y por reporte: Python, SQL y la semilla.
 """
 
@@ -19,14 +19,18 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 @dataclass(frozen=True)
 class Reporte:
-    """Lo que cambia de un reporte a otro: carpetas, tabla desconectada y consulta de cifras."""
+    """Lo que cambia de un reporte a otro: carpetas, tablas de selección y cifras de control."""
 
     nombre: str
     sector: str
-    # Tabla desconectada que la columna DAX en vivo ignora con REMOVEFILTERS.
-    tabla_desconectada: str
+    # Tablas desconectadas que la columna DAX en vivo ignora, con un REMOVEFILTERS cada una y en
+    # este orden.
+    tablas_desconectadas: tuple[str, ...]
     # Consulta de ``datos.json`` con las cifras de control de dbt.
     consulta_cifras: str
+    # Bloque del manifiesto con las cifras de la tabla y prefijos que la tabla no lleva.
+    bloque_manifiesto: str = "totales"
+    cifras_fuera: tuple[str, ...] = ()
 
     @property
     def carpeta(self) -> Path:
@@ -40,17 +44,27 @@ class Reporte:
     @property
     def patron_fila(self) -> re.Pattern[str]:
         # Una fila de la tabla de la medida: orden, descripción, Python, SQL, DAX y decimales.
+        quitar_filtros = r",\s*".join(
+            rf"REMOVEFILTERS\(\s*{tabla}\s*\)" for tabla in self.tablas_desconectadas
+        )
         return re.compile(
             r'\(\s*(?P<orden>\d+),\s*"(?P<descripcion>C\d+ [^"]+)",\s*(?P<python>-?[\d.]+),'
-            rf"\s*(?P<sql>-?[\d.]+),\s*CALCULATE\(.*REMOVEFILTERS\(\s*{self.tabla_desconectada}\s*\)\s*\),"
+            rf"\s*(?P<sql>-?[\d.]+),\s*CALCULATE\(.*{quitar_filtros}\s*\),"
             r"\s*(?P<decimales>\d+)\s*\)"
         )
 
 
 REPORTES = [
-    Reporte("finanzas-banca", "banca", tabla_desconectada="MesCierre", consulta_cifras="cifras"),
+    Reporte("finanzas-banca", "banca", ("MesCierre",), consulta_cifras="cifras"),
+    Reporte("operaciones-mineria", "mineria", ("Corte",), consulta_cifras="control"),
+    # La tabla de Comercial lleva las cifras C10 a C13 del embudo: C14 es una prueba de dbt.
     Reporte(
-        "operaciones-mineria", "mineria", tabla_desconectada="Corte", consulta_cifras="control"
+        "comercial-banca",
+        "banca",
+        ("Semana", "SelectorZona", "SelectorProducto", "SelectorAgencia"),
+        consulta_cifras="control",
+        bloque_manifiesto="totales_embudo",
+        cifras_fuera=("c14",),
     ),
 ]
 
@@ -77,7 +91,11 @@ def medidas(reporte):
 @pytest.fixture(scope="module")
 def filas(reporte, medidas, manifiesto):
     encontradas = [c.groupdict() for c in reporte.patron_fila.finditer(medidas)]
-    codigos = sorted(manifiesto["totales"])
+    codigos = sorted(
+        codigo
+        for codigo in manifiesto[reporte.bloque_manifiesto]
+        if not codigo.startswith(reporte.cifras_fuera)
+    )
     assert [int(fila["orden"]) for fila in encontradas] == list(range(1, len(codigos) + 1))
     return dict(zip(codigos, encontradas, strict=True))
 
@@ -87,9 +105,9 @@ def test_cada_fila_nombra_la_cifra_de_su_codigo(filas):
         assert fila["descripcion"].startswith(f"C{int(codigo[1:3])} "), codigo
 
 
-def test_la_columna_python_es_la_del_manifiesto(filas, manifiesto):
+def test_la_columna_python_es_la_del_manifiesto(reporte, filas, manifiesto):
     for codigo, fila in filas.items():
-        total = manifiesto["totales"][codigo]
+        total = manifiesto[reporte.bloque_manifiesto][codigo]
         assert Decimal(fila["python"]) == Decimal(total["valor"]), codigo
         assert int(fila["decimales"]) == total["decimales"], codigo
 
@@ -103,4 +121,4 @@ def test_la_columna_sql_es_la_de_dbt_en_el_prototipo(reporte, filas):
 
 
 def test_la_semilla_citada_es_la_del_manifiesto(medidas, manifiesto):
-    assert re.findall(r"con semilla (\d+)", medidas) == [str(manifiesto["semilla"])]
+    assert re.findall(r"semilla (\d+)", medidas) == [str(manifiesto["semilla"])]
