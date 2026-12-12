@@ -26,3 +26,4 @@ agrega un ADR que la reemplaza.
 | [0018](0018-embudo-derivado-de-los-desembolsos.md) | El embudo de solicitudes se deriva de los desembolsos de V1, que no cambian | V3 Comercial, R2 | 2026-12-11 | aceptada |
 | [0019](0019-semana-y-meta-prorrateada.md) | La semana ISO, la meta prorrateada y las selecciones son medidas del modelo de Comercial | V3 Comercial, R4 | 2026-12-11 | aceptada |
 | [0020](0020-conformidad-de-los-modelos-de-banca.md) | Los modelos de Comercial y Finanzas se mantienen conformes con una prueba | V3 Comercial, R4 | 2026-12-11 | aceptada |
+| [0021](0021-chips-en-panel-con-la-agencia-sincronizada.md) | La agencia y la zona de Comercial se eligen en sus chips, sin drill-through | V3 Comercial, R5 | 2026-12-11 | aceptada |

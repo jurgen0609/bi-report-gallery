@@ -2,7 +2,8 @@
 
 Estado: **firmada por Jurgen** (2026-12-11); enmienda de R2 (D18 a D20, arranque del embudo) aprobada el
 2026-12-11; enmienda de R3 (D21 a D24: ranking de agencias, alcance, ventana de ejecutivos y madurez) firmada con el
-prototipo el 2026-12-11. Es el paso R1 de la receta de cada reporte de la vitrina;
+prototipo el 2026-12-11; enmienda de R5 (D25 y D26: la agencia y la zona se eligen en sus chips, sin
+drill-through) aprobada por Jurgen el 2026-12-11. Es el paso R1 de la receta de cada reporte de la vitrina;
 el siguiente es R2 (datos). Comercial reusa el gold de banca de V1 sin cambiar un byte y suma el embudo de
 solicitudes. Las cifras medidas salen del gold de `main` (`b4bd4d7`, con las 12 huellas de `a675fea`) y se
 recalcularon por script el 2026-12-11. Montos en millones de soles.
@@ -42,7 +43,7 @@ banco real.
 | Audiencia | Gerencia comercial, jefes zonales y jefes de agencia |
 | Nivel | Táctico: pocas cifras con su meta, un ranking que dice a quién llamar y el detalle a un clic |
 | Ritmo | Semanal: la reunión del lunes revisa la semana cerrada; la semana en curso se mira como avance |
-| Interacción | Chips Semana, Zona, Producto y Agencia en la cabecera, cada uno con su panel; drill-through de la agencia a la página 2 |
+| Interacción | Chips Semana, Zona, Producto y Agencia en la cabecera, cada uno con su panel; la agencia elegida vale en las 2 páginas (D25) |
 | Prueba de los 5 segundos | «¿Llegamos a la meta de la semana y quién nos dejó atrás?» se responde sin hacer un clic |
 
 ## 4. Preguntas de negocio
@@ -234,7 +235,7 @@ miles y punto decimal, M y K. Pie: «Fuente: generador sintético de banca, semi
 - Cuatro cifras: desembolsos de la semana contra meta con su ΔPY (K1, K2), mes a la fecha contra meta (K1),
   solicitudes ingresadas de la semana con su ΔPY (K3) y tasa de aprobación con la del año anterior (K4).
 - Ranking de avance de menor a mayor: 6 zonas con «Toda la red»; las agencias de la zona al elegirla (D7).
-  Drill-through de la agencia a la página 2 (D10).
+  La zona se elige en el chip Zona y la agencia en el chip Agencia, que vale en las 2 páginas (D25, D26).
 - Embudo de la cohorte de la semana: ingresadas, decididas, aprobadas y desembolsadas, con K4 y K5.
 - Avance por producto.
 
@@ -254,7 +255,7 @@ detalle de cada bloque está en el [wireframe](diseno/wireframe.md).
 
 **Overlays.** «¿Cómo leer?» (semana ISO, meta prorrateada y meta a la fecha, cohorte de ingreso contra fecha de
 desembolso, por qué no hay meta por ejecutivo, los seis estados y la S01 de 2025 como semana parcial) y «Origen y cifras de control» (semilla, parámetros
-del embudo, C1 a C15 con su estado, la cita de HMDA y el corte).
+del embudo, C10 a C13 con su estado, la cita de HMDA y el corte).
 
 ## 11. Supuestos del generador
 
@@ -288,7 +289,7 @@ del embudo, C1 a C15 con su estado, la cita de HMDA y el corte).
 ## 12. Decisiones
 
 D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec, D18 a
-D20 de su enmienda de R2 y D21 a D24 de su enmienda de R3.
+D20 de su enmienda de R2, D21 a D24 de su enmienda de R3 y D25 y D26 de su enmienda de R5.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -301,7 +302,7 @@ D20 de su enmienda de R2 y D21 a D24 de su enmienda de R3.
 | D7 | Ranking de 6 zonas, o de las agencias de la zona elegida | Las 120 agencias | 120 barras no caben en 1080 px ni se leen |
 | D8 | Embudo con parámetros declarados y una historia | Ruido sin historia | No hay serie pública del embudo; la historia une los dos reportes |
 | D9 | Metas solo de 2026; 2025 como año anterior | Rehacer el plan de 2025 | La meta de 2025 es su propio real más 6 %; rehacerla cambia el gold de Finanzas |
-| D10 | Drill-through de la agencia a la página 2 | Chip de agencia | Pasó la prueba 4 del paso 0 en el enlace público |
+| D10 | Drill-through de la agencia a la página 2 (reemplazada por D25) | Chip de agencia | Pasó la prueba 4 del paso 0 en el enlace público |
 | D11 | Embudo por cohorte de ingreso | Cada estado contado en la fecha de su evento | Las identidades de C11 son de cohorte, y un solo día en el agregado cumple D2. La fecha de desembolso ya la tiene K1 |
 | D12 | Seis estados al corte | Los cinco del pitch, con lo pendiente dentro de «Aprobada sin desembolso» | Lo pendiente al corte no es un desistimiento: mezclarlo baja K5 en las últimas semanas sin motivo de negocio |
 | D13 | Historia con dos causas: aprobación en Consumo y MYPE, ticket en Empresas | Solo la aprobación de Consumo y MYPE | El dato de V1 pone la brecha mayor en Empresas, con las mismas operaciones y menor ticket; contar solo la aprobación la contradice |
@@ -313,9 +314,11 @@ D20 de su enmienda de R2 y D21 a D24 de su enmienda de R3.
 | D19 | Cohorte de diciembre de 2024 con las tasas de 2025 y sin completar su cola; la S01 de 2025 es parcial y no sirve de año anterior | Solo desembolsadas, fuera del agregado | Las identidades y el agregado valen sin excepción. La S01 de 2025 ya es parcial en los desembolsos de V1 (desde el 02/01/2025), así que el embudo no la puede salvar |
 | D20 | Fechas hipotéticas, no guardadas, para la aprobada que no convierte y para la desistida | Decidir su estado sin fecha | Sin fecha, en las semanas recientes las que convierten quedan pendientes y las que no ya cuentan: K5 se hunde contra D12 |
 | D21 | Ranking de agencias por el avance del mes a la fecha, con la semana como punto | Por el avance de la semana | En la S39 la semana va de 14.9 % a 544.1 % por agencia: una operación de Empresas ordena el ranking. El mes a la fecha de la S39 va de 35.5 % a 256.5 % y la semana sigue a la vista |
-| D22 | La página 1 baja hasta zona y producto; el detalle de una agencia está en la página 2 | Cada cifra de la página 1 por agencia y producto | En una agencia, la semana de un producto son pocas operaciones y no ordena nada; el chip Agencia lleva a la página 2 y marca la agencia en el ranking |
+| D22 | La página 1 baja hasta zona y producto; el detalle de una agencia está en la página 2 | Cada cifra de la página 1 por agencia y producto | En una agencia, la semana de un producto son pocas operaciones y no ordena nada; el chip Agencia marca la agencia en el ranking y el detalle se ve en la página 2 (D25) |
 | D23 | Ejecutivos en la ventana fija S36 a S39, la de la S39 y la S40 | Una ventana móvil de 4 semanas hasta la elegida | La reunión del lunes mira a los ejecutivos con lo último cerrado; otra semana elegida no mueve la ventana y el panel lo dice |
 | D24 | Con menos de 80 % de la cohorte decidida, la tasa va atenuada, con el aviso «Cohorte en evaluación: N % decidida» y sin ΔPY (tarjetas de solicitudes y aprobación, embudo y K6). K4 a K6 no cambian de definición | Comparar a la misma edad de la cohorte | En la S39 están decididas el 40 % de Empresas y el 8 % de Hipotecario: su aprobación sale cerca de 100 % contra un año anterior ya maduro. Comparar a la misma edad pide fechas por solicitud en el modelo, contra D2 |
+| D25 | La agencia se elige en un chip sincronizado en las 2 páginas; en la página 1 solo marca su fila del ranking y «Ver sus ejecutivos ▸» navega a la página 2 | Drill-through nativo desde el ranking (D10) | En Deneb el drill-through pide clic derecho, y junto a un segmentador sobre la misma columna se intersectan en la página 2 ([ADR 0021](../../docs/adr/0021-chips-en-panel-con-la-agencia-sincronizada.md)) |
+| D26 | La zona se elige solo en el chip Zona; con ella, el ranking baja a sus agencias | Clic en la zona del ranking | Un visual no se filtra a sí mismo: el chip no se enteraría y habría dos estados de zona |
 
 ## 13. Fuentes consultadas el 2026-12-11
 

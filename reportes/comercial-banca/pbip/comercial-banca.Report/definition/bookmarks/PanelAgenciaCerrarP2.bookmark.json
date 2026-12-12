@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Panel Agencia Tendencia, cerrar",
+  "name": "PanelAgenciaCerrarP2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p2_btn_velo_agencia",
+      "p2_pnl_agencia",
+      "p2_seg_agencia",
+      "p2_btn_cerrar_agencia"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p2tendencia",
+    "sections": {
+      "p2tendencia": {
+        "visualContainers": {
+          "p2_btn_velo_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_pnl_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_seg_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_btn_cerrar_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

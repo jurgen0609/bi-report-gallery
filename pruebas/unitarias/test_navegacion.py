@@ -132,7 +132,8 @@ def tiene_navegacion(carpeta: Path) -> bool:
 
 
 # Reportes de varias páginas cuyo modelo ya está y sus páginas no: el tramo de páginas los saca.
-ESPERAN_NAVEGACION = {"comercial-banca"}
+# Hoy ninguno.
+ESPERAN_NAVEGACION: set[str] = set()
 
 VARIAS_PAGINAS = sorted(
     ruta.parents[4].name
@@ -143,7 +144,7 @@ REPORTES = [reporte for reporte in VARIAS_PAGINAS if tiene_navegacion(RAIZ / "re
 
 
 def test_hay_reportes_de_varias_paginas_que_revisar():
-    assert {"finanzas-banca", "operaciones-mineria"} <= set(REPORTES)
+    assert {"finanzas-banca", "operaciones-mineria", "comercial-banca"} <= set(REPORTES)
 
 
 def test_solo_esperan_navegacion_los_declarados():

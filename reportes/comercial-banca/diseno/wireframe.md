@@ -1,6 +1,8 @@
 # Wireframe del reporte: seguimiento comercial de Plenabank
 
-Estado: **firmado por Jurgen** (2026-12-11, R3 de V3 Comercial), sobre el prototipo publicado. Cada página responde
+Estado: **firmado por Jurgen** (2026-12-11, R3 de V3 Comercial), sobre el prototipo publicado. R5 cambió cómo se
+eligen la zona y la agencia (D25 y D26 de la spec): este documento describe lo construido y el prototipo conserva
+la interacción firmada en R3. Cada página responde
 preguntas de la sección 4 de la [spec](../spec.md) y cada KPI de la sección 5 tiene una casa. Las cifras de
 referencia son las del [prototipo](prototipo.html), que las lee del gold con `herramientas/extraer_prototipo.py` y
 las cuadra sin tolerancia con el manifiesto del generador (91 de 91 cifras de control: 45 de Comercial y 46 del
@@ -22,7 +24,8 @@ activa:
 | Pie | y 1044 a 1080 | fuente y página a la izquierda; «Origen y cifras de control» y «Corte al 30/09/2026» en x 1372, 524 x 26 | fuente y número de página | el enlace al overlay y la fecha de corte |
 
 La navegación nativa de Power BI va apagada ([ADR 0016](../../../docs/adr/0016-marca-y-navegacion-propia.md)). Cada
-chip abre su panel con un bookmark ([ADR 0015](../../../docs/adr/0015-selector-en-panel-y-navegacion-propia.md)).
+chip abre su panel con un bookmark ([ADR 0015](../../../docs/adr/0015-selector-en-panel-y-navegacion-propia.md),
+[ADR 0021](../../../docs/adr/0021-chips-en-panel-con-la-agencia-sincronizada.md)).
 
 Reglas comunes:
 
@@ -35,7 +38,12 @@ Reglas comunes:
   red» no lleva barra (su monto aplastaría las demás).
 - **Mes a la fecha:** el mes del último día hábil de la semana, hasta ese día (la S39 llega al viernes 25/09; la S31,
   que termina el domingo 02/08, mide julio completo). La meta del mes se reparte por días hábiles.
-- **Zona y producto filtran todo**; la agencia lleva a la página 2 (D10, D22).
+- **Zona y producto filtran todo.** La agencia se elige en su chip, vale en las 2 páginas y en la página 1 solo
+  marca su fila del ranking (D22, D25). Si no es de la zona elegida, manda en la página 2 y el chip lo dice
+  («CEN-07, de Centro»).
+- **Paneles de los chips:** las semanas van de la más reciente a la más antigua y las de 2025 llevan el año
+  («S39, 22 al 28/09/2025»); la lista de agencias sigue a la zona; un segundo clic en la fila marcada quita la
+  selección. El panel de agencia de la página 1 suma «Ver sus ejecutivos ▸».
 - **Notación:** real sólido (`principal`), meta en contorno (`tinta`), año anterior como raya (`serieSecundaria`) y
   la semana en curso rayada. Colores solo de `diseno/tactico/tokens.json`. Verde y rojo (`bien`, `falla`) solo en
   varianzas con signo.
@@ -71,16 +79,18 @@ Titular, según la semana y los filtros (el sujeto es «La red», la zona, el pr
 | Avance por producto | x 966, y 714, 930 x 330 | por producto: meta en contorno, real sólido y año anterior como raya; real, avance y ΔPY | Deneb | K1 | Empresas 111.4 de 146.6, 76.0 %, −21.0 %; MYPE 86.9 de 88.8, 97.8 %, +6.3 %; Consumo 107.2 de 113.5, 94.5 %, +1.4 %; Hipotecario 42.0 de 48.5, 86.7 %, −11.5 % |
 
 **Ranking (D7, D21).** Sin zona elegida: las 6 zonas por el avance de la semana, de menor a mayor, con «Toda la
-red» como fila de referencia; columnas «Semana» y «Mes». Clic en una zona: sus agencias por el avance del **mes a la
+red» como fila de referencia; columnas «Semana» y «Mes». Con una zona en el chip Zona (D26): sus agencias por el avance del **mes a la
 fecha** (barra), con la semana como punto; columnas «Mes» y «Semana» y la fila «Toda {zona}». Con Centro en la S39:
 Toda Centro 78.0 % en el mes (61.0 % en la semana), de CEN-07 con 52.5 % (39.6 %) a CEN-01 con 106.3 % (71.7 %).
 El eje se ajusta a la cifra mayor, con tope de 260 %: una barra que lo pasa se corta en el borde y un punto que lo
 pasa va como flecha. En toda la red, el mes a la fecha de una agencia va de
-35.5 % a 256.5 % y la semana, de 14.9 % a 544.1 %. Clic en una agencia: drill-through a la página 2 (D10).
+35.5 % a 256.5 % y la semana, de 14.9 % a 544.1 %. La agencia elegida en
+el chip queda marcada en esta lista. El clic en una fila no filtra: los subtítulos dicen «Elige una zona en el chip
+Zona para ver sus agencias» y «Elige una agencia en el chip Agencia para ver sus ejecutivos» (D25, D26).
 
 **Producto elegido.** Filtra las tarjetas, el ranking de zonas, el embudo y la tendencia; en el panel de producto
 los demás van atenuados. Las agencias no bajan a producto (D22): con zona y producto elegidos, el ranking de
-agencias muestra todos los productos y lo dice.
+agencias muestra todos los productos y lo dice («Sin filtro de producto.»).
 
 Con la S40, la tarjeta 3 da 15,631 ingresadas con 61 % decidida: la tarjeta 4 y el embudo van atenuados y sin ΔPY.
 
@@ -102,7 +112,7 @@ fecha».
 **Ventana de ejecutivos (D15, D23).** Fija, de S36 a S39: es la de las 4 semanas cerradas hasta la S39 y la S40.
 Con otra semana elegida la ventana no se mueve y el subtítulo del panel suma «La ventana es fija: vale para la S39
 y la S40». Los pares son los ejecutivos de la misma cartera y zona (grupos de 12 a 182). No hay meta por ejecutivo:
-el panel dice «contra la mediana de sus pares». Un enlace del panel quita la agencia y vuelve a las colocaciones.
+el panel dice «contra la mediana de sus pares». El pie del panel dice cómo volver a las colocaciones: quitar la agencia en el chip Agencia.
 
 **Colocaciones (K7).** Saldo de setiembre de 2026, el último mes del período (un saldo no se suma en el tiempo): no
 cambia con la semana y el subtítulo lo dice.
@@ -125,8 +135,9 @@ R4 crea la columna de orden en el modelo (pendiente de R2: `Estado` y `Cartera` 
   tarjeta); cohortes sin madurar; los seis estados; el ranking de agencias por el mes a la fecha, y ejecutivos sin
   meta propia, contra la mediana de sus pares en la ventana S36 a S39. Texto sin cifras que dependan de la semana.
 - **«Origen y cifras de control»**, ventana central (x 200, y 120, 1520 x 900), abierta desde el pie: semilla,
-  parámetros del embudo (sección 8 de la spec), la cita de HMDA, el corte y C1 a C15 con su valor en Python
-  (manifiesto), SQL (dbt) y DAX, y su estado.
+  parámetros del embudo (sección 8 de la spec), la cita de HMDA, el corte y las 46 cifras de control C10 a C13 con
+  su valor en Python (manifiesto), SQL (dbt) y DAX en vivo, sin la selección de los chips, y su estado. C1 a C8 se
+  citan como cuadradas en el cuadre del modelo; C9 y C14 son pruebas de dbt y C15, del gate de datos.
 
 ## Formato de las cifras
 
@@ -144,8 +155,8 @@ Una sola convención en textos, tablas, gráficos y tooltips:
 
 - **La meta semanal y la del mes a la fecha son medidas**, con el prorrateo por días hábiles de la sección 6 de la
   spec; C1 a C4 y C7 se cuadran en DAX contra el manifiesto.
-- **Alcance de la página 1 (D22):** las cifras bajan hasta zona y producto. La agencia es un drill-through a la
-  página 2 y el ranking de agencias no se filtra por producto.
+- **Alcance de la página 1 (D22):** las cifras bajan hasta zona y producto. La agencia va en un chip sincronizado
+  con la página 2 (D25) y el ranking de agencias no se filtra por producto.
 - **Ventana de ejecutivos (D23):** S36 a S39, fija; no depende del chip Semana. El panel lo dice fuera de la S39 y la
   S40.
 - **Madurez (D24):** una medida de % decidida de la cohorte y el umbral de 80 % como constante del modelo; debajo del

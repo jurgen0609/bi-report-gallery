@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Panel Zona Metas, abrir",
+  "name": "PanelZonaAbrirP1",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p1_btn_velo_zona",
+      "p1_pnl_zona",
+      "p1_seg_zona",
+      "p1_btn_cerrar_zona"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p1metas",
+    "sections": {
+      "p1metas": {
+        "visualContainers": {
+          "p1_btn_velo_zona": {
+            "singleVisual": {}
+          },
+          "p1_pnl_zona": {
+            "singleVisual": {}
+          },
+          "p1_seg_zona": {
+            "singleVisual": {}
+          },
+          "p1_btn_cerrar_zona": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

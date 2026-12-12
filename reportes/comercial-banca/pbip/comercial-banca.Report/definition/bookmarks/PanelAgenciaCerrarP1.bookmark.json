@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Panel Agencia Metas, cerrar",
+  "name": "PanelAgenciaCerrarP1",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p1_btn_velo_agencia",
+      "p1_pnl_agencia",
+      "p1_seg_agencia",
+      "p1_btn_cerrar_agencia",
+      "p1_btn_ver_ejecutivos"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p1metas",
+    "sections": {
+      "p1metas": {
+        "visualContainers": {
+          "p1_btn_velo_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_pnl_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_seg_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_btn_cerrar_agencia": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_btn_ver_ejecutivos": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

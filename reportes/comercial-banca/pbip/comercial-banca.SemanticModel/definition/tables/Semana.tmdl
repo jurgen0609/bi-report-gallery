@@ -77,6 +77,16 @@ table Semana
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Semana ISO con el rango de días y el año si es de 2025, para la lista del chip.
+	column EtiquetaLista
+		dataType: string
+		lineageTag: 2d7e41df-ff21-55e2-a8d2-73f56e8561d5
+		summarizeBy: none
+		sourceColumn: [EtiquetaLista]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
 	column EnCurso
 		dataType: boolean
 		isHidden
@@ -188,6 +198,14 @@ table Semana
 				                    FORMAT( DAY( [Inicio] ), "00" ) & "/" & FORMAT( MONTH( [Inicio] ), "00" )
 				                )
 				                & " al " & FORMAT( DAY( [Fin] ), "00" ) & "/" & FORMAT( MONTH( [Fin] ), "00" ),
+				        "EtiquetaLista",
+				            "S" & FORMAT( Fecha[SemanaIso], "00" ) & ", "
+				                & IF(
+				                    MONTH( [Inicio] ) = MONTH( [Fin] ),
+				                    FORMAT( DAY( [Inicio] ), "00" ),
+				                    FORMAT( DAY( [Inicio] ), "00" ) & "/" & FORMAT( MONTH( [Inicio] ), "00" )
+				                )
+				                & " al " & FORMAT( DAY( [Fin] ), "00" ) & "/" & FORMAT( MONTH( [Fin] ), "00" ) & IF( Fecha[AnioIso] = 2025, "/2025", "" ),
 				        "EnCurso", [Fin] > _Corte,
 				        "ConMeta", Fecha[AnioIso] = 2026,
 				        "ConPy", Fecha[AnioIso] = 2026 && Fecha[SemanaIso] > 1,

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p1_grp_zona",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 43000,
+    "height": 1080,
+    "width": 1920,
+    "tabOrder": 43000
+  },
+  "visualGroup": {
+    "displayName": "GRP Panel Zona",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
