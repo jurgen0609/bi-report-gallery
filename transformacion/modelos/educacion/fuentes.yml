@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: educacion
+    description: Parquet del generador de educación, con los encabezados de UCI 697.
+    config:
+      meta:
+        external_location: "read_parquet('{{ var('ruta_datos') }}/educacion/{name}.parquet')"
+    tables:
+      - name: alumno

@@ -1,0 +1,202 @@
+{
+  "sector": "educacion",
+  "semilla": 20261213,
+  "archivos": [
+    {
+      "nombre": "alumno.parquet",
+      "filas": 4424,
+      "clave": [
+        "Fila"
+      ],
+      "sha256": "f08c9c979dcf73e66523c4d44821f551c4f6cd156006e77753a5ba78c5827200"
+    }
+  ],
+  "totales": {
+    "c02_columnas": {
+      "valor": "37",
+      "decimales": 0
+    },
+    "c02_filas": {
+      "valor": "4424",
+      "decimales": 0
+    },
+    "c03_abandona": {
+      "valor": "1421",
+      "decimales": 0
+    },
+    "c03_dropout": {
+      "valor": "1421",
+      "decimales": 0
+    },
+    "c03_enrolled": {
+      "valor": "794",
+      "decimales": 0
+    },
+    "c03_graduate": {
+      "valor": "2209",
+      "decimales": 0
+    },
+    "c03_no_abandona": {
+      "valor": "3003",
+      "decimales": 0
+    },
+    "c04_carrera_171": {
+      "valor": "215",
+      "decimales": 0
+    },
+    "c04_carrera_33": {
+      "valor": "12",
+      "decimales": 0
+    },
+    "c04_carrera_8014": {
+      "valor": "215",
+      "decimales": 0
+    },
+    "c04_carrera_9003": {
+      "valor": "210",
+      "decimales": 0
+    },
+    "c04_carrera_9070": {
+      "valor": "226",
+      "decimales": 0
+    },
+    "c04_carrera_9085": {
+      "valor": "337",
+      "decimales": 0
+    },
+    "c04_carrera_9119": {
+      "valor": "170",
+      "decimales": 0
+    },
+    "c04_carrera_9130": {
+      "valor": "141",
+      "decimales": 0
+    },
+    "c04_carrera_9147": {
+      "valor": "380",
+      "decimales": 0
+    },
+    "c04_carrera_9238": {
+      "valor": "355",
+      "decimales": 0
+    },
+    "c04_carrera_9254": {
+      "valor": "252",
+      "decimales": 0
+    },
+    "c04_carrera_9500": {
+      "valor": "766",
+      "decimales": 0
+    },
+    "c04_carrera_9556": {
+      "valor": "86",
+      "decimales": 0
+    },
+    "c04_carrera_9670": {
+      "valor": "268",
+      "decimales": 0
+    },
+    "c04_carrera_9773": {
+      "valor": "331",
+      "decimales": 0
+    },
+    "c04_carrera_9853": {
+      "valor": "192",
+      "decimales": 0
+    },
+    "c04_carrera_9991": {
+      "valor": "268",
+      "decimales": 0
+    },
+    "c04_carreras": {
+      "valor": "17",
+      "decimales": 0
+    },
+    "c04_carreras_con_dos_turnos": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c08_ambas": {
+      "valor": "286",
+      "decimales": 0
+    },
+    "c08_bajo_mitad": {
+      "valor": "1028",
+      "decimales": 0
+    },
+    "c08_marcados": {
+      "valor": "1270",
+      "decimales": 0
+    },
+    "c08_pension_atrasada": {
+      "valor": "528",
+      "decimales": 0
+    },
+    "c08_sin_unidades": {
+      "valor": "180",
+      "decimales": 0
+    },
+    "c09_beca_no": {
+      "valor": "3325",
+      "decimales": 0
+    },
+    "c09_beca_si": {
+      "valor": "1099",
+      "decimales": 0
+    },
+    "c09_edad_19_o_menos": {
+      "valor": "1952",
+      "decimales": 0
+    },
+    "c09_edad_20_a_24": {
+      "valor": "1334",
+      "decimales": 0
+    },
+    "c09_edad_25_o_mas": {
+      "valor": "1138",
+      "decimales": 0
+    },
+    "c09_estado_civil_otro": {
+      "valor": "505",
+      "decimales": 0
+    },
+    "c09_estado_civil_soltero": {
+      "valor": "3919",
+      "decimales": 0
+    },
+    "c09_genero_hombre": {
+      "valor": "1556",
+      "decimales": 0
+    },
+    "c09_genero_mujer": {
+      "valor": "2868",
+      "decimales": 0
+    },
+    "c09_internacional_distinto_de_nacionalidad": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c09_internacional_no": {
+      "valor": "4314",
+      "decimales": 0
+    },
+    "c09_internacional_si": {
+      "valor": "110",
+      "decimales": 0
+    },
+    "c09_nacionalidad_otra": {
+      "valor": "110",
+      "decimales": 0
+    },
+    "c09_nacionalidad_portuguesa": {
+      "valor": "4314",
+      "decimales": 0
+    }
+  },
+  "origen": {
+    "url": "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip",
+    "sha256_zip": "e90e55fd65ec462ae283ebeb2cca409319e3460ed898d8754f62fb35cc83a65d",
+    "sha256_csv": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+    "licencia": "CC BY 4.0"
+  }
+}
