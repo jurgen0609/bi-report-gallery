@@ -5,13 +5,14 @@ reproducibles: generador con semilla fija o fuente pública, estrella en DuckDB 
 
 *Power BI reports by business area, each designed for its audience and built on reproducible data. Written in Spanish.*
 
-Estado: 2 reportes publicados.
+Estado: 3 reportes publicados.
 
 ## Reportes
 
 | Reporte | Área y sector | Nivel | Audiencia | Enlace |
 |---|---|---|---|---|
 | [Planeamiento financiero](#planeamiento-financiero) | Finanzas, banca | Estratégico | Gerencia de Finanzas y directorio | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZDkzNzkxMDItNTc1Yi00YThlLTgwNTgtZjE3NjE3ODI5ZWYyIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
+| [Seguimiento comercial](#seguimiento-comercial) | Comercial, banca | Táctico | Gerencia comercial, jefes zonales y de agencia | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiY2VkNGE0NGEtYjUwYy00YzQ5LTgwMGMtM2YwZTJmZGZmMmQwIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 | [Carguío y acarreo](#carguío-y-acarreo) | Operaciones, minería | Operativo | Supervisor de turno de carguío y acarreo | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 
 ## Planeamiento financiero
@@ -48,6 +49,53 @@ repo; y el reporte publicado se probó [en el servicio](reportes/finanzas-banca/
 *Financial planning for a fictional bank: is net income on plan? A strategic, two-page Power BI report (actual vs.
 plan, prior year and year-end forecast) on synthetic data calibrated with public series. The model ties out on 278 of
 278 control figures.*
+
+## Seguimiento comercial
+
+**La pregunta de los 5 segundos:** ¿llegamos a la meta de desembolsos de la semana y quién nos dejó atrás? Se
+responde sin hacer un clic.
+
+Dos páginas de nivel táctico para la reunión del lunes de la gerencia comercial de Plenabank, con sus jefes zonales y
+de agencia: la semana ISO cerrada contra su meta, el ranking de zonas y agencias, el embudo de solicitudes, los
+ejecutivos contra la mediana de sus pares y el tiempo de respuesta. La semana, la zona, el producto y la agencia se
+eligen en cuatro chips de la cabecera.
+
+El reto de modelado: la meta vive al mes, la reunión es por semana y las semanas no respetan el borde del mes. La meta
+semanal no se guarda: es una medida que reparte el plan de cada mes por sus días hábiles.
+
+[![Página 1, Metas de la semana: titular con el avance y la zona más atrasada, cuatro cifras, ranking de zonas, embudo de solicitudes y avance por producto](docs/img/comercial-banca-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiY2VkNGE0NGEtYjUwYy00YzQ5LTgwMGMtM2YwZTJmZGZmMmQwIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
+
+Cifras de la semana 39 (21 al 27/09/2026), con corte al 30/09/2026, datos sintéticos:
+
+| Cifra | Valor |
+|---|---|
+| Desembolsos de la semana, contra una meta de 397.4 M | 347.6 M (87.5 %) |
+| Variación contra la misma semana de 2025 | −7.6 % |
+| Setiembre de 2026, contra una meta de 1,748.6 M | 1,660.1 M (94.9 %) |
+| Zona más atrasada de la semana: Centro | 61.0 % de su meta |
+| Tasa de aprobación de la cohorte, contra 66.8 % un año antes | 60.1 % |
+
+**La historia del dato:** de enero a setiembre de 2026 la red llega a 93.4 % de su meta por dos causas. En Consumo y
+MYPE se aprueba menos (la aprobación baja 7 y 6 puntos) y en Empresas las operaciones son casi las mismas, con un
+ticket 3.2 % menor. Se lee junto a [Planeamiento financiero](#planeamiento-financiero): la morosidad baja y los
+desembolsos no llegan.
+
+**Decisiones:**
+
+- El embudo de solicitudes se deriva de los desembolsos, que no cambian ([ADR 0018](docs/adr/0018-embudo-derivado-de-los-desembolsos.md)).
+- La semana ISO, la meta prorrateada y las selecciones son medidas ([ADR 0019](docs/adr/0019-semana-y-meta-prorrateada.md)).
+- Cada reporte usa su modelo y una prueba mantiene conformes las tablas comunes ([ADR 0017](docs/adr/0017-un-modelo-por-reporte.md) y [ADR 0020](docs/adr/0020-conformidad-de-los-modelos-de-banca.md)).
+- La zona y la agencia se eligen en sus chips, sin drill-through ([ADR 0021](docs/adr/0021-chips-en-panel-con-la-agencia-sincronizada.md)).
+- Lo que se publica de cada reporte sale de `main` ([ADR 0011](docs/adr/0011-lo-publicado-sale-de-main.md)).
+
+**Cómo se verificó:** el generador, dbt y DAX calculan las cifras de control por separado y el modelo cuadra en
+[23,217 de 23,217 cifras](reportes/comercial-banca/qa/cuadre-modelo.json); un [gate de calidad](docs/qa/gate.md)
+recorre el repo; y el reporte publicado se probó [en el servicio](reportes/comercial-banca/qa/servicio.md). Más
+detalle en la [spec](reportes/comercial-banca/spec.md) y en el [diccionario de datos](docs/diccionario/banca.md).
+
+*Weekly sales tracking for a fictional bank: did we hit the disbursement target, and who fell behind? A tactical,
+two-page Power BI report (ISO week vs. prorated monthly target, zone and branch ranking, application funnel and peer
+comparison) on synthetic data. The model ties out on 23,217 of 23,217 control figures.*
 
 ## Carguío y acarreo
 
