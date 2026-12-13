@@ -246,8 +246,11 @@ segmento y estado. Modelo:
 
 ## KPI y medidas
 
-Cada KPI de la [spec, sección 5](../../reportes/finanzas-banca/spec.md#5-kpis) y las medidas DAX del modelo de
-Finanzas que lo calculan.
+Cada KPI de la spec de su reporte y las medidas DAX del modelo que lo calculan.
+
+### Planeamiento financiero
+
+Los KPI de la [spec de Finanzas, sección 5](../../reportes/finanzas-banca/spec.md#5-kpis).
 
 | KPI | Medidas |
 |---|---|
@@ -259,3 +262,19 @@ Finanzas que lo calculan.
 | K6 Cobertura | `Cobertura Real`, `Cobertura Año Anterior` |
 | K7 Margen financiero bruto | `Margen Financiero Bruto Real`, `Margen Financiero Bruto Plan` |
 | K8 Palancas del puente | `Puente Volumen`, `Puente Mix`, `Puente Tasa`, `Puente Riesgo de Crédito`, `Puente Gastos`, `Puente Otros` |
+
+### Seguimiento comercial
+
+Los KPI de la [spec de Comercial, sección 5](../../reportes/comercial-banca/spec.md#5-kpis). La meta de la semana y
+la del mes a la fecha salen de repartir el plan de cada mes por sus días hábiles. La mediana de los pares de un
+ejecutivo (D6 de la spec) va con K2.
+
+| KPI | Medidas |
+|---|---|
+| K1 Avance de desembolsos | `Desembolsos Semana`, `Meta Semana`, `Desembolsos Avance Semana`, `Desembolsos Mes a la Fecha`, `Meta Mes a la Fecha`, `Desembolsos Avance Mes`, `Meta Prorrateada` |
+| K2 Operaciones y ticket | `Desembolsos Operaciones Semana`, `Desembolsos Operaciones Mes a la Fecha`, `Equipo Operaciones`, `Equipo Ticket`, `Pares Mediana Monto`, `Pares Mediana Operaciones` |
+| K3 Solicitudes ingresadas | `Solicitudes Ingresadas`, `Solicitudes Ingresadas Año Anterior` |
+| K4 Tasa de aprobación | `Solicitudes Aprobadas`, `Solicitudes Decididas`, `Solicitudes Aprobación`, `Solicitudes Aprobación Año Anterior` |
+| K5 Conversión a desembolso | `Solicitudes Desembolsadas`, `Solicitudes Sin Desembolso`, `Solicitudes Conversión`, `Solicitudes Conversión Año Anterior` |
+| K6 Tiempo de respuesta | `Solicitudes Respuesta Días`, `Solicitudes En Estándar`, `Estándar Respuesta Días` |
+| K7 Colocaciones contra meta | `Colocaciones Saldo`, `Colocaciones Meta`, `Colocaciones Avance` |

@@ -1,7 +1,7 @@
 """Prueba el diccionario de cada sector contra su gold y contra las medidas de su modelo.
 
 Entradas  : ``docs/diccionario/<sector>.md``, ``gold/<sector>/*.parquet`` y el ``Medidas.tmdl``
-            del reporte de cada sector.
+            de cada reporte del sector.
 Salidas   : falla si el diccionario omite una columna o nombra una columna o medida que no existe.
 """
 
@@ -15,8 +15,12 @@ from herramientas.introspectar_gold import introspectar
 RAIZ = Path(__file__).resolve().parents[2]
 SECTORES = ("banca", "mineria")
 RUTA_DICCIONARIO = RAIZ / "docs/diccionario/banca.md"
-REPORTE_POR_SECTOR = {"banca": "finanzas-banca", "mineria": "operaciones-mineria"}
-SECCION_KPI = "## KPI y medidas"
+# Cada mapa de KPI: sector del diccionario, reporte dueño de las medidas y encabezado de su tabla.
+MAPAS_KPI = (
+    ("banca", "finanzas-banca", "### Planeamiento financiero"),
+    ("banca", "comercial-banca", "### Seguimiento comercial"),
+    ("mineria", "operaciones-mineria", "## KPI y medidas"),
+)
 PATRON_TABLA = re.compile(r"^## `(?P<tabla>(?:dim|hecho)_\w+)`$")
 PATRON_COLUMNA = re.compile(r"^\| `(?P<columna>\w+)` \|")
 PATRON_NOMBRE = re.compile(r"`([^`]+)`")
@@ -49,14 +53,17 @@ def comparar(diccionario: dict[str, list[str]], gold: dict[str, list[str]]) -> l
     return problemas
 
 
-def ruta_medidas(sector: str) -> Path:
-    reporte = REPORTE_POR_SECTOR[sector]
-    return RAIZ / f"reportes/{reporte}/pbip/{reporte}.SemanticModel/definition/tables/Medidas.tmdl"
+def medidas_del_modelo(reporte: str) -> set[str]:
+    ruta = RAIZ / f"reportes/{reporte}/pbip/{reporte}.SemanticModel/definition/tables/Medidas.tmdl"
+    return {
+        medida["citada"] or medida["simple"]
+        for medida in PATRON_MEDIDA.finditer(ruta.read_text(encoding="utf-8"))
+    }
 
 
-def medidas_citadas(texto: str) -> set[str]:
+def medidas_citadas(texto: str, encabezado: str) -> set[str]:
     """Nombres entre comillas invertidas de la última columna de cada fila de KPI."""
-    seccion = texto.split(SECCION_KPI)[1]
+    seccion = texto.split(f"\n{encabezado}\n")[1].split("\n### ")[0]
     return {
         nombre
         for linea in seccion.splitlines()
@@ -87,23 +94,16 @@ def test_una_fila_borrada_del_diccionario_se_reporta():
     ]
 
 
-@pytest.mark.parametrize("sector", SECTORES)
-def test_cada_medida_del_mapa_de_kpi_existe_en_el_modelo(sector):
+@pytest.mark.parametrize(("sector", "reporte", "encabezado"), MAPAS_KPI)
+def test_cada_medida_del_mapa_de_kpi_existe_en_el_modelo(sector, reporte, encabezado):
     ruta = RAIZ / "docs/diccionario" / f"{sector}.md"
-    citadas = medidas_citadas(ruta.read_text(encoding="utf-8"))
-    modelo = {
-        medida["citada"] or medida["simple"]
-        for medida in PATRON_MEDIDA.finditer(ruta_medidas(sector).read_text(encoding="utf-8"))
-    }
+    citadas = medidas_citadas(ruta.read_text(encoding="utf-8"), encabezado)
     assert citadas
-    assert sorted(citadas - modelo) == []
+    assert sorted(citadas - medidas_del_modelo(reporte)) == []
 
 
 def test_una_medida_mal_citada_se_reporta():
     texto = (RAIZ / "docs/diccionario/mineria.md").read_text(encoding="utf-8")
     renombrada = texto.replace("`Ritmo Requerido`", "`Ritmo Requeridoo`")
-    modelo = {
-        medida["citada"] or medida["simple"]
-        for medida in PATRON_MEDIDA.finditer(ruta_medidas("mineria").read_text(encoding="utf-8"))
-    }
-    assert sorted(medidas_citadas(renombrada) - modelo) == ["Ritmo Requeridoo"]
+    citadas = medidas_citadas(renombrada, "## KPI y medidas")
+    assert sorted(citadas - medidas_del_modelo("operaciones-mineria")) == ["Ritmo Requeridoo"]
