@@ -24,6 +24,8 @@ class Reporte:
     graficos_deneb: int
     # Todo format() de un tooltip declara su unidad: la alternancia de unidades del reporte.
     unidades: str
+    # Gráficos sin tooltip a propósito: su visual queda debajo de otro y no recibe el puntero.
+    sin_tooltip: frozenset[str] = frozenset()
 
     @property
     def carpeta_pbip(self) -> Path:
@@ -51,7 +53,12 @@ class Reporte:
 REPORTES = [
     Reporte("finanzas-banca", graficos_deneb=5, unidades="M|K|%|pp"),
     Reporte("operaciones-mineria", graficos_deneb=1, unidades="t"),
-    Reporte("comercial-banca", graficos_deneb=6, unidades="M|K|%|pp|solicitudes"),
+    Reporte(
+        "comercial-banca",
+        graficos_deneb=6,
+        unidades="M|K|%|pp|solicitudes",
+        sin_tooltip=frozenset({"p2_grf_colocaciones"}),
+    ),
 ]
 CASOS_DENEB = [
     pytest.param(reporte, ruta, id=f"{reporte.nombre}-{ruta.parent.name}")
@@ -110,5 +117,5 @@ def test_cada_grafico_usa_coma_de_miles_y_punto_decimal(reporte: Reporte, ruta: 
 def test_cada_cifra_de_tooltip_declara_su_unidad(reporte: Reporte, ruta: Path) -> None:
     tooltips = [t["signal"] for t in buscar_valores(leer_spec(ruta), "tooltip")]
 
-    assert tooltips
+    assert bool(tooltips) == (ruta.parent.name not in reporte.sin_tooltip)
     assert [t for t in tooltips if reporte.patron_formato_sin_unidad.search(t)] == []

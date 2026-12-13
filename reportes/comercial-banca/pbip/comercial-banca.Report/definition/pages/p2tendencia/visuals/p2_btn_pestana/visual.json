@@ -198,7 +198,7 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'PageNavigation'"
+                  "Value": "'Bookmark'"
                 }
               }
             },
@@ -209,10 +209,10 @@
                 }
               }
             },
-            "navigationSection": {
+            "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'p1metas'"
+                  "Value": "'PanelAgenciaCerrarP1'"
                 }
               }
             }
