@@ -1,0 +1,390 @@
+# Spec V4: Alumnos en riesgo de abandono del Instituto Politécnico Brezania
+
+Estado: **firmada por Jurgen** (2026-12-13), con el nombre Brezania. Es el paso R1 de la receta de cada reporte de la vitrina; el
+siguiente es R2 (datos). Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
+entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
+se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
+cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
+
+## 1. Problema y alcance
+
+Al cierre del primer semestre, un tutor de una institución de educación superior tiene cientos de alumnos y tiempo
+para llamar a pocos. Un tercio de los que ingresan abandona antes de terminar, y casi siempre se sabe tarde. El dato
+para adelantarse existe (cómo ingresó cada alumno y cómo le fue en su primer semestre), pero llega como una planilla
+de notas que no dice a quién llamar primero ni por qué.
+
+**Dentro del alcance**
+
+- Descarga de UCI 697 con sha256, staging en dbt, un modelo de clasificación en `ml/desercion/` (líneas base,
+  validación cruzada, selección, una corrida sobre la prueba, calibración, desempeño por grupo, prueba de
+  sensibilidad, model card y predicciones con huella), marts y gold en Parquet con sus cifras de control, modelo de
+  Power BI propio (ADR 0017) y un reporte de 2 páginas con nivel operativo.
+- Un solo corte: el cierre del primer semestre. La lista del reporte es la cohorte de prueba, predicha fuera de
+  muestra (D5).
+
+**Fuera del alcance (camino de crecimiento, se documenta y no se construye)**
+
+- Un corte por semestre con la lista del semestre vigente, predicción programada y monitoreo de deriva.
+- Qué hizo el tutor con cada alumno y si la llamada funcionó: el dataset no lo trae. El modelo ordena el riesgo; no
+  dice qué intervención sirve.
+- Seguridad por carrera o por tutor: Publish to Web no admite RLS. En producción, roles sobre `dim_carrera`.
+- Una prueba en el tiempo (entrenar con unos años y probar con el siguiente): el dataset no trae el año de ingreso
+  (D19).
+
+## 2. Institución ficticia y origen real
+
+**Instituto Politécnico Brezania** (elegido por Jurgen en la firma, 2026-12-13). Nombre de una palabra inventada, en el
+estilo de las empresas de la vitrina, sin región ni ciudad real. Monograma «B», distinto de la «P» de Plenabank y de
+la «C» de Cuprandes.
+
+Comprobación del 2026-12-13 (búsqueda web del nombre exacto, solo y con «instituto», «politécnico» o «universidad»):
+
+| Candidato | Resultado | Estado |
+|---|---|---|
+| Brezania | Ninguna institución, empresa ni marca. Lo más cercano son pueblos de Eslovaquia y Eslovenia llamados Brezina o Brezje, que no se confunden | **elegido** |
+| Serrabel | Ninguna coincidencia exacta; lo más cercano es la comarca de Serrablo (Huesca). Lleva «serra», palabra común en Portugal, el país del origen real | alternativa |
+| Aulandia | Ninguna coincidencia exacta; lo más cercano es Aulandra, un género de plantas. Evoca «aula», pero se lee como marca infantil | alternativa |
+| Vallemar | Existe Vallemar International School (La Nucía, Alicante) | descartado |
+| Tesvalle | Se parece a «Tec Valles», el Instituto Tecnológico de Ciudad Valles (México) | descartado |
+| Montelar | Montelavar es un pueblo de Portugal y hay un restaurante «Mordiscos Montelar» | descartado |
+| Norvalle | Sin coincidencia exacta, pero se parece a Univalle (Universidad del Valle, Colombia) | descartado |
+| Quintalba | Se parece a Quintela, parroquia de Portugal | descartado |
+| Ribalto | Se parece al IES Francisco Ribalta (Castellón) | descartado |
+
+Lista de términos prohibidos del autor sobre los tres que quedan: 0 coincidencias.
+
+**Origen real.** Los datos son de alumnos de un politécnico de Portugal que ingresaron entre 2008/09 y 2018/19,
+publicados por UCI con licencia CC BY 4.0. Cita de UCI: Realinho, V., Vieira Martins, M., Machado, J., & Baptista,
+L. (2021). Predict Students' Dropout and Academic Success [Dataset]. UCI Machine Learning Repository.
+https://doi.org/10.24432/C5MC89. El nombre ficticio es la etiqueta de la demo; el pie y el overlay de origen dicen
+de dónde salen los datos y que la institución está renombrada. No hay nombres de alumnos: cada uno tiene un id
+sintético (D13).
+
+## 3. Audiencia, nivel y ritmo
+
+| Aspecto | Definición |
+|---|---|
+| Audiencia | Tutor o coordinador de bienestar estudiantil, en su escritorio |
+| Nivel | Operativo: una lista de acción ordenada, alumno por alumno, con el motivo de cada uno |
+| Ritmo | Semanal durante el segundo semestre: el tutor avanza la lista; el reporte es la foto del corte |
+| Interacción | Un chip Carrera, agrupado por turno, con su panel (D14); pestañas propias de página |
+| Prueba de los 5 segundos | «¿A quién llamo primero y por qué?» se responde sin hacer un clic |
+
+## 4. Preguntas de negocio
+
+| # | Pregunta | Decisión que habilita | KPIs (sección 5) | Página |
+|---|---|---|---|---|
+| P1 | ¿A qué alumnos llamo primero? | El orden de las llamadas de la semana, dentro de la capacidad | K3, K4 | Lista de acción |
+| P2 | ¿Por qué está en riesgo cada uno? | Qué ofrecer en la llamada: tutoría académica, bienestar o apoyo económico | razones (sección 8) | Lista de acción |
+| P3 | Si llamo al 15 % de mayor riesgo, ¿cuántos abandonos encuentro, contra la regla simple y el azar? | Usar el modelo o quedarse con la regla | K1, K2, K7 | Cómo decide el modelo |
+| P4 | Cuando el modelo dice 40 %, ¿abandonan 4 de cada 10? | Cuánto creerle a la probabilidad de un alumno | K5, K6 | Cómo decide el modelo |
+| P5 | ¿Encuentra igual de bien a los abandonos de cada grupo? | Si la lista deja de lado a un grupo y hay que compensarlo | K8 | Cómo decide el modelo |
+| P6 | ¿Cuánto depende de las variables que no se sabe cuándo se midieron? | Cuánto confiar en las razones económicas | K1, K2 del modelo de sensibilidad | Cómo decide el modelo |
+
+## 5. KPIs
+
+Cada definición cita su base pública. Donde la vitrina fija una convención propia, lo dice. Abandono es la clase
+positiva (sección 6). La capacidad es 133 alumnos (D9).
+
+| # | KPI | Definición | Fuente pública |
+|---|---|---|---|
+| K1 | PR-AUC | Average precision: la suma de (R_n − R_(n−1)) × P_n en cada umbral, con P y R la precisión y el recall en ese umbral. Resume la curva de precisión y recall sin interpolar | scikit-learn, `average_precision_score`; Saito y Rehmsmeier (2015) para preferirla a ROC con clases desbalanceadas |
+| K2 | Recall en la capacidad | Abandonos entre los 133 de mayor riesgo / abandonos de la cohorte de prueba | Recall de scikit-learn sobre los 133 primeros; el corte en la capacidad es convención propia |
+| K3 | Precisión en la capacidad | Abandonos entre los 133 / 133 | Precisión de scikit-learn sobre los 133 primeros; convención propia |
+| K4 | Abandono esperado en la lista | Suma de las probabilidades de los 133: cuántos abandonos espera el modelo entre los que se llaman | Convención propia; en la página 2 se compara con K3 × 133 |
+| K5 | Brier | Media del cuadrado de la diferencia entre la probabilidad y el resultado (1 abandona, 0 no), de 0 a 1 | scikit-learn, `brier_score_loss` |
+| K6 | Calibración por decil | En 10 grupos de igual número de alumnos por probabilidad: probabilidad media dicha contra tasa real de abandono | scikit-learn, `calibration_curve` con `strategy="quantile"` y `n_bins=10` |
+| K7 | Ventaja sobre la regla | K2 del modelo menos K2 de la regla simple, en puntos porcentuales | Convención propia; es el umbral de entrada de la decisión 4 |
+| K8 | Desempeño por grupo | K2 y K5 por grupo (sección 8, D11): de los abandonos del grupo, cuántos caen en los 133 | Mitchell et al. (2019): la model card reporta la evaluación desagregada por grupos |
+
+**Notación.** Gris para el contexto y un solo color de acción para los que están dentro de la capacidad. El rojo y
+el verde no se usan para un alumno: la lista dice «a llamar», no «malo». Los métodos de la página 2 llevan forma
+además de color: modelo con línea sólida, regla con línea discontinua y azar con línea punteada.
+
+## 6. Corte y objetivo
+
+- **Corte: el cierre del primer semestre** (aprobado en la guía de la vitrina, 2026-12-07). Es cuando el tutor
+  todavía puede actuar y ya hay notas.
+- **Objetivo binario.** UCI clasifica a cada alumno «at the end of the normal duration of the course» (3 años; 4 en
+  Enfermería) como `Dropout`, `Enrolled` o `Graduate`. Abandona = `Dropout`. `Enrolled` cuenta como no abandono
+  (aprobado): UCI no lo define, y se lee como «sigue matriculado al final de la duración normal».
+- **Qué se sabe al corte.** Lo de la matrícula y lo del primer semestre. Las 6 variables del segundo semestre y el
+  resultado final quedan fuera: usarlas sería mirar el futuro.
+- **Momento ambiguo (decisión 1).** UCI no dice cuándo se miden `Debtor`, `Tuition fees up to date` y
+  `Scholarship holder`, y su descripción general dice que el dataset trae «information known at the time of student
+  enrollment». Entran como conocidas al corte, el supuesto va a la model card y se publica el modelo sin ellas
+  (sección 8).
+- **Indicadores del año.** `Unemployment rate`, `Inflation rate` y `GDP` vienen de PORDATA según Realinho et al.
+  (2022), sin decir de qué año. Tienen 10 valores distintos: se leen como los del año de ingreso, conocidos al
+  matricularse. Marcan la cohorte de ingreso, no su orden (D19).
+
+## 7. Lista blanca al corte
+
+Las features se definen una vez, como lista blanca en el código de `ml/desercion/`, no como lista negra. Una prueba
+falla si entra una columna que no está aquí (C10). Nombres de `stg_alumno` en español sin tildes; el encabezado
+original de la columna 5 trae un tabulador al final (`'Daytime/evening attendance\t'`) que el staging quita.
+
+| # | Columna en UCI | `stg_alumno` | Momento | Papel |
+|---|---|---|---|---|
+| 1 | Marital status | `estado_civil` | matrícula | sensible, fuera (D2); grupo |
+| 2 | Application mode | `modo_postulacion` | matrícula | **entra** |
+| 3 | Application order | `orden_postulacion` | matrícula | **entra** |
+| 4 | Course | `codigo_carrera` | matrícula | **entra**; clave de `dim_carrera` |
+| 5 | Daytime/evening attendance | `turno_diurno` | matrícula | **entra**; agrupa el chip |
+| 6 | Previous qualification | `calificacion_previa` | matrícula | **entra** |
+| 7 | Previous qualification (grade) | `nota_calificacion_previa` | matrícula | **entra** |
+| 8 | Nacionality | `nacionalidad` | matrícula | sensible, fuera (D2); grupo |
+| 9 | Mother's qualification | `escolaridad_madre` | matrícula | **entra** |
+| 10 | Father's qualification | `escolaridad_padre` | matrícula | **entra** |
+| 11 | Mother's occupation | `ocupacion_madre` | matrícula | **entra** |
+| 12 | Father's occupation | `ocupacion_padre` | matrícula | **entra** |
+| 13 | Admission grade | `nota_admision` | matrícula | **entra** |
+| 14 | Displaced | `desplazado` | matrícula | **entra** |
+| 15 | Educational special needs | `necesidades_especiales` | matrícula | **entra** |
+| 16 | Debtor | `deudor` | ambiguo | **entra** como conocida al corte (decisión 1) |
+| 17 | Tuition fees up to date | `pension_al_dia` | ambiguo | **entra** como conocida al corte (decisión 1) |
+| 18 | Gender | `genero` | matrícula | sensible, fuera (D2); grupo |
+| 19 | Scholarship holder | `becario` | ambiguo | **entra** como conocida al corte (decisión 1); grupo |
+| 20 | Age at enrollment | `edad_ingreso` | matrícula | **entra**; grupo |
+| 21 | International | `internacional` | matrícula | sensible, fuera (D2); grupo. Es idéntica a nacionalidad distinta de la portuguesa (110 = 110, C9) |
+| 22 a 27 | Curricular units 1st sem (credited, enrolled, evaluations, approved, grade, without evaluations) | `unidades_acreditadas_s1`, `unidades_inscritas_s1`, `evaluaciones_s1`, `unidades_aprobadas_s1`, `nota_s1`, `unidades_sin_evaluacion_s1` | 1er semestre | **entran** |
+| 28 a 33 | Curricular units 2nd sem (las mismas 6) | los mismos nombres con `_s2` | 2do semestre | futuro, fuera |
+| 34 | Unemployment rate | `tasa_desempleo` | matrícula (supuesto, sección 6) | **entra** |
+| 35 | Inflation rate | `tasa_inflacion` | matrícula (supuesto) | **entra** |
+| 36 | GDP | `variacion_pib` | matrícula (supuesto) | **entra** |
+| 37 | Target | `situacion_final` | fin de la duración normal | objetivo; `abandona` = `Dropout` |
+
+**Cuentas.** 36 variables; salen 6 del segundo semestre y 4 sensibles: **26 entran**. El modelo de sensibilidad
+quita además las 3 de momento ambiguo: **23**. Las 6 del primer semestre se usan tal cual vienen: UCI no define
+«credited» ni «without evaluations», y la model card lo dice.
+
+## 8. Modelo
+
+Las decisiones 1 a 6 del pitch, escritas como reglas que M1 ejecuta sin elegir nada más. Todo lo que aquí no se fija
+y que mueva una cifra detiene M1 y vuelve a Opus.
+
+**Partición (decisión 5).** `train_test_split` estratificado por `abandona`, `test_size=0.2`, con la semilla
+`20261213` (D17), que va también al ADR del corte y la partición. Prueba de 885 alumnos (284 abandonos) y
+entrenamiento de 3,539 (1,137 abandonos) (C5). La prueba se guarda sin abrir hasta el paso 6 de abajo.
+
+**Validación cruzada.** `StratifiedKFold` de 5 pliegues, con mezcla y la misma semilla, sobre los 3,539. Cada
+métrica de validación es la media de los 5 pliegues, con los 5 valores publicados. En cada pliegue, la capacidad es
+el 15 % de su validación, redondeado hacia arriba.
+
+**Preparación, ajustada dentro de cada pliegue** (en un `Pipeline`). Las nominales (`modo_postulacion`,
+`codigo_carrera`, `calificacion_previa`, escolaridad y ocupación de los padres) van en one-hot, con las categorías
+de menos de 20 alumnos juntas en «otra» y las no vistas ignoradas. El resto (binarias, notas, unidades, edad,
+orden de postulación e indicadores del año) se estandariza. La misma preparación para los dos candidatos (D15).
+
+**Líneas base (decisión 4).**
+
+- Azar: recall en la capacidad igual a 133 / 885 = 15.03 %, calculado, sin sorteo (C16).
+- Regla simple (D8): marca al alumno si aprobó menos de la mitad de las unidades inscritas del primer semestre (con
+  0 inscritas, la razón vale 0) o si su pensión no está al día. Orden: primero los que cumplen las 2 condiciones,
+  después los que cumplen 1; dentro de cada nivel, menos unidades aprobadas primero y, al final, el id. Marca a
+  1,270 de 4,424 (28.71 %): más que la capacidad, así que su orden decide quién entra (C8).
+
+**Candidatos (decisión 3, D15).** Hiperparámetros de fábrica de scikit-learn, sin búsqueda y sin rebalanceo de
+clases; la versión se fija en M1 con 2 semanas o más en PyPI (hoy la estable es 1.10.0).
+
+- Regresión logística con la regularización L2 de fábrica (`alpha=1.0`, el `C=1.0` de las versiones anteriores),
+  el solver de fábrica y `max_iter=1000`. Un aviso de convergencia hace fallar la corrida.
+- `HistGradientBoostingClassifier` de fábrica (`learning_rate=0.1`, `max_iter=100`, `max_leaf_nodes=31`; sin early
+  stopping, que la fábrica activa recién con más de 10,000 filas) y `random_state` con la semilla.
+
+**Selección.** Gana la logística si su PR-AUC de validación queda a 0.02 o menos de la del boosting. Si el boosting
+gana por más, M1 se detiene antes de abrir la prueba y la forma de dar las razones vuelve a Opus y a Jurgen: la
+decisión 3 descarta SHAP (D16).
+
+**Umbral de entrada (decisión 4).** El elegido entra al reporte solo si su recall en la capacidad de validación
+supera al de la regla por 5 pp o más (K7). Si no, la lista del reporte es la de la regla, la página 2 lo dice y la
+model card lo publica.
+
+**Una sola corrida sobre la prueba.** El elegido se reentrena con los 3,539 y predice los 885 una vez. Esa corrida
+deja su registro (fecha, commit y huella) y produce K1 a K8 del elegido, de la regla y del azar. Si M2 pide
+reentrenar, la prueba ya no cuenta como intacta y la model card lo dice.
+
+**Calibración.** Se mide con K5 y K6, sin recalibrar: la logística da probabilidades y la página 2 muestra cuánto se
+cumplen.
+
+**Razones por alumno (D10).** El aporte de cada columna es su coeficiente por su desvío de la media del
+entrenamiento, en la escala ya preparada. Los aportes se suman por variable original (las columnas one-hot de una
+carrera son una razón) y quedan las 3 mayores positivas, de mayor a menor. Si un alumno tiene menos de 3 aportes
+positivos, lleva menos razones. Cada variable tiene un texto corto en un catálogo versionado, con el valor del
+alumno: «aprobó 2 de 6 unidades del 1er semestre», «pensión no al día», «nota de admisión 102.0».
+
+**Grupos (decisión 2, D11).** Se fijaron con las distribuciones de una sola variable, sin mirar el resultado:
+
+| Rasgo | Grupos | Alumnos en los 4,424 |
+|---|---|---|
+| Género | mujer (0), hombre (1) | 2,868 y 1,556 |
+| Nacionalidad | portuguesa, otra | 4,314 y 110 |
+| Internacional | no, sí | 4,314 y 110 (idéntica a nacionalidad) |
+| Estado civil | soltero, otro | 3,919 y 505 |
+| Edad al ingresar | 19 o menos, 20 a 24, 25 o más (la mediana es 20; de 17 a 70 años) | 1,952, 1,334 y 1,138 |
+| Beca | no, sí | 3,325 y 1,099 |
+
+Un grupo con menos de 30 alumnos en la prueba se publica con la marca «grupo chico: no se concluye». Con el reparto
+de los 4,424, «otra nacionalidad» tendría unos 22 en la prueba. La model card publica los 6 rasgos; la página 2, 4
+(género, nacionalidad, edad y beca): internacional repite a nacionalidad y estado civil queda en la card.
+
+**Sensibilidad (decisión 1).** El mismo candidato elegido, con la misma preparación y las 23 variables, en
+validación y en la misma corrida de prueba. Se publican sus K1 y K2 junto a los del modelo completo. La lista del
+reporte sale del modelo completo.
+
+**Determinismo (decisión 6).** Las probabilidades se redondean a 4 decimales con `numpy.round` antes de ordenar y
+antes de la huella. El puesto ordena por probabilidad de mayor a menor y, en empate, por id. El CI compara la huella
+de las predicciones en Linux con la de Windows (C14).
+
+## 9. Hechos y grano
+
+El modelo de datos del pitch, con dos hechos más (D18). Todo lo que el reporte muestra sale de `ml/desercion/` y de
+dbt; DAX solo filtra y suma.
+
+| Tabla | Grano | Filas esperadas | Columnas principales |
+|---|---|---|---|
+| `hecho_prediccion` | Alumno de la cohorte de prueba, al corte | 885 | `IdAlumno`, `Probabilidad` (4 decimales), `Puesto`, `EnCapacidad`, `MarcaRegla`, `PuestoRegla`, `EnCapacidadRegla`, `Abandona` (resultado real) y `MetodoLista` (modelo o regla, según el umbral de entrada) |
+| `hecho_razon` | Alumno por razón | 2,655 como máximo (885 × 3) | `IdAlumno`, `Orden` (1 a 3), `Variable`, `Aporte`, `Texto` |
+| `hecho_captura` | Percentil contactado por método | 300 (100 × 3) | `Percentil`, `Metodo` (modelo, regla, azar), `Contactados` (885 × percentil, hacia arriba), `Hallados`, `Recall` |
+| `hecho_calibracion` | Decil de probabilidad | 10 | `Decil`, `Alumnos`, `ProbabilidadMedia`, `TasaReal` |
+| `hecho_grupo` | Rasgo por grupo | 13 | `Rasgo`, `Grupo`, `Alumnos`, `Abandonos`, `EnCapacidad`, `Recall`, `Brier`, `GrupoChico` |
+| `hecho_metrica` | Modelo o método por métrica y muestra | se mide en M1 | `Modelo` (azar, regla, logística, boosting, sensibilidad), `Metrica` (K1, K2, K3, K5), `Muestra` (pliegue 1 a 5, media de validación, prueba), `Valor` |
+| `hecho_peso` | Variable original por modelo | 26 + 23 | `Modelo` (completo, sensibilidad), `Variable`, `Peso` (suma del valor absoluto de sus coeficientes en la escala preparada) |
+| `dim_alumno` | Alumno de la cohorte de prueba | 885 | `IdAlumno`, `CodigoCarrera`, `Turno`, y los rasgos de grupo como texto, para los grupos y los chips |
+| `dim_carrera` | Carrera | 17 | `CodigoCarrera`, `Carrera` (español), `CarreraOriginal` (inglés de UCI), `Turno`, `DuracionAnios` (3; 4 en Enfermería) |
+
+**Reglas de modelado**
+
+- La página 1 nunca muestra `Abandona`: al corte, el tutor no sabe quién abandonará (D12). La página 2 lo usa solo en
+  agregados.
+- La capacidad es global (D9): elegir una carrera filtra la lista, no reparte los 133 entre carreras.
+- `hecho_razon` se escribe solo para el método de la lista: si la lista es de la regla, las razones son sus dos
+  condiciones.
+
+**Carreras.** Los 17 códigos de UCI, traducidos, con sus alumnos (C4):
+
+| Código | Carrera | Turno | Alumnos |
+|---|---|---|---|
+| 9500 | Enfermería | diurno | 766 |
+| 9147 | Gestión | diurno | 380 |
+| 9238 | Servicio Social | diurno | 355 |
+| 9085 | Enfermería Veterinaria | diurno | 337 |
+| 9773 | Periodismo y Comunicación | diurno | 331 |
+| 9991 | Gestión | nocturno | 268 |
+| 9670 | Gestión de Publicidad y Marketing | diurno | 268 |
+| 9254 | Turismo | diurno | 252 |
+| 9070 | Diseño de Comunicación | diurno | 226 |
+| 171 | Diseño de Animación y Multimedia | diurno | 215 |
+| 8014 | Servicio Social | nocturno | 215 |
+| 9003 | Agronomía | diurno | 210 |
+| 9853 | Educación Básica | diurno | 192 |
+| 9119 | Ingeniería Informática | diurno | 170 |
+| 9130 | Equinocultura | diurno | 141 |
+| 9556 | Higiene Oral | diurno | 86 |
+| 33 | Tecnologías de Producción de Biocombustibles | diurno | 12 |
+
+El turno nocturno son exactamente las carreras 8014 y 9991 (483 alumnos): por eso el chip es uno solo (D14).
+
+## 10. Cifras de control
+
+Se acuerdan antes de construir. Python, dbt y DAX las calculan por separado y coinciden sin tolerancia. Las de tipo
+**exacta** se midieron en R1 sobre el archivo descargado y valen desde ya; las de **igualdad** se prueban en cada
+corrida; las **medidas en M1** salen del modelo: M1 las congela en el manifiesto y desde ahí cuadran sin tolerancia.
+
+| # | Cifra | Tipo | Valor | Derivación |
+|---|---|---|---|---|
+| C1 | Archivo | exacta | ZIP de 533,344 bytes, sha256 `e90e55fd65ec462ae283ebeb2cca409319e3460ed898d8754f62fb35cc83a65d`; `data.csv` de 533,230 bytes, sha256 `3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae` | Descarga del 2026-12-13. R2 fija el sha256 y el CI falla si UCI cambia el archivo |
+| C2 | Forma | exacta | 4,424 filas, 37 columnas, 0 celdas vacías, separador `;` | `data.csv` |
+| C3 | Clases | exacta | Graduate 2,209 (49.93 %), Dropout 1,421 (32.12 %), Enrolled 794 (17.95 %); abandona 1,421, no abandona 3,003 | `Target` |
+| C4 | Carreras | exacta | 17, de Enfermería (766) a Biocombustibles (12) | Tabla de la sección 9 |
+| C5 | Partición | exacta | Prueba 885 (284 abandonos, 601 no); entrenamiento 3,539 (1,137 y 2,402) | 20 % hacia arriba y reparto estratificado (284.26 y 600.74). M1 lo comprueba con la versión fijada |
+| C6 | Capacidad | exacta | 133 | 15 % de 885 = 132.75, hacia arriba (D9) |
+| C7 | Lista blanca | exacta | 26 variables en el modelo; 23 en el de sensibilidad | Sección 7 |
+| C8 | Regla simple | exacta | Marca a 1,270 de 4,424 (28.71 %): 1,028 aprobaron menos de la mitad (180 con 0 inscritas), 528 con la pensión no al día, 286 con las 2 | D8, sin mirar el resultado |
+| C9 | Grupos | exacta | Tabla de grupos de la sección 8; internacional = nacionalidad distinta de la portuguesa en los 4,424 | Una variable a la vez |
+| C10 | Prueba de fuga | igualdad | | Las features del modelo son exactamente las 26 de la lista blanca: ninguna `_s2`, ni `situacion_final`, ni sensible. La prueba se ve fallar con una columna del segundo semestre agregada a propósito |
+| C11 | Partición estable | igualdad | | Los 885 ids de la prueba son los mismos en cada corrida y en Windows y Linux (huella de la lista ordenada) |
+| C12 | Sumas del gold | igualdad | | `hecho_calibracion` suma 885 alumnos; cada rasgo de `hecho_grupo` suma 885; al percentil 100 los 3 métodos hallan 284 (recall 1); `EnCapacidad` y `EnCapacidadRegla` suman 133 cada una |
+| C13 | Abandono esperado | igualdad | | K4 igual en Python, SQL y DAX: la suma de las 133 probabilidades redondeadas |
+| C14 | Huella de predicciones | igualdad | | El sha256 del Parquet de predicciones es el mismo en Linux y en Windows (decisión 6) |
+| C15 | Métricas del modelo | medida en M1 | | K1, K2, K3 y K5 de azar, regla, logística, boosting y sensibilidad, por pliegue, media de validación y prueba; K6 y K8 de la prueba. Se congelan en el manifiesto |
+| C16 | Azar | exacta | Recall en la capacidad de 15.03 % | 133 / 885 |
+
+## 11. Páginas
+
+Plantilla de chrome `operativo` en oscuro, lienzo de 1920 × 1080 en la grilla de 12 px (decisión 7). Cabecera con
+el monograma «B», el título «Alumnos en riesgo», el corte («Cierre del 1er semestre») y 2 pestañas propias; la
+navegación de Power BI va apagada (ADR 0016). Un chip Carrera, agrupado en diurno y nocturno, con su panel (D14).
+Cifras con coma de miles y punto decimal. Pie: «Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0. Alumnos reales y
+anónimos de un politécnico de Portugal, 2008/09 a 2018/19; la institución está renombrada.» y el corte.
+
+**Página 1. Lista de acción (dirección O3).** La enmienda de la decisión 7: el tutor trabaja en su escritorio y su
+decisión es a quién llamar, alumno por alumno, así que la página abre con la lista y no con el muro de sala.
+
+- Titular de hallazgo dinámico, por ejemplo: «133 alumnos a llamar esta semana; el modelo espera hallar entre ellos
+  N abandonos».
+- Cuatro cifras: alumnos a llamar dentro de la capacidad, abandono esperado en la lista (K4), ventaja sobre la regla
+  en validación (K7) y el corte con la cohorte.
+- La lista ordenada por riesgo: puesto, id, carrera, turno, probabilidad y las 3 razones como texto corto. Los que
+  están dentro de la capacidad, en el color de acción; el resto, en gris.
+- Razones más frecuentes en la lista.
+- Sin el resultado real (D12).
+
+**Página 2. Cómo decide el modelo.** Responde P3 a P6 con la cohorte de prueba.
+
+- Captura: % de abandonos hallados por % de alumnos contactados, modelo contra regla y azar, con la capacidad
+  marcada (K2, K7).
+- Calibración por decil (K5, K6).
+- Desempeño por grupo: género, nacionalidad, edad y beca, con la marca de grupo chico (K8).
+- Pesos del modelo y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento ambiguo).
+
+**Overlays.** «¿Cómo leer?» (qué es el corte, qué es la capacidad, cómo se lee una probabilidad, de dónde salen las
+razones, por qué la lista es la cohorte de prueba y por qué no muestra quién abandonó) y «Origen y cifras de
+control» (cita de UCI y licencia, origen real y nombre ficticio, enlace a la model card, C1 a C16 con su estado).
+
+Si el modelo no pasa el umbral de entrada, las dos páginas quedan con la regla como método de la lista y el titular
+de la página 2 lo dice.
+
+## 12. Decisiones
+
+D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de esta spec.
+
+| # | Decisión | Alternativa descartada | Por qué |
+|---|---|---|---|
+| D1 | `Debtor`, `Tuition fees up to date` y `Scholarship holder` entran como conocidas al corte, con el supuesto en la model card y el modelo sin ellas publicado | Sacarlas sin medir | Se pierde la señal económica, que el tutor sí puede atender, sin saber cuánto pesaba |
+| D2 | Género, nacionalidad, internacional y estado civil fuera del modelo; edad y beca quedan; desempeño por grupo publicado para todos | Usarlos todos | El tutor no puede actuar sobre ellos y la lista quedaría marcada por quién es el alumno |
+| D3 | Logística contra boosting; gana la logística a 0.02 o menos de PR-AUC; razones de coeficiente por desvío; sin SHAP | SHAP sobre el boosting | Otra dependencia pesada y razones aproximadas, para una mejora que puede no existir con 4,424 filas |
+| D4 | PR-AUC y recall al 15 %; líneas base azar y regla; el modelo entra con 5 pp o más sobre la regla | Exactitud o ROC-AUC | Con clases desbalanceadas premian acertar a los que no abandonan |
+| D5 | 80/20 estratificada con semilla; CV de 5 pliegues en el 80 %; la prueba se abre una vez y es la lista | Predicciones fuera de pliegue de los 4,424 | Mezcla el modelo que se eligió con el que se evaluó |
+| D6 | Probabilidades a 4 decimales antes de la huella; el CI la compara | Huella sobre los flotantes crudos | El último bit cambia entre sistemas |
+| D7 | `operativo` oscuro, monograma y pestañas propias; página 1 lista de acción (O3), página 2 «Cómo decide el modelo» | Abrir con el muro de sala (O2) | El muro se lee a distancia; aquí la decisión es a quién llamar, alumno por alumno |
+| D8 | Regla simple: menos de la mitad de las unidades aprobadas o pensión no al día, con el orden de la sección 8 | «Pocas unidades» como un número fijo de unidades | Las carreras inscriben distinto número de unidades; la mitad vale para todas. La regla marca 28.71 %, más que la capacidad: sin orden, la regla no tiene recall en la capacidad |
+| D9 | Capacidad global de 133, el 15 % de la prueba redondeado hacia arriba | Una capacidad por carrera | La capacidad es del tutor, no de la carrera; repartirla cambia el método que se evalúa |
+| D10 | Razones sumadas por variable original, las 3 mayores positivas, con texto de un catálogo | Por columna one-hot | Una carrera partida en 17 columnas daría razones como «no es de Turismo» |
+| D11 | Grupos fijados antes de entrenar, edad en 3 tramos, mínimo de 30 alumnos en la prueba para concluir | Tramos elegidos después de ver el desempeño | Elegir el corte de edad mirando el recall es buscar el resultado. Con 22 alumnos, un abandono mueve el recall varios puntos |
+| D12 | La página 1 no muestra quién abandonó | Mostrar el resultado en la lista | El tutor no lo sabe al corte; mostrarlo convierte la lista en una respuesta y no en una decisión |
+| D13 | Id sintético por la fila del archivo (A0001 a A4424), sin nombres | Nombres inventados | Un nombre hace que la lista parezca de personas reales (riesgo del pitch) |
+| D14 | Un chip Carrera agrupado por turno | Dos chips, Carrera y Turno | El turno nocturno son exactamente 2 carreras: dos chips repiten el mismo filtro y pueden dejar una combinación vacía |
+| D15 | Hiperparámetros de fábrica, sin búsqueda ni rebalanceo, con la misma preparación para los dos | Búsqueda en rejilla dentro de la CV | Con 3,539 filas, la búsqueda sobreajusta la validación que decide el desempate; el rebalanceo descalibra la probabilidad que lee el tutor |
+| D16 | Si el boosting gana por más de 0.02, M1 se detiene antes de abrir la prueba y vuelve a Opus | Dar las razones del boosting con otro método | La decisión 3 descarta SHAP; elegir otro método sin firma cambiaría lo aprobado |
+| D17 | Semilla `20261213`, la fecha de la spec | Otra semilla probada | Como banca y minería, la semilla es una fecha del proyecto y no se busca |
+| D18 | Dos hechos más: `hecho_metrica` y `hecho_peso` | Escribir las métricas en el DAX | La página 2 muestra pesos y sensibilidad; en el gold se prueban y se cuadran (C15) |
+| D19 | Partición al azar, con la limitación declarada | Partición en el tiempo | El dataset no trae el año de ingreso: los indicadores del año marcan la cohorte, pero no su orden |
+| D20 | R1 midió solo distribuciones de una variable y el conteo de clases | Medir la regla o los grupos contra el resultado | Si la regla y los grupos se eligen mirando el abandono, la línea base deja de ser independiente |
+
+## 13. Fuentes consultadas el 2026-12-13
+
+- UCI Machine Learning Repository, «Predict Students' Dropout and Academic Success» (id 697): variables, clases «at
+  the end of the normal duration of the course», partición 80/20 que usaron sus autores, cita y licencia CC BY 4.0:
+  https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success. La tabla de variables se
+  leyó en parte; el resto de las codificaciones sale del artículo.
+- Realinho et al. (2022). «Predicting Student Dropout and Academic Success». Data, 7(11), 146: códigos de carrera (tabla A4), codificación de género (1 hombre, 0 mujer), duración de
+  3 años (4 en Enfermería), años 2008/09 a 2018/19 e indicadores de PORDATA: https://www.mdpi.com/2306-5729/7/11/146.
+  No dice cuándo se miden deudor, pensión y beca, ni de qué año son los indicadores.
+- scikit-learn 1.10.0: `average_precision_score`, `brier_score_loss`, `train_test_split`, `calibration_curve`,
+  `HistGradientBoostingClassifier` y `LogisticRegression` (en 1.10, `C` pasa a `alpha`):
+  https://scikit-learn.org/stable/api/index.html. La documentación de `train_test_split` no dice si el 20 % se
+  redondea hacia arriba; M1 lo comprueba con la versión fijada (C5).
+- Mitchell, M., Wu, S., et al. (2019). «Model Cards for Model Reporting». FAT* '19: https://arxiv.org/abs/1810.03993
+- Saito, T., & Rehmsmeier, M. (2015). «The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating
+  Binary Classifiers on Imbalanced Datasets». PLoS ONE 10(3): e0118432: https://doi.org/10.1371/journal.pone.0118432
