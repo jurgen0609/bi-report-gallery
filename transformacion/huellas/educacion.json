@@ -1,0 +1,10 @@
+{
+  "carpeta": "educacion",
+  "archivos": [
+    {
+      "nombre": "dim_carrera.parquet",
+      "filas": 17,
+      "sha256": "38c170aa17b44ad8c27e148f1489a012bcee0e96f834959f60c6b04ce4ca725b"
+    }
+  ]
+}

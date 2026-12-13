@@ -15,13 +15,14 @@ datos = [
     "dbt-core==1.12.7",
     "dbt-duckdb==1.11.1",
     "duckdb==2.0.1",
+    # Descarga de datos públicos y, en el gate, de los esquemas del PBIP.
+    "httpx2==2.16.2",
     "numpy==2.5.5",
     "pyarrow==26.0.1",
 ]
 desarrollo = [
     {include-group = "datos"},
     # Capa que valida el PBIP contra los esquemas que declara.
-    "httpx2==2.16.2",
     "jsonschema==4.26.0",
     "referencing==0.37.0",
     "pytest==9.2.0",
