@@ -32,8 +32,26 @@ def leer_orden(carpeta: Path) -> list[str]:
     return leer_json(carpeta_paginas(carpeta) / "pages.json")["pageOrder"]
 
 
+def texto_literal(propiedades: dict, clave: str) -> str:
+    """El texto de una propiedad literal de PBIR, sin sus comillas; vacío si no está."""
+    literal = propiedades.get(clave, {}).get("expr", {}).get("Literal", {})
+    return literal.get("Value", "").strip("'")
+
+
+def destino_del_enlace(carpeta: Path, propiedades: dict) -> str | None:
+    """La página a la que lleva un botón: por navegación o por la página de su bookmark."""
+    tipo = texto_literal(propiedades, "type")
+    if tipo == "PageNavigation":
+        return texto_literal(propiedades, "navigationSection")
+    if tipo == "Bookmark":
+        marcadores = carpeta_paginas(carpeta).parent / "bookmarks"
+        ruta = marcadores / f"{texto_literal(propiedades, 'bookmark')}.bookmark.json"
+        return leer_json(ruta)["explorationState"]["activeSection"]
+    return None
+
+
 def leer_botones(carpeta: Path, pagina: str) -> list[dict]:
-    """Los botones visibles de una página que navegan a otra, con su destino y su posición."""
+    """Los botones visibles de una página que llevan a otra, con su destino y su posición."""
     botones = []
     for ruta in (carpeta_paginas(carpeta) / pagina / "visuals").glob("*/visual.json"):
         contenido = leer_json(ruta)
@@ -41,10 +59,9 @@ def leer_botones(carpeta: Path, pagina: str) -> list[dict]:
             continue
         objetos = contenido.get("visual", {}).get("visualContainerObjects", {})
         for enlace in objetos.get("visualLink", []):
-            propiedades = enlace["properties"]
-            tipo = propiedades.get("type", {}).get("expr", {}).get("Literal", {}).get("Value")
-            if tipo == "'PageNavigation'":
-                destino = propiedades["navigationSection"]["expr"]["Literal"]["Value"].strip("'")
+            destino = destino_del_enlace(carpeta, enlace["properties"])
+            # Un bookmark de la propia página abre o cierra un panel: no es navegación.
+            if destino and destino != pagina:
                 botones.append({"destino": destino, "posicion": contenido["position"]})
     return botones
 

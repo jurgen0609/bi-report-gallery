@@ -37,6 +37,10 @@ las páginas aparecen tres límites. Son comportamiento conocido de la plataform
   tarjetas, los titulares, las tasas del embudo, el tiempo de respuesta, los chips, el pie y los overlays; Deneb en
   Vega para el ranking, las barras del embudo, el avance por producto, las 13 semanas y, en el mismo lugar, los
   ejecutivos y las colocaciones, cada spec vacío fuera de su modo.
+- **El de ejecutivos va encima.** El visual de arriba se queda con el puntero aun vacío, así que solo ese muestra
+  tooltip. El de colocaciones no declara ninguno: su avance y el rango de sus agencias ya son columnas de la tabla.
+- **La pestaña «Metas de la semana» de la página 2 aplica el bookmark que cierra el panel de agencia de la
+  página 1**, que cambia de página: «Ver sus ejecutivos» sale de ella con el panel abierto.
 
 Reemplaza a D10 de la spec y, solo en el paso del ranking al detalle, a la consecuencia del ADR 0017.
 
@@ -49,6 +53,8 @@ Reemplaza a D10 de la spec y, solo en el paso del ranking al detalle, a la conse
 - **Clic en la zona del ranking como filtro:** el ranking no cambiaría y el chip no se enteraría de la zona.
 - **Segmentador nativo desplegable en la cabecera:** descartado en el ADR 0015 (una sola `fontColor` para la caja y la
   lista).
+- **Un solo spec con ejecutivos y colocaciones:** recupera los dos tooltips, pero el visual tiene un único conjunto
+  de filas, por ejecutivo en un modo y por zona en el otro, y obliga a reescribir las medidas de ambos.
 
 ## Consecuencias
 
