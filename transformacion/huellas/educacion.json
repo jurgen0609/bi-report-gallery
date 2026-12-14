@@ -2,9 +2,49 @@
   "carpeta": "educacion",
   "archivos": [
     {
+      "nombre": "dim_alumno.parquet",
+      "filas": 885,
+      "sha256": "9184305c622a8c19ac6ddbda29cd57ef52cf7734cc880da21519b43fdae8b2f8"
+    },
+    {
       "nombre": "dim_carrera.parquet",
       "filas": 17,
       "sha256": "38c170aa17b44ad8c27e148f1489a012bcee0e96f834959f60c6b04ce4ca725b"
+    },
+    {
+      "nombre": "hecho_calibracion.parquet",
+      "filas": 10,
+      "sha256": "43824bfb846d6281e22744b86db492a79f47994fb0b90735e1bf63907aa57601"
+    },
+    {
+      "nombre": "hecho_captura.parquet",
+      "filas": 300,
+      "sha256": "fe14c1af99d78aa3554abfe815eee1686ee18ee6332d1ae8d5c518725064088c"
+    },
+    {
+      "nombre": "hecho_grupo.parquet",
+      "filas": 13,
+      "sha256": "4dd77d05dc725f0ee7da4d47897c360bfbe9a72e95b63938f88b6e9948d005ac"
+    },
+    {
+      "nombre": "hecho_metrica.parquet",
+      "filas": 129,
+      "sha256": "d5f576ae218a650a20f9155842ab07c015e4c79a5a13acc619669dcc5fde1b27"
+    },
+    {
+      "nombre": "hecho_peso.parquet",
+      "filas": 49,
+      "sha256": "acbe0349923b688c08b425942a1ec394fb5027c21c7182ac11edf628afacf640"
+    },
+    {
+      "nombre": "hecho_prediccion.parquet",
+      "filas": 885,
+      "sha256": "489d640e654bdf12f8c59a9928c015b20bc9f0068f7d2ffc0ea215d5ee56a99c"
+    },
+    {
+      "nombre": "hecho_razon.parquet",
+      "filas": 2655,
+      "sha256": "136322528d980a69e281039f22d0a64de052f41775d223c4c238d9c241ce6064"
     }
   ]
 }

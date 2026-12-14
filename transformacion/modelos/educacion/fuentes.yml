@@ -8,3 +8,16 @@ sources:
         external_location: "read_parquet('{{ var('ruta_datos') }}/educacion/{name}.parquet')"
     tables:
       - name: alumno
+  - name: educacion_modelo
+    description: Parquet que entrega ml/desercion sobre la cohorte de prueba.
+    config:
+      meta:
+        external_location: "read_parquet('{{ var('ruta_datos') }}/educacion/modelo/{name}.parquet')"
+    tables:
+      - name: prediccion
+      - name: razon
+      - name: captura
+      - name: calibracion
+      - name: grupo
+      - name: metrica
+      - name: peso
