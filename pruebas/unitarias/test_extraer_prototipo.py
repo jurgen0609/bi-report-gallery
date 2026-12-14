@@ -2,7 +2,8 @@
 
 Entradas  : ``herramientas.extraer_prototipo`` y una raíz temporal con una base DuckDB mínima.
 Salidas   : una prueba por el archivo escrito, la corrida por turno, el cuadre que falla, las
-            secciones del manifiesto, cada puntero inválido y el redondeo.
+            secciones del manifiesto, los manifiestos adicionales, cada puntero inválido y el
+            redondeo.
 """
 
 import json
@@ -217,6 +218,42 @@ def test_una_seccion_invalida_falla(secciones: list[str], mensaje: str):
     }
     with pytest.raises(PunteroInvalidoError, match=mensaje):
         juntar_totales(manifiesto, secciones)
+
+
+def agregar_adicional(raiz: Path, prototipo: Path, codigo: str) -> None:
+    (raiz / "modelo.json").write_text(
+        json.dumps({"semilla": 9, "totales": {codigo: {"valor": "2.5", "decimales": 1}}}),
+        encoding="utf-8",
+    )
+    ruta_cuadre = prototipo / "cuadre.json"
+    cuadre = json.loads(ruta_cuadre.read_text(encoding="utf-8"))
+    cuadre["adicionales"] = [{"manifiesto": "modelo.json"}]
+    cuadre["cifras"].append(
+        {"cifra": codigo, "consulta": "montos", "donde": {"Clave": "b"}, "columna": "Monto"}
+    )
+    ruta_cuadre.write_text(json.dumps(cuadre), encoding="utf-8")
+
+
+def test_los_manifiestos_adicionales_se_cuadran_y_se_citan_en_el_origen(tmp_path: Path):
+    prototipo = armar_raiz(tmp_path, "10.13")
+    agregar_adicional(tmp_path, prototipo, "c02")
+    assert main(["--reporte", "demo", "--raiz", str(tmp_path)]) == 0
+    datos = json.loads((prototipo / "datos.json").read_text(encoding="utf-8"))
+    assert [entrada["cifra"] for entrada in datos["cuadre"]] == ["c01", "c02"]
+    assert all(entrada["cuadra"] for entrada in datos["cuadre"])
+    assert datos["origen"] == {
+        "manifiesto": "manifiesto.json",
+        "semilla": 7,
+        "adicionales": ["modelo.json"],
+        "totales": {"c01": "10.13", "c02": "2.5"},
+    }
+
+
+def test_una_cifra_repetida_entre_manifiestos_falla(tmp_path: Path):
+    prototipo = armar_raiz(tmp_path, "10.13")
+    agregar_adicional(tmp_path, prototipo, "c01")
+    with pytest.raises(PunteroInvalidoError, match=r"repetidas en modelo.json: \['c01'\]"):
+        main(["--reporte", "demo", "--raiz", str(tmp_path)])
 
 
 def test_el_redondeo_es_hacia_arriba_en_la_mitad():

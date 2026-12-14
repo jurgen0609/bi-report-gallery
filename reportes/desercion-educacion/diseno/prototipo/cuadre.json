@@ -1,0 +1,1872 @@
+{
+  "$comment": "Dónde lee el prototipo cada cifra de control que muestra; extraer_prototipo la compara con los dos manifiestos.",
+  "manifiesto": "generadores/educacion/manifiesto.json",
+  "adicionales": [
+    {
+      "manifiesto": "ml/desercion/manifiesto.json"
+    }
+  ],
+  "cifras": [
+    {
+      "cifra": "c05_prueba",
+      "consulta": "resumen",
+      "columna": "Alumnos"
+    },
+    {
+      "cifra": "c05_prueba_abandonos",
+      "consulta": "resumen",
+      "columna": "Abandonos"
+    },
+    {
+      "cifra": "c06_capacidad",
+      "consulta": "resumen",
+      "columna": "Capacidad"
+    },
+    {
+      "cifra": "c07_variables",
+      "consulta": "resumen",
+      "columna": "NumeroVariables"
+    },
+    {
+      "cifra": "c07_variables_sensibilidad",
+      "consulta": "resumen",
+      "columna": "NumeroVariablesSensibilidad"
+    },
+    {
+      "cifra": "c13_abandono_esperado",
+      "consulta": "resumen",
+      "columna": "AbandonoEsperado"
+    },
+    {
+      "cifra": "c15_logistica_k2_prueba",
+      "consulta": "captura",
+      "donde": {
+        "Metodo": "modelo",
+        "Percentil": 15
+      },
+      "columna": "Recall"
+    },
+    {
+      "cifra": "c15_regla_k2_prueba",
+      "consulta": "captura",
+      "donde": {
+        "Metodo": "regla",
+        "Percentil": 15
+      },
+      "columna": "Recall"
+    },
+    {
+      "cifra": "c16_recall_azar",
+      "consulta": "captura",
+      "donde": {
+        "Metodo": "azar",
+        "Percentil": 15
+      },
+      "columna": "Recall"
+    },
+    {
+      "cifra": "c15_azar_k1_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K1",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K1",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K2",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K2",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K3",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K3",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K5",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "azar",
+        "Metrica": "K5",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k1_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "boosting",
+        "Metrica": "K1",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k2_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "boosting",
+        "Metrica": "K2",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k3_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "boosting",
+        "Metrica": "K3",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k5_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "boosting",
+        "Metrica": "K5",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K1",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K1",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K2",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K2",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K3",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K3",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K5",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "logística",
+        "Metrica": "K5",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "regla",
+        "Metrica": "K1",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "regla",
+        "Metrica": "K1",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "regla",
+        "Metrica": "K2",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "regla",
+        "Metrica": "K2",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "regla",
+        "Metrica": "K3",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "regla",
+        "Metrica": "K3",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K1",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K1",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K2",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K2",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K3",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K3",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_media_de_validacion",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K5",
+        "Muestra": "media de validación"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_prueba",
+      "consulta": "metricas",
+      "donde": {
+        "Modelo": "sensibilidad",
+        "Metrica": "K5",
+        "Muestra": "prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c02_columnas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c02_columnas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c02_filas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c02_filas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c03_abandona",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c03_abandona"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c03_dropout",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c03_dropout"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c03_enrolled",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c03_enrolled"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c03_graduate",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c03_graduate"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c03_no_abandona",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c03_no_abandona"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_171",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_171"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_33",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_33"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_8014",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_8014"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9003",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9003"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9070",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9070"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9085",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9085"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9119",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9119"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9130",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9130"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9147",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9147"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9238",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9238"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9254",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9254"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9500",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9500"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9556",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9556"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9670",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9670"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9773",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9773"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9853",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9853"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carrera_9991",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carrera_9991"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carreras",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carreras"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c04_carreras_con_dos_turnos",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c04_carreras_con_dos_turnos"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c08_ambas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c08_ambas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c08_bajo_mitad",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c08_bajo_mitad"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c08_marcados",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c08_marcados"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c08_pension_atrasada",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c08_pension_atrasada"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c08_sin_unidades",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c08_sin_unidades"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_beca_no",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_beca_no"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_beca_si",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_beca_si"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_edad_19_o_menos",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_edad_19_o_menos"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_edad_20_a_24",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_edad_20_a_24"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_edad_25_o_mas",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_edad_25_o_mas"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_estado_civil_otro",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_estado_civil_otro"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_estado_civil_soltero",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_estado_civil_soltero"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_genero_hombre",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_genero_hombre"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_genero_mujer",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_genero_mujer"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_internacional_distinto_de_nacionalidad",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_internacional_distinto_de_nacionalidad"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_internacional_no",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_internacional_no"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_internacional_si",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_internacional_si"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_nacionalidad_otra",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_nacionalidad_otra"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c09_nacionalidad_portuguesa",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c09_nacionalidad_portuguesa"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c05_entrenamiento",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c05_entrenamiento"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c05_entrenamiento_abandonos",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c05_entrenamiento_abandonos"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c05_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c05_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c05_prueba_abandonos",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c05_prueba_abandonos"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c06_capacidad",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c06_capacidad"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c07_variables",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c07_variables"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c07_variables_sensibilidad",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c07_variables_sensibilidad"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c13_abandono_esperado",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c13_abandono_esperado"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k1_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k1_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k1_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k1_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k1_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k1_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k1_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k1_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k2_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k2_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k2_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k2_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k2_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k2_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k2_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k2_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k3_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k3_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k3_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k3_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k3_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k3_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k3_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k3_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k5_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k5_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k5_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k5_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k5_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k5_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_azar_k5_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_azar_k5_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k1_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k1_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k1_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k1_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k1_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k1_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k1_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k1_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k1_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k1_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k1_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k1_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k2_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k2_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k2_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k2_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k2_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k2_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k2_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k2_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k2_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k2_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k2_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k2_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k3_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k3_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k3_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k3_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k3_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k3_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k3_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k3_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k3_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k3_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k3_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k3_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k5_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k5_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k5_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k5_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k5_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k5_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k5_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k5_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k5_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k5_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_boosting_k5_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_boosting_k5_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k1_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k1_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k1_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k1_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k1_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k1_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k1_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k1_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k2_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k2_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k2_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k2_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k2_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k2_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k2_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k2_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k3_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k3_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k3_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k3_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k3_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k3_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k3_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k3_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k5_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k5_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k5_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k5_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k5_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k5_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_logistica_k5_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_logistica_k5_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k1_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k1_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k1_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k1_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k1_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k1_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k1_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k1_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k2_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k2_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k2_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k2_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k2_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k2_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k2_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k2_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k3_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k3_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k3_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k3_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k3_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k3_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_regla_k3_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_regla_k3_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k1_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k1_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k1_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k1_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k1_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k1_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k1_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k1_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k2_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k2_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k2_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k2_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k2_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k2_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k2_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k2_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k3_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k3_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k3_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k3_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k3_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k3_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k3_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k3_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_media_de_validacion",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k5_media_de_validacion"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_pliegue_1",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k5_pliegue_1"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_pliegue_2",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k5_pliegue_2"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_pliegue_3",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k5_pliegue_3"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_pliegue_4",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k5_pliegue_4"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_pliegue_5",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k5_pliegue_5"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c15_sensibilidad_k5_prueba",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c15_sensibilidad_k5_prueba"
+      },
+      "columna": "Valor"
+    },
+    {
+      "cifra": "c16_recall_azar",
+      "consulta": "control",
+      "donde": {
+        "Codigo": "c16_recall_azar"
+      },
+      "columna": "Valor"
+    }
+  ]
+}

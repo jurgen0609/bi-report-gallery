@@ -3,7 +3,8 @@
 Entradas  : las vistas de dbt en ``datos/galeria.duckdb``, las consultas
             ``reportes/<reporte>/diseno/prototipo/consultas/*.sql`` y ``prototipo/cuadre.json``,
             que nombra el manifiesto del generador, las secciones de cifras que se cuadran
-            (``secciones``; por defecto, ``totales``) y dónde se lee cada cifra de control.
+            (``secciones``; por defecto, ``totales``), otros manifiestos con sus secciones
+            (``adicionales``, opcional) y dónde se lee cada cifra de control.
 Salidas   : ``reportes/<reporte>/diseno/prototipo/datos.json``, con las filas de cada consulta y el
             cuadre de cada cifra; código de salida 1 si alguna cifra no cuadra. Con
             ``--por-turno``, solo el archivo que declara ``porTurno``: una fila por turno que no
@@ -240,6 +241,37 @@ def juntar_totales(manifiesto: dict[str, Any], secciones: list[str]) -> dict[str
     return totales
 
 
+def juntar_adicionales(
+    raiz: Path, totales: dict[str, Any], adicionales: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Suma a las cifras del manifiesto principal las de los manifiestos adicionales.
+
+    Args:
+        raiz: raíz del repo.
+        totales: las cifras ya juntadas del manifiesto principal.
+        adicionales: las entradas ``adicionales`` de cuadre.json, con ``manifiesto`` y, si no
+            son solo ``totales``, ``secciones``.
+
+    Returns:
+        Todas las cifras por su código, primero las del principal y después las adicionales.
+
+    Raises:
+        PunteroInvalidoError: si una sección no existe o un código se repite entre manifiestos.
+    """
+    juntas = dict(totales)
+    for adicional in adicionales:
+        manifiesto = json.loads((raiz / adicional["manifiesto"]).read_text(encoding="utf-8"))
+        secciones = adicional.get("secciones", list(SECCIONES_POR_DEFECTO))
+        propias = juntar_totales(manifiesto, secciones)
+        repetidas = sorted(juntas.keys() & propias.keys())
+        if repetidas:
+            raise PunteroInvalidoError(
+                f"Cifras repetidas en {adicional['manifiesto']}: {repetidas}"
+            )
+        juntas.update(propias)
+    return juntas
+
+
 def cuadrar(
     consultas: dict[str, list[dict[str, Any]]],
     punteros: list[dict[str, Any]],
@@ -318,14 +350,17 @@ def extraer(raiz: Path, reporte: str) -> dict[str, Any]:
         manifiesto = json.loads((raiz / cuadre["manifiesto"]).read_text(encoding="utf-8"))
         consultas = correr_consultas(conexion, carpeta / "consultas")
     totales = juntar_totales(manifiesto, cuadre.get("secciones", list(SECCIONES_POR_DEFECTO)))
+    adicionales = cuadre.get("adicionales", [])
+    totales = juntar_adicionales(raiz, totales, adicionales)
+    origen: dict[str, Any] = {"manifiesto": cuadre["manifiesto"], "semilla": manifiesto["semilla"]}
+    # La clave solo aparece si hay adicionales: el datos.json de un solo manifiesto no cambia.
+    if adicionales:
+        origen["adicionales"] = [adicional["manifiesto"] for adicional in adicionales]
+    origen["totales"] = {cifra: total["valor"] for cifra, total in totales.items()}
     return {
         "consultas": consultas,
         "cuadre": cuadrar(consultas, cuadre["cifras"], totales),
-        "origen": {
-            "manifiesto": cuadre["manifiesto"],
-            "semilla": manifiesto["semilla"],
-            "totales": {cifra: total["valor"] for cifra, total in totales.items()},
-        },
+        "origen": origen,
     }
 
 
