@@ -26,6 +26,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, NamedTuple
 from urllib.parse import unquote
 
+from herramientas.componer_tokens import CARPETA_BASE, revisar_derivados
 from herramientas.conformidad_modelos import ConformidadInvalidaError
 from herramientas.conformidad_modelos import evaluar_reporte as evaluar_conformidad
 from herramientas.construir_datos import (
@@ -44,6 +45,7 @@ from herramientas.esquemas_pbir import (
     validar_contra_esquemas,
 )
 from herramientas.generar_tema_pbi import armar_temas
+from herramientas.huella_medidas import HuellaInvalidaError, evaluar_huella
 from herramientas.lista_negra import buscar_lista_negra, compilar_excepciones
 from herramientas.medir_contraste import (
     evaluar_pares,
@@ -558,7 +560,10 @@ def capa_datos(_modo: str) -> str:
 
 
 def capa_diseno(_modo: str) -> str | NoAplica:
-    """Mide el contraste de cada nivel y reporte, y revisa la evidencia y los temas del reporte.
+    """Mide el contraste de cada nivel y reporte y exige al día sus derivados.
+
+    Los derivados son los ``tokens.json`` que salen de las capas y la evidencia y los temas que
+    salen de ellos.
 
     Args:
         _modo: local o ci; la capa es igual en los dos.
@@ -569,17 +574,49 @@ def capa_diseno(_modo: str) -> str | NoAplica:
     Raises:
         CapaFallidaError: si hay problemas de diseño.
     """
-    niveles = listar_reportes(CARPETA_NIVELES, "tokens.json")
+    niveles = [
+        carpeta
+        for carpeta in listar_reportes(CARPETA_NIVELES, "tokens.json")
+        if carpeta.name != CARPETA_BASE
+    ]
     reportes = listar_reportes(CARPETA_REPORTES, "diseno/tokens.json")
     if not niveles and not reportes:
         return NoAplica("No hay design system todavía")
     problemas = [problema for carpeta in niveles for problema in revisar_nivel(carpeta)]
     problemas += [problema for carpeta in reportes for problema in revisar_diseno(carpeta)]
+    problemas += revisar_derivados(RAIZ)
     if problemas:
         raise CapaFallidaError(
             f"{len(problemas)} problemas de diseño", ultimas_lineas("\n".join(problemas))
         )
-    return f"Contraste AA en {len(niveles)} niveles y {len(reportes)} reportes, con temas al día"
+    return (
+        f"Contraste AA en {len(niveles)} niveles y {len(reportes)} reportes, con tokens y temas "
+        "al día"
+    )
+
+
+def capa_cifras(_modo: str) -> str | NoAplica:
+    """Exige que las medidas de cifra sigan iguales a las registradas; no necesita Desktop.
+
+    Args:
+        _modo: local o ci; la capa es igual en los dos.
+
+    Returns:
+        El detalle, o no aplica si no hay modelos.
+
+    Raises:
+        CapaFallidaError: si a un reporte le falta su huella o una medida de cifra cambió.
+    """
+    reportes = listar_reportes(CARPETA_REPORTES, "pbip/*.SemanticModel")
+    if not reportes:
+        return NoAplica("No hay modelos semánticos en reportes/")
+    detalles = []
+    for carpeta in reportes:
+        try:
+            detalles.append(f"{carpeta.name}: {evaluar_huella(carpeta)}")
+        except HuellaInvalidaError as error:
+            raise CapaFallidaError(f"{carpeta.name}: {error.detalle}", error.salida) from error
+    return "; ".join(detalles)
 
 
 def capa_cuadre_modelo(_modo: str) -> str | NoAplica:
@@ -883,6 +920,7 @@ FUNCIONES_CAPA: dict[str, Capa] = {
     "unitarias": capa_unitarias,
     "datos": capa_datos,
     "diseno": capa_diseno,
+    "cifras": capa_cifras,
     "cuadre_modelo": capa_cuadre_modelo,
     "reporte": capa_reporte,
     "seguridad": capa_seguridad,

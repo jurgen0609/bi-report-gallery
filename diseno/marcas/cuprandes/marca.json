@@ -1,0 +1,119 @@
+{
+  "$description": "Marca de la empresa ficticia Cuprandes (minería: Operaciones), en formato DTCG.",
+  "color": {
+    "$type": "color",
+    "oscuro": {
+      "lienzo": {
+        "$value": "#17110E"
+      },
+      "panel": {
+        "$value": "#221A16"
+      },
+      "borde": {
+        "$value": "#362B26"
+      },
+      "tinta": {
+        "$value": "#F3EDEA"
+      },
+      "tintaSuave": {
+        "$value": "#B9AFA9"
+      },
+      "accion": {
+        "$value": "#F5AA80"
+      },
+      "accionSuave": {
+        "$value": "#4A2D1D"
+      },
+      "marcaTinta": {
+        "$value": "#FFD4BC"
+      },
+      "contexto": {
+        "$value": "#7B736E"
+      },
+      "sobreAccion": {
+        "$value": "#17110E"
+      }
+    }
+  },
+  "$extensions": {
+    "marca": {
+      "nombre": "Cuprandes",
+      "monograma": "C",
+      "semilla": {
+        "matiz": 50,
+        "modo": "oscuro"
+      },
+      "estados": "base"
+    },
+    "galeria": {
+      "pares": [
+        {
+          "frente": "tinta",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Titular sobre el lienzo"
+        },
+        {
+          "frente": "tinta",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Cifras sobre panel"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Etiquetas sobre panel"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Pie sobre el lienzo"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Puesto y cifra en foco"
+        },
+        {
+          "frente": "sobreAccion",
+          "fondo": "accion",
+          "tipo": "texto",
+          "uso": "Letra del monograma"
+        },
+        {
+          "frente": "marcaTinta",
+          "fondo": "accionSuave",
+          "tipo": "texto",
+          "uso": "Marca sobre su fondo suave"
+        },
+        {
+          "frente": "aviso",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Prioridad 2"
+        },
+        {
+          "frente": "falla",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Prioridad 1"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra en foco"
+        },
+        {
+          "frente": "contexto",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra de contexto"
+        }
+      ]
+    }
+  }
+}

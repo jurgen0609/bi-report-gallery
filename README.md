@@ -142,10 +142,10 @@ synthetic fleet data. The model ties out on 12,804 of 12,804 control figures.*
 |---|---|
 | `generadores/` | Datos sintéticos deterministas, con su manifiesto de huellas y cifras de control |
 | `transformacion/` | Proyecto de dbt sobre DuckDB, que escribe el gold en Parquet |
-| `diseno/<nivel>/` | Tokens base por nivel (estratégico, táctico y operativo) y su chrome de muestra |
+| `diseno/` | Capas de tokens ([ADR 0024](docs/adr/0024-tokens-en-capas-y-paleta-por-empresa.md)): base, nivel (estratégico, táctico y operativo) con su chrome de muestra, y marca de cada empresa |
 | `reportes/<reporte>/` | PBIP, diseño y evidencia de calidad de cada reporte |
 | `reportes/cero-<nivel>/` | Plantilla de arranque de cada nivel y prueba de humo del gate, no un reporte de la vitrina ([ADR 0006](docs/adr/0006-pbip-cero-por-nivel.md)) |
-| `herramientas/` | Gate de calidad, contraste, tema, cuadre del modelo y esquemas del PBIP |
+| `herramientas/` | Gate de calidad, composición de tokens, contraste, tema, cuadre del modelo, huella de cifras y esquemas del PBIP |
 | `docs/adr/` | [Decisiones de arquitectura](docs/adr/README.md) |
 | `docs/diccionario/` | Diccionarios del gold de [banca](docs/diccionario/banca.md) y de [minería](docs/diccionario/mineria.md) |
 

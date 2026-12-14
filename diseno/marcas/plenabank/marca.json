@@ -1,0 +1,125 @@
+{
+  "$description": "Marca de la empresa ficticia Plenabank (banca: Finanzas y Comercial), en formato DTCG.",
+  "color": {
+    "$type": "color",
+    "claro": {
+      "lienzo": {
+        "$value": "#F1F7F9"
+      },
+      "borde": {
+        "$value": "#D8E2E5"
+      },
+      "tinta": {
+        "$value": "#112228"
+      },
+      "tintaSuave": {
+        "$value": "#4C5E65"
+      },
+      "accion": {
+        "$value": "#07657D"
+      },
+      "accionSuave": {
+        "$value": "#D6F0FA"
+      },
+      "marcaTinta": {
+        "$value": "#003948"
+      },
+      "contexto": {
+        "$value": "#7697A2"
+      },
+      "panel": {
+        "$value": "#FFFFFF"
+      },
+      "sobreAccion": {
+        "$value": "#FFFFFF"
+      }
+    }
+  },
+  "$extensions": {
+    "marca": {
+      "nombre": "Plenabank",
+      "monograma": "P",
+      "semilla": {
+        "matiz": 222,
+        "modo": "claro"
+      },
+      "estados": "base"
+    },
+    "galeria": {
+      "pares": [
+        {
+          "frente": "tinta",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Texto sobre panel"
+        },
+        {
+          "frente": "tinta",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Titular sobre el lienzo"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Etiquetas sobre panel"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Pie sobre el lienzo"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Enlace y cifra en foco"
+        },
+        {
+          "frente": "sobreAccion",
+          "fondo": "accion",
+          "tipo": "texto",
+          "uso": "Letra del monograma y botón lleno"
+        },
+        {
+          "frente": "marcaTinta",
+          "fondo": "accionSuave",
+          "tipo": "texto",
+          "uso": "Marca sobre su fondo suave"
+        },
+        {
+          "frente": "bien",
+          "fondo": "bienSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación favorable"
+        },
+        {
+          "frente": "falla",
+          "fondo": "fallaSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación desfavorable"
+        },
+        {
+          "frente": "aviso",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Valor cerca de la meta"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra en foco"
+        },
+        {
+          "frente": "contexto",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra de contexto"
+        }
+      ]
+    }
+  }
+}

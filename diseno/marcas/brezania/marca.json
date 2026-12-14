@@ -1,0 +1,119 @@
+{
+  "$description": "Marca de la empresa ficticia Brezania (educación: Deserción), en formato DTCG.",
+  "color": {
+    "$type": "color",
+    "oscuro": {
+      "lienzo": {
+        "$value": "#0D1416"
+      },
+      "panel": {
+        "$value": "#141E20"
+      },
+      "borde": {
+        "$value": "#233033"
+      },
+      "tinta": {
+        "$value": "#E9F0F2"
+      },
+      "tintaSuave": {
+        "$value": "#A7B4B7"
+      },
+      "accion": {
+        "$value": "#61D0E5"
+      },
+      "accionSuave": {
+        "$value": "#0E3C44"
+      },
+      "marcaTinta": {
+        "$value": "#B0E9F5"
+      },
+      "contexto": {
+        "$value": "#6D7679"
+      },
+      "sobreAccion": {
+        "$value": "#0D1416"
+      }
+    }
+  },
+  "$extensions": {
+    "marca": {
+      "nombre": "Brezania",
+      "monograma": "B",
+      "semilla": {
+        "matiz": 212,
+        "modo": "oscuro"
+      },
+      "estados": "base"
+    },
+    "galeria": {
+      "pares": [
+        {
+          "frente": "tinta",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Titular sobre el lienzo"
+        },
+        {
+          "frente": "tinta",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Cifras sobre panel"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Etiquetas sobre panel"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Pie sobre el lienzo"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Puesto y cifra en foco"
+        },
+        {
+          "frente": "sobreAccion",
+          "fondo": "accion",
+          "tipo": "texto",
+          "uso": "Letra del monograma"
+        },
+        {
+          "frente": "marcaTinta",
+          "fondo": "accionSuave",
+          "tipo": "texto",
+          "uso": "Marca sobre su fondo suave"
+        },
+        {
+          "frente": "aviso",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Prioridad 2"
+        },
+        {
+          "frente": "falla",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Prioridad 1"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra en foco"
+        },
+        {
+          "frente": "contexto",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra de contexto"
+        }
+      ]
+    }
+  }
+}

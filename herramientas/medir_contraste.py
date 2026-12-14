@@ -109,6 +109,33 @@ class Cobertura(NamedTuple):
     sin_token: dict[str, list[str]]
 
 
+def extraer_colores(tokens: dict) -> dict[str, dict[str, str]]:
+    """Extrae los colores de cada modo de unos tokens ya leídos.
+
+    Args:
+        tokens: contenido de un archivo DTCG del design system.
+
+    Returns:
+        Por modo, el hex de cada rol de color.
+
+    Raises:
+        KeyError: si no declaran ``color``.
+        ValueError: si un color no es un hex de 6 u 8 dígitos.
+    """
+    colores = {}
+    for modo in (m for m in tokens["color"] if not m.startswith("$")):
+        roles = {
+            rol: nodo["$value"]
+            for rol, nodo in tokens["color"][modo].items()
+            if not rol.startswith("$")
+        }
+        for rol, valor in roles.items():
+            if not (isinstance(valor, str) and PATRON_COLOR.fullmatch(valor)):
+                raise ValueError(f"Color inválido en color.{modo}.{rol}: {valor}")
+        colores[modo] = roles
+    return colores
+
+
 def leer_colores(ruta_tokens: Path) -> dict[str, dict[str, str]]:
     """Lee los colores de cada modo desde el archivo de tokens.
 
@@ -122,19 +149,32 @@ def leer_colores(ruta_tokens: Path) -> dict[str, dict[str, str]]:
         KeyError: si el archivo no declara ``color``.
         ValueError: si un color no es un hex de 6 u 8 dígitos.
     """
-    tokens = json.loads(ruta_tokens.read_text(encoding="utf-8"))
-    colores = {}
-    for modo in (m for m in tokens["color"] if not m.startswith("$")):
-        roles = {
-            rol: nodo["$value"]
-            for rol, nodo in tokens["color"][modo].items()
-            if not rol.startswith("$")
-        }
-        for rol, valor in roles.items():
-            if not (isinstance(valor, str) and PATRON_COLOR.fullmatch(valor)):
-                raise ValueError(f"Color inválido en color.{modo}.{rol}: {valor}")
-        colores[modo] = roles
-    return colores
+    return extraer_colores(json.loads(ruta_tokens.read_text(encoding="utf-8")))
+
+
+def extraer_pares(tokens: dict, origen: str) -> list[Par]:
+    """Extrae los pares que declaran unos tokens ya leídos.
+
+    Args:
+        tokens: contenido de un archivo DTCG del design system.
+        origen: nombre del archivo, para el mensaje de error.
+
+    Returns:
+        Un par por elemento de ``$extensions.galeria.pares``.
+
+    Raises:
+        ValueError: si no hay pares o uno declara un tipo que no existe.
+    """
+    declarados = tokens.get("$extensions", {}).get("galeria", {}).get("pares", [])
+    if not declarados:
+        raise ValueError(f"Pares inválidos en {origen}: no hay ninguno declarado")
+    pares = []
+    for par in declarados:
+        if par["tipo"] not in MINIMOS:
+            raise ValueError(f"Tipo inválido en el par {par['frente']}: {par['tipo']}")
+        fondo = par["fondo"] if isinstance(par["fondo"], str) else tuple(par["fondo"])
+        pares.append(Par(par["frente"], fondo, par["tipo"], par["uso"]))
+    return pares
 
 
 def leer_pares(ruta_tokens: Path) -> list[Par]:
@@ -150,16 +190,7 @@ def leer_pares(ruta_tokens: Path) -> list[Par]:
         ValueError: si no hay pares o uno declara un tipo que no existe.
     """
     tokens = json.loads(ruta_tokens.read_text(encoding="utf-8"))
-    declarados = tokens.get("$extensions", {}).get("galeria", {}).get("pares", [])
-    if not declarados:
-        raise ValueError(f"Pares inválidos en {ruta_tokens.name}: no hay ninguno declarado")
-    pares = []
-    for par in declarados:
-        if par["tipo"] not in MINIMOS:
-            raise ValueError(f"Tipo inválido en el par {par['frente']}: {par['tipo']}")
-        fondo = par["fondo"] if isinstance(par["fondo"], str) else tuple(par["fondo"])
-        pares.append(Par(par["frente"], fondo, par["tipo"], par["uso"]))
-    return pares
+    return extraer_pares(tokens, ruta_tokens.name)
 
 
 def componer_sobre(color_tenue: str, color_base: str) -> str:
