@@ -45,7 +45,7 @@
         "Modelo",
         "Variable"
       ],
-      "sha256": "b1ae1e0ee0ed3b2a1a5f05b78ec3f1c6286430c64f1070626337c6c7207b5ec6"
+      "sha256": "1ce3b559bd768d9fb03079a7281f3941bbe1bbf064af01440bccdcb3319c95a8"
     },
     {
       "nombre": "prediccion.parquet",
@@ -62,7 +62,7 @@
         "IdAlumno",
         "Orden"
       ],
-      "sha256": "1fd277772c171280a9b48ade9ddc7ff3a8cc06c67607ef8a79fde983834e00de"
+      "sha256": "6333ce6572969b12fb86e701135c5d556676b72aeb8d6621d6435473bcf1ca26"
     }
   ],
   "totales": {

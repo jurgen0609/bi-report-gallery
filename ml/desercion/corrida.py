@@ -133,8 +133,8 @@ def correr_prueba(
         razones = listar_razones_regla(prueba)
         dentro = marcar_capacidad(puntuar(prueba), ids)
     pesos = {
-        PESO_COMPLETO: calcular_pesos(modelo, LISTA_BLANCA),
-        SENSIBILIDAD: calcular_pesos(sensibilidad, LISTA_SENSIBILIDAD),
+        PESO_COMPLETO: calcular_pesos(modelo, LISTA_BLANCA, entrenamiento),
+        SENSIBILIDAD: calcular_pesos(sensibilidad, LISTA_SENSIBILIDAD, entrenamiento),
     }
     tablas = [
         Tabla(

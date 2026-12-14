@@ -1,10 +1,30 @@
-"""Catálogo de los textos de las razones, con el valor del alumno (D10).
+"""Catálogo de los textos de las razones, con el valor del alumno (D10), y de su clase (D36).
 
 Entradas  : la codificación que UCI publica para el dataset 697, traducida al español.
-Salidas   : un texto corto por variable de la lista blanca.
+Salidas   : un texto corto por variable de la lista blanca y si el tutor puede atenderla.
 """
 
 from collections.abc import Mapping
+
+from ml.desercion.variables import LISTA_BLANCA
+
+# Lo que un tutor puede atender en una llamada: el avance del semestre, la situación económica y
+# las condiciones del alumno. El resto es contexto: describe al alumno, pero no se cambia (D36).
+ATENDIBLES = frozenset(
+    {
+        "unidades_aprobadas_s1",
+        "unidades_inscritas_s1",
+        "unidades_acreditadas_s1",
+        "unidades_sin_evaluacion_s1",
+        "evaluaciones_s1",
+        "nota_s1",
+        "pension_al_dia",
+        "deudor",
+        "becario",
+        "desplazado",
+        "necesidades_especiales",
+    }
+)
 
 MODOS_POSTULACION = {
     1: "1ra fase, contingente general",
@@ -195,3 +215,20 @@ def describir(variable: str, valores: Mapping, carreras: Mapping[int, str]) -> s
         inscritas = int(valores["unidades_inscritas_s1"])
         return f"aprobó {int(valor)} de {inscritas} unidades del 1er semestre"
     raise KeyError(f"Variable sin texto en el catálogo: {variable}")
+
+
+def es_atendible(variable: str) -> bool:
+    """Dice si el tutor puede atender la razón en una llamada (D36).
+
+    Args:
+        variable: nombre en ``stg_alumno``.
+
+    Returns:
+        True si es atendible; False si es contexto.
+
+    Raises:
+        KeyError: si la variable no está en la lista blanca.
+    """
+    if variable not in LISTA_BLANCA:
+        raise KeyError(f"Variable fuera de la lista blanca: {variable}")
+    return variable in ATENDIBLES

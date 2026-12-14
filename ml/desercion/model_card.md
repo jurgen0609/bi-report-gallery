@@ -101,6 +101,8 @@ antes de abrir la prueba, y por eso no cambia. La lectura honesta es que el mode
 ventaja de tamaño incierto: 11 abandonos más en esta cohorte. Al contactar el 30 %, modelo y regla casi empatan (206
 y 204 abandonos hallados).
 
+La página 1 del reporte da esta cifra de la prueba, 126 contra 115, y la de validación en texto menor (D34).
+
 El modelo espera 128.8 abandonos entre los 133 de la lista, y hubo 126.
 
 ### Calibración por decil
@@ -118,7 +120,11 @@ El modelo espera 128.8 abandonos entre los 133 de la lista, y hubo 126.
 | 9 | 88 | 0.8845 | 0.8409 |
 | 10 | 88 | 0.9874 | 0.9773 |
 
-Las probabilidades se cumplen bien en los extremos. En los deciles 7 y 8 se apartan cerca de 10 puntos.
+Las probabilidades se cumplen bien en los extremos. En los deciles 7 y 8 se apartan cerca de 10 puntos, en sentidos
+opuestos: el 7 tuvo más abandonos que los dichos y el 8, menos. Con 88 alumnos por decil, el error estándar de una
+tasa cercana a 0.35 o a 0.60 es de unos 5 puntos, así que cada desvío es de 1.9 errores estándar; el resto de los
+deciles queda por debajo de 1.5. Es lo esperable por azar con este tamaño, no un sesgo que corregir. No se recalibra
+(D37): cambiaría las probabilidades después de abrir la prueba.
 
 ### Desempeño por grupo
 
@@ -142,8 +148,17 @@ Un grupo con menos de 30 alumnos en la prueba no permite concluir.
 
 **La lista encuentra peor los abandonos de quienes tienen beca (3 de 16) y de quienes ingresaron con 19 años o menos
 (18 de 70).** La capacidad es una sola para todos y va a las probabilidades más altas, que se concentran en los
-grupos con más abandono. Los becarios son pocos abandonos, así que su cifra es inestable. Si la institución quiere
-cubrirlos, es una decisión suya, por ejemplo con una capacidad reservada.
+grupos con más abandono:
+
+| Grupo | Tasa de abandono en la prueba | Comparado con |
+|---|---|---|
+| Con beca | 7.3 % (16 de 220) | 40.3 % sin beca (268 de 665) |
+| 19 años o menos | 19.0 % (70 de 368) | 56.8 % con 25 o más (133 de 234) |
+
+Un abandono de un grupo con poco abandono queda, por lo general, con una probabilidad menor que la de un alumno de
+un grupo con mucho, y entra menos a los 133. Los becarios son pocos abandonos, así que su cifra es inestable. El
+modelo y la capacidad no se cambian (D37). Si la institución quiere cubrir a estos grupos, es una decisión suya, por
+ejemplo con una capacidad reservada.
 
 ## Razones por alumno y pesos
 
@@ -151,10 +166,32 @@ Cada razón es el coeficiente por el desvío del alumno respecto de la media del
 Quedan hasta 3 razones positivas. En los 133 de la lista, las más frecuentes son las unidades aprobadas (124
 alumnos), la pensión (80), la carrera (44), el desempleo del año de ingreso (31) y el modo de postulación (26).
 
-- Algunas razones no se pueden atender en una llamada: la carrera, la escolaridad de los padres o el desempleo del
-  año de ingreso.
-- Los **pesos** (`hecho_peso`) suman el valor absoluto de los coeficientes de cada variable. Una nominal con muchas
-  categorías pesa más por construcción: no es un ranking de importancia.
+**Atendibles y de contexto (D36).** Cada razón dice si el tutor puede atenderla en una llamada. Son atendibles 11
+variables: las 6 académicas del 1er semestre, la pensión, la deuda, la beca, el registro como desplazado y las
+necesidades especiales. Las otras 15 son contexto: describen al alumno (carrera, edad, padres, cómo ingresó, el año
+de ingreso), pero no se cambian. Se muestran igual, en el orden del modelo, porque esconderlas ocultaría qué mueve
+el puntaje. En los 133 de la lista, 240 de 399 razones son atendibles y 118 alumnos tienen al menos una de contexto.
+
+**Pesos (D35).** El peso de una variable (`hecho_peso`) es la desviación estándar de su aporte en el entrenamiento:
+cuánto mueve el puntaje de un alumno a otro. En una variable estandarizada coincide con el valor absoluto de su
+coeficiente; en una nominal no crece con el número de categorías, como pasaría al sumar sus coeficientes (con esa
+suma, la carrera salía primera con 9.09). Los 10 mayores del modelo completo:
+
+| Variable | Peso |
+|---|---|
+| Unidades aprobadas del 1er semestre | 2.6346 |
+| Unidades inscritas del 1er semestre | 1.0418 |
+| Pensión al día | 0.8586 |
+| Unidades acreditadas del 1er semestre | 0.7758 |
+| Carrera | 0.5573 |
+| Desempleo del año de ingreso | 0.4657 |
+| Ocupación del padre | 0.3885 |
+| Modo de postulación | 0.3266 |
+| Escolaridad de la madre | 0.3254 |
+| Ocupación de la madre | 0.2965 |
+
+Las inscritas pesan en sentido contrario a las aprobadas: a igual número de aprobadas, inscribir más sube el
+riesgo. El peso describe al modelo, no una causa.
 
 ## Limitaciones
 

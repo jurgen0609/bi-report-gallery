@@ -303,12 +303,12 @@ dbt; DAX solo filtra y suma.
 | Tabla | Grano | Filas esperadas | Columnas principales |
 |---|---|---|---|
 | `hecho_prediccion` | Alumno de la cohorte de prueba, al corte | 885 | `IdAlumno`, `Probabilidad` (4 decimales), `Puesto`, `EnCapacidad`, `MarcaRegla`, `PuestoRegla`, `EnCapacidadRegla`, `Abandona` (resultado real) y `MetodoLista` (modelo o regla, según el umbral de entrada) |
-| `hecho_razon` | Alumno por razón | 2,655 como máximo (885 × 3) | `IdAlumno`, `Orden` (1 a 3), `Variable`, `Aporte`, `Texto` |
+| `hecho_razon` | Alumno por razón | 2,655 como máximo (885 × 3) | `IdAlumno`, `Orden` (1 a 3), `Variable`, `Aporte`, `Texto`, `Atendible` (D36) |
 | `hecho_captura` | Percentil contactado por método | 300 (100 × 3) | `Percentil` (1 a 100), `Metodo` (modelo, regla, azar), `Contactados` (885 × percentil, hacia arriba, D30), `Hallados` (entero para modelo y regla; con 4 decimales para el azar, D23), `Recall` |
 | `hecho_calibracion` | Decil de probabilidad del elegido | 10 (89 alumnos en los deciles 1 a 5 y 88 en los 6 a 10, D29) | `Decil` (1 = menor probabilidad), `Alumnos`, `ProbabilidadMedia`, `TasaReal` |
 | `hecho_grupo` | Rasgo por grupo | 13 | `Rasgo`, `Grupo`, `Alumnos`, `Abandonos`, `EnCapacidad`, `Recall`, `Brier`, `GrupoChico` |
 | `hecho_metrica` | Modelo o método por métrica y muestra | 129: azar 28 (4 métricas × 7 muestras), regla 21 (sin K5, D22), logística 28, boosting 24 (sin prueba, D24) y sensibilidad 28 | `Modelo` (azar, regla, logística, boosting, sensibilidad), `Metrica` (K1, K2, K3, K5), `Muestra` (pliegue 1 a 5, media de validación, prueba), `Valor` (4 decimales) |
-| `hecho_peso` | Variable original por modelo | 26 + 23 | `Modelo` (completo, sensibilidad), `Variable`, `Peso` (suma del valor absoluto de sus coeficientes en la escala preparada) |
+| `hecho_peso` | Variable original por modelo | 26 + 23 | `Modelo` (completo, sensibilidad), `Variable`, `Peso` (desviación estándar del aporte de la variable en el entrenamiento, D35) |
 | `dim_alumno` | Alumno de la cohorte de prueba | 885 | `IdAlumno`, `CodigoCarrera`, `Turno`, y los rasgos de grupo como texto, para los grupos y los chips |
 | `dim_carrera` | Carrera | 17 | `CodigoCarrera`, `Carrera` (español), `CarreraOriginal` (inglés de UCI), `Turno`, `DuracionAnios` (3; 4 en Enfermería) |
 
@@ -387,19 +387,24 @@ decisión es a quién llamar, alumno por alumno, así que la página abre con la
 - Titular de hallazgo dinámico, por ejemplo: «133 alumnos a llamar esta semana; el modelo espera hallar entre ellos
   N abandonos».
 - Cuatro cifras: alumnos a llamar dentro de la capacidad, abandono esperado en la lista (K4), ventaja sobre la regla
-  en validación (K7) y el corte con la cohorte.
+  en la prueba como abandonos hallados entre los 133 («126 contra 115 de la regla»), con «6.16 pp en validación,
+  umbral 5 pp» en texto menor (D34), y el corte con la cohorte.
 - La lista ordenada por riesgo: puesto, id, carrera, turno, probabilidad y las 3 razones como texto corto. Los que
-  están dentro de la capacidad, en el color de acción; el resto, en gris.
-- Razones más frecuentes en la lista.
+  están dentro de la capacidad, en el color de acción; el resto, en gris. Las razones de contexto (D36) van en gris
+  con la etiqueta «contexto», en el orden del modelo.
+- Razones más frecuentes en la lista, separadas en atendibles y de contexto.
 - Sin el resultado real (D12).
 
 **Página 2. Cómo decide el modelo.** Responde P3 a P6 con la cohorte de prueba.
 
 - Captura: % de abandonos hallados por % de alumnos contactados, modelo contra regla y azar, con la capacidad
-  marcada (K2, K7).
-- Calibración por decil (K5, K6).
-- Desempeño por grupo: género, nacionalidad, edad y beca, con la marca de grupo chico (K8).
-- Pesos del modelo y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento ambiguo).
+  marcada (K2), y K7 en las dos muestras: validación, que decidió la entrada, y prueba (D34).
+- Calibración por decil (K5, K6), con la nota de que, con 88 o 89 alumnos por decil, un desvío de unos 10 puntos en
+  la zona media cabe en el azar.
+- Desempeño por grupo: género, nacionalidad, edad y beca, con la marca de grupo chico (K8). Junto al recall, los
+  abandonos hallados sobre los del grupo («3 de 16») y la tasa de abandono del grupo, que explica por qué la
+  capacidad global llega menos a los grupos con poco abandono.
+- Pesos del modelo (D35) y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento ambiguo).
 
 **Overlays.** «¿Cómo leer?» (qué es el corte, qué es la capacidad, cómo se lee una probabilidad, de dónde salen las
 razones, por qué la lista es la cohorte de prueba y por qué no muestra quién abandonó) y «Origen y cifras de
@@ -412,7 +417,8 @@ de la página 2 lo dice.
 
 D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de esta spec. D21 a D32 son de la
 enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin mirar ningún resultado. D33 se firmó
-el 2026-12-13, antes de abrir la prueba.
+el 2026-12-13, antes de abrir la prueba. D34 a D37 son de la revisión M2, firmada el 2026-12-13 con la prueba ya
+abierta: por eso ninguna mueve una predicción.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -449,6 +455,10 @@ el 2026-12-13, antes de abrir la prueba.
 | D31 | Un grupo sin abandonos en la prueba lleva `Recall` vacío | Recall 0 | Sin abandonos el recall no existe; un 0 se leería como que el modelo falló con ese grupo |
 | D32 | `scikit-learn==1.9.1` con `C=1.0`; M1 se detiene si la logística no converge o si la partición no da 885 y 284 | Cambiar de solver o de `max_iter` sobre la marcha | Un ajuste hecho en la corrida, sin firma, es una decisión de modelado tomada con datos a la vista |
 | D33 | `EnCapacidad` de `hecho_grupo` cuenta los alumnos del grupo en la capacidad | Contar solo sus abandonos en la capacidad | El nombre significa lo mismo que en `hecho_prediccion`; el recall del grupo ya va en `Recall` |
+| D34 | La página 1 da la ventaja sobre la regla en la prueba, como abandonos hallados (126 contra 115), y la de validación en texto menor; la página 2 da K7 en las dos muestras | Mostrar solo K7 de validación en la página 1 | La lista es de la cohorte de prueba, y ahí la ventaja (3.88 pp) queda bajo el umbral de 5. Dar solo la de validación (6.16) sería elegir la cifra favorable. El umbral no se reaplica: decidió con la validación, antes de abrir la prueba |
+| D35 | `Peso` es la desviación estándar del aporte de la variable en el entrenamiento | Suma del valor absoluto de sus coeficientes | La suma crece con el número de categorías: la carrera salía primera (9.09) y las unidades aprobadas octavas, aunque encabezan la lista de 99 de los 133. La desviación del aporte es la misma cantidad que da las razones, y en una variable estandarizada coincide con el coeficiente |
+| D36 | Cada razón lleva `Atendible`: 11 variables atendibles (las 6 académicas del 1er semestre, pensión, deudor, beca, desplazado y necesidades especiales) y 15 de contexto; la página 1 pinta las de contexto en gris | Quitar las de contexto de las razones o del modelo | Quitarlas escondería qué mueve el puntaje y cambiaría D10; sacarlas del modelo pide reentrenar con la prueba ya abierta |
+| D37 | M2 no reentrena ni recalibra: los recall bajos de becarios y de 19 años o menos y el desvío de los deciles 7 y 8 se publican con su explicación | Reservar capacidad por grupo o recalibrar | Las dos cambian la lista o las probabilidades después de abrir la prueba. Los desvíos de calibración son de 1.9 errores estándar, de signo opuesto; reservar capacidad es una decisión de la institución |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

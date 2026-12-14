@@ -1,4 +1,4 @@
-"""Calcula las razones de cada alumno y el peso de cada variable del modelo (D10 y D27).
+"""Calcula las razones de cada alumno y el peso de cada variable del modelo (D10, D27, D35, D36).
 
 Entradas  : el ``Pipeline`` entrenado, los alumnos de entrenamiento y los de la prueba.
 Salidas   : la tabla ``razon``, una fila por alumno y razón, y los pesos por variable.
@@ -10,7 +10,7 @@ import numpy as np
 import pyarrow as pa
 from sklearn.pipeline import Pipeline
 
-from ml.desercion.catalogo import describir
+from ml.desercion.catalogo import describir, es_atendible
 from ml.desercion.datos import Alumnos
 from ml.desercion.metricas import DECIMALES
 from ml.desercion.regla import marcar_bajo_mitad, marcar_pension_atrasada
@@ -21,10 +21,10 @@ RAZONES_POR_ALUMNO = 3
 type Razon = tuple[str, float | None]
 
 
-def calcular_aportes(
+def sumar_aportes(
     tuberia: Pipeline, variables: Sequence[str], entrenamiento: Alumnos, alumnos: Alumnos
 ) -> np.ndarray:
-    """Calcula el aporte de cada variable: coeficiente por desvío de la media de entrenamiento.
+    """Suma el aporte de cada variable, sin redondear: coeficiente por desvío de la media.
 
     Args:
         tuberia: el modelo lineal entrenado.
@@ -40,27 +40,46 @@ def calcular_aportes(
     desvios = preparacion.transform(alumnos.armar_matriz(variables)) - media
     columnas = desvios * estimador.coef_[0]
     aportes = [columnas[:, preparacion.output_indices_[v]].sum(axis=1) for v in variables]
-    # El redondeo va después de sumar (D27).
-    return np.round(np.column_stack(aportes), DECIMALES)
+    return np.column_stack(aportes)
 
 
-def calcular_pesos(tuberia: Pipeline, variables: Sequence[str]) -> dict[str, float]:
-    """Calcula el peso de cada variable: suma del valor absoluto de sus coeficientes.
+def calcular_aportes(
+    tuberia: Pipeline, variables: Sequence[str], entrenamiento: Alumnos, alumnos: Alumnos
+) -> np.ndarray:
+    """Calcula el aporte de cada variable a 4 decimales; el redondeo va después de sumar (D27).
 
     Args:
         tuberia: el modelo lineal entrenado.
-        variables: columnas del modelo.
+        variables: columnas del modelo, en orden.
+        entrenamiento: de donde sale la media en la escala preparada.
+        alumnos: a quienes se explica.
+
+    Returns:
+        Una fila por alumno y una columna por variable.
+    """
+    return np.round(sumar_aportes(tuberia, variables, entrenamiento, alumnos), DECIMALES)
+
+
+def calcular_pesos(
+    tuberia: Pipeline, variables: Sequence[str], entrenamiento: Alumnos
+) -> dict[str, float]:
+    """Calcula el peso de cada variable: desviación estándar de su aporte al entrenar (D35).
+
+    En una variable estandarizada da el valor absoluto de su coeficiente. En una nominal mide
+    cuánto mueve el puntaje entre alumnos, y no crece con el número de categorías.
+
+    Args:
+        tuberia: el modelo lineal entrenado.
+        variables: columnas del modelo, en orden.
+        entrenamiento: los alumnos con que se entrenó.
 
     Returns:
         El peso por variable, redondeado.
     """
-    preparacion, estimador = tuberia["preparacion"], tuberia["estimador"]
-    coeficientes = np.abs(estimador.coef_[0])
+    dispersion = sumar_aportes(tuberia, variables, entrenamiento, entrenamiento).std(axis=0)
     return {
-        variable: float(
-            np.round(coeficientes[preparacion.output_indices_[variable]].sum(), DECIMALES)
-        )
-        for variable in variables
+        variable: float(np.round(valor, DECIMALES))
+        for variable, valor in zip(variables, dispersion, strict=True)
     }
 
 
@@ -127,5 +146,6 @@ def armar_razon(
             "Variable": pa.array(variables, pa.string()),
             "Aporte": armar_decimales(aportes),
             "Texto": pa.array(textos, pa.string()),
+            "Atendible": pa.array([es_atendible(v) for v in variables], pa.bool_()),
         }
     )

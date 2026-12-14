@@ -14,11 +14,17 @@ import pytest
 from sklearn.linear_model import LogisticRegression
 
 from ml.desercion import ParadaM1Error, registro, validacion, variables
-from ml.desercion.catalogo import describir
+from ml.desercion.catalogo import ATENDIBLES, describir, es_atendible
 from ml.desercion.datos import armar_alumnos, calcular_huella_ids, exigir_particion, partir
 from ml.desercion.metricas import medir, medir_azar, ordenar, tomar_techo
 from ml.desercion.modelos import crear_logistica, entrenar, predecir
-from ml.desercion.razones import elegir_razones, listar_razones_regla
+from ml.desercion.razones import (
+    armar_razon,
+    calcular_pesos,
+    elegir_razones,
+    listar_razones_regla,
+    sumar_aportes,
+)
 from ml.desercion.regla import calcular_nivel, puntuar
 from ml.desercion.tablas import armar_calibracion, armar_grupo
 from pruebas.alumnos_sinteticos import CARRERAS, crear_alumnos
@@ -241,6 +247,33 @@ def test_cada_variable_tiene_su_texto_con_el_valor(alumnos):
         "aprobó 2 de 6 unidades del 1er semestre"
     )
     assert describir("nota_admision", ejemplo, CARRERAS) == "nota de admisión 102.0"
+
+
+def test_el_peso_es_la_dispersion_del_aporte_y_no_crece_con_las_categorias(alumnos):
+    tuberia = entrenar(crear_logistica(), variables.LISTA_BLANCA, alumnos)
+    pesos = calcular_pesos(tuberia, variables.LISTA_BLANCA, alumnos)
+    indices = tuberia["preparacion"].output_indices_
+    coeficientes = np.abs(tuberia["estimador"].coef_[0])
+    # Estandarizada, su aporte tiene la desviación de su coeficiente.
+    assert pesos["nota_admision"] == round(float(coeficientes[indices["nota_admision"]][0]), 4)
+    # Nominal: la suma de coeficientes de sus categorías la inflaría (D35).
+    assert pesos["codigo_carrera"] < coeficientes[indices["codigo_carrera"]].sum()
+    dispersion = sumar_aportes(tuberia, variables.LISTA_BLANCA, alumnos, alumnos).std(axis=0)
+    posicion = variables.LISTA_BLANCA.index("codigo_carrera")
+    assert pesos["codigo_carrera"] == round(float(dispersion[posicion]), 4)
+
+
+def test_cada_razon_dice_si_el_tutor_la_puede_atender(alumnos):
+    assert len(ATENDIBLES) == 11
+    assert set(variables.LISTA_BLANCA) >= ATENDIBLES
+    assert es_atendible("pension_al_dia")
+    assert not es_atendible("codigo_carrera")
+    with pytest.raises(KeyError):
+        es_atendible("nota_s2")
+    razones = armar_razon(alumnos, listar_razones_regla(alumnos), CARRERAS)
+    # Las dos condiciones de la regla son atendibles.
+    assert razones.num_rows > 0
+    assert pc.all(razones["Atendible"]).as_py()
 
 
 def test_el_registro_frena_otra_huella(tmp_path):
