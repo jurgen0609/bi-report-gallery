@@ -27,10 +27,11 @@ DEFINE
             , ROW( "Codigo", "referencias/resumen/MetodoLista", "Obtenido", BLANK(), "Texto", [PA Método Lista] )
         )
 
-    // Probabilidad en texto de D41 en los puestos primero, último de la capacidad y último de la lista.
+    // Probabilidad en texto de D41 en los puestos primero, último de la capacidad y último de la lista,
+    // y en el 139, donde 0.8865 redondea hacia arriba (D50).
     VAR _Probabilidades =
         SELECTCOLUMNS(
-            { 1, 133, 885 }
+            { 1, 133, 139, 885 }
             , "Codigo", "referencias/probabilidad/" & [Value]
             , "Obtenido", BLANK()
             , "Texto",

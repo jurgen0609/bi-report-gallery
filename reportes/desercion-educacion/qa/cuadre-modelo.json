@@ -1,5 +1,5 @@
 {
-  "medido": "2026-12-14 12:40",
+  "medido": "2026-12-14 14:16",
   "desktop": "2.160.1233.0 (26.11)+c7736d51e1221b7978546b3998b0728e3c283091",
   "huella": "0ec427743c89aaf585657bce0f4c193cfab731d9cd6db1130c84157635b1f92d",
   "cifras": [
@@ -9632,6 +9632,7 @@
     {"codigo": "referencias/turno/nocturno/abandono_esperado", "esperado": "23.3706", "obtenido": 23.3706, "cuadra": true},
     {"codigo": "referencias/probabilidad/1", "esperado": "más de 99.9 %", "obtenido": "más de 99.9 %", "cuadra": true},
     {"codigo": "referencias/probabilidad/133", "esperado": "89.8 %", "obtenido": "89.8 %", "cuadra": true},
+    {"codigo": "referencias/probabilidad/139", "esperado": "88.7 %", "obtenido": "88.7 %", "cuadra": true},
     {"codigo": "referencias/probabilidad/885", "esperado": "0.1 %", "obtenido": "0.1 %", "cuadra": true},
     {"codigo": "referencias/titular/todas", "esperado": "133 a llamar esta semana; motivo más común: pocas unidades aprobadas en el 1er semestre (124 de 133)", "obtenido": "133 a llamar esta semana; motivo más común: pocas unidades aprobadas en el 1er semestre (124 de 133)", "cuadra": true},
     {"codigo": "referencias/titular/9500", "esperado": "13 de los 133 a llamar son de Enfermería; motivo más común: pocas unidades aprobadas en el 1er semestre (13 de 13)", "obtenido": "13 de los 133 a llamar son de Enfermería; motivo más común: pocas unidades aprobadas en el 1er semestre (13 de 13)", "cuadra": true},

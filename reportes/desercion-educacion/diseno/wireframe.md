@@ -128,7 +128,8 @@ Cuatro paneles de 900 x 426 en 2 columnas de 900 (x 48 y 972) y 2 filas (y 156 y
   la institución renombrada y el id sintético, la cita de UCI con su licencia, el modelo con el enlace a la model card
   y la semilla 20261213, y la tabla de C1 a C16 con su tipo, su valor, cuántas cifras tiene en Python, cuántas cuadra
   el reporte, la columna DAX y el estado. C1, C10, C11, C12 y C14 dicen dónde se prueban (CI, pruebas de ML o gate de
-  datos).
+  datos). La columna DAX dice cuántas cifras de cada C calcula el modelo: C4 2 de 19 y C5 2 de 4. C2, C3, C8 y C9
+  dicen «Python y SQL (D49)», porque el modelo no carga los 4,424 alumnos.
 
 ## Formato de las cifras
 
@@ -138,6 +139,8 @@ Una sola convención en textos, tablas, gráficos y tooltips:
   R4, las medidas y los specs Deneb fijan los mismos separadores.
 - **Decimales:** conteos en enteros; probabilidades, recall y tasas con 1 (D41); K4 con 1 en la tarjeta y en entero en
   el titular («unos 129»); K7 con 2 (6.16 pp); K1 y K5 con 4; pesos con 2; los hallados del azar con 1 (42.7).
+- **Redondeo de la probabilidad en texto (D50):** a la mitad hacia arriba sobre sus 4 decimales, en enteros: 0.8865 es
+  «88.7 %» y 0.9755 es «97.6 %». El prototipo y el modelo dan el mismo texto en los 885 puestos.
 - **Porcentajes y puntos:** con espacio antes de `%` y `pp`. El signo menos es el tipográfico.
 
 ## Reglas para R4 y R5

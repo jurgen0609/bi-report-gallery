@@ -1,10 +1,10 @@
 """Cuadra las cifras de control del generador y del prototipo con las que calcula el modelo.
 
 Entradas  : ``reportes/<reporte>/qa/cuadre.json`` (manifiesto del sector con sus secciones,
-            otros manifiestos con las suyas en ``adicionales``, códigos de cifra y, si el reporte
-            tiene prototipo, su ``datos.json``, las cifras de otros turnos y las referencias
-            escritas a mano), el TMDL del PBIP y, para escribir la evidencia, la medición de
-            ``cuadrar_modelo.ps1``.
+            otros manifiestos con las suyas en ``adicionales``, códigos de cifra, las que el
+            modelo no carga en ``fuera_del_modelo`` y, si el reporte tiene prototipo, su
+            ``datos.json``, las cifras de otros turnos y las referencias escritas a mano), el
+            TMDL del PBIP y, para escribir la evidencia, la medición de ``cuadrar_modelo.ps1``.
 Salidas   : ``reportes/<reporte>/qa/cuadre-modelo.json``: esperado, obtenido y si cuadra por cifra,
             más la huella del TMDL medido. La capa ``cuadre_modelo`` del gate la vuelve a evaluar.
 Ejecución : lo llama ``herramientas/cuadrar_modelo.ps1``; sale con 0 si todo cuadra y con 1 si no.
@@ -251,6 +251,41 @@ def leer_cifras_de_manifiestos(
     ]
 
 
+def validar_cobertura(
+    fuentes: Sequence[Fuente], codigos: Sequence[str], fuera_del_modelo: Mapping[str, Any]
+) -> None:
+    """Exige que cada cifra de los manifiestos se cuadre o se declare fuera del modelo.
+
+    Args:
+        fuentes: los manifiestos con sus secciones.
+        codigos: códigos de ``cifras``, las que el modelo calcula.
+        fuera_del_modelo: ``motivo`` y ``cifras``, las que el modelo no carga y se prueban en
+            Python y SQL; vacío si el reporte no declara ninguna.
+
+    Raises:
+        CuadreInvalidoError: si una cifra no está en ninguna lista, está en las dos, una
+            declarada fuera no existe en el manifiesto o falta el motivo.
+    """
+    existentes = {
+        codigo
+        for fuente in fuentes
+        for seccion in fuente.secciones
+        for codigo in fuente.manifiesto[seccion]
+    }
+    fuera = fuera_del_modelo.get("cifras", [])
+    sin_motivo = ["la lista"] if fuera and not fuera_del_modelo.get("motivo") else []
+    problemas = {
+        "sin declarar": sorted(existentes - set(codigos) - set(fuera)),
+        "en cifras y en fuera_del_modelo": sorted(set(codigos) & set(fuera)),
+        "fuera_del_modelo sin manifiesto": sorted(set(fuera) - existentes),
+        "fuera_del_modelo sin motivo": sin_motivo,
+    }
+    causas = (f"{causa}: {', '.join(lista)}" for causa, lista in problemas.items() if lista)
+    detalle = "; ".join(causas)
+    if detalle:
+        raise CuadreInvalidoError(f"Cobertura inválida: {detalle}")
+
+
 def leer_referencias(referencias: Sequence[Mapping[str, Any]]) -> list[CifraEsperada]:
     """Lee las cifras de referencia que cuadre.json declara a mano.
 
@@ -286,7 +321,8 @@ def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
 
     Raises:
         CuadreInvalidoError: si falta la configuración, el manifiesto no trae una cifra, una
-            consulta no se puede identificar o un código se repite.
+            cifra del manifiesto no se cuadra ni se declara fuera del modelo, una consulta no
+            se puede identificar o un código se repite.
     """
     ruta = carpeta / "qa" / "cuadre.json"
     if not ruta.is_file():
@@ -294,6 +330,7 @@ def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
     configuracion = json.loads(ruta.read_text(encoding="utf-8"))
     fuentes = leer_fuentes(raiz, configuracion)
     esperadas = leer_cifras_de_manifiestos(fuentes, configuracion["cifras"])
+    validar_cobertura(fuentes, configuracion["cifras"], configuracion.get("fuera_del_modelo", {}))
     for seccion, prefijo in SECCIONES_DE_DATOS:
         if seccion in configuracion:
             esperadas += leer_prototipo(raiz, configuracion[seccion], prefijo)

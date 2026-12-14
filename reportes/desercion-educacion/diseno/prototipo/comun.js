@@ -210,6 +210,8 @@ export function porcentaje(fraccion, decimales = 1) {
 
 /**
  * Una probabilidad del modelo con un decimal, o su cota si redondea a 0.0 % o a 100.0 %.
+ * Redondea a la mitad hacia arriba sobre sus 4 decimales, en enteros (D50): el producto en coma
+ * flotante daría 88.6 % para 0.8865 y el modelo semántico da 88.7 %.
  * @param {number} probabilidad - valor de 0 a 1, con 4 decimales.
  * @returns {string} el texto, 97.3 % o más de 99.9 %.
  */
@@ -217,7 +219,12 @@ export function textoProbabilidad(probabilidad) {
   if (probabilidad >= PROBABILIDAD_MAXIMA) {
     return "más de 99.9 %";
   }
-  return probabilidad < PROBABILIDAD_MINIMA ? "menos de 0.1 %" : porcentaje(probabilidad);
+  if (probabilidad < PROBABILIDAD_MINIMA) {
+    return "menos de 0.1 %";
+  }
+  const diezmilesimas = Math.round(probabilidad * 10000);
+  const decimas = Math.floor((diezmilesimas + 5) / 10);
+  return `${formatear(decimas / 10, 1)} %`;
 }
 
 /**

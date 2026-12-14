@@ -357,7 +357,11 @@ El turno nocturno son exactamente las carreras 8014 y 9991 (483 alumnos): por es
 
 ## 10. Cifras de control
 
-Se acuerdan antes de construir. Python, dbt y DAX las calculan por separado y coinciden sin tolerancia. Las de tipo
+Se acuerdan antes de construir. Python y dbt las calculan por separado y coinciden sin tolerancia. DAX calcula las que
+salen de lo que carga el modelo, que son la cohorte de prueba y las salidas del modelo (138 de 183), y también coinciden
+sin tolerancia. Las 45 de los 4,424 alumnos y del entrenamiento se prueban en Python y SQL, porque el modelo semántico
+no carga esas filas (D49). Son C2, C3, C4 por carrera, el entrenamiento de C5, C8 y C9, y `qa/cuadre.json` las declara
+en `fuera_del_modelo`. Las de tipo
 **exacta** se midieron en R1 sobre el archivo descargado y valen desde ya; las de **igualdad** se prueban en cada
 corrida; las **medidas en M1** salen del modelo: M1 las congela en el manifiesto y desde ahí cuadran sin tolerancia.
 
@@ -432,7 +436,8 @@ D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de e
 enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin mirar ningún resultado. D33 se firmó
 el 2026-12-13, antes de abrir la prueba. D34 a D37 son de la revisión M2, firmada el 2026-12-13 con la prueba ya
 abierta: por eso ninguna mueve una predicción. D38 a D47 son de la firma de R3, el 2026-12-13, sobre el prototipo
-publicado, y D48 es de la aprobación del plan de R4, el 2026-12-14: tampoco mueven una predicción.
+publicado, D48 es de la aprobación del plan de R4, el 2026-12-14, y D49 y D50 son de la sesión 3 de R4, firmadas por
+Jurgen el 2026-12-14: tampoco mueven una predicción.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -484,6 +489,8 @@ publicado, y D48 es de la aprobación del plan de R4, el 2026-12-14: tampoco mue
 | D46 | Página 2 en 4 paneles de 900 × 426: captura (modelo sólido, regla discontinua, azar punteado, capacidad en el color de acción, K7 en las 2 muestras), calibración con la tabla de deciles, grupos, y los 12 pesos mayores con la sensibilidad (las 3 variables ambiguas marcadas) | Los 26 pesos | Los 14 menores suman poco y no entran a 24 px por fila |
 | D47 | R4 cambia el texto de la razón cuando el alumno no inscribió unidades: «no inscribió unidades en el 1er semestre» en vez de «aprobó 0 de 0 unidades» (25 alumnos, 1 en la capacidad). Cambia solo el texto de `hecho_razon`, no las predicciones ni C14 | Dejar el texto del catálogo | «0 de 0» se lee como un error |
 | D48 | `Frase` de las 26 variables en `ml/desercion/catalogo.py`, con el sentido medido en que sube el riesgo; en una nominal, «… con más riesgo», porque la categoría del alumno es la de más riesgo. A las 5 de R3 se suman 21, y cambian 5 nombres de razones frecuentes y 3 titulares (Educación Básica, Equinocultura y Biocombustibles) | La etiqueta en minúscula en las 21 | «Evaluaciones en el 1er semestre» como razón de riesgo no dice si el riesgo sube con pocas o con muchas |
+| D49 | Las 45 cifras de los 4,424 alumnos y del entrenamiento (C2, C3, C4 por carrera, C5 del entrenamiento, C8 y C9) se prueban en Python y SQL, y `qa/cuadre.json` las declara en `fuera_del_modelo`. El cuadre falla si una cifra del manifiesto no está en `cifras` ni en `fuera_del_modelo`, y vale para todos los reportes | Una tabla de los 4,424 en el gold y en el modelo | Ningún visual la usa (ADR 0009 y 0013), el BPA la marcaría y metería en el modelo el resultado de 3,539 alumnos de entrenamiento en un reporte que no muestra el resultado (D12). Contar una tabla cargada solo para contarla no agrega un camino independiente |
+| D50 | La probabilidad en texto (D41) se redondea a la mitad hacia arriba sobre sus 4 decimales, en enteros: `textoProbabilidad` de `comun.js` calcula `diezmilesimas = Math.round(p * 10000)` y `decimas = Math.floor((diezmilesimas + 5) / 10)`. El DAX no cambia: `FORMAT` reduce a 15 dígitos significativos antes de redondear y da la mitad hacia arriba en las 885 filas. El caso del puesto 139 (`A2822`, 0.8865, «88.7 %») queda fijado en el cuadre | Redondear el producto en coma flotante: 9 de 885 diferían del modelo por 0.1 (el prototipo redondeaba 88.64999999999999) | El resultado dependería del binario y no de una regla (misma razón que D30), y el cuadre ya usa `ROUND_HALF_UP` (ADR 0014). Ninguna está en la capacidad ni es la primera de una opción del chip, así que ningún titular cambia |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

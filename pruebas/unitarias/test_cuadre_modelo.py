@@ -264,6 +264,50 @@ def test_un_codigo_repetido_entre_manifiestos_falla(tmp_path: Path):
         leer_esperadas(tmp_path, carpeta)
 
 
+def armar_manifiesto_con_dos_cifras(raiz: Path) -> None:
+    totales = {"monto": {"valor": "1", "decimales": 0}, "otra": {"valor": "2", "decimales": 0}}
+    (raiz / "manifiesto.json").write_text(json.dumps({"totales": totales}), encoding="utf-8")
+
+
+def test_una_cifra_que_falta_en_cifras_y_en_fuera_del_modelo_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    with pytest.raises(CuadreInvalidoError, match="Cobertura inválida: sin declarar: otra"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_una_cifra_en_cifras_y_en_fuera_del_modelo_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto", "otra"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    configurar(carpeta, fuera_del_modelo={"motivo": "no se carga", "cifras": ["otra"]})
+    with pytest.raises(CuadreInvalidoError, match="en cifras y en fuera_del_modelo: otra"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+@pytest.mark.parametrize(
+    ("fuera_del_modelo", "causa"),
+    [
+        ({"motivo": "no se carga", "cifras": ["fantasma"]}, "fuera_del_modelo sin manifiesto"),
+        ({"cifras": ["otra"]}, "fuera_del_modelo sin motivo"),
+    ],
+)
+def test_fuera_del_modelo_exige_cifras_del_manifiesto_y_su_motivo(
+    tmp_path: Path, fuera_del_modelo, causa
+):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    configurar(carpeta, fuera_del_modelo=fuera_del_modelo)
+    with pytest.raises(CuadreInvalidoError, match=causa):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_una_cifra_fuera_del_modelo_no_se_cuadra(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    configurar(carpeta, fuera_del_modelo={"motivo": "no se carga", "cifras": ["otra"]})
+    assert list(leer_esperadas(tmp_path, carpeta)) == ["monto"]
+
+
 def test_las_referencias_traen_valor_y_vacio(tmp_path: Path):
     carpeta = armar_repo(tmp_path, ["monto"])
     configurar(
