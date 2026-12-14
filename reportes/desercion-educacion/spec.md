@@ -4,7 +4,8 @@ Estado: **firmada por Jurgen** (2026-12-13), con el nombre Brezania. Es el paso 
 siguiente es R2 (datos). **Enmienda M1 firmada por Jurgen** (2026-12-13): D21 a D32 fijan, antes de escribir el
 código del modelo, las cifras que la versión firmada dejaba sin regla (líneas base, orden, redondeo, deciles y la rama
 de respaldo). **D33, firmada el 2026-12-13** con el código escrito y la prueba sin abrir: qué cuenta `EnCapacidad`
-en `hecho_grupo`. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
+en `hecho_grupo`. **Enmienda R3 firmada por Jurgen** (2026-12-13): D38 a D47, sobre el prototipo publicado, con el
+[wireframe](diseno/wireframe.md); ninguna mueve una predicción. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
 entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
 se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
 cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
@@ -311,6 +312,7 @@ dbt; DAX solo filtra y suma.
 | `hecho_peso` | Variable original por modelo | 26 + 23 | `Modelo` (completo, sensibilidad), `Variable`, `Peso` (desviación estándar del aporte de la variable en el entrenamiento, D35) |
 | `dim_alumno` | Alumno de la cohorte de prueba | 885 | `IdAlumno`, `CodigoCarrera`, `Turno`, y los rasgos de grupo como texto, para los grupos y los chips |
 | `dim_carrera` | Carrera | 17 | `CodigoCarrera`, `Carrera` (español), `CarreraOriginal` (inglés de UCI), `Turno`, `DuracionAnios` (3; 4 en Enfermería) |
+| `dim_variable` | Variable original del modelo (D38) | 26 | `Variable`, `Etiqueta` (nombra la variable), `Frase` (el sentido en que sube el riesgo: «pensión no al día»), `Atendible` (D36), `Familia` |
 
 **Reglas de modelado**
 
@@ -321,6 +323,10 @@ dbt; DAX solo filtra y suma.
 - La capacidad es global (D9): elegir una carrera filtra la lista, no reparte los 133 entre carreras.
 - `hecho_razon` se escribe solo para el método de la lista: si la lista es de la regla, las razones son sus dos
   condiciones, con `Aporte` vacío.
+- `dim_variable` sale del catálogo de `ml/desercion` y se relaciona con `hecho_razon` y `hecho_peso` por `Variable`
+  (D38). La `Frase` la usan el titular de la página 1 y las razones frecuentes; la `Etiqueta`, los pesos.
+- Un alumno sin unidades inscritas en el 1er semestre lleva la razón «no inscribió unidades en el 1er semestre», no
+  «aprobó 0 de 0 unidades» (D47). Cambia solo `Texto`: las predicciones y C14 no se mueven.
 - Rama de respaldo (D28): si la lista es de la regla, `hecho_calibracion` y el Brier de `hecho_grupo` siguen siendo
   del elegido, `EnCapacidad` y `Recall` de `hecho_grupo` son de la regla y K4 queda vacío.
 
@@ -377,34 +383,40 @@ corrida; las **medidas en M1** salen del modelo: M1 las congela en el manifiesto
 
 Plantilla de chrome `operativo` en oscuro, lienzo de 1920 × 1080 en la grilla de 12 px (decisión 7). Cabecera con
 el monograma «B», el título «Alumnos en riesgo», el corte («Cierre del 1er semestre») y 2 pestañas propias; la
-navegación de Power BI va apagada (ADR 0016). Un chip Carrera, agrupado en diurno y nocturno, con su panel (D14).
-Cifras con coma de miles y punto decimal. Pie: «Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0. Alumnos reales y
-anónimos de un politécnico de Portugal, 2008/09 a 2018/19; la institución está renombrada.» y el corte.
+navegación de Power BI va apagada (ADR 0016). Un chip Carrera en el hueco de la cabecera, solo en la página 1 (D44),
+con su panel agrupado en diurno y nocturno (D14), donde también se elige un turno completo (D45). Cifras con coma de
+miles y punto decimal; la probabilidad, con 1 decimal (D41). Pie: «Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0.
+Alumnos reales y anónimos, 2008/09 a 2018/19; institución renombrada.» y el corte (D43); el origen completo, con
+Portugal, va en el overlay de origen. Posiciones, plantillas de titular y cifras de referencia: el
+[wireframe](diseno/wireframe.md).
 
 **Página 1. Lista de acción (dirección O3).** La enmienda de la decisión 7: el tutor trabaja en su escritorio y su
 decisión es a quién llamar, alumno por alumno, así que la página abre con la lista y no con el muro de sala.
 
-- Titular de hallazgo dinámico, por ejemplo: «133 alumnos a llamar esta semana; el modelo espera hallar entre ellos
-  N abandonos».
-- Cuatro cifras: alumnos a llamar dentro de la capacidad, abandono esperado en la lista (K4), ventaja sobre la regla
-  en la prueba como abandonos hallados entre los 133 («126 contra 115 de la regla»), con «6.16 pp en validación,
-  umbral 5 pp» en texto menor (D34), y el corte con la cohorte.
-- La lista ordenada por riesgo: puesto, id, carrera, turno, probabilidad y las 3 razones como texto corto. Los que
-  están dentro de la capacidad, en el color de acción; el resto, en gris. Las razones de contexto (D36) van en gris
-  con la etiqueta «contexto», en el orden del modelo.
-- Razones más frecuentes en la lista, separadas en atendibles y de contexto.
+- Titular de hallazgo dinámico con a cuántos llamar, el abandono esperado y el motivo más común; si no entra en una
+  línea, suelta primero el abandono esperado, que ya da la tarjeta, y después el motivo (D40). Por ejemplo: «133 a
+  llamar esta semana; motivo más común: pocas unidades aprobadas en el 1er semestre (124 de 133)».
+- La lista ordenada por riesgo, en las columnas 1 a 3 (D39): puesto, id, carrera (con el turno si es nocturno),
+  probabilidad y las 3 razones como texto corto. Los que están dentro de la capacidad, en el color de acción; el resto,
+  en gris. Las razones de contexto (D36) van en gris con la etiqueta «contexto», en el orden del modelo.
+- Tres cifras apiladas en la columna 4 (D39): alumnos a llamar dentro de la capacidad, abandono esperado en la lista
+  (K4), y ventaja sobre la regla en la prueba como abandonos hallados entre los 133 («126 contra 115 de la regla»),
+  con «6.16 pp en validación, umbral 5 pp» en texto menor (D34). El corte y la cohorte van solo en la cabecera.
+- Razones más frecuentes entre los a llamar, debajo de las cifras, separadas en atendibles y de contexto.
 - Sin el resultado real (D12).
 
-**Página 2. Cómo decide el modelo.** Responde P3 a P6 con la cohorte de prueba.
+**Página 2. Cómo decide el modelo.** Responde P3 a P6 con toda la cohorte de prueba, sin el chip (D44), en 4 paneles
+de 900 x 426 (D46).
 
 - Captura: % de abandonos hallados por % de alumnos contactados, modelo contra regla y azar, con la capacidad
   marcada (K2), y K7 en las dos muestras: validación, que decidió la entrada, y prueba (D34).
 - Calibración por decil (K5, K6), con la nota de que, con 88 o 89 alumnos por decil, un desvío de unos 10 puntos en
   la zona media cabe en el azar.
-- Desempeño por grupo: género, nacionalidad, edad y beca, con la marca de grupo chico (K8). Junto al recall, los
-  abandonos hallados sobre los del grupo («3 de 16») y la tasa de abandono del grupo, que explica por qué la
-  capacidad global llega menos a los grupos con poco abandono.
-- Pesos del modelo (D35) y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento ambiguo).
+- Desempeño por grupo: género, nacionalidad, estado civil, edad y beca, sin internacional, que repite nacionalidad
+  (D42), con la marca de grupo chico (K8). Junto al recall, los abandonos hallados sobre los del grupo («3 de 16») y la
+  tasa de abandono del grupo, que explica por qué la capacidad global llega menos a los grupos con poco abandono.
+- Los 12 pesos mayores del modelo (D35, D46) y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento
+  ambiguo, marcadas en los pesos).
 
 **Overlays.** «¿Cómo leer?» (qué es el corte, qué es la capacidad, cómo se lee una probabilidad, de dónde salen las
 razones, por qué la lista es la cohorte de prueba y por qué no muestra quién abandonó) y «Origen y cifras de
@@ -418,7 +430,8 @@ de la página 2 lo dice.
 D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de esta spec. D21 a D32 son de la
 enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin mirar ningún resultado. D33 se firmó
 el 2026-12-13, antes de abrir la prueba. D34 a D37 son de la revisión M2, firmada el 2026-12-13 con la prueba ya
-abierta: por eso ninguna mueve una predicción.
+abierta: por eso ninguna mueve una predicción. D38 a D47 son de la firma de R3, el 2026-12-13, sobre el prototipo
+publicado: tampoco mueven una predicción.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -459,6 +472,16 @@ abierta: por eso ninguna mueve una predicción.
 | D35 | `Peso` es la desviación estándar del aporte de la variable en el entrenamiento | Suma del valor absoluto de sus coeficientes | La suma crece con el número de categorías: la carrera salía primera (9.09) y las unidades aprobadas octavas, aunque encabezan la lista de 99 de los 133. La desviación del aporte es la misma cantidad que da las razones, y en una variable estandarizada coincide con el coeficiente |
 | D36 | Cada razón lleva `Atendible`: 11 variables atendibles (las 6 académicas del 1er semestre, pensión, deudor, beca, desplazado y necesidades especiales) y 15 de contexto; la página 1 pinta las de contexto en gris | Quitar las de contexto de las razones o del modelo | Quitarlas escondería qué mueve el puntaje y cambiaría D10; sacarlas del modelo pide reentrenar con la prueba ya abierta |
 | D37 | M2 no reentrena ni recalibra: los recall bajos de becarios y de 19 años o menos y el desvío de los deciles 7 y 8 se publican con su explicación | Reservar capacidad por grupo o recalibrar | Las dos cambian la lista o las probabilidades después de abrir la prueba. Los desvíos de calibración son de 1.9 errores estándar, de signo opuesto; reservar capacidad es una decisión de la institución |
+| D38 | `dim_variable` con 26 filas (`Variable`, `Etiqueta`, `Frase`, `Atendible`, `Familia`), del catálogo de `ml/desercion`; R4 la materializa en el gold y el cuadre la compara. `Frase` dice el sentido del riesgo («Pensión no al día»): la usan el titular y las razones frecuentes | Etiqueta neutra en todas partes | «Pensión al día» como razón de riesgo se lee al revés |
+| D39 | Dirección B: lista en las columnas 1 a 3 desde y 156; 3 cifras apiladas en la columna 4 (a llamar, K4 y hallados 126 contra 115 con K7 de validación en texto menor) y razones frecuentes; corte y cohorte solo en la cabecera | Dirección A, cifras arriba de la lista | La lista gana 2 filas a la vista y el corte no se repite |
+| D40 | Titular de la página 1 con el motivo más común. Con un filtro de nombre largo suelta primero el abandono esperado, que ya da la tarjeta, y después el motivo | Cortar el titular con puntos suspensivos | Un titular cortado pierde la cifra que le da sentido |
+| D41 | Probabilidad con 1 decimal; «más de 99.9 %» si redondea a 100, y «menos de 0.1 %» si redondea a 0 (hoy no hay ninguno) | 4 decimales, como en el gold | El tutor lee un porcentaje; 99.97 % no cambia la decisión |
+| D42 | Grupos con 5 rasgos (género, nacionalidad, estado civil, edad y beca), sin «internacional», con hallados «3 de 16», tasa de abandono, recall con la raya de toda la cohorte y Brier | Los 6 rasgos | Internacional repite nacionalidad (C9) |
+| D43 | Pie izquierdo acortado: «Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0. Alumnos reales y anónimos, 2008/09 a 2018/19; institución renombrada.» El origen completo, con Portugal, queda en el overlay de origen | El texto de la §11 tal cual | Pasa por debajo de «Página 1 de 2» |
+| D44 | La página 2 no lleva el chip Carrera: mide al modelo en toda la cohorte | Chip en las 2 páginas | K2 por carrera, con 3 a 160 alumnos, no concluye, y el chip sugeriría que sí |
+| D45 | El panel del chip permite elegir un turno completo, además de cada carrera; la marca de cada opción dice «13 a llamar de 160» | Solo carreras | El turno nocturno es una pregunta real del tutor y son 2 carreras |
+| D46 | Página 2 en 4 paneles de 900 × 426: captura (modelo sólido, regla discontinua, azar punteado, capacidad en el color de acción, K7 en las 2 muestras), calibración con la tabla de deciles, grupos, y los 12 pesos mayores con la sensibilidad (las 3 variables ambiguas marcadas) | Los 26 pesos | Los 14 menores suman poco y no entran a 24 px por fila |
+| D47 | R4 cambia el texto de la razón cuando el alumno no inscribió unidades: «no inscribió unidades en el 1er semestre» en vez de «aprobó 0 de 0 unidades» (25 alumnos, 1 en la capacidad). Cambia solo el texto de `hecho_razon`, no las predicciones ni C14 | Dejar el texto del catálogo | «0 de 0» se lee como un error |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

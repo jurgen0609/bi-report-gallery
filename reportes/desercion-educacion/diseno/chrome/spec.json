@@ -1,0 +1,31 @@
+{
+  "plantilla": "operativo",
+  "tema": "diseno/operativo/chrome/tema.json",
+  "reporte": "Alumnos en riesgo del Instituto Politécnico Brezania",
+  "salidaDir": "reportes/desercion-educacion/diseno/chrome/salida",
+  "assets": {
+    "logoDataUrl": "reportes/desercion-educacion/diseno/chrome/marca/marca.dataurl.txt",
+    "logoMeta": "reportes/desercion-educacion/diseno/chrome/marca/marca.meta.json"
+  },
+  "botonComoLeer": true,
+  "huecoCabecera": true,
+  "pie": {
+    "izquierda": "Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0. Alumnos reales y anónimos, 2008/09 a 2018/19; institución renombrada."
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Alumnos en riesgo",
+      "subtitulo": "Instituto Politécnico Brezania. Cohorte de prueba",
+      "nombreNavegacion": "Lista de acción"
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Alumnos en riesgo",
+      "subtitulo": "Instituto Politécnico Brezania. Cohorte de prueba",
+      "nombreNavegacion": "Cómo decide el modelo"
+    }
+  ]
+}
