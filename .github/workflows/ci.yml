@@ -66,7 +66,7 @@ jobs:
         run: |
           argumentos=(--modo ci)
           if [ "$NIVEL" = "rapido" ]; then
-            argumentos+=(--capa estilo --capa unitarias --capa datos --capa diseno --capa documentacion)
+            argumentos+=(--capa estilo --capa unitarias --capa datos --capa diseno --capa cifras --capa documentacion)
           fi
           echo "Nivel $NIVEL"
           python -m herramientas.gate_qa "${argumentos[@]}"

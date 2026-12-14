@@ -1,0 +1,125 @@
+{
+  "$description": "Marca de la empresa ficticia Mesa de servicio (P1) (gestión de TI: el nombre se firma en su diseño), en formato DTCG.",
+  "color": {
+    "$type": "color",
+    "claro": {
+      "lienzo": {
+        "$value": "#F4F6FB"
+      },
+      "borde": {
+        "$value": "#DCE0E8"
+      },
+      "tinta": {
+        "$value": "#1A1F2B"
+      },
+      "tintaSuave": {
+        "$value": "#555B69"
+      },
+      "accion": {
+        "$value": "#415796"
+      },
+      "accionSuave": {
+        "$value": "#E3EBFF"
+      },
+      "marcaTinta": {
+        "$value": "#223059"
+      },
+      "contexto": {
+        "$value": "#8690AA"
+      },
+      "panel": {
+        "$value": "#FFFFFF"
+      },
+      "sobreAccion": {
+        "$value": "#FFFFFF"
+      }
+    }
+  },
+  "$extensions": {
+    "marca": {
+      "nombre": "Mesa de servicio (P1)",
+      "monograma": null,
+      "semilla": {
+        "matiz": 268,
+        "modo": "claro"
+      },
+      "estados": "base"
+    },
+    "galeria": {
+      "pares": [
+        {
+          "frente": "tinta",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Texto sobre panel"
+        },
+        {
+          "frente": "tinta",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Titular sobre el lienzo"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Etiquetas sobre panel"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Pie sobre el lienzo"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Enlace y cifra en foco"
+        },
+        {
+          "frente": "sobreAccion",
+          "fondo": "accion",
+          "tipo": "texto",
+          "uso": "Letra del monograma y botón lleno"
+        },
+        {
+          "frente": "marcaTinta",
+          "fondo": "accionSuave",
+          "tipo": "texto",
+          "uso": "Marca sobre su fondo suave"
+        },
+        {
+          "frente": "bien",
+          "fondo": "bienSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación favorable"
+        },
+        {
+          "frente": "falla",
+          "fondo": "fallaSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación desfavorable"
+        },
+        {
+          "frente": "aviso",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Valor cerca de la meta"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra en foco"
+        },
+        {
+          "frente": "contexto",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra de contexto"
+        }
+      ]
+    }
+  }
+}

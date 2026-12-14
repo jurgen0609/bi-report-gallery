@@ -1,0 +1,73 @@
+{
+  "$description": "Capa del nivel operativo: densidad, tamaños y alturas según su audiencia.",
+  "dimension": {
+    "margen": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "canaleta": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "cabecera": {
+      "$value": {
+        "value": 84,
+        "unit": "px"
+      }
+    },
+    "bandaPie": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "radio": {
+      "$value": "{radios.recto}"
+    }
+  },
+  "tipo": {
+    "tamano": {
+      "$type": "dimension",
+      "pie": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "etiqueta": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "cuerpo": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "titular": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "titulo": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "kpi": {
+        "$value": {
+          "value": 88,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

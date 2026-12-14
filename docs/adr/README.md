@@ -10,8 +10,8 @@ agrega un ADR que la reemplaza.
 | [0002](0002-datos-deterministas.md) | La misma semilla da los mismos bytes | V0 paso 2 | 2026-12-07 | aceptada |
 | [0003](0003-dbt-sobre-duckdb.md) | dbt sobre DuckDB escribe el gold en Parquet | V0 paso 3 | 2026-12-07 | aceptada |
 | [0004](0004-herramientas-y-gate.md) | Un gate con veredicto recorre cada reporte | V0 paso 4 | 2026-12-07 | aceptada |
-| [0005](0005-ci-por-niveles.md) | Lo crucial en cada PR y la suite completa en el pase a producción | V0 paso 6 | 2026-12-07 | aceptada |
-| [0006](0006-pbip-cero-por-nivel.md) | Un PBIP cero por nivel prueba la cadena completa antes del primer reporte | V0 paso 6 | 2026-12-07 | aceptada |
+| [0005](0005-ci-por-niveles.md) | Lo crucial en cada PR y la suite completa en el pase a producción | V0 paso 6 | 2026-12-07 | aceptada, ampliada en ADR 0024 |
+| [0006](0006-pbip-cero-por-nivel.md) | Un PBIP cero por nivel prueba la cadena completa antes del primer reporte | V0 paso 6 | 2026-12-07 | aceptada, ampliada en ADR 0024 |
 | [0007](0007-cartera-agregada-y-patrimonio.md) | La cartera es una foto mensual agregada y el patrimonio, un hecho aparte | V1 Finanzas, R2 | 2026-12-07 | aceptada |
 | [0008](0008-totales-primero-y-huella-del-gold.md) | El generador fija los totales y después reparte, y el gold lleva huella | V1 Finanzas, R2 | 2026-12-07 | aceptada |
 | [0009](0009-mes-de-cierre-y-cuadre-con-el-prototipo.md) | El mes de cierre es una tabla desconectada y el modelo se cuadra contra el prototipo | V1 Finanzas, R4 | 2026-12-07 | aceptada |
@@ -29,3 +29,4 @@ agrega un ADR que la reemplaza.
 | [0021](0021-chips-en-panel-con-la-agencia-sincronizada.md) | La agencia y la zona de Comercial se eligen en sus chips, sin drill-through | V3 Comercial, R5 | 2026-12-11 | aceptada |
 | [0022](0022-corte-y-particion.md) | El corte es el cierre del primer semestre y la prueba se abre una vez | V4 Deserción, M1 | 2026-12-13 | aceptada |
 | [0023](0023-modelo-de-desercion.md) | El modelo de Deserción carga la cohorte de prueba y cuadra 138 de sus 183 cifras | V4 Deserción, R4 | 2026-12-14 | aceptada |
+| [0024](0024-tokens-en-capas-y-paleta-por-empresa.md) | Los tokens se componen en capas, la paleta es de la empresa y las cifras llevan huella | Rediseño visual, F1 | 2026-12-14 | aceptada |

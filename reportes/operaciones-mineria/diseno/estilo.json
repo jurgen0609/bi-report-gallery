@@ -1,0 +1,8 @@
+{
+  "nivel": "operativo",
+  "marca": "transicion-operativo",
+  "direccion": {
+    "modo": "oscuro",
+    "superficie": "vigente"
+  }
+}

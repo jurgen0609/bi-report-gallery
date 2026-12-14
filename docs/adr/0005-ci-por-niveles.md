@@ -1,6 +1,6 @@
 # ADR 0005: el CI corre lo crucial en cada PR y la suite completa en el pase a producción
 
-- Estado: aceptada
+- Estado: aceptada, ampliada en ADR 0024 (capa `cifras`)
 - Fecha: 2026-12-07
 - Tramo: V0 paso 6
 
@@ -15,7 +15,7 @@ Un solo job, `gate`, en `.github/workflows/ci.yml`, con dos niveles:
 
 | Nivel | Cuándo | Capas |
 |---|---|---|
-| `rapido` | cada push de un pull request | `estilo`, `unitarias`, `datos`, `diseno`, `documentacion` |
+| `rapido` | cada push de un pull request | `estilo`, `unitarias`, `datos`, `diseno`, `cifras`, `documentacion` |
 | `completo` | pull request con la etiqueta `pase-a-prod`, push a `main` y ejecución manual | todas |
 
 La corrida `completo` sobre el último commit es la que habilita el merge. Las capas `propios`, `bpa` y la lista
