@@ -1,0 +1,38 @@
+// Propósito : devuelve las cifras de los 2 manifiestos que el modelo puede calcular desde sus tablas.
+// Entradas  : las medidas de la carpeta Control y las métricas del modelo.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto; el código de C15 es el de ml/desercion.
+DEFINE
+    VAR _Metricas =
+        ADDCOLUMNS(
+            SUMMARIZE( Metrica, Metrica[Modelo], Metrica[Metrica], Metrica[Muestra] )
+            , "@Valor", [Métrica Valor]
+        )
+
+    VAR _Codigos =
+        SELECTCOLUMNS(
+            _Metricas
+            , "Codigo",
+                VAR _Crudo =
+                    LOWER( Metrica[Modelo] & "_" & Metrica[Metrica] & "_" & Metrica[Muestra] )
+                VAR _Sin =
+                    SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( _Crudo, "í", "i" ), "ó", "o" ), " ", "_" )
+                RETURN "c15_" & _Sin
+            , "Obtenido", [@Valor]
+            , "Texto", ""
+        )
+
+EVALUATE
+UNION(
+    ROW( "Codigo", "c04_carreras", "Obtenido", [Control Carreras], "Texto", "" )
+    , ROW( "Codigo", "c04_carreras_con_dos_turnos", "Obtenido", [Control Carreras Con Dos Turnos], "Texto", "" )
+    , ROW( "Codigo", "c07_variables", "Obtenido", [Control Variables], "Texto", "" )
+    , ROW( "Codigo", "c07_variables_sensibilidad", "Obtenido", [Control Variables Sensibilidad], "Texto", "" )
+    , ROW( "Codigo", "c16_recall_azar", "Obtenido", [Control Recall Azar], "Texto", "" )
+    , ROW( "Codigo", "referencias/resumen/NumeroVariables", "Obtenido", [Control Variables], "Texto", "" )
+    , ROW(
+        "Codigo", "referencias/resumen/NumeroVariablesSensibilidad"
+        , "Obtenido", [Control Variables Sensibilidad]
+        , "Texto", ""
+    )
+    , _Codigos
+)

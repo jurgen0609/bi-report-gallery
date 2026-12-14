@@ -256,7 +256,7 @@ def leer_referencias(referencias: Sequence[Mapping[str, Any]]) -> list[CifraEspe
 
     Args:
         referencias: una entrada por cifra, con ``codigo``, ``valor`` y ``decimales``; un
-            ``valor`` nulo exige que el modelo la deje vacía.
+            ``valor`` nulo exige que el modelo la deje vacía y uno de texto, el mismo texto.
 
     Returns:
         Una cifra por entrada.
@@ -264,7 +264,9 @@ def leer_referencias(referencias: Sequence[Mapping[str, Any]]) -> list[CifraEspe
     return [
         CifraEsperada(
             referencia["codigo"],
-            None if referencia["valor"] is None else Decimal(str(referencia["valor"])),
+            referencia["valor"]
+            if referencia["valor"] is None or isinstance(referencia["valor"], str)
+            else Decimal(str(referencia["valor"])),
             referencia["decimales"],
         )
         for referencia in referencias

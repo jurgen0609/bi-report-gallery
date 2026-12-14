@@ -6,6 +6,8 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MODEL_SHOULD_HAVE_A_DATE_TABLE"]}
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]

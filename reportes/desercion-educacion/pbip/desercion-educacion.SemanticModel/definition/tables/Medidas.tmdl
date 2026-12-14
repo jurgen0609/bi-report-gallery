@@ -2,6 +2,1100 @@
 table Medidas
 	lineageTag: c11dc2d6-af60-4384-90de-49ca54fa823f
 
+	/// Propósito : cultura con que se formatean los textos: coma de miles y punto decimal.
+	measure 'PA Locale' = "en-US"
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 2f525899-6732-58a3-a757-817ea415f20a
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : percentil de la lista que equivale a la capacidad.
+	measure 'PA Percentil Capacidad' = 15
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 15b65ee2-90f2-5e54-9057-53cd798de810
+
+	/// Propósito : ventaja de recall en validación que el modelo debe tener sobre la regla (D4).
+	measure 'PA Umbral Entrada' = 0.05
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 2f936c4d-2c10-514d-9488-87048a1b05ae
+
+	/// Propósito : método con que se arma la lista: modelo o regla (D28).
+	measure 'PA Método Lista' =
+			VAR _Metodo =
+			    CALCULATE( MAX( Prediccion[MetodoLista] ), REMOVEFILTERS() )
+			
+			RETURN _Metodo
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 9da7992d-d53b-511e-8ae0-94800a912df0
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si la lista es de la regla simple, 0 si es del modelo.
+	measure 'PA Es Regla' =
+			VAR _EsRegla =
+			    IF( [PA Método Lista] = "regla", 1, 0 )
+			
+			RETURN _EsRegla
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 2685f2f2-a1e5-5e00-9ed3-49b50e02b98b
+
+	/// Propósito : turno o carrera elegida en el chip; vacía sin selección.
+	measure 'PA Opcion Elegida' = SELECTEDVALUE( SelectorCarrera[Opcion] )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: d9afc905-74bd-531d-84ce-618fa95b9464
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tipo de la opción elegida en el chip, turno o carrera; vacío sin selección.
+	measure 'PA Tipo Elegido' = SELECTEDVALUE( SelectorCarrera[Tipo] )
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 826667b7-48ad-5667-a123-9c441d62d42f
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : llamadas que alcanza a hacer el tutor, de toda la cohorte (D9).
+	measure 'PA Capacidad' =
+			VAR _Capacidad =
+			    CALCULATE( COUNTROWS( Prediccion ), REMOVEFILTERS(), Prediccion[EnCapacidad] = TRUE() )
+			
+			RETURN _Capacidad
+		formatString: #,0
+		displayFolder: Soporte
+		lineageTag: 0bc0d694-f840-56f0-9676-140248880a72
+
+	/// Propósito : alumnos de la cohorte de prueba.
+	measure 'PA Cohorte' =
+			VAR _Alumnos =
+			    CALCULATE( COUNTROWS( Prediccion ), REMOVEFILTERS() )
+			
+			RETURN _Alumnos
+		formatString: #,0
+		displayFolder: Soporte
+		lineageTag: 23d1d674-dde4-5250-82fe-c10ec1bbd00a
+
+	/// Propósito : abandonos de la cohorte de prueba.
+	measure 'PA Abandonos' =
+			VAR _Abandonos =
+			    CALCULATE( SUM( Prediccion[Abandona] ), REMOVEFILTERS() )
+			
+			RETURN _Abandonos
+		formatString: #,0
+		displayFolder: Soporte
+		lineageTag: aafae023-7e5c-5f95-b236-d4707fbc2de1
+
+	/// Propósito : puesto del alumno en la lista de riesgo.
+	measure 'Lista Puesto' =
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _Puesto =
+			    CALCULATE(
+			        IF( _EsRegla = 1, SELECTEDVALUE( Prediccion[PuestoRegla] ), SELECTEDVALUE( Prediccion[Puesto] ) )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			RETURN _Puesto
+		formatString: #,0
+		displayFolder: Lista
+		lineageTag: 9aa59616-637f-538b-a492-fe3489a9e5b3
+
+	/// Propósito : probabilidad de abandono del alumno, de 0 a 1.
+	measure 'Lista Probabilidad' =
+			VAR _Probabilidad =
+			    CALCULATE(
+			        CONVERT( SELECTEDVALUE( Prediccion[Probabilidad] ), DOUBLE )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			RETURN _Probabilidad
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Lista
+		lineageTag: c86d0541-a124-5404-b974-77c688ac958c
+
+	/// Propósito : probabilidad del alumno con 1 decimal, o su cota si redondea a 0 o a 100 (D41).
+	measure 'LA Probabilidad' =
+			VAR _Probabilidad =
+			    [Lista Probabilidad]
+			
+			VAR _Locale =
+			    [PA Locale]
+			
+			VAR _Texto =
+			    SWITCH(
+			        TRUE()
+			        , ISBLANK( _Probabilidad ), BLANK()
+			        , _Probabilidad >= 0.9995, "más de 99.9 %"
+			        , _Probabilidad < 0.0005, "menos de 0.1 %"
+			        , FORMAT( _Probabilidad * 100, "#,0.0", _Locale ) & " %"
+			    )
+			
+			RETURN _Texto
+		displayFolder: Lista
+		lineageTag: 02332bea-00f8-508e-8add-04eab4b7d49b
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si el alumno está entre los que se van a llamar, 0 si no.
+	measure 'Lista En Capacidad' =
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _EnCapacidad =
+			    CALCULATE(
+			        IF(
+			            _EsRegla = 1
+			            , SELECTEDVALUE( Prediccion[EnCapacidadRegla] )
+			            , SELECTEDVALUE( Prediccion[EnCapacidad] )
+			        )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _EnCapacidad ), IF( _EnCapacidad, 1, 0 ) )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Lista
+		lineageTag: e34db952-aaab-56df-bce0-009dcfb7d9f9
+
+	/// Propósito : razón 1 del alumno, en el orden del modelo.
+	measure 'LA Razón 1' =
+			VAR _Texto =
+			    CALCULATE(
+			        SELECTEDVALUE( Razon[Texto] )
+			        , Razon[Orden] = 1
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			RETURN _Texto
+		displayFolder: Lista
+		lineageTag: 4ef93240-b4ea-51fe-81f8-790725d7288b
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si el tutor puede atender la razón 1, 0 si es de contexto.
+	measure 'Lista Razón 1 Atendible' =
+			VAR _EsAtendible =
+			    CALCULATE(
+			        SELECTEDVALUE( Razon[Atendible] )
+			        , Razon[Orden] = 1
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _EsAtendible ), IF( _EsAtendible, 1, 0 ) )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Lista
+		lineageTag: 4ff5f83c-94ed-5512-b1c6-69bcd6b7bdca
+
+	/// Propósito : razón 2 del alumno, en el orden del modelo.
+	measure 'LA Razón 2' =
+			VAR _Texto =
+			    CALCULATE(
+			        SELECTEDVALUE( Razon[Texto] )
+			        , Razon[Orden] = 2
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			RETURN _Texto
+		displayFolder: Lista
+		lineageTag: 631fd26b-a469-5db8-a388-bec435fc7dbf
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si el tutor puede atender la razón 2, 0 si es de contexto.
+	measure 'Lista Razón 2 Atendible' =
+			VAR _EsAtendible =
+			    CALCULATE(
+			        SELECTEDVALUE( Razon[Atendible] )
+			        , Razon[Orden] = 2
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _EsAtendible ), IF( _EsAtendible, 1, 0 ) )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Lista
+		lineageTag: e743685d-4b71-50b5-b1fc-c7c01bb91cc5
+
+	/// Propósito : razón 3 del alumno, en el orden del modelo.
+	measure 'LA Razón 3' =
+			VAR _Texto =
+			    CALCULATE(
+			        SELECTEDVALUE( Razon[Texto] )
+			        , Razon[Orden] = 3
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			RETURN _Texto
+		displayFolder: Lista
+		lineageTag: adcb6932-8207-573c-85d3-26906aefe894
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si el tutor puede atender la razón 3, 0 si es de contexto.
+	measure 'Lista Razón 3 Atendible' =
+			VAR _EsAtendible =
+			    CALCULATE(
+			        SELECTEDVALUE( Razon[Atendible] )
+			        , Razon[Orden] = 3
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _EsAtendible ), IF( _EsAtendible, 1, 0 ) )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Lista
+		lineageTag: a0192e29-3dc3-50a8-aa06-efd0bacee387
+
+	/// Propósito : alumnos del filtro que están en la capacidad.
+	measure 'Cifra A Llamar' =
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _Cantidad =
+			    CALCULATE(
+			        COUNTROWS( Prediccion )
+			        , KEEPFILTERS(
+			            FILTER( Prediccion, IF( _EsRegla = 1, Prediccion[EnCapacidadRegla], Prediccion[EnCapacidad] ) )
+			        )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			VAR _ALlamar =
+			    COALESCE( _Cantidad, 0 )
+			
+			RETURN _ALlamar
+		formatString: #,0
+		displayFolder: Cifras
+		lineageTag: 52d86053-a970-5199-8476-6634378b4e73
+
+	/// Propósito : alumnos de la cohorte de prueba que entran en el filtro.
+	measure 'Cifra Alumnos Filtro' =
+			VAR _Alumnos =
+			    CALCULATE(
+			        COUNTROWS( Prediccion )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			RETURN _Alumnos
+		formatString: #,0
+		displayFolder: Cifras
+		lineageTag: 1fc3d1f5-53fa-539e-82fc-66124130b9bd
+
+	/// Propósito : suma de las probabilidades de los alumnos a llamar del filtro (K4).
+	measure 'Cifra Abandono Esperado' =
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _Suma =
+			    CALCULATE(
+			        SUMX( Prediccion, CONVERT( Prediccion[Probabilidad], DOUBLE ) )
+			        , KEEPFILTERS( FILTER( Prediccion, Prediccion[EnCapacidad] ) )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			// La regla no da probabilidades: K4 queda vacío (D28).
+			VAR _Esperado =
+			    IF( _EsRegla = 0, ROUND( COALESCE( _Suma, 0 ), 4 ) )
+			
+			RETURN _Esperado
+		formatString: #,0.0
+		displayFolder: Cifras
+		lineageTag: 1c0081a4-5022-57d7-887d-db36d5db41ae
+
+	/// Propósito : abandonos de la prueba entre los que llama el modelo, de toda la cohorte.
+	measure 'Cifra Hallados Modelo' =
+			VAR _Hallados =
+			    CALCULATE( SUM( Prediccion[Abandona] ), REMOVEFILTERS(), Prediccion[EnCapacidad] = TRUE() )
+			
+			RETURN _Hallados
+		formatString: #,0
+		displayFolder: Cifras
+		lineageTag: 5aa9b3c0-c885-5f8a-9112-8007ba64321b
+
+	/// Propósito : abandonos de la prueba entre los que llama la regla, de toda la cohorte.
+	measure 'Cifra Hallados Regla' =
+			VAR _Hallados =
+			    CALCULATE( SUM( Prediccion[Abandona] ), REMOVEFILTERS(), Prediccion[EnCapacidadRegla] = TRUE() )
+			
+			RETURN _Hallados
+		formatString: #,0
+		displayFolder: Cifras
+		lineageTag: 4a2dead4-3d7a-57e2-872d-1d77828d849f
+
+	/// Propósito : razones atendibles que se muestran entre las más frecuentes (D36).
+	measure 'PA Razones Atendibles' = 5
+		formatString: #,0
+		isHidden
+		displayFolder: Razones
+		lineageTag: 5650822b-93b7-5815-bd7a-403ac4aae4be
+
+	/// Propósito : razones de contexto que se muestran entre las más frecuentes (D36).
+	measure 'PA Razones Contexto' = 3
+		formatString: #,0
+		isHidden
+		displayFolder: Razones
+		lineageTag: c851003b-ea0b-53d3-8851-1565af11820a
+
+	/// Propósito : alumnos a llamar del filtro que tienen la variable entre sus 3 razones.
+	measure 'Razón Alumnos' =
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _Ids =
+			    CALCULATETABLE(
+			        VALUES( Prediccion[IdAlumno] )
+			        , KEEPFILTERS(
+			            FILTER( Prediccion, IF( _EsRegla = 1, Prediccion[EnCapacidadRegla], Prediccion[EnCapacidad] ) )
+			        )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			// Cada alumno nombra una variable una sola vez: las filas son alumnos.
+			VAR _Alumnos =
+			    CALCULATE( COUNTROWS( Razon ), KEEPFILTERS( TREATAS( _Ids, Razon[IdAlumno] ) ) )
+			
+			RETURN _Alumnos
+		formatString: #,0
+		displayFolder: Razones
+		lineageTag: e3cb80bc-b298-5be5-b95f-90409263f494
+
+	/// Propósito : 1 si la variable es atendible, 0 si es de contexto.
+	measure 'Razón Atendible' =
+			VAR _EsAtendible =
+			    SELECTEDVALUE( Variable[Atendible] )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _EsAtendible ), IF( _EsAtendible, 1, 0 ) )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Razones
+		lineageTag: e80b9de5-3510-55eb-ba5b-47b68121affa
+
+	/// Propósito : frase de la variable con mayúscula inicial (D48).
+	measure 'LA Razón Nombre' =
+			VAR _Frase =
+			    SELECTEDVALUE( Variable[Frase] )
+			
+			VAR _Nombre =
+			    IF( NOT ISBLANK( _Frase ), UPPER( LEFT( _Frase, 1 ) ) & MID( _Frase, 2, 200 ) )
+			
+			RETURN _Nombre
+		displayFolder: Razones
+		lineageTag: 17a04d05-7052-5d57-8e09-79e46913fe81
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : lugar de la variable por frecuencia, entre las atendibles o entre las de contexto.
+	measure 'Razón Puesto' =
+			VAR _EsAtendible =
+			    SELECTEDVALUE( Variable[Atendible] )
+			
+			VAR _Propio =
+			    [Razón Alumnos]
+			
+			VAR _Nombre =
+			    SELECTEDVALUE( Variable[Variable] )
+			
+			VAR _Grupo =
+			    ADDCOLUMNS( FILTER( ALL( Variable ), Variable[Atendible] = _EsAtendible ), "@Alumnos", [Razón Alumnos] )
+			
+			// Empate por nombre técnico, como el prototipo.
+			VAR _Puesto =
+			    IF(
+			        _Propio > 0
+			        , COUNTROWS(
+			            FILTER(
+			                _Grupo
+			                , [@Alumnos] > _Propio || ( [@Alumnos] = _Propio && Variable[Variable] < _Nombre )
+			            )
+			        ) + 1
+			    )
+			
+			RETURN _Puesto
+		formatString: #,0
+		displayFolder: Razones
+		lineageTag: b11f07ac-03e5-5551-a9de-741cb9587bf2
+
+	/// Propósito : 1 si la variable entra en las razones más frecuentes que muestra la página.
+	measure 'Razón Es Frecuente' =
+			VAR _EsAtendible =
+			    SELECTEDVALUE( Variable[Atendible] )
+			
+			VAR _Puesto =
+			    [Razón Puesto]
+			
+			VAR _Visibles =
+			    IF( _EsAtendible, [PA Razones Atendibles], [PA Razones Contexto] )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _Puesto ) && _Puesto <= _Visibles, 1 )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Razones
+		lineageTag: 5909e53c-ec4e-5de4-a088-42afcb9d59cc
+
+	/// Propósito : nombre técnico de la variable más repetida entre los a llamar del filtro.
+	measure 'PA Razón Más Común' =
+			VAR _Tabla =
+			    ADDCOLUMNS( ALL( Variable ), "@Alumnos", [Razón Alumnos] )
+			
+			// Empate por nombre técnico, como el prototipo.
+			VAR _Primera =
+			    TOPN( 1, FILTER( _Tabla, [@Alumnos] > 0 ), [@Alumnos], DESC, Variable[Variable], ASC )
+			
+			VAR _Variable =
+			    MAXX( _Primera, Variable[Variable] )
+			
+			RETURN _Variable
+		isHidden
+		displayFolder: Razones
+		lineageTag: 8da6746c-02ed-5c42-88b8-47b884d3de68
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : caracteres que entran en una línea del titular de la página 1.
+	measure 'PA Largo Titular' = 125
+		formatString: #,0
+		isHidden
+		displayFolder: Titular Lista
+		lineageTag: 9cf1a315-afe3-592b-a10c-d002d4f27674
+
+	/// Propósito : el filtro dentro de una frase: del turno nocturno o de Enfermería.
+	measure 'LA Del Filtro' =
+			VAR _Opcion =
+			    [PA Opcion Elegida]
+			
+			VAR _Texto =
+			    SWITCH(
+			        [PA Tipo Elegido]
+			        , "turno", "del turno " & SUBSTITUTE( _Opcion, "Turno ", "" )
+			        , "carrera", "de " & _Opcion
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titular Lista
+		lineageTag: e44a1113-496c-55cc-ac58-f00c4e8dce0c
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de hallazgo de la página 1 (D40).
+	measure 'LA Titular Lista' =
+			VAR _Locale =
+			    [PA Locale]
+			
+			VAR _Capacidad =
+			    [PA Capacidad]
+			
+			VAR _ALlamar =
+			    [Cifra A Llamar]
+			
+			VAR _Tipo =
+			    [PA Tipo Elegido]
+			
+			VAR _DelFiltro =
+			    [LA Del Filtro]
+			
+			VAR _Sujeto =
+			    IF(
+			        ISBLANK( _Tipo )
+			        , FORMAT( _Capacidad, "#,0", _Locale ) & " a llamar esta semana"
+			        , FORMAT( _ALlamar, "#,0", _Locale ) & " de los " & FORMAT( _Capacidad, "#,0", _Locale )
+			            & " a llamar " & IF( _ALlamar = 1, "es", "son" ) & " " & _DelFiltro
+			    )
+			
+			// Sin nadie en la capacidad se nombra al alumno de mayor riesgo del filtro.
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _PrimerPuesto =
+			    CALCULATE(
+			        IF( _EsRegla = 1, MIN( Prediccion[PuestoRegla] ), MIN( Prediccion[Puesto] ) )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			VAR _PrimerAlumno =
+			    CALCULATETABLE(
+			        VALUES( Prediccion[IdAlumno] )
+			        , KEEPFILTERS(
+			            FILTER(
+			                Prediccion
+			                , IF( _EsRegla = 1, Prediccion[PuestoRegla], Prediccion[Puesto] ) = _PrimerPuesto
+			            )
+			        )
+			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    )
+			
+			VAR _PrimeraProbabilidad =
+			    CALCULATE( [LA Probabilidad], REMOVEFILTERS(), TREATAS( _PrimerAlumno, Prediccion[IdAlumno] ) )
+			
+			VAR _Ninguno =
+			    "Ninguno de los " & FORMAT( _Capacidad, "#,0", _Locale ) & " a llamar es " & _DelFiltro
+			        & ": su alumno de mayor riesgo está en el puesto " & _PrimerPuesto & ", con " & _PrimeraProbabilidad
+			
+			VAR _Esperado =
+			    [Cifra Abandono Esperado]
+			
+			VAR _HayEsperado =
+			    NOT ISBLANK( _Esperado )
+			
+			VAR _Abandonos =
+			    IF(
+			        _Esperado < 1
+			        , "menos de 1 abandono esperado"
+			        , "unos " & FORMAT( _Esperado, "#,0", _Locale ) & " abandonos esperados"
+			    )
+			
+			VAR _Variable =
+			    [PA Razón Más Común]
+			
+			VAR _Frase =
+			    LOOKUPVALUE( Variable[Frase], Variable[Variable], _Variable )
+			
+			VAR _AlumnosMotivo =
+			    CALCULATE( [Razón Alumnos], Variable[Variable] = _Variable )
+			
+			VAR _Motivo =
+			    "motivo más común: " & _Frase & " (" & FORMAT( _AlumnosMotivo, "#,0", _Locale ) & " de "
+			        & FORMAT( _ALlamar, "#,0", _Locale ) & ")"
+			
+			VAR _Completa =
+			    _Sujeto & ", con " & _Abandonos & "; " & _Motivo
+			
+			VAR _SinAbandonos =
+			    _Sujeto & "; " & _Motivo
+			
+			VAR _SinMotivo =
+			    _Sujeto & ", con " & _Abandonos
+			
+			VAR _Largo =
+			    [PA Largo Titular]
+			
+			// Se suelta primero el abandono esperado, que la tarjeta ya da, y después el motivo.
+			VAR _Titular =
+			    SWITCH(
+			        TRUE()
+			        , _ALlamar = 0, _Ninguno
+			        , _HayEsperado && LEN( _Completa ) <= _Largo, _Completa
+			        , LEN( _SinAbandonos ) <= _Largo, _SinAbandonos
+			        , _HayEsperado && LEN( _SinMotivo ) <= _Largo, _SinMotivo
+			        , _Sujeto
+			    )
+			
+			RETURN _Titular
+		displayFolder: Titular Lista
+		lineageTag: 661ab54e-6d0c-5acf-b6b5-cade01818397
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : texto del chip Carrera: Todas, el turno o la carrera.
+	measure 'LA Chip Valor' =
+			VAR _Valor =
+			    COALESCE( [PA Opcion Elegida], "Todas" )
+			
+			RETURN _Valor
+		displayFolder: Chip
+		lineageTag: fe377354-c1d2-5667-ac69-13f0eb00c16d
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : a cuántos llamar y de cuántos, para cada opción del chip (D45).
+	measure 'LA Chip Marca' =
+			VAR _Locale =
+			    [PA Locale]
+			
+			VAR _Marca =
+			    FORMAT( [Cifra A Llamar], "#,0", _Locale ) & " a llamar de "
+			        & FORMAT( [Cifra Alumnos Filtro], "#,0", _Locale )
+			
+			RETURN _Marca
+		displayFolder: Chip
+		lineageTag: 70b0ddc7-cf66-505c-8a04-86c1f05fd41a
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : alumnos contactados en el percentil.
+	measure 'Captura Contactados' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Captura[Contactados] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Captura
+		lineageTag: d2dd69e6-d4d3-5ab0-af02-280865465b98
+
+	/// Propósito : abandonos hallados en el percentil.
+	measure 'Captura Hallados' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Captura[Hallados] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Captura
+		lineageTag: 2087f53c-21e1-55a2-b637-f62c6868a00b
+
+	/// Propósito : fracción de los abandonos de la prueba hallada en el percentil (K2).
+	measure 'Captura Recall' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Captura[Recall] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Captura
+		lineageTag: 23d2f973-e658-51a3-87e0-971f45a74314
+
+	/// Propósito : abandonos hallados en el percentil de la capacidad.
+	measure 'Captura Hallados Capacidad' =
+			VAR _Percentil =
+			    [PA Percentil Capacidad]
+			
+			VAR _Hallados =
+			    CALCULATE( [Captura Hallados], Captura[Percentil] = _Percentil )
+			
+			RETURN _Hallados
+		formatString: #,0.0
+		displayFolder: Captura
+		lineageTag: b65a9b6c-ace7-54cf-b373-729bc58110b8
+
+	/// Propósito : alumnos del decil.
+	measure 'Calibración Alumnos' =
+			VAR _Valor =
+			    SELECTEDVALUE( Calibracion[Alumnos] )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Calibración
+		lineageTag: 1e26e27b-4cd5-59fe-800a-811d42098ba3
+
+	/// Propósito : probabilidad media que dice el modelo en el decil.
+	measure 'Calibración Probabilidad' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Calibracion[ProbabilidadMedia] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Calibración
+		lineageTag: eb3736e1-9a0f-5ef6-8bc4-85b8cd74bb93
+
+	/// Propósito : tasa real de abandono del decil.
+	measure 'Calibración Tasa Real' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Calibracion[TasaReal] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Calibración
+		lineageTag: 1b208fb4-abf2-5f60-98bf-d37c38a487a1
+
+	/// Propósito : alumnos del grupo.
+	measure 'Grupo Alumnos' =
+			VAR _Valor =
+			    SELECTEDVALUE( Grupo[Alumnos] )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Grupos
+		lineageTag: 6e89f49e-d871-59a4-ba54-4643536704f1
+
+	/// Propósito : abandonos del grupo.
+	measure 'Grupo Abandonos' =
+			VAR _Valor =
+			    SELECTEDVALUE( Grupo[Abandonos] )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Grupos
+		lineageTag: e2d319b5-ac80-5f4a-8370-25d4d1711172
+
+	/// Propósito : alumnos del grupo que quedan en la capacidad (D33).
+	measure 'Grupo En Capacidad' =
+			VAR _Valor =
+			    SELECTEDVALUE( Grupo[EnCapacidad] )
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Grupos
+		lineageTag: 8c2e8c9e-091c-5545-8c74-77132e8e5009
+
+	/// Propósito : abandonos del grupo hallados en la capacidad, en fracción (K8).
+	measure 'Grupo Recall' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Grupo[Recall] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Grupos
+		lineageTag: 2b3f0261-dd6d-5c64-b9a4-fe4e67c4e308
+
+	/// Propósito : puntaje Brier del grupo.
+	measure 'Grupo Brier' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Grupo[Brier] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.0000
+		displayFolder: Grupos
+		lineageTag: 7cf67b62-9cea-5e73-b5f1-c5a3efcff8d5
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : tasa de abandono del grupo.
+	measure 'Grupo Tasa Abandono' =
+			VAR _Valor =
+			    DIVIDE( [Grupo Abandonos], [Grupo Alumnos] )
+			
+			RETURN _Valor
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Grupos
+		lineageTag: 18665e5f-d46f-5455-b7f7-f0e70a26d04a
+
+	/// Propósito : 1 si el grupo tiene menos de 30 alumnos y no concluye (D11).
+	measure 'Grupo Chico' =
+			VAR _EsChico =
+			    SELECTEDVALUE( Grupo[GrupoChico] )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _EsChico ), IF( _EsChico, 1, 0 ) )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Grupos
+		lineageTag: 80afad36-5e57-5c0d-9947-c69d9cd07e2b
+
+	/// Propósito : abandonos del grupo que están entre los que se van a llamar.
+	measure 'Grupo Hallados' =
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _Grupo =
+			    SELECTEDVALUE( Grupo[Grupo] )
+			
+			VAR _Rasgo =
+			    SELECTEDVALUE( Grupo[Rasgo] )
+			
+			VAR _EnCapacidad =
+			    FILTER( Prediccion, IF( _EsRegla = 1, Prediccion[EnCapacidadRegla], Prediccion[EnCapacidad] ) )
+			
+			// El rasgo decide qué atributo del alumno define el grupo; los que no se muestran quedan vacíos.
+			VAR _Hallados =
+			    SWITCH(
+			        _Rasgo
+			        , "Género", CALCULATE(
+			            SUM( Prediccion[Abandona] )
+			            , _EnCapacidad
+			            , TREATAS( { _Grupo }, Alumno[Genero] )
+			        )
+			        , "Nacionalidad", CALCULATE(
+			            SUM( Prediccion[Abandona] )
+			            , _EnCapacidad
+			            , TREATAS( { _Grupo }, Alumno[Nacionalidad] )
+			        )
+			        , "Estado civil", CALCULATE(
+			            SUM( Prediccion[Abandona] )
+			            , _EnCapacidad
+			            , TREATAS( { _Grupo }, Alumno[EstadoCivil] )
+			        )
+			        , "Edad al ingresar", CALCULATE(
+			            SUM( Prediccion[Abandona] )
+			            , _EnCapacidad
+			            , TREATAS( { _Grupo }, Alumno[TramoEdad] )
+			        )
+			        , "Beca", CALCULATE(
+			            SUM( Prediccion[Abandona] )
+			            , _EnCapacidad
+			            , TREATAS( { _Grupo }, Alumno[Beca] )
+			        )
+			    )
+			
+			RETURN _Hallados
+		formatString: #,0
+		displayFolder: Grupos
+		lineageTag: a31360b4-8674-5722-af92-7be84c134dee
+
+	/// Propósito : valor de la métrica del modelo, la métrica y la muestra del contexto.
+	measure 'Métrica Valor' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Metrica[Valor] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.0000
+		displayFolder: Métricas
+		lineageTag: acd4d659-3339-53ef-b32f-2f40d71b4387
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : ventaja de recall del modelo sobre la regla en la muestra de media de validación, en fracción (K7).
+	measure 'Métrica K7 Validación' =
+			VAR _Modelo =
+			    CALCULATE(
+			        [Métrica Valor]
+			        , Metrica[Modelo] = "logística"
+			        , Metrica[Metrica] = "K2"
+			        , Metrica[Muestra] = "media de validación"
+			    )
+			
+			VAR _Regla =
+			    CALCULATE(
+			        [Métrica Valor]
+			        , Metrica[Modelo] = "regla"
+			        , Metrica[Metrica] = "K2"
+			        , Metrica[Muestra] = "media de validación"
+			    )
+			
+			VAR _Ventaja =
+			    _Modelo - _Regla
+			
+			RETURN _Ventaja
+		formatString: #,0.0000
+		displayFolder: Métricas
+		lineageTag: d3dadec8-1d4a-5e25-847d-5a959e800d4b
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : ventaja de recall del modelo sobre la regla en la muestra de prueba, en fracción (K7).
+	measure 'Métrica K7 Prueba' =
+			VAR _Modelo =
+			    CALCULATE(
+			        [Métrica Valor]
+			        , Metrica[Modelo] = "logística"
+			        , Metrica[Metrica] = "K2"
+			        , Metrica[Muestra] = "prueba"
+			    )
+			
+			VAR _Regla =
+			    CALCULATE(
+			        [Métrica Valor]
+			        , Metrica[Modelo] = "regla"
+			        , Metrica[Metrica] = "K2"
+			        , Metrica[Muestra] = "prueba"
+			    )
+			
+			VAR _Ventaja =
+			    _Modelo - _Regla
+			
+			RETURN _Ventaja
+		formatString: #,0.0000
+		displayFolder: Métricas
+		lineageTag: 32989a5d-8754-564e-8bdd-fa940f801aab
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : variables de mayor peso que muestra la página 2.
+	measure 'PA Pesos Visibles' = 12
+		formatString: #,0
+		isHidden
+		displayFolder: Pesos
+		lineageTag: 75ec9706-d50b-5872-a28e-af79b24903b2
+
+	/// Propósito : peso de la variable en el modelo del contexto (D35).
+	measure 'Peso Valor' =
+			VAR _Valor =
+			    CONVERT( SELECTEDVALUE( Peso[Peso] ), DOUBLE )
+			
+			RETURN _Valor
+		formatString: #,0.00
+		displayFolder: Pesos
+		lineageTag: 1383f8ed-3b2b-51fe-922c-752508e66b1b
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : lugar de la variable por peso en el modelo completo.
+	measure 'Peso Puesto' =
+			VAR _Propio =
+			    CALCULATE( [Peso Valor], Peso[Modelo] = "completo" )
+			
+			VAR _Nombre =
+			    SELECTEDVALUE( Variable[Variable] )
+			
+			VAR _Todas =
+			    ADDCOLUMNS( ALL( Variable ), "@Peso", CALCULATE( [Peso Valor], Peso[Modelo] = "completo" ) )
+			
+			// Empate por nombre técnico, como el prototipo.
+			VAR _Puesto =
+			    IF(
+			        NOT ISBLANK( _Propio )
+			        , COUNTROWS(
+			            FILTER( _Todas, [@Peso] > _Propio || ( [@Peso] = _Propio && Variable[Variable] < _Nombre ) )
+			        ) + 1
+			    )
+			
+			RETURN _Puesto
+		formatString: #,0
+		displayFolder: Pesos
+		lineageTag: d553a875-97ba-5adf-9a1c-fddab9f2f2f0
+
+	/// Propósito : 1 si la variable entra entre las de mayor peso que se muestran.
+	measure 'Peso Es Top' =
+			VAR _Puesto =
+			    [Peso Puesto]
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _Puesto ) && _Puesto <= [PA Pesos Visibles], 1 )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Pesos
+		lineageTag: d7405aa9-8ae0-591a-be72-8f297233c98b
+
+	/// Propósito : el mayor peso del modelo completo, para el largo de las barras.
+	measure 'Peso Máximo' =
+			VAR _Todas =
+			    ADDCOLUMNS( ALL( Variable ), "@Peso", CALCULATE( [Peso Valor], Peso[Modelo] = "completo" ) )
+			
+			VAR _Maximo =
+			    MAXX( _Todas, [@Peso] )
+			
+			RETURN _Maximo
+		formatString: #,0.00
+		displayFolder: Pesos
+		lineageTag: 397ee06a-505c-5125-aaed-89430cfedb14
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : 1 si la variable se midió en un momento ambiguo: falta en el modelo de sensibilidad (D1).
+	measure 'Peso Ambigua' =
+			VAR _Nombre =
+			    SELECTEDVALUE( Variable[Variable] )
+			
+			VAR _EnSensibilidad =
+			    CALCULATE( COUNTROWS( Peso ), Peso[Modelo] = "sensibilidad" )
+			
+			VAR _Marca =
+			    IF( NOT ISBLANK( _Nombre ), IF( ISBLANK( _EnSensibilidad ), 1, 0 ) )
+			
+			RETURN _Marca
+		formatString: #,0
+		displayFolder: Pesos
+		lineageTag: 7bb71464-2c91-5a9b-a77a-401924ea2bef
+
+	/// Propósito : abandonos de la prueba que halla el modelo sin las 3 variables ambiguas.
+	measure 'Sensibilidad Hallados Sin' =
+			VAR _Recall =
+			    CALCULATE(
+			        [Métrica Valor]
+			        , Metrica[Modelo] = "sensibilidad"
+			        , Metrica[Metrica] = "K2"
+			        , Metrica[Muestra] = "prueba"
+			    )
+			
+			VAR _Hallados =
+			    ROUND( _Recall * [PA Abandonos], 0 )
+			
+			RETURN _Hallados
+		formatString: #,0
+		displayFolder: Pesos
+		lineageTag: a9b20e2b-5ed3-5a29-acfa-e92e5c4619d7
+
+	/// Propósito : titular de hallazgo de la página 2 (D46).
+	measure 'LA Titular Modelo' =
+			VAR _Locale =
+			    [PA Locale]
+			
+			VAR _EsRegla =
+			    [PA Es Regla]
+			
+			VAR _Capacidad =
+			    FORMAT( [PA Capacidad], "#,0", _Locale )
+			
+			VAR _Modelo =
+			    FORMAT( [Cifra Hallados Modelo], "#,0", _Locale )
+			
+			VAR _Abandonos =
+			    FORMAT( [PA Abandonos], "#,0", _Locale )
+			
+			VAR _Regla =
+			    FORMAT( [Cifra Hallados Regla], "#,0", _Locale )
+			
+			VAR _Azar =
+			    FORMAT( CALCULATE( [Captura Hallados Capacidad], Captura[Metodo] = "azar" ), "#,0.0", _Locale )
+			
+			VAR _VentajaValidacion =
+			    FORMAT( [Métrica K7 Validación] * 100, "#,0.00;−#,0.00;0.00", _Locale ) & " pp"
+			
+			VAR _VentajaPrueba =
+			    FORMAT( [Métrica K7 Prueba] * 100, "#,0.00;−#,0.00;0.00", _Locale ) & " pp"
+			
+			VAR _Umbral =
+			    FORMAT( [PA Umbral Entrada] * 100, "#,0", _Locale ) & " pp"
+			
+			VAR _DeLaRegla =
+			    "El modelo no pasó el umbral de " & _Umbral & " sobre la regla: la lista es de la regla simple"
+			
+			VAR _DelModelo =
+			    "Con " & _Capacidad & " llamadas, el modelo halla " & _Modelo & " de " & _Abandonos
+			        & " abandonos, la regla " & _Regla & " y el azar " & _Azar & ": " & _VentajaValidacion
+			        & " de ventaja en validación y "
+			        & _VentajaPrueba & " en la prueba"
+			
+			VAR _Titular =
+			    IF( _EsRegla = 1, _DeLaRegla, _DelModelo )
+			
+			RETURN _Titular
+		displayFolder: Titular Modelo
+		lineageTag: 6caa6ce5-8b96-5e43-9dc6-89efaae9ece2
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : carreras de la dimensión, sin filtro (C4).
+	measure 'Control Carreras' =
+			VAR _Carreras =
+			    CALCULATE( COUNTROWS( Carrera ), REMOVEFILTERS() )
+			
+			RETURN _Carreras
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: ffeae228-2bbf-5180-9630-25f6f1124e3f
+
+	/// Propósito : carreras que figuran en más de un turno (C4).
+	measure 'Control Carreras Con Dos Turnos' =
+			VAR _Cantidad =
+			    CALCULATE(
+			        COUNTROWS(
+			            FILTER( VALUES( Carrera[CodigoCarrera] ), CALCULATE( DISTINCTCOUNT( Carrera[Turno] ) ) > 1 )
+			        )
+			        , REMOVEFILTERS()
+			    )
+			
+			VAR _Carreras =
+			    COALESCE( _Cantidad, 0 )
+			
+			RETURN _Carreras
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: af611b93-e5ed-545e-8616-41ca605e5d51
+
+	/// Propósito : variables del modelo completo (C7).
+	measure 'Control Variables' =
+			VAR _Variables =
+			    CALCULATE( COUNTROWS( Peso ), REMOVEFILTERS(), Peso[Modelo] = "completo" )
+			
+			RETURN _Variables
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: 80d87fd1-8283-54ef-a2a2-2bbd9b07dd1e
+
+	/// Propósito : variables del modelo de sensibilidad (C7).
+	measure 'Control Variables Sensibilidad' =
+			VAR _Variables =
+			    CALCULATE( COUNTROWS( Peso ), REMOVEFILTERS(), Peso[Modelo] = "sensibilidad" )
+			
+			RETURN _Variables
+		formatString: #,0
+		displayFolder: Control
+		lineageTag: d5c60ae8-819a-5a96-be94-7d77676608cd
+
+	/// Propósito : recall del azar en la capacidad, a 4 decimales (C16).
+	measure 'Control Recall Azar' =
+			VAR _Recall =
+			    DIVIDE( [PA Capacidad], [PA Cohorte] )
+			
+			VAR _Redondeado =
+			    ROUND( _Recall, 4 )
+			
+			RETURN _Redondeado
+		formatString: #,0.0000
+		displayFolder: Control
+		lineageTag: 77d06db8-58a0-5a48-9f4e-6129a30b3831
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
 	column Columna1
 		dataType: string
 		isHidden

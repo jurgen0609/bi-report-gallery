@@ -1,0 +1,11 @@
+// Propósito : devuelve la frase de cada variable del catálogo.
+// Entradas  : la tabla Variable.
+// Salidas   : una fila por variable, con Codigo, Obtenido y Texto. Va en consulta aparte: el motor no distingue
+//             mayúsculas y, junto a las etiquetas, devuelve la frase con la grafía de la etiqueta.
+EVALUATE
+SELECTCOLUMNS(
+    Variable
+    , "Codigo", "variables/" & Variable[Variable] & "/Frase"
+    , "Obtenido", BLANK()
+    , "Texto", Variable[Frase]
+)

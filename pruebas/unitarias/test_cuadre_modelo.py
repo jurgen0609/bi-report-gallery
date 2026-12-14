@@ -279,6 +279,17 @@ def test_las_referencias_traen_valor_y_vacio(tmp_path: Path):
     assert esperadas["ref/s40/dpy"].valor is None
 
 
+def test_una_referencia_de_texto_se_compara_exacta(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    configurar(
+        carpeta,
+        referencias=[{"codigo": "ref/titular", "valor": "133 a llamar", "decimales": 0}],
+    )
+    esperada = leer_esperadas(tmp_path, carpeta)["ref/titular"]
+    assert comparar(esperada, "133 a llamar") is None
+    assert comparar(esperada, "132 a llamar") is not None
+
+
 def test_un_codigo_de_referencia_repetido_falla(tmp_path: Path):
     carpeta = armar_repo(tmp_path, ["monto"])
     configurar(carpeta, referencias=[{"codigo": "monto", "valor": 1, "decimales": 0}])
