@@ -1,0 +1,165 @@
+{
+  "reporte": "desercion-educacion",
+  "salidaDir": "reportes/desercion-educacion/pbip",
+  "columnasDe": "reportes/desercion-educacion/modelo/columnas.json",
+  "layoutDe": "reportes/desercion-educacion/diseno/chrome/salida",
+  "temaBase": {
+    "nombre": "vitrina-operativo",
+    "archivo": "reportes/desercion-educacion/diseno/tema-oscuro.json"
+  },
+  "cultura": "es-PE",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "origen": {
+    "tipo": "parquet",
+    "carpeta": "CarpetaGold"
+  },
+  "parametros": {
+    "CarpetaGold": "C:\\Projects\\portafolio\\vitrina-reportes\\gold\\educacion"
+  },
+  "tablas": [
+    {
+      "nombre": "Alumno",
+      "archivo": "dim_alumno.parquet",
+      "clavePrimaria": "IdAlumno",
+      "descripcion": "alumnos de la cohorte de prueba, una fila por alumno",
+      "quitar": ["Turno", "Internacional"],
+      "ocultar": ["IdAlumno", "CodigoCarrera"],
+      "descripciones": {
+        "Genero": "Género del alumno.",
+        "Nacionalidad": "Nacionalidad portuguesa u otra.",
+        "EstadoCivil": "Soltero u otro.",
+        "TramoEdad": "Edad al ingresar, en 3 tramos.",
+        "Beca": "Si el alumno tiene beca."
+      }
+    },
+    {
+      "nombre": "Carrera",
+      "archivo": "dim_carrera.parquet",
+      "clavePrimaria": "CodigoCarrera",
+      "descripcion": "carreras, una fila por carrera",
+      "quitar": ["CarreraOriginal", "DuracionAnios"],
+      "ocultar": ["CodigoCarrera"],
+      "descripciones": {
+        "Carrera": "Nombre de la carrera; Gestión y Servicio Social se repiten en el turno nocturno.",
+        "Turno": "Turno diurno o nocturno."
+      }
+    },
+    {
+      "nombre": "Variable",
+      "archivo": "dim_variable.parquet",
+      "clavePrimaria": "Variable",
+      "descripcion": "variables del modelo, una fila por variable",
+      "ocultar": ["Variable"],
+      "descripciones": {
+        "Etiqueta": "Nombre de la variable, sin sentido del riesgo.",
+        "Frase": "Sentido en que la variable sube el riesgo.",
+        "Atendible": "Si el tutor puede atender la razón en una llamada.",
+        "Familia": "Grupo al que pertenece la variable."
+      }
+    },
+    {
+      "nombre": "Prediccion",
+      "archivo": "hecho_prediccion.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "predicción al corte, una fila por alumno de la cohorte de prueba",
+      "quitar": ["MarcaRegla"],
+      "ocultar": [
+        "IdAlumno",
+        "Probabilidad",
+        "Puesto",
+        "EnCapacidad",
+        "PuestoRegla",
+        "EnCapacidadRegla",
+        "Abandona",
+        "MetodoLista"
+      ]
+    },
+    {
+      "nombre": "Razon",
+      "archivo": "hecho_razon.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "razones de cada alumno, una fila por alumno y orden de razón",
+      "quitar": ["Aporte"],
+      "ocultar": ["IdAlumno", "Orden", "Variable", "Texto", "Atendible"]
+    },
+    {
+      "nombre": "Captura",
+      "archivo": "hecho_captura.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "abandonos hallados según los alumnos contactados, una fila por percentil y método",
+      "ocultar": ["Contactados", "Hallados", "Recall"],
+      "descripciones": {
+        "Percentil": "Porcentaje de alumnos contactados, de 1 a 100.",
+        "Metodo": "Modelo, regla o azar."
+      }
+    },
+    {
+      "nombre": "Calibracion",
+      "archivo": "hecho_calibracion.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "calibración del modelo, una fila por decil de probabilidad",
+      "ocultar": ["Alumnos", "ProbabilidadMedia", "TasaReal"],
+      "descripciones": {
+        "Decil": "Decil de probabilidad; el 1 es el de menor riesgo."
+      }
+    },
+    {
+      "nombre": "Grupo",
+      "archivo": "hecho_grupo.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "desempeño del modelo por grupo de alumnos, una fila por rasgo y grupo",
+      "ocultar": ["Alumnos", "Abandonos", "EnCapacidad", "Recall", "Brier", "GrupoChico"],
+      "descripciones": {
+        "Rasgo": "Rasgo que forma los grupos.",
+        "Grupo": "Valor del rasgo."
+      }
+    },
+    {
+      "nombre": "Metrica",
+      "archivo": "hecho_metrica.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "métricas del modelo, una fila por modelo, métrica y muestra",
+      "ocultar": ["Valor"],
+      "descripciones": {
+        "Modelo": "Azar, regla, logística, boosting o sensibilidad.",
+        "Metrica": "Métrica de la spec: K1, K2, K3 o K5.",
+        "Muestra": "Pliegue de validación, media de validación o prueba."
+      }
+    },
+    {
+      "nombre": "Peso",
+      "archivo": "hecho_peso.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "peso de cada variable en el modelo, una fila por modelo y variable",
+      "ocultar": ["Variable", "Peso"],
+      "descripciones": {
+        "Modelo": "Modelo completo o de sensibilidad."
+      }
+    }
+  ],
+  "relaciones": [
+    { "desde": "Prediccion.IdAlumno", "hasta": "Alumno.IdAlumno" },
+    { "desde": "Razon.IdAlumno", "hasta": "Alumno.IdAlumno" },
+    { "desde": "Alumno.CodigoCarrera", "hasta": "Carrera.CodigoCarrera" },
+    { "desde": "Razon.Variable", "hasta": "Variable.Variable" },
+    { "desde": "Peso.Variable", "hasta": "Variable.Variable" }
+  ],
+  "medidas": [],
+  "paginas": [
+    {
+      "id": "p1lista",
+      "displayName": "01 Lista de acción",
+      "fondo": "p1.svg",
+      "slicers": []
+    },
+    {
+      "id": "p2modelo",
+      "displayName": "02 Cómo decide el modelo",
+      "fondo": "p2.svg",
+      "slicers": []
+    }
+  ]
+}

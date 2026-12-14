@@ -1,0 +1,102 @@
+/// Propósito : desempeño del modelo por grupo de alumnos, una fila por rasgo y grupo
+table Grupo
+	lineageTag: 1c9efe3b-a87c-4644-9882-e44ae143628f
+
+	/// Rasgo que forma los grupos.
+	column Rasgo
+		dataType: string
+		lineageTag: 3b835b75-d526-42a7-9401-a78c5b3ede81
+		summarizeBy: none
+		sourceColumn: Rasgo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Valor del rasgo.
+	column Grupo
+		dataType: string
+		lineageTag: 6d167b1e-7fe0-46d0-9ff5-46266d101c85
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alumnos
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: d3f28409-5c62-4efb-9743-3943fab87e60
+		summarizeBy: none
+		sourceColumn: Alumnos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abandonos
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: bf66b429-6326-4436-adb0-6a1a3e4144be
+		summarizeBy: none
+		sourceColumn: Abandonos
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnCapacidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 1a5d73cf-8e9c-45a3-85e4-29f3932b0e1f
+		summarizeBy: none
+		sourceColumn: EnCapacidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recall
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 83a78a35-4fea-4226-9c9f-9761c5d56652
+		summarizeBy: none
+		sourceColumn: Recall
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brier
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 4742b201-1ff0-4762-a490-b144f81576a1
+		summarizeBy: none
+		sourceColumn: Brier
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrupoChico
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 3c0981c5-5d29-41cb-8206-1d614af3a287
+		summarizeBy: none
+		sourceColumn: GrupoChico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Grupo = m
+		mode: import
+		source =
+				// Propósito : importa hecho_grupo a la tabla Grupo del modelo.
+				// Entradas  : hecho_grupo.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Grupo del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_grupo.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"Recall", Currency.Type}, {"Brier", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

@@ -12,6 +12,11 @@
       "sha256": "38c170aa17b44ad8c27e148f1489a012bcee0e96f834959f60c6b04ce4ca725b"
     },
     {
+      "nombre": "dim_variable.parquet",
+      "filas": 26,
+      "sha256": "3cce22f82fc60077478d1f47fba60c055a7519825883e8c292592f26fa58537c"
+    },
+    {
       "nombre": "hecho_calibracion.parquet",
       "filas": 10,
       "sha256": "43824bfb846d6281e22744b86db492a79f47994fb0b90735e1bf63907aa57601"
@@ -44,7 +49,7 @@
     {
       "nombre": "hecho_razon.parquet",
       "filas": 2655,
-      "sha256": "136322528d980a69e281039f22d0a64de052f41775d223c4c238d9c241ce6064"
+      "sha256": "3a689685cc5f2f9981792640de66fb1e9b20998f313a454fcd7b19bdfbb31066"
     }
   ]
 }

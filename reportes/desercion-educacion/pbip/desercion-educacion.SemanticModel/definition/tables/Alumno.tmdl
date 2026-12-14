@@ -1,0 +1,90 @@
+/// Propósito : alumnos de la cohorte de prueba, una fila por alumno
+table Alumno
+	lineageTag: af1f3ac4-cb02-472b-8457-03ff27bfe8f3
+
+	column IdAlumno
+		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
+		lineageTag: f4c08a28-67af-4fc8-b2be-a2fa2cb71248
+		summarizeBy: none
+		sourceColumn: IdAlumno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	column CodigoCarrera
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: ecb98c19-c110-49d1-9ae4-23bc03658998
+		summarizeBy: none
+		sourceColumn: CodigoCarrera
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Género del alumno.
+	column Genero
+		dataType: string
+		lineageTag: 2a8b52e2-4aaf-441e-bd1e-04c398af867f
+		summarizeBy: none
+		sourceColumn: Genero
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nacionalidad portuguesa u otra.
+	column Nacionalidad
+		dataType: string
+		lineageTag: 067a0203-7e93-4352-a053-aac972e9af05
+		summarizeBy: none
+		sourceColumn: Nacionalidad
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Soltero u otro.
+	column EstadoCivil
+		dataType: string
+		lineageTag: 4b05289f-132c-4dd7-8105-84b54aea7956
+		summarizeBy: none
+		sourceColumn: EstadoCivil
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Edad al ingresar, en 3 tramos.
+	column TramoEdad
+		dataType: string
+		lineageTag: 59c5d800-36fe-484b-807f-ccccd707e8be
+		summarizeBy: none
+		sourceColumn: TramoEdad
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Si el alumno tiene beca.
+	column Beca
+		dataType: string
+		lineageTag: 82ad8fa7-87ba-45f4-9de4-3971335019eb
+		summarizeBy: none
+		sourceColumn: Beca
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Alumno = m
+		mode: import
+		source =
+				// Propósito : importa dim_alumno a la tabla Alumno del modelo.
+				// Entradas  : dim_alumno.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Alumno del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_alumno.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"Turno", "Internacional"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["SNOWFLAKE_SCHEMA_ARCHITECTURE"]}
+

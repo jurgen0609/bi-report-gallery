@@ -1,0 +1,20 @@
+relationship 63228695-e7c7-42e7-aee9-288ec095e11c
+	fromColumn: Prediccion.IdAlumno
+	toColumn: Alumno.IdAlumno
+
+relationship 156ceb5f-9f29-4234-8553-6c426dd504b6
+	fromColumn: Razon.IdAlumno
+	toColumn: Alumno.IdAlumno
+
+relationship f8c02975-3d33-406f-b8ea-90f6c53d85ad
+	fromColumn: Alumno.CodigoCarrera
+	toColumn: Carrera.CodigoCarrera
+
+relationship 036c89ef-7f3c-4b57-aa77-9aa3ad231dea
+	fromColumn: Razon.Variable
+	toColumn: Variable.Variable
+
+relationship a053068e-ae89-416d-ae17-68d920b776c2
+	fromColumn: Peso.Variable
+	toColumn: Variable.Variable
+

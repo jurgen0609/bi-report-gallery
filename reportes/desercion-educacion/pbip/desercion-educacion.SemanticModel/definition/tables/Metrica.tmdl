@@ -1,0 +1,58 @@
+/// Propósito : métricas del modelo, una fila por modelo, métrica y muestra
+table Metrica
+	lineageTag: ca51fc27-8d55-4b3b-a11a-bd3d442d4cbf
+
+	/// Azar, regla, logística, boosting o sensibilidad.
+	column Modelo
+		dataType: string
+		lineageTag: 39ecaeaa-5012-4abd-9d9d-f33a359ba5c4
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Métrica de la spec: K1, K2, K3 o K5.
+	column Metrica
+		dataType: string
+		lineageTag: 09986fe6-efa0-4464-83b9-e244922ad3d6
+		summarizeBy: none
+		sourceColumn: Metrica
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pliegue de validación, media de validación o prueba.
+	column Muestra
+		dataType: string
+		lineageTag: 0c96a29f-69a8-406a-9cf9-fd47763ad164
+		summarizeBy: none
+		sourceColumn: Muestra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 63e6ad36-837d-4498-8d67-198c7f9bb29f
+		summarizeBy: none
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrica = m
+		mode: import
+		source =
+				// Propósito : importa hecho_metrica a la tabla Metrica del modelo.
+				// Entradas  : hecho_metrica.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Metrica del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_metrica.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"Valor", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

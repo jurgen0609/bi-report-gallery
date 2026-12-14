@@ -21,3 +21,4 @@ sources:
       - name: grupo
       - name: metrica
       - name: peso
+      - name: variable

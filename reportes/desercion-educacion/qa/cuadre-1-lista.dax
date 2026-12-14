@@ -1,0 +1,106 @@
+// Propósito : devuelve las cifras de la carpeta Soporte y las celdas de la lista de acción que calcula el modelo.
+// Entradas  : las medidas del modelo sin selección en el chip.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto.
+DEFINE
+    VAR _Lista =
+        ADDCOLUMNS(
+            VALUES( Alumno[IdAlumno] )
+            , "@Puesto", [Lista Puesto]
+            , "@Probabilidad", [Lista Probabilidad]
+            , "@EnCapacidad", [Lista En Capacidad]
+            , "@Razon1", [LA Razón 1]
+            , "@Atendible1", [Lista Razón 1 Atendible]
+            , "@Razon2", [LA Razón 2]
+            , "@Atendible2", [Lista Razón 2 Atendible]
+            , "@Razon3", [LA Razón 3]
+            , "@Atendible3", [Lista Razón 3 Atendible]
+        )
+
+    VAR _Cifras =
+        UNION(
+            ROW( "Codigo", "c05_prueba", "Obtenido", [PA Cohorte], "Texto", "" )
+            , ROW( "Codigo", "c05_prueba_abandonos", "Obtenido", [PA Abandonos], "Texto", "" )
+            , ROW( "Codigo", "c06_capacidad", "Obtenido", [PA Capacidad], "Texto", "" )
+            , ROW( "Codigo", "referencias/resumen/Alumnos", "Obtenido", [PA Cohorte], "Texto", "" )
+            , ROW( "Codigo", "referencias/resumen/Abandonos", "Obtenido", [PA Abandonos], "Texto", "" )
+            , ROW( "Codigo", "referencias/resumen/Capacidad", "Obtenido", [PA Capacidad], "Texto", "" )
+            , ROW( "Codigo", "referencias/resumen/MetodoLista", "Obtenido", BLANK(), "Texto", [PA Método Lista] )
+        )
+
+    // Probabilidad en texto de D41 en los puestos primero, último de la capacidad y último de la lista,
+    // y en el 139, donde 0.8865 redondea hacia arriba (D50).
+    VAR _Probabilidades =
+        SELECTCOLUMNS(
+            { 1, 133, 139, 885 }
+            , "Codigo", "referencias/probabilidad/" & [Value]
+            , "Obtenido", BLANK()
+            , "Texto",
+                VAR _Puesto =
+                    [Value]
+                VAR _Alumno =
+                    CALCULATETABLE( VALUES( Prediccion[IdAlumno] ), Prediccion[Puesto] = _Puesto )
+                VAR _Texto =
+                    CALCULATE( [LA Probabilidad], TREATAS( _Alumno, Alumno[IdAlumno] ) )
+                RETURN _Texto
+        )
+
+    VAR _Celdas =
+        UNION(
+            SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Puesto"
+                , "Obtenido", [@Puesto]
+                , "Texto", ""
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Probabilidad"
+                , "Obtenido", [@Probabilidad]
+                , "Texto", ""
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/EnCapacidad"
+                , "Obtenido", [@EnCapacidad]
+                , "Texto", ""
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Razon1"
+                , "Obtenido", BLANK()
+                , "Texto", [@Razon1]
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Atendible1"
+                , "Obtenido", [@Atendible1]
+                , "Texto", ""
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Razon2"
+                , "Obtenido", BLANK()
+                , "Texto", [@Razon2]
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Atendible2"
+                , "Obtenido", [@Atendible2]
+                , "Texto", ""
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Razon3"
+                , "Obtenido", BLANK()
+                , "Texto", [@Razon3]
+            )
+            , SELECTCOLUMNS(
+                _Lista
+                , "Codigo", "lista/" & Alumno[IdAlumno] & "/Atendible3"
+                , "Obtenido", [@Atendible3]
+                , "Texto", ""
+            )
+        )
+
+EVALUATE
+UNION( _Cifras, _Probabilidades, _Celdas )

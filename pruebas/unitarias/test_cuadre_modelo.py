@@ -236,6 +236,78 @@ def test_un_codigo_en_dos_secciones_del_manifiesto_falla(tmp_path: Path):
         leer_esperadas(tmp_path, carpeta)
 
 
+def armar_adicional(raiz: Path, carpeta: Path, manifiesto: dict, **adicional: object) -> None:
+    (raiz / "modelo.json").write_text(json.dumps(manifiesto), encoding="utf-8")
+    configurar(carpeta, adicionales=[{"manifiesto": "modelo.json", **adicional}])
+
+
+def test_adicionales_suma_las_cifras_de_otro_manifiesto(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto", "k4"])
+    cifra = {"k4": {"valor": "128.8157", "decimales": 4}}
+    armar_adicional(tmp_path, carpeta, {"totales": cifra})
+    esperadas = leer_esperadas(tmp_path, carpeta)
+    assert list(esperadas) == ["monto", "k4"]
+    assert esperadas["k4"].valor == Decimal("128.8157")
+
+
+def test_adicionales_lee_las_secciones_que_declara_cada_manifiesto(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto", "c13"])
+    cifra = {"c13": {"valor": "3", "decimales": 0}}
+    armar_adicional(tmp_path, carpeta, {"totales_modelo": cifra}, secciones=["totales_modelo"])
+    assert leer_esperadas(tmp_path, carpeta)["c13"].valor == Decimal(3)
+
+
+def test_un_codigo_repetido_entre_manifiestos_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_adicional(tmp_path, carpeta, {"totales": {"monto": {"valor": "1", "decimales": 0}}})
+    with pytest.raises(CuadreInvalidoError, match="Cifra inválida.*monto"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def armar_manifiesto_con_dos_cifras(raiz: Path) -> None:
+    totales = {"monto": {"valor": "1", "decimales": 0}, "otra": {"valor": "2", "decimales": 0}}
+    (raiz / "manifiesto.json").write_text(json.dumps({"totales": totales}), encoding="utf-8")
+
+
+def test_una_cifra_que_falta_en_cifras_y_en_fuera_del_modelo_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    with pytest.raises(CuadreInvalidoError, match="Cobertura inválida: sin declarar: otra"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_una_cifra_en_cifras_y_en_fuera_del_modelo_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto", "otra"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    configurar(carpeta, fuera_del_modelo={"motivo": "no se carga", "cifras": ["otra"]})
+    with pytest.raises(CuadreInvalidoError, match="en cifras y en fuera_del_modelo: otra"):
+        leer_esperadas(tmp_path, carpeta)
+
+
+@pytest.mark.parametrize(
+    ("fuera_del_modelo", "causa"),
+    [
+        ({"motivo": "no se carga", "cifras": ["fantasma"]}, "fuera_del_modelo sin manifiesto"),
+        ({"cifras": ["otra"]}, "fuera_del_modelo sin motivo"),
+    ],
+)
+def test_fuera_del_modelo_exige_cifras_del_manifiesto_y_su_motivo(
+    tmp_path: Path, fuera_del_modelo, causa
+):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    configurar(carpeta, fuera_del_modelo=fuera_del_modelo)
+    with pytest.raises(CuadreInvalidoError, match=causa):
+        leer_esperadas(tmp_path, carpeta)
+
+
+def test_una_cifra_fuera_del_modelo_no_se_cuadra(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_manifiesto_con_dos_cifras(tmp_path)
+    configurar(carpeta, fuera_del_modelo={"motivo": "no se carga", "cifras": ["otra"]})
+    assert list(leer_esperadas(tmp_path, carpeta)) == ["monto"]
+
+
 def test_las_referencias_traen_valor_y_vacio(tmp_path: Path):
     carpeta = armar_repo(tmp_path, ["monto"])
     configurar(
@@ -249,6 +321,17 @@ def test_las_referencias_traen_valor_y_vacio(tmp_path: Path):
     assert list(esperadas) == ["monto", "ref/s39/decidida", "ref/s40/dpy"]
     assert esperadas["ref/s39/decidida"] == CifraEsperada("ref/s39/decidida", Decimal(90), 0)
     assert esperadas["ref/s40/dpy"].valor is None
+
+
+def test_una_referencia_de_texto_se_compara_exacta(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    configurar(
+        carpeta,
+        referencias=[{"codigo": "ref/titular", "valor": "133 a llamar", "decimales": 0}],
+    )
+    esperada = leer_esperadas(tmp_path, carpeta)["ref/titular"]
+    assert comparar(esperada, "133 a llamar") is None
+    assert comparar(esperada, "132 a llamar") is not None
 
 
 def test_un_codigo_de_referencia_repetido_falla(tmp_path: Path):

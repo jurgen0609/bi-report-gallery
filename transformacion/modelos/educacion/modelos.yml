@@ -113,6 +113,19 @@ models:
         data_tests:
           - not_null
           - relationships: {arguments: {to: ref('educacion_dim_carrera'), field: CodigoCarrera}}
+  # D38: las 26 variables del modelo; los hechos que las nombran se relacionan por Variable.
+  - name: educacion_dim_variable
+    columns:
+      - name: Variable
+        data_tests: [unique, not_null]
+      - name: Etiqueta
+        data_tests: [not_null]
+      - name: Frase
+        data_tests: [not_null]
+      - name: Atendible
+        data_tests: [not_null]
+      - name: Familia
+        data_tests: [not_null]
   - name: educacion_hecho_prediccion
     columns:
       - name: IdAlumno
@@ -134,6 +147,10 @@ models:
       - name: Orden
         data_tests:
           - accepted_values: {arguments: {values: [1, 2, 3], quote: false}}
+      - name: Variable
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_variable'), field: Variable}}
       - name: Texto
         data_tests: [not_null]
       - name: Atendible
@@ -159,5 +176,9 @@ models:
         data_tests: [not_null]
   - name: educacion_hecho_peso
     columns:
+      - name: Variable
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_variable'), field: Variable}}
       - name: Peso
         data_tests: [not_null]

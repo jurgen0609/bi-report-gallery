@@ -1,9 +1,10 @@
 """Cuadra las cifras de control del generador y del prototipo con las que calcula el modelo.
 
 Entradas  : ``reportes/<reporte>/qa/cuadre.json`` (manifiesto del sector con sus secciones,
-            códigos de cifra y, si el reporte tiene prototipo, su ``datos.json``, las cifras de
-            otros turnos y las referencias escritas a mano), el TMDL del PBIP y, para escribir la
-            evidencia, la medición de ``cuadrar_modelo.ps1``.
+            otros manifiestos con las suyas en ``adicionales``, códigos de cifra, las que el
+            modelo no carga en ``fuera_del_modelo`` y, si el reporte tiene prototipo, su
+            ``datos.json``, las cifras de otros turnos y las referencias escritas a mano), el
+            TMDL del PBIP y, para escribir la evidencia, la medición de ``cuadrar_modelo.ps1``.
 Salidas   : ``reportes/<reporte>/qa/cuadre-modelo.json``: esperado, obtenido y si cuadra por cifra,
             más la huella del TMDL medido. La capa ``cuadre_modelo`` del gate la vuelve a evaluar.
 Ejecución : lo llama ``herramientas/cuadrar_modelo.ps1``; sale con 0 si todo cuadra y con 1 si no.
@@ -179,14 +180,46 @@ def leer_prototipo(
     ]
 
 
-def leer_cifras_del_manifiesto(
-    manifiesto: Mapping[str, Any], secciones: Sequence[str], codigos: Sequence[str]
-) -> list[CifraEsperada]:
-    """Lee del manifiesto las cifras que el reporte cuadra.
+class Fuente(NamedTuple):
+    """Un manifiesto y las secciones suyas que el reporte cuadra.
+
+    Attributes:
+        manifiesto: contenido del manifiesto.
+        secciones: secciones donde se buscan los códigos.
+    """
+
+    manifiesto: Mapping[str, Any]
+    secciones: Sequence[str]
+
+
+def leer_fuentes(raiz: Path, configuracion: Mapping[str, Any]) -> list[Fuente]:
+    """Lee el manifiesto del sector y los ``adicionales`` que declara cuadre.json.
 
     Args:
-        manifiesto: contenido del manifiesto del sector.
-        secciones: secciones del manifiesto donde se buscan los códigos.
+        raiz: raíz del repo.
+        configuracion: cuadre.json, con ``manifiesto`` y, si aportan, ``secciones`` y
+            ``adicionales``, una lista de ``{manifiesto, secciones}``.
+
+    Returns:
+        Una fuente por manifiesto, primero la del sector.
+    """
+    entradas = [configuracion, *configuracion.get("adicionales", [])]
+    return [
+        Fuente(
+            json.loads((raiz / entrada["manifiesto"]).read_text(encoding="utf-8")),
+            entrada.get("secciones", SECCIONES_POR_DEFECTO),
+        )
+        for entrada in entradas
+    ]
+
+
+def leer_cifras_de_manifiestos(
+    fuentes: Sequence[Fuente], codigos: Sequence[str]
+) -> list[CifraEsperada]:
+    """Lee de los manifiestos las cifras que el reporte cuadra.
+
+    Args:
+        fuentes: los manifiestos con sus secciones.
         codigos: códigos de las cifras, en el orden en que se cuadran.
 
     Returns:
@@ -197,14 +230,16 @@ def leer_cifras_del_manifiesto(
     """
     por_codigo: dict[str, Mapping[str, Any]] = {}
     repetidos = []
-    for seccion in secciones:
-        for codigo, cifra in manifiesto[seccion].items():
-            if codigo in por_codigo:
-                repetidos.append(codigo)
-            por_codigo[codigo] = cifra
+    for fuente in fuentes:
+        for seccion in fuente.secciones:
+            for codigo, cifra in fuente.manifiesto[seccion].items():
+                if codigo in por_codigo:
+                    repetidos.append(codigo)
+                por_codigo[codigo] = cifra
     faltantes = [codigo for codigo in codigos if codigo not in por_codigo]
     if faltantes or repetidos or not codigos:
         causa = ", ".join(faltantes + repetidos) or "la lista está vacía"
+        secciones = dict.fromkeys(seccion for fuente in fuentes for seccion in fuente.secciones)
         raise CuadreInvalidoError(
             f"Cifra inválida en las secciones {', '.join(secciones)}: {causa}"
         )
@@ -216,12 +251,47 @@ def leer_cifras_del_manifiesto(
     ]
 
 
+def validar_cobertura(
+    fuentes: Sequence[Fuente], codigos: Sequence[str], fuera_del_modelo: Mapping[str, Any]
+) -> None:
+    """Exige que cada cifra de los manifiestos se cuadre o se declare fuera del modelo.
+
+    Args:
+        fuentes: los manifiestos con sus secciones.
+        codigos: códigos de ``cifras``, las que el modelo calcula.
+        fuera_del_modelo: ``motivo`` y ``cifras``, las que el modelo no carga y se prueban en
+            Python y SQL; vacío si el reporte no declara ninguna.
+
+    Raises:
+        CuadreInvalidoError: si una cifra no está en ninguna lista, está en las dos, una
+            declarada fuera no existe en el manifiesto o falta el motivo.
+    """
+    existentes = {
+        codigo
+        for fuente in fuentes
+        for seccion in fuente.secciones
+        for codigo in fuente.manifiesto[seccion]
+    }
+    fuera = fuera_del_modelo.get("cifras", [])
+    sin_motivo = ["la lista"] if fuera and not fuera_del_modelo.get("motivo") else []
+    problemas = {
+        "sin declarar": sorted(existentes - set(codigos) - set(fuera)),
+        "en cifras y en fuera_del_modelo": sorted(set(codigos) & set(fuera)),
+        "fuera_del_modelo sin manifiesto": sorted(set(fuera) - existentes),
+        "fuera_del_modelo sin motivo": sin_motivo,
+    }
+    causas = (f"{causa}: {', '.join(lista)}" for causa, lista in problemas.items() if lista)
+    detalle = "; ".join(causas)
+    if detalle:
+        raise CuadreInvalidoError(f"Cobertura inválida: {detalle}")
+
+
 def leer_referencias(referencias: Sequence[Mapping[str, Any]]) -> list[CifraEsperada]:
     """Lee las cifras de referencia que cuadre.json declara a mano.
 
     Args:
         referencias: una entrada por cifra, con ``codigo``, ``valor`` y ``decimales``; un
-            ``valor`` nulo exige que el modelo la deje vacía.
+            ``valor`` nulo exige que el modelo la deje vacía y uno de texto, el mismo texto.
 
     Returns:
         Una cifra por entrada.
@@ -229,7 +299,9 @@ def leer_referencias(referencias: Sequence[Mapping[str, Any]]) -> list[CifraEspe
     return [
         CifraEsperada(
             referencia["codigo"],
-            None if referencia["valor"] is None else Decimal(str(referencia["valor"])),
+            referencia["valor"]
+            if referencia["valor"] is None or isinstance(referencia["valor"], str)
+            else Decimal(str(referencia["valor"])),
             referencia["decimales"],
         )
         for referencia in referencias
@@ -249,15 +321,16 @@ def leer_esperadas(raiz: Path, carpeta: Path) -> dict[str, CifraEsperada]:
 
     Raises:
         CuadreInvalidoError: si falta la configuración, el manifiesto no trae una cifra, una
-            consulta no se puede identificar o un código se repite.
+            cifra del manifiesto no se cuadra ni se declara fuera del modelo, una consulta no
+            se puede identificar o un código se repite.
     """
     ruta = carpeta / "qa" / "cuadre.json"
     if not ruta.is_file():
         raise CuadreInvalidoError(f"Falta {carpeta.name}/qa/cuadre.json")
     configuracion = json.loads(ruta.read_text(encoding="utf-8"))
-    manifiesto = json.loads((raiz / configuracion["manifiesto"]).read_text(encoding="utf-8"))
-    secciones = configuracion.get("secciones", SECCIONES_POR_DEFECTO)
-    esperadas = leer_cifras_del_manifiesto(manifiesto, secciones, configuracion["cifras"])
+    fuentes = leer_fuentes(raiz, configuracion)
+    esperadas = leer_cifras_de_manifiestos(fuentes, configuracion["cifras"])
+    validar_cobertura(fuentes, configuracion["cifras"], configuracion.get("fuera_del_modelo", {}))
     for seccion, prefijo in SECCIONES_DE_DATOS:
         if seccion in configuracion:
             esperadas += leer_prototipo(raiz, configuracion[seccion], prefijo)

@@ -1,0 +1,191 @@
+// Propósito : devuelve las celdas de la página 2 que calcula el modelo: captura, calibración, grupos, métricas,
+//             pesos, catálogo de variables y titular.
+// Entradas  : las medidas del modelo, sin selección en el chip.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto.
+DEFINE
+    VAR _Captura =
+        ADDCOLUMNS(
+            SUMMARIZE( Captura, Captura[Metodo], Captura[Percentil] )
+            , "@Contactados", [Captura Contactados]
+            , "@Hallados", [Captura Hallados]
+            , "@Recall", [Captura Recall]
+        )
+
+    VAR _Calibracion =
+        ADDCOLUMNS(
+            VALUES( Calibracion[Decil] )
+            , "@Alumnos", [Calibración Alumnos]
+            , "@Probabilidad", [Calibración Probabilidad]
+            , "@Tasa", [Calibración Tasa Real]
+        )
+
+    VAR _Grupos =
+        ADDCOLUMNS(
+            SUMMARIZE( Grupo, Grupo[Rasgo], Grupo[Grupo] )
+            , "@Alumnos", [Grupo Alumnos]
+            , "@Abandonos", [Grupo Abandonos]
+            , "@Hallados", [Grupo Hallados]
+            , "@EnCapacidad", [Grupo En Capacidad]
+            , "@Recall", [Grupo Recall]
+            , "@Brier", [Grupo Brier]
+            , "@Chico", [Grupo Chico]
+            , "@Tasa", [Grupo Tasa Abandono]
+        )
+
+    VAR _Metricas =
+        ADDCOLUMNS(
+            SUMMARIZE( Metrica, Metrica[Modelo], Metrica[Metrica], Metrica[Muestra] )
+            , "@Valor", [Métrica Valor]
+        )
+
+    VAR _Pesos =
+        ADDCOLUMNS( SUMMARIZE( Peso, Peso[Modelo], Peso[Variable] ), "@Peso", [Peso Valor] )
+
+    VAR _Variables =
+        ADDCOLUMNS(
+            SUMMARIZE( Variable, Variable[Variable], Variable[Etiqueta], Variable[Frase], Variable[Familia] )
+            , "@Atendible", CALCULATE( [Razón Atendible] )
+            , "@Peso", CALCULATE( [Peso Valor], Peso[Modelo] = "completo" )
+            , "@Puesto", [Peso Puesto]
+            , "@Ambigua", [Peso Ambigua]
+        )
+
+EVALUATE
+UNION(
+    SELECTCOLUMNS(
+        _Captura
+        , "Codigo", "captura/" & Captura[Metodo] & "|" & Captura[Percentil] & "/Contactados"
+        , "Obtenido", [@Contactados]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Captura
+        , "Codigo", "captura/" & Captura[Metodo] & "|" & Captura[Percentil] & "/Hallados"
+        , "Obtenido", [@Hallados]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Captura
+        , "Codigo", "captura/" & Captura[Metodo] & "|" & Captura[Percentil] & "/Recall"
+        , "Obtenido", [@Recall]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Calibracion
+        , "Codigo", "calibracion/" & Calibracion[Decil] & "/Alumnos"
+        , "Obtenido", [@Alumnos]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Calibracion
+        , "Codigo", "calibracion/" & Calibracion[Decil] & "/ProbabilidadMedia"
+        , "Obtenido", [@Probabilidad]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Calibracion
+        , "Codigo", "calibracion/" & Calibracion[Decil] & "/TasaReal"
+        , "Obtenido", [@Tasa]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/Alumnos"
+        , "Obtenido", [@Alumnos]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/Abandonos"
+        , "Obtenido", [@Abandonos]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/Hallados"
+        , "Obtenido", [@Hallados]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/EnCapacidad"
+        , "Obtenido", [@EnCapacidad]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/Recall"
+        , "Obtenido", [@Recall]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/Brier"
+        , "Obtenido", [@Brier]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/GrupoChico"
+        , "Obtenido", [@Chico]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Grupos
+        , "Codigo", "grupos/" & Grupo[Rasgo] & "|" & Grupo[Grupo] & "/TasaAbandono"
+        , "Obtenido", [@Tasa]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Metricas
+        , "Codigo", "metricas/" & Metrica[Modelo] & "|" & Metrica[Metrica] & "|" & Metrica[Muestra] & "/Valor"
+        , "Obtenido", [@Valor]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Pesos
+        , "Codigo", "pesos/" & Peso[Modelo] & "|" & Peso[Variable] & "/Peso"
+        , "Obtenido", [@Peso]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Variables
+        , "Codigo", "variables/" & Variable[Variable] & "/Etiqueta"
+        , "Obtenido", BLANK()
+        , "Texto", Variable[Etiqueta]
+    )
+    , SELECTCOLUMNS(
+        _Variables
+        , "Codigo", "variables/" & Variable[Variable] & "/Familia"
+        , "Obtenido", BLANK()
+        , "Texto", Variable[Familia]
+    )
+    , SELECTCOLUMNS(
+        _Variables
+        , "Codigo", "variables/" & Variable[Variable] & "/Atendible"
+        , "Obtenido", [@Atendible]
+        , "Texto", ""
+    )
+    , SELECTCOLUMNS(
+        _Variables
+        , "Codigo", "variables/" & Variable[Variable] & "/Peso"
+        , "Obtenido", [@Peso]
+        , "Texto", ""
+    )
+    // La marca «ambigua» y los lugares del top 12 que fija el wireframe.
+    , SELECTCOLUMNS(
+        FILTER( _Variables, Variable[Variable] IN { "unidades_aprobadas_s1", "pension_al_dia", "becario" } )
+        , "Codigo", "referencias/peso_puesto/" & Variable[Variable]
+        , "Obtenido", [@Puesto]
+        , "Texto", ""
+    )
+    , ROW( "Codigo", "referencias/pesos/ambiguas", "Obtenido", SUMX( _Variables, [@Ambigua] ), "Texto", "" )
+    , ROW(
+        "Codigo", "referencias/pesos/en_top"
+        , "Obtenido", COUNTROWS( FILTER( ALL( Variable ), [Peso Es Top] = 1 ) )
+        , "Texto", ""
+    )
+    , ROW( "Codigo", "referencias/pesos/maximo", "Obtenido", [Peso Máximo], "Texto", "" )
+    , ROW( "Codigo", "referencias/sensibilidad/hallados_sin", "Obtenido", [Sensibilidad Hallados Sin], "Texto", "" )
+    , ROW( "Codigo", "referencias/titular/modelo", "Obtenido", BLANK(), "Texto", [LA Titular Modelo] )
+)

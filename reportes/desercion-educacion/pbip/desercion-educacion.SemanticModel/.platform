@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "desercion-educacion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "62701dae-9f79-4cc1-8d4e-1e234be7e88f"
+  }
+}

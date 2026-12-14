@@ -1,0 +1,62 @@
+/// Propósito : calibración del modelo, una fila por decil de probabilidad
+table Calibracion
+	lineageTag: 97f45514-8463-4274-b650-1824e066c506
+
+	/// Decil de probabilidad; el 1 es el de menor riesgo.
+	column Decil
+		dataType: int64
+		formatString: 0
+		lineageTag: f85018dd-57e2-43b0-9af4-133ebdcff6b6
+		summarizeBy: none
+		sourceColumn: Decil
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alumnos
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 2d5c78c2-f2cf-4bbf-937f-45864e5a306b
+		summarizeBy: none
+		sourceColumn: Alumnos
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProbabilidadMedia
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 7b1f2a9f-2f3f-4c6e-8362-9d6b81daa2ff
+		summarizeBy: none
+		sourceColumn: ProbabilidadMedia
+
+		annotation SummarizationSetBy = Automatic
+
+	column TasaReal
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 1a31ad08-1192-455c-b3b7-19c19821c4f8
+		summarizeBy: none
+		sourceColumn: TasaReal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calibracion = m
+		mode: import
+		source =
+				// Propósito : importa hecho_calibracion a la tabla Calibracion del modelo.
+				// Entradas  : hecho_calibracion.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Calibracion del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_calibracion.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"ProbabilidadMedia", Currency.Type}, {"TasaReal", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

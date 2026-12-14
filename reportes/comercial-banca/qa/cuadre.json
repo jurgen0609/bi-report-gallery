@@ -97,6 +97,12 @@
     "c13_mype_2026_desistimiento_pct",
     "c13_mype_2026_en_estandar_pct"
   ],
+  "fuera_del_modelo": {
+    "motivo": "Pide las fechas de cada solicitud, que el agregado diario del modelo no trae: la cubre la prueba dbt (C14 de la spec, D49)",
+    "cifras": [
+      "c14_fechas_invalidas"
+    ]
+  },
   "prototipo": {
     "datos": "reportes/comercial-banca/diseno/prototipo/datos.json",
     "claves": {

@@ -1,0 +1,71 @@
+/// Propósito : abandonos hallados según los alumnos contactados, una fila por percentil y método
+table Captura
+	lineageTag: 2ebc01ff-7016-47c9-aa99-e33b27f2176a
+
+	/// Porcentaje de alumnos contactados, de 1 a 100.
+	column Percentil
+		dataType: int64
+		formatString: 0
+		lineageTag: 34eb9e6d-a66a-4cb0-ba04-feccde4a0c62
+		summarizeBy: none
+		sourceColumn: Percentil
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Modelo, regla o azar.
+	column Metodo
+		dataType: string
+		lineageTag: de763d38-1920-4c00-997e-08f77bf71009
+		summarizeBy: none
+		sourceColumn: Metodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contactados
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 647961ec-7e49-45a0-8874-a77b29131a07
+		summarizeBy: none
+		sourceColumn: Contactados
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hallados
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: d109e808-b73f-47d0-be06-dfb317559363
+		summarizeBy: none
+		sourceColumn: Hallados
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recall
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 8853e773-66bc-49cc-9d4e-4ab32346fbef
+		summarizeBy: none
+		sourceColumn: Recall
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Captura = m
+		mode: import
+		source =
+				// Propósito : importa hecho_captura a la tabla Captura del modelo.
+				// Entradas  : hecho_captura.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Captura del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_captura.parquet")),
+				    TiposAsignados = Table.TransformColumnTypes(Fuente, {{"Hallados", Currency.Type}, {"Recall", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

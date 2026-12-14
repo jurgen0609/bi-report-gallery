@@ -12,16 +12,6 @@ export const TURNOS = ["diurno", "nocturno"];
 const PROBABILIDAD_MAXIMA = 0.9995;
 const PROBABILIDAD_MINIMA = 0.0005;
 const FILTROS = ["carrera", "turno", "panel", "ayuda"];
-// Frase de cada variable para el titular: dice el sentido en que la razón sube el riesgo, que la etiqueta de la
-// variable no dice porque también nombra el peso de la página 2.
-const FRASES_TITULAR = {
-  unidades_aprobadas_s1: "pocas unidades aprobadas en el 1er semestre",
-  pension_al_dia: "pensión no al día",
-  deudor: "deuda con la institución",
-  unidades_sin_evaluacion_s1: "unidades sin evaluación en el 1er semestre",
-  nota_s1: "nota media baja en el 1er semestre",
-};
-
 /**
  * Lee los colores del modo oscuro de un archivo de tokens DTCG.
  * @param {object} tokens - tokens.json del nivel.
@@ -152,14 +142,13 @@ export function leerVariable(datos, variable) {
 }
 
 /**
- * La frase de una variable para el titular.
+ * La frase de una variable para el titular: dice en qué sentido sube el riesgo (D48).
  * @param {object} datos - datos.json.
  * @param {string} variable - nombre técnico.
- * @returns {string} la frase en minúscula.
+ * @returns {string} la frase en minúscula, salvo las siglas.
  */
 export function fraseTitular(datos, variable) {
-  const etiqueta = leerVariable(datos, variable).Etiqueta;
-  return FRASES_TITULAR[variable] ?? etiqueta.charAt(0).toLowerCase() + etiqueta.slice(1);
+  return leerVariable(datos, variable).Frase;
 }
 
 /**
@@ -221,6 +210,8 @@ export function porcentaje(fraccion, decimales = 1) {
 
 /**
  * Una probabilidad del modelo con un decimal, o su cota si redondea a 0.0 % o a 100.0 %.
+ * Redondea a la mitad hacia arriba sobre sus 4 decimales, en enteros (D50): el producto en coma
+ * flotante daría 88.6 % para 0.8865 y el modelo semántico da 88.7 %.
  * @param {number} probabilidad - valor de 0 a 1, con 4 decimales.
  * @returns {string} el texto, 97.3 % o más de 99.9 %.
  */
@@ -228,7 +219,12 @@ export function textoProbabilidad(probabilidad) {
   if (probabilidad >= PROBABILIDAD_MAXIMA) {
     return "más de 99.9 %";
   }
-  return probabilidad < PROBABILIDAD_MINIMA ? "menos de 0.1 %" : porcentaje(probabilidad);
+  if (probabilidad < PROBABILIDAD_MINIMA) {
+    return "menos de 0.1 %";
+  }
+  const diezmilesimas = Math.round(probabilidad * 10000);
+  const decimas = Math.floor((diezmilesimas + 5) / 10);
+  return `${formatear(decimas / 10, 1)} %`;
 }
 
 /**

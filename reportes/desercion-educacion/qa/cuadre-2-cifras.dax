@@ -1,0 +1,26 @@
+// Propósito : devuelve las cifras de la columna 4 de la página 1, sin filtro, por turno y en Enfermería.
+// Entradas  : las medidas del modelo; el filtro entra por SelectorCarrera.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto.
+DEFINE
+    VAR _Turnos =
+        CALCULATETABLE( VALUES( SelectorCarrera[Opcion] ), SelectorCarrera[Tipo] = "turno" )
+
+    VAR _PorTurno =
+        ADDCOLUMNS(
+            _Turnos
+            , "@Codigo", "referencias/turno/" & SUBSTITUTE( SelectorCarrera[Opcion], "Turno ", "" )
+            , "@ALlamar", [Cifra A Llamar]
+            , "@Alumnos", [Cifra Alumnos Filtro]
+            , "@Esperado", [Cifra Abandono Esperado]
+        )
+
+EVALUATE
+UNION(
+    ROW( "Codigo", "c13_abandono_esperado", "Obtenido", [Cifra Abandono Esperado], "Texto", "" )
+    , ROW( "Codigo", "referencias/resumen/AbandonoEsperado", "Obtenido", [Cifra Abandono Esperado], "Texto", "" )
+    , ROW( "Codigo", "referencias/resumen/HalladosModelo", "Obtenido", [Cifra Hallados Modelo], "Texto", "" )
+    , ROW( "Codigo", "referencias/resumen/HalladosRegla", "Obtenido", [Cifra Hallados Regla], "Texto", "" )
+    , SELECTCOLUMNS( _PorTurno, "Codigo", [@Codigo] & "/a_llamar", "Obtenido", [@ALlamar], "Texto", "" )
+    , SELECTCOLUMNS( _PorTurno, "Codigo", [@Codigo] & "/alumnos", "Obtenido", [@Alumnos], "Texto", "" )
+    , SELECTCOLUMNS( _PorTurno, "Codigo", [@Codigo] & "/abandono_esperado", "Obtenido", [@Esperado], "Texto", "" )
+)

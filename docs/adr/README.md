@@ -28,3 +28,4 @@ agrega un ADR que la reemplaza.
 | [0020](0020-conformidad-de-los-modelos-de-banca.md) | Los modelos de Comercial y Finanzas se mantienen conformes con una prueba | V3 Comercial, R4 | 2026-12-11 | aceptada |
 | [0021](0021-chips-en-panel-con-la-agencia-sincronizada.md) | La agencia y la zona de Comercial se eligen en sus chips, sin drill-through | V3 Comercial, R5 | 2026-12-11 | aceptada |
 | [0022](0022-corte-y-particion.md) | El corte es el cierre del primer semestre y la prueba se abre una vez | V4 Deserción, M1 | 2026-12-13 | aceptada |
+| [0023](0023-modelo-de-desercion.md) | El modelo de Deserción carga la cohorte de prueba y cuadra 138 de sus 183 cifras | V4 Deserción, R4 | 2026-12-14 | aceptada |

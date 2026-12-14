@@ -4827,7 +4827,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.9332,
         "EnCapacidad": true,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "pensión no al día",
         "Atendible2": true,
@@ -5817,7 +5817,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.7627,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "desempleo del año de ingreso 16.2 %",
         "Atendible2": false,
@@ -6102,7 +6102,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.6816,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "pensión no al día",
         "Atendible2": true,
@@ -6552,7 +6552,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.5616,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "desempleo del año de ingreso 15.5 %",
         "Atendible2": false,
@@ -6852,7 +6852,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.5175,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -6882,7 +6882,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.5049,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "modo de ingreso: mayor de 23 años",
         "Atendible2": false,
@@ -7167,7 +7167,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.4457,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -7197,7 +7197,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.4407,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "desempleo del año de ingreso 16.2 %",
         "Atendible2": false,
@@ -7242,7 +7242,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.4287,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "escolaridad del padre: superior, maestría",
         "Atendible2": false,
@@ -7422,7 +7422,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.4048,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "desempleo del año de ingreso 15.5 %",
         "Atendible2": false,
@@ -7527,7 +7527,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.3858,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "desempleo del año de ingreso 15.5 %",
         "Atendible2": false,
@@ -7932,7 +7932,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.318,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -7977,7 +7977,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.3107,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -8082,7 +8082,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.2947,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "desempleo del año de ingreso 13.9 %",
         "Atendible2": false,
@@ -8472,7 +8472,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.2477,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -8637,7 +8637,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.2257,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -8667,7 +8667,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.2253,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -8742,7 +8742,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.2169,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -8802,7 +8802,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.2088,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -8832,7 +8832,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.2022,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "desempleo del año de ingreso 15.5 %",
         "Atendible2": false,
@@ -9267,7 +9267,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.1748,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "escolaridad del padre: otro, 11.º año",
         "Atendible2": false,
@@ -9342,7 +9342,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.1718,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "orden de postulación 6",
         "Atendible2": false,
@@ -9387,7 +9387,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.169,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -9717,7 +9717,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.1499,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -10572,7 +10572,7 @@
         "Turno": "diurno",
         "Probabilidad": 0.1071,
         "EnCapacidad": false,
-        "Razon1": "aprobó 0 de 0 unidades del 1er semestre",
+        "Razon1": "no inscribió unidades en el 1er semestre",
         "Atendible1": true,
         "Razon2": "0 evaluaciones en el 1er semestre",
         "Atendible2": true,
@@ -17640,6 +17640,7 @@
       {
         "Variable": "unidades_aprobadas_s1",
         "Etiqueta": "Unidades aprobadas en el 1er semestre",
+        "Frase": "pocas unidades aprobadas en el 1er semestre",
         "Familia": "Avance del 1er semestre",
         "Atendible": true,
         "Peso": 2.6346
@@ -17647,6 +17648,7 @@
       {
         "Variable": "unidades_inscritas_s1",
         "Etiqueta": "Unidades inscritas en el 1er semestre",
+        "Frase": "muchas unidades inscritas en el 1er semestre",
         "Familia": "Avance del 1er semestre",
         "Atendible": true,
         "Peso": 1.0418
@@ -17654,6 +17656,7 @@
       {
         "Variable": "pension_al_dia",
         "Etiqueta": "Pensión al día",
+        "Frase": "pensión no al día",
         "Familia": "Situación económica",
         "Atendible": true,
         "Peso": 0.8586
@@ -17661,6 +17664,7 @@
       {
         "Variable": "unidades_acreditadas_s1",
         "Etiqueta": "Unidades acreditadas en el 1er semestre",
+        "Frase": "unidades acreditadas en el 1er semestre",
         "Familia": "Avance del 1er semestre",
         "Atendible": true,
         "Peso": 0.7758
@@ -17668,6 +17672,7 @@
       {
         "Variable": "codigo_carrera",
         "Etiqueta": "Carrera",
+        "Frase": "carrera con más riesgo",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.5573
@@ -17675,6 +17680,7 @@
       {
         "Variable": "tasa_desempleo",
         "Etiqueta": "Desempleo del año de ingreso",
+        "Frase": "desempleo alto en el año de ingreso",
         "Familia": "Economía del año de ingreso",
         "Atendible": false,
         "Peso": 0.4657
@@ -17682,6 +17688,7 @@
       {
         "Variable": "ocupacion_padre",
         "Etiqueta": "Ocupación del padre",
+        "Frase": "ocupación del padre con más riesgo",
         "Familia": "Familia",
         "Atendible": false,
         "Peso": 0.3885
@@ -17689,6 +17696,7 @@
       {
         "Variable": "modo_postulacion",
         "Etiqueta": "Modo de ingreso",
+        "Frase": "modo de ingreso con más riesgo",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.3266
@@ -17696,6 +17704,7 @@
       {
         "Variable": "escolaridad_madre",
         "Etiqueta": "Escolaridad de la madre",
+        "Frase": "escolaridad de la madre con más riesgo",
         "Familia": "Familia",
         "Atendible": false,
         "Peso": 0.3254
@@ -17703,6 +17712,7 @@
       {
         "Variable": "ocupacion_madre",
         "Etiqueta": "Ocupación de la madre",
+        "Frase": "ocupación de la madre con más riesgo",
         "Familia": "Familia",
         "Atendible": false,
         "Peso": 0.2965
@@ -17710,6 +17720,7 @@
       {
         "Variable": "edad_ingreso",
         "Etiqueta": "Edad al ingresar",
+        "Frase": "mayor edad al ingresar",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.2688
@@ -17717,6 +17728,7 @@
       {
         "Variable": "becario",
         "Etiqueta": "Beca",
+        "Frase": "sin beca",
         "Familia": "Situación económica",
         "Atendible": true,
         "Peso": 0.2562
@@ -17724,6 +17736,7 @@
       {
         "Variable": "escolaridad_padre",
         "Etiqueta": "Escolaridad del padre",
+        "Frase": "escolaridad del padre con más riesgo",
         "Familia": "Familia",
         "Atendible": false,
         "Peso": 0.2245
@@ -17731,6 +17744,7 @@
       {
         "Variable": "evaluaciones_s1",
         "Etiqueta": "Evaluaciones en el 1er semestre",
+        "Frase": "pocas evaluaciones en el 1er semestre",
         "Familia": "Avance del 1er semestre",
         "Atendible": true,
         "Peso": 0.1843
@@ -17738,6 +17752,7 @@
       {
         "Variable": "calificacion_previa",
         "Etiqueta": "Estudios previos",
+        "Frase": "estudios previos con más riesgo",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.1671
@@ -17745,6 +17760,7 @@
       {
         "Variable": "desplazado",
         "Etiqueta": "Desplazado de su lugar de origen",
+        "Frase": "desplazado de su lugar de origen",
         "Familia": "Condición del alumno",
         "Atendible": true,
         "Peso": 0.158
@@ -17752,6 +17768,7 @@
       {
         "Variable": "turno_diurno",
         "Etiqueta": "Turno",
+        "Frase": "turno diurno",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.1556
@@ -17759,6 +17776,7 @@
       {
         "Variable": "unidades_sin_evaluacion_s1",
         "Etiqueta": "Unidades sin evaluación en el 1er semestre",
+        "Frase": "unidades sin evaluación en el 1er semestre",
         "Familia": "Avance del 1er semestre",
         "Atendible": true,
         "Peso": 0.1446
@@ -17766,6 +17784,7 @@
       {
         "Variable": "deudor",
         "Etiqueta": "Deuda con la institución",
+        "Frase": "deuda con la institución",
         "Familia": "Situación económica",
         "Atendible": true,
         "Peso": 0.1172
@@ -17773,6 +17792,7 @@
       {
         "Variable": "orden_postulacion",
         "Etiqueta": "Orden de postulación",
+        "Frase": "orden de postulación alto",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.1137
@@ -17780,6 +17800,7 @@
       {
         "Variable": "nota_calificacion_previa",
         "Etiqueta": "Nota de estudios previos",
+        "Frase": "nota de estudios previos alta",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.102
@@ -17787,6 +17808,7 @@
       {
         "Variable": "nota_admision",
         "Etiqueta": "Nota de admisión",
+        "Frase": "nota de admisión baja",
         "Familia": "Ingreso",
         "Atendible": false,
         "Peso": 0.0935
@@ -17794,6 +17816,7 @@
       {
         "Variable": "variacion_pib",
         "Etiqueta": "PIB del año de ingreso",
+        "Frase": "PIB alto en el año de ingreso",
         "Familia": "Economía del año de ingreso",
         "Atendible": false,
         "Peso": 0.0893
@@ -17801,6 +17824,7 @@
       {
         "Variable": "tasa_inflacion",
         "Etiqueta": "Inflación del año de ingreso",
+        "Frase": "inflación baja en el año de ingreso",
         "Familia": "Economía del año de ingreso",
         "Atendible": false,
         "Peso": 0.0611
@@ -17808,6 +17832,7 @@
       {
         "Variable": "necesidades_especiales",
         "Etiqueta": "Necesidades educativas especiales",
+        "Frase": "necesidades educativas especiales",
         "Familia": "Condición del alumno",
         "Atendible": true,
         "Peso": 0.0099
@@ -17815,6 +17840,7 @@
       {
         "Variable": "nota_s1",
         "Etiqueta": "Nota media del 1er semestre",
+        "Frase": "nota media baja en el 1er semestre",
         "Familia": "Avance del 1er semestre",
         "Atendible": true,
         "Peso": 0.007
