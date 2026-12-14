@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.73145008897222,
+            "y": 211.17370922654527
+          },
+          "nodeIndex": "Alumno",
+          "nodeLineageTag": "af1f3ac4-cb02-472b-8457-03ff27bfe8f3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1139.7560924801146,
+            "y": 292.16006912160361
+          },
+          "nodeIndex": "Calibracion",
+          "nodeLineageTag": "97f45514-8463-4274-b650-1824e066c506",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1423.7560924801146,
+            "y": 280.16006912160361
+          },
+          "nodeIndex": "Captura",
+          "nodeLineageTag": "2ebc01ff-7016-47c9-aa99-e33b27f2176a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 834.90232209121382,
+            "y": 511.84694779209826
+          },
+          "nodeIndex": "Carrera",
+          "nodeLineageTag": "809a32df-1773-4acf-b4c3-bb08a8c83b26",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1707.7560924801146,
+            "y": 244.16006912160361
+          },
+          "nodeIndex": "Grupo",
+          "nodeLineageTag": "1c9efe3b-a87c-4644-9882-e44ae143628f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1991.7560924801146,
+            "y": 328.16006912160361
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "c11dc2d6-af60-4384-90de-49ca54fa823f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2275.7560924801146,
+            "y": 292.16006912160361
+          },
+          "nodeIndex": "Metrica",
+          "nodeLineageTag": "ca51fc27-8d55-4b3b-a11a-bd3d442d4cbf",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 214.79308182307585
+          },
+          "nodeIndex": "Peso",
+          "nodeLineageTag": "1d860c61-c2aa-4ff7-a546-ed8ed40ae9ba",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 905.75609248011472,
+            "y": -50
+          },
+          "nodeIndex": "Prediccion",
+          "nodeLineageTag": "8f94812b-49ce-4024-b8e1-3b84cac236d3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 449.79552617208486,
+            "y": 510.32013824320723
+          },
+          "nodeIndex": "Razon",
+          "nodeLineageTag": "572a6fab-1a01-4498-ab37-9a75c3470422",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2559.7560924801146,
+            "y": 292.16006912160361
+          },
+          "nodeIndex": "SelectorCarrera",
+          "nodeLineageTag": "7a25d42b-1104-4d26-a901-e232633a607d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.21709463982143,
+            "y": 213.253308069017
+          },
+          "nodeIndex": "Variable",
+          "nodeLineageTag": "d64e8ac4-ef23-4ff0-9b75-95166108564c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

@@ -1,8 +1,8 @@
 """Arma las tablas que el modelo entrega, con el grano de la sección 9 de la spec.
 
 Entradas  : los alumnos de prueba, sus probabilidades y las métricas de validación y de prueba.
-Salidas   : las tablas ``prediccion``, ``captura``, ``calibracion``, ``grupo``, ``metrica`` y
-            ``peso``, con sus decimales a 4 posiciones.
+Salidas   : las tablas ``prediccion``, ``captura``, ``calibracion``, ``grupo``, ``metrica``,
+            ``peso`` y ``variable``, con sus decimales a 4 posiciones.
 """
 
 from collections.abc import Iterable, Mapping
@@ -18,6 +18,7 @@ from generadores.educacion.cifras import (
     EDAD_TRAMO_MEDIO,
     EDAD_TRAMO_MENOR,
 )
+from ml.desercion.catalogo import VARIABLES, es_atendible
 from ml.desercion.datos import Alumnos
 from ml.desercion.metricas import marcar_capacidad, ordenar, redondear, tomar_techo
 from ml.desercion.regla import calcular_nivel, puntuar
@@ -293,5 +294,23 @@ def armar_peso(pesos: Mapping[str, Mapping[str, float]]) -> pa.Table:
             "Modelo": pa.array(modelos),
             "Variable": pa.array(variables),
             "Peso": armar_decimales(valores),
+        }
+    )
+
+
+def armar_variable() -> pa.Table:
+    """Arma la dimensión de variables desde el catálogo (D38).
+
+    Returns:
+        Una fila por variable de la lista blanca.
+    """
+    fichas = VARIABLES.values()
+    return pa.table(
+        {
+            "Variable": pa.array(list(VARIABLES), pa.string()),
+            "Etiqueta": pa.array([ficha.etiqueta for ficha in fichas], pa.string()),
+            "Frase": pa.array([ficha.frase for ficha in fichas], pa.string()),
+            "Atendible": pa.array([es_atendible(v) for v in VARIABLES], pa.bool_()),
+            "Familia": pa.array([ficha.familia for ficha in fichas], pa.string()),
         }
     )

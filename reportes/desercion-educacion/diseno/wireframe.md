@@ -78,6 +78,12 @@ Ejemplos con el gold (largo entre paréntesis):
   más común: pensión no al día (1 de 1)» (106).
 - Gestión de Publicidad y Marketing, variante 3: «8 de los 133 a llamar son de Gestión de Publicidad y Marketing, con
   unos 8 abandonos esperados» (94).
+- Educación Básica, variante 2: «12 de los 133 a llamar son de Educación Básica; motivo más común: carrera con más
+  riesgo (11 de 12)» (99).
+- Equinocultura, variante 1: «8 de los 133 a llamar son de Equinocultura, con unos 8 abandonos esperados; motivo más
+  común: carrera con más riesgo (7 de 8)» (125, el límite).
+- Tecnologías de Producción de Biocombustibles, variante 2: «1 de los 133 a llamar es de Tecnologías de Producción de
+  Biocombustibles; motivo más común: mayor edad al ingresar (1 de 1)» (123).
 
 | Bloque | Posición | Visual | Tecnología | KPI | Referencia, sin filtro |
 |---|---|---|---|---|---|
@@ -85,7 +91,7 @@ Ejemplos con el gold (largo entre paréntesis):
 | A llamar esta semana | x 1434, y 156, 438 x 120 | cifra grande y la línea de alcance; con filtro, «A llamar esta semana, {filtro}» y «de sus {n} alumnos; la capacidad es de toda la cohorte» | HTML Content | capacidad (C6) | 133, «el 15 % de mayor riesgo de los 885 de la cohorte». Enfermería: 13 de sus 160 |
 | Abandono esperado entre ellos | x 1434, y 300, 438 x 120 | cifra con 1 decimal y «la suma de sus probabilidades» | HTML Content | K4 | 128.8 (C13: 128.8157). Enfermería: la suma de sus 13 probabilidades |
 | Abandonos hallados en la prueba | x 1434, y 444, 438 x 156 | «Abandonos hallados entre los 133, en la prueba»: hallados del modelo contra los de la regla; K7 de validación en texto menor (D34). Con filtro: «De toda la cohorte: el chip no la filtra» | HTML Content | K2, K7 | 126 contra 115 de la regla; «6.16 pp de ventaja en validación, umbral 5 pp» |
-| Razones más frecuentes | x 1434, y 624, 438 x 408 | entre los a llamar del filtro, cuántos tienen cada razón entre sus 3: las 5 atendibles más frecuentes («la llamada puede ofrecer algo») y las 3 de contexto más frecuentes («explican el puntaje, no la llamada»), con barra de 250 px y «n de total». El nombre es la `Frase` con mayúscula inicial | HTML Content | razones (sección 8) | Atendibles: pocas unidades aprobadas en el 1er semestre 124 de 133, pensión no al día 80, evaluaciones en el 1er semestre 14, unidades acreditadas 9, unidades inscritas 9. Contexto: carrera 44, desempleo del año de ingreso 31, modo de ingreso 26 |
+| Razones más frecuentes | x 1434, y 624, 438 x 408 | entre los a llamar del filtro, cuántos tienen cada razón entre sus 3: las 5 atendibles más frecuentes («la llamada puede ofrecer algo») y las 3 de contexto más frecuentes («explican el puntaje, no la llamada»), con barra de 250 px y «n de total». El nombre es la `Frase` con mayúscula inicial | HTML Content | razones (sección 8) | Atendibles: pocas unidades aprobadas en el 1er semestre 124 de 133, pensión no al día 80, pocas evaluaciones en el 1er semestre 14, unidades acreditadas 9, muchas unidades inscritas 9. Contexto: carrera con más riesgo 44, desempleo alto en el año de ingreso 31, modo de ingreso con más riesgo 26 |
 
 **Razones frecuentes.** Se cuentan alumnos, no razones: un alumno suma 1 a cada una de sus 3 variables. El orden es
 del más frecuente al menos y, en empate, por el nombre técnico de la variable. Con un solo alumno en el filtro, el
@@ -137,13 +143,39 @@ Una sola convención en textos, tablas, gráficos y tooltips:
 ## Reglas para R4 y R5
 
 - **`dim_variable` en el gold** (D38): 26 filas desde el catálogo de `ml/desercion` (`Variable`, `Etiqueta`, `Frase`,
-  `Atendible`, `Familia`), relacionada con `hecho_razon` y `hecho_peso` por `Variable`. El cuadre la compara con
+  `Atendible`, `Familia`), relacionada con `hecho_razon` y `hecho_peso` por `Variable`. El prototipo la lee con
   `prototipo/consultas/variables.sql`, y `Atendible` coincide con D36 en las 26. `Etiqueta` nombra la variable (pesos y
-  tooltips); `Frase` dice el sentido del riesgo y la usan el titular y las razones frecuentes. Las 5 frases del
-  prototipo son las firmadas: «pocas unidades aprobadas en el 1er semestre», «pensión no al día», «deuda con la
-  institución», «unidades sin evaluación en el 1er semestre» y «nota media baja en el 1er semestre». Las otras 21 se
-  escriben con el mismo criterio; si una cambia un texto que el prototipo muestra (hoy, la etiqueta en minúscula),
-  vuelve a firma.
+  tooltips); `Frase` dice el sentido del riesgo y la usan el titular y las razones frecuentes.
+- **Frases** (D48), firmadas; en una variable nominal, la categoría del alumno es la de más riesgo:
+
+  | Variable | Frase |
+  |---|---|
+  | `becario` | sin beca |
+  | `calificacion_previa` | estudios previos con más riesgo |
+  | `codigo_carrera` | carrera con más riesgo |
+  | `desplazado` | desplazado de su lugar de origen |
+  | `deudor` | deuda con la institución |
+  | `edad_ingreso` | mayor edad al ingresar |
+  | `escolaridad_madre` | escolaridad de la madre con más riesgo |
+  | `escolaridad_padre` | escolaridad del padre con más riesgo |
+  | `evaluaciones_s1` | pocas evaluaciones en el 1er semestre |
+  | `modo_postulacion` | modo de ingreso con más riesgo |
+  | `necesidades_especiales` | necesidades educativas especiales |
+  | `nota_admision` | nota de admisión baja |
+  | `nota_calificacion_previa` | nota de estudios previos alta |
+  | `nota_s1` | nota media baja en el 1er semestre |
+  | `ocupacion_madre` | ocupación de la madre con más riesgo |
+  | `ocupacion_padre` | ocupación del padre con más riesgo |
+  | `orden_postulacion` | orden de postulación alto |
+  | `pension_al_dia` | pensión no al día |
+  | `tasa_desempleo` | desempleo alto en el año de ingreso |
+  | `tasa_inflacion` | inflación baja en el año de ingreso |
+  | `turno_diurno` | turno diurno |
+  | `unidades_acreditadas_s1` | unidades acreditadas en el 1er semestre |
+  | `unidades_aprobadas_s1` | pocas unidades aprobadas en el 1er semestre |
+  | `unidades_inscritas_s1` | muchas unidades inscritas en el 1er semestre |
+  | `unidades_sin_evaluacion_s1` | unidades sin evaluación en el 1er semestre |
+  | `variacion_pib` | PIB alto en el año de ingreso |
 - **Texto de la razón sin unidades inscritas** (D47): R4 escribe «no inscribió unidades en el 1er semestre» en vez de
   «aprobó 0 de 0 unidades del 1er semestre» (25 alumnos, 1 en la capacidad). Cambia solo `Texto` de `hecho_razon`;
   las predicciones y C14 no se mueven.

@@ -25,6 +25,7 @@ FILAS_ESPERADAS = {
     "grupo": 12,
     "metrica": 129,
     "peso": 49,
+    "variable": 26,
 }
 
 

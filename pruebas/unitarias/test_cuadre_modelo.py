@@ -236,6 +236,34 @@ def test_un_codigo_en_dos_secciones_del_manifiesto_falla(tmp_path: Path):
         leer_esperadas(tmp_path, carpeta)
 
 
+def armar_adicional(raiz: Path, carpeta: Path, manifiesto: dict, **adicional: object) -> None:
+    (raiz / "modelo.json").write_text(json.dumps(manifiesto), encoding="utf-8")
+    configurar(carpeta, adicionales=[{"manifiesto": "modelo.json", **adicional}])
+
+
+def test_adicionales_suma_las_cifras_de_otro_manifiesto(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto", "k4"])
+    cifra = {"k4": {"valor": "128.8157", "decimales": 4}}
+    armar_adicional(tmp_path, carpeta, {"totales": cifra})
+    esperadas = leer_esperadas(tmp_path, carpeta)
+    assert list(esperadas) == ["monto", "k4"]
+    assert esperadas["k4"].valor == Decimal("128.8157")
+
+
+def test_adicionales_lee_las_secciones_que_declara_cada_manifiesto(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto", "c13"])
+    cifra = {"c13": {"valor": "3", "decimales": 0}}
+    armar_adicional(tmp_path, carpeta, {"totales_modelo": cifra}, secciones=["totales_modelo"])
+    assert leer_esperadas(tmp_path, carpeta)["c13"].valor == Decimal(3)
+
+
+def test_un_codigo_repetido_entre_manifiestos_falla(tmp_path: Path):
+    carpeta = armar_repo(tmp_path, ["monto"])
+    armar_adicional(tmp_path, carpeta, {"totales": {"monto": {"valor": "1", "decimales": 0}}})
+    with pytest.raises(CuadreInvalidoError, match="Cifra inválida.*monto"):
+        leer_esperadas(tmp_path, carpeta)
+
+
 def test_las_referencias_traen_valor_y_vacio(tmp_path: Path):
     carpeta = armar_repo(tmp_path, ["monto"])
     configurar(

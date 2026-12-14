@@ -1,0 +1,49 @@
+/// Propósito : carreras, una fila por carrera
+table Carrera
+	lineageTag: 809a32df-1773-4acf-b4c3-bb08a8c83b26
+
+	column CodigoCarrera
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 97b0a72f-0c7a-4cfe-aee9-141861b933eb
+		summarizeBy: none
+		sourceColumn: CodigoCarrera
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre de la carrera; Gestión y Servicio Social se repiten en el turno nocturno.
+	column Carrera
+		dataType: string
+		lineageTag: c75b2fe6-56f6-4c76-b272-7241e2f02c95
+		summarizeBy: none
+		sourceColumn: Carrera
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Turno diurno o nocturno.
+	column Turno
+		dataType: string
+		lineageTag: 1b462ce5-46bf-458b-9aad-cfb9488ff094
+		summarizeBy: none
+		sourceColumn: Turno
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Carrera = m
+		mode: import
+		source =
+				// Propósito : importa dim_carrera a la tabla Carrera del modelo.
+				// Entradas  : dim_carrera.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Carrera del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_carrera.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"CarreraOriginal", "DuracionAnios"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

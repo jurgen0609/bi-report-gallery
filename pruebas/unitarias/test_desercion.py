@@ -14,7 +14,7 @@ import pytest
 from sklearn.linear_model import LogisticRegression
 
 from ml.desercion import ParadaM1Error, registro, validacion, variables
-from ml.desercion.catalogo import ATENDIBLES, describir, es_atendible
+from ml.desercion.catalogo import ATENDIBLES, VARIABLES, describir, es_atendible
 from ml.desercion.datos import armar_alumnos, calcular_huella_ids, exigir_particion, partir
 from ml.desercion.metricas import medir, medir_azar, ordenar, tomar_techo
 from ml.desercion.modelos import crear_logistica, entrenar, predecir
@@ -26,7 +26,7 @@ from ml.desercion.razones import (
     sumar_aportes,
 )
 from ml.desercion.regla import calcular_nivel, puntuar
-from ml.desercion.tablas import armar_calibracion, armar_grupo
+from ml.desercion.tablas import armar_calibracion, armar_grupo, armar_variable
 from pruebas.alumnos_sinteticos import CARRERAS, crear_alumnos
 
 SEMILLA = 20261213
@@ -247,6 +247,23 @@ def test_cada_variable_tiene_su_texto_con_el_valor(alumnos):
         "aprobó 2 de 6 unidades del 1er semestre"
     )
     assert describir("nota_admision", ejemplo, CARRERAS) == "nota de admisión 102.0"
+
+
+def test_sin_unidades_inscritas_no_dice_0_de_0():
+    ejemplo = {"unidades_aprobadas_s1": 0, "unidades_inscritas_s1": 0}
+    assert describir("unidades_aprobadas_s1", ejemplo, CARRERAS) == (
+        "no inscribió unidades en el 1er semestre"
+    )
+
+
+def test_la_dimension_de_variables_cubre_la_lista_blanca():
+    assert list(VARIABLES) == list(variables.LISTA_BLANCA)
+    tabla = armar_variable()
+    assert tabla["Variable"].to_pylist() == FEATURES_FIRMADAS
+    assert pc.sum(tabla["Atendible"]).as_py() == 11
+    frases = dict(zip(tabla["Variable"].to_pylist(), tabla["Frase"].to_pylist(), strict=True))
+    assert frases["pension_al_dia"] == "pensión no al día"
+    assert frases["codigo_carrera"] == "carrera con más riesgo"
 
 
 def test_el_peso_es_la_dispersion_del_aporte_y_no_crece_con_las_categorias(alumnos):

@@ -67,7 +67,7 @@ def test_dos_corridas_dan_los_mismos_bytes(copia: Path):
     primera = construir(copia)
     assert primera.returncode == 0, primera.stdout
     antes = leer_gold(gold)
-    assert len(antes) == 9
+    assert len(antes) == 10
     assert generar_en(copia) == raw
     segunda = construir(copia)
     assert segunda.returncode == 0, segunda.stdout

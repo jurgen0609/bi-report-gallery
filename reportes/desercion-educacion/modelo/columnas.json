@@ -1,0 +1,256 @@
+{
+  "tablas": {
+    "dim_alumno": [
+      {
+        "nombre": "IdAlumno",
+        "dataType": "string"
+      },
+      {
+        "nombre": "CodigoCarrera",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Turno",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Genero",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Nacionalidad",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Internacional",
+        "dataType": "string"
+      },
+      {
+        "nombre": "EstadoCivil",
+        "dataType": "string"
+      },
+      {
+        "nombre": "TramoEdad",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Beca",
+        "dataType": "string"
+      }
+    ],
+    "dim_carrera": [
+      {
+        "nombre": "CodigoCarrera",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Carrera",
+        "dataType": "string"
+      },
+      {
+        "nombre": "CarreraOriginal",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Turno",
+        "dataType": "string"
+      },
+      {
+        "nombre": "DuracionAnios",
+        "dataType": "int64"
+      }
+    ],
+    "dim_variable": [
+      {
+        "nombre": "Variable",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Etiqueta",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Frase",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Atendible",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "Familia",
+        "dataType": "string"
+      }
+    ],
+    "hecho_calibracion": [
+      {
+        "nombre": "Decil",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Alumnos",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "ProbabilidadMedia",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "TasaReal",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_captura": [
+      {
+        "nombre": "Percentil",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Metodo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Contactados",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Hallados",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "Recall",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_grupo": [
+      {
+        "nombre": "Rasgo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Grupo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Alumnos",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Abandonos",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "EnCapacidad",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Recall",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "Brier",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "GrupoChico",
+        "dataType": "boolean"
+      }
+    ],
+    "hecho_metrica": [
+      {
+        "nombre": "Modelo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Metrica",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Muestra",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Valor",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_peso": [
+      {
+        "nombre": "Modelo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Variable",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Peso",
+        "dataType": "decimal"
+      }
+    ],
+    "hecho_prediccion": [
+      {
+        "nombre": "IdAlumno",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Probabilidad",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "Puesto",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "EnCapacidad",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "MarcaRegla",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "PuestoRegla",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "EnCapacidadRegla",
+        "dataType": "boolean"
+      },
+      {
+        "nombre": "Abandona",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "MetodoLista",
+        "dataType": "string"
+      }
+    ],
+    "hecho_razon": [
+      {
+        "nombre": "IdAlumno",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Orden",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Variable",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Aporte",
+        "dataType": "decimal"
+      },
+      {
+        "nombre": "Texto",
+        "dataType": "string"
+      },
+      {
+        "nombre": "Atendible",
+        "dataType": "boolean"
+      }
+    ]
+  }
+}

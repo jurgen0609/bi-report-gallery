@@ -1,0 +1,74 @@
+/// Propósito : razones de cada alumno, una fila por alumno y orden de razón
+table Razon
+	lineageTag: 572a6fab-1a01-4498-ab37-9a75c3470422
+
+	column IdAlumno
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 7045bc80-410b-41da-bc0e-afcd5b6a4dfb
+		summarizeBy: none
+		sourceColumn: IdAlumno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: b8d9879d-ac37-4bf7-af9d-732aff7a0289
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variable
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 772d479e-f324-4ca7-8bb5-173cc2ec91c6
+		summarizeBy: none
+		sourceColumn: Variable
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	column Texto
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 58250ab2-9156-4052-a21b-5e1489d01b38
+		summarizeBy: none
+		sourceColumn: Texto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atendible
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 16fb7c60-2842-4d5d-a91f-6a5c8ad00414
+		summarizeBy: none
+		sourceColumn: Atendible
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Razon = m
+		mode: import
+		source =
+				// Propósito : importa hecho_razon a la tabla Razon del modelo.
+				// Entradas  : hecho_razon.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Razon del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_razon.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"Aporte"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

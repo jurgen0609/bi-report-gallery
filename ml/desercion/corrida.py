@@ -1,7 +1,7 @@
 """Hace la corrida sobre la prueba: reentrena, predice una vez y arma las salidas.
 
 Entradas  : entrenamiento, prueba, la validación y el nombre de cada carrera.
-Salidas   : las 7 tablas del modelo, las cifras de control del manifiesto y sus secciones propias.
+Salidas   : las 8 tablas del modelo, las cifras de control del manifiesto y sus secciones propias.
 """
 
 from collections.abc import Mapping
@@ -29,6 +29,7 @@ from ml.desercion.tablas import (
     armar_metrica,
     armar_peso,
     armar_prediccion,
+    armar_variable,
     listar_metricas,
 )
 from ml.desercion.validacion import (
@@ -148,6 +149,7 @@ def correr_prueba(
         Tabla("grupo", armar_grupo(prueba, probabilidad, dentro), ["Rasgo", "Grupo"]),
         Tabla("metrica", armar_metrica(validacion, metricas), ["Modelo", "Metrica", "Muestra"]),
         Tabla("peso", armar_peso(pesos), ["Modelo", "Variable"]),
+        Tabla("variable", armar_variable(), ["Variable"]),
     ]
     extras = {
         "particion": {"sha256_ids_prueba": calcular_huella_ids(prueba)},

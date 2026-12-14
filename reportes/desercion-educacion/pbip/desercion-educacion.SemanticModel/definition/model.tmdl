@@ -1,0 +1,27 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Alumno", "Carrera", "Variable", "Prediccion", "Razon", "Captura", "Calibracion", "Grupo", "Metrica", "Peso", "Medidas", "CarpetaGold"]
+
+ref table Alumno
+ref table Carrera
+ref table Variable
+ref table Prediccion
+ref table Razon
+ref table Captura
+ref table Calibracion
+ref table Grupo
+ref table Metrica
+ref table Peso
+ref table SelectorCarrera
+ref table Medidas
+

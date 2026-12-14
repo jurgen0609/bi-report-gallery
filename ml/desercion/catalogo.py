@@ -1,12 +1,100 @@
-"""Catálogo de los textos de las razones, con el valor del alumno (D10), y de su clase (D36).
+"""Catálogo de cada variable: su ficha (D38), su texto por alumno (D10) y su clase (D36).
 
 Entradas  : la codificación que UCI publica para el dataset 697, traducida al español.
-Salidas   : un texto corto por variable de la lista blanca y si el tutor puede atenderla.
+Salidas   : por variable de la lista blanca, su etiqueta, su frase, su familia, el texto de la
+            razón de un alumno y si el tutor puede atenderla.
 """
 
 from collections.abc import Mapping
+from typing import NamedTuple
 
 from ml.desercion.variables import LISTA_BLANCA
+
+
+class Ficha(NamedTuple):
+    """Lo que el reporte dice de una variable.
+
+    Attributes:
+        etiqueta: la nombra, sin sentido; va en los pesos.
+        frase: dice en qué sentido sube el riesgo; va en el titular y las razones frecuentes (D48).
+        familia: el grupo de variables al que pertenece.
+    """
+
+    etiqueta: str
+    frase: str
+    familia: str
+
+
+AVANCE = "Avance del 1er semestre"
+ECONOMICA = "Situación económica"
+CONDICION = "Condición del alumno"
+INGRESO = "Ingreso"
+FAMILIA = "Familia"
+ECONOMIA = "Economía del año de ingreso"
+
+# En una variable nominal, la categoría del alumno es la de más riesgo.
+VARIABLES = {
+    "modo_postulacion": Ficha("Modo de ingreso", "modo de ingreso con más riesgo", INGRESO),
+    "orden_postulacion": Ficha("Orden de postulación", "orden de postulación alto", INGRESO),
+    "codigo_carrera": Ficha("Carrera", "carrera con más riesgo", INGRESO),
+    "turno_diurno": Ficha("Turno", "turno diurno", INGRESO),
+    "calificacion_previa": Ficha("Estudios previos", "estudios previos con más riesgo", INGRESO),
+    "nota_calificacion_previa": Ficha(
+        "Nota de estudios previos", "nota de estudios previos alta", INGRESO
+    ),
+    "escolaridad_madre": Ficha(
+        "Escolaridad de la madre", "escolaridad de la madre con más riesgo", FAMILIA
+    ),
+    "escolaridad_padre": Ficha(
+        "Escolaridad del padre", "escolaridad del padre con más riesgo", FAMILIA
+    ),
+    "ocupacion_madre": Ficha(
+        "Ocupación de la madre", "ocupación de la madre con más riesgo", FAMILIA
+    ),
+    "ocupacion_padre": Ficha("Ocupación del padre", "ocupación del padre con más riesgo", FAMILIA),
+    "nota_admision": Ficha("Nota de admisión", "nota de admisión baja", INGRESO),
+    "desplazado": Ficha(
+        "Desplazado de su lugar de origen", "desplazado de su lugar de origen", CONDICION
+    ),
+    "necesidades_especiales": Ficha(
+        "Necesidades educativas especiales", "necesidades educativas especiales", CONDICION
+    ),
+    "deudor": Ficha("Deuda con la institución", "deuda con la institución", ECONOMICA),
+    "pension_al_dia": Ficha("Pensión al día", "pensión no al día", ECONOMICA),
+    "becario": Ficha("Beca", "sin beca", ECONOMICA),
+    "edad_ingreso": Ficha("Edad al ingresar", "mayor edad al ingresar", INGRESO),
+    "unidades_acreditadas_s1": Ficha(
+        "Unidades acreditadas en el 1er semestre",
+        "unidades acreditadas en el 1er semestre",
+        AVANCE,
+    ),
+    "unidades_inscritas_s1": Ficha(
+        "Unidades inscritas en el 1er semestre",
+        "muchas unidades inscritas en el 1er semestre",
+        AVANCE,
+    ),
+    "evaluaciones_s1": Ficha(
+        "Evaluaciones en el 1er semestre", "pocas evaluaciones en el 1er semestre", AVANCE
+    ),
+    "unidades_aprobadas_s1": Ficha(
+        "Unidades aprobadas en el 1er semestre",
+        "pocas unidades aprobadas en el 1er semestre",
+        AVANCE,
+    ),
+    "nota_s1": Ficha("Nota media del 1er semestre", "nota media baja en el 1er semestre", AVANCE),
+    "unidades_sin_evaluacion_s1": Ficha(
+        "Unidades sin evaluación en el 1er semestre",
+        "unidades sin evaluación en el 1er semestre",
+        AVANCE,
+    ),
+    "tasa_desempleo": Ficha(
+        "Desempleo del año de ingreso", "desempleo alto en el año de ingreso", ECONOMIA
+    ),
+    "tasa_inflacion": Ficha(
+        "Inflación del año de ingreso", "inflación baja en el año de ingreso", ECONOMIA
+    ),
+    "variacion_pib": Ficha("PIB del año de ingreso", "PIB alto en el año de ingreso", ECONOMIA),
+}
 
 # Lo que un tutor puede atender en una llamada: el avance del semestre, la situación económica y
 # las condiciones del alumno. El resto es contexto: describe al alumno, pero no se cambia (D36).
@@ -213,6 +301,9 @@ def describir(variable: str, valores: Mapping, carreras: Mapping[int, str]) -> s
         return f"carrera: {carreras[int(valor)]}"
     if variable == "unidades_aprobadas_s1":
         inscritas = int(valores["unidades_inscritas_s1"])
+        # «aprobó 0 de 0» se lee como un error (D47).
+        if inscritas == 0:
+            return "no inscribió unidades en el 1er semestre"
         return f"aprobó {int(valor)} de {inscritas} unidades del 1er semestre"
     raise KeyError(f"Variable sin texto en el catálogo: {variable}")
 

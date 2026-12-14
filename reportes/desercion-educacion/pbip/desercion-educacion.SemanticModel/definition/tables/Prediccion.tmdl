@@ -1,0 +1,105 @@
+/// Propósito : predicción al corte, una fila por alumno de la cohorte de prueba
+table Prediccion
+	lineageTag: 8f94812b-49ce-4024-b8e1-3b84cac236d3
+
+	column IdAlumno
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 31dba7cb-fa44-4e1a-918d-0ea923b25060
+		summarizeBy: none
+		sourceColumn: IdAlumno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	column Probabilidad
+		dataType: decimal
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: a2e62aa0-a3f2-4c76-93ae-2d1337185fc3
+		summarizeBy: none
+		sourceColumn: Probabilidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Puesto
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: d4520f17-cf88-4bb0-98ae-488421bde216
+		summarizeBy: none
+		sourceColumn: Puesto
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnCapacidad
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: b5a29b3b-46f0-4a05-8887-dae81c036089
+		summarizeBy: none
+		sourceColumn: EnCapacidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column PuestoRegla
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e3f05b31-03c3-4d01-90b7-89782bbf8cbd
+		summarizeBy: none
+		sourceColumn: PuestoRegla
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnCapacidadRegla
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 6eb43f4a-5f0c-43ea-a074-c6230844c5f4
+		summarizeBy: none
+		sourceColumn: EnCapacidadRegla
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abandona
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 0c4ba485-a963-42da-8e51-c31ebd236673
+		summarizeBy: none
+		sourceColumn: Abandona
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetodoLista
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: f96a592a-b48f-494e-9e8b-e19be822f6cb
+		summarizeBy: none
+		sourceColumn: MetodoLista
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Prediccion = m
+		mode: import
+		source =
+				// Propósito : importa hecho_prediccion a la tabla Prediccion del modelo.
+				// Entradas  : hecho_prediccion.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Prediccion del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_prediccion.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"MarcaRegla"}),
+				    TiposAsignados = Table.TransformColumnTypes(ColumnasQuitadas, {{"Probabilidad", Currency.Type}})
+				in
+				    TiposAsignados
+
+	annotation PBI_ResultType = Table
+

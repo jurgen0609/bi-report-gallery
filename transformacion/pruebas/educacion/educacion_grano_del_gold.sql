@@ -1,11 +1,12 @@
 -- Propósito : cada hecho tiene una fila por su grano, con las filas de la sección 9, y la dimensión de alumnos
---             reparte a los alumnos como hecho_grupo.
+--             reparte a los alumnos como hecho_grupo. La de variables tiene 11 atendibles.
 -- Entradas  : los marts de educación.
 -- Salidas   : una fila por clave repetida, conteo distinto o grupo que no coincide; sin filas, la prueba pasa.
 WITH Esperada (Tabla, Filas) AS (
     VALUES
     ('dim_alumno', 885)
     , ('dim_carrera', 17)
+    , ('dim_variable', 26)
     , ('hecho_prediccion', 885)
     -- 885 alumnos con 3 razones cada uno.
     , ('hecho_razon', 2655)
@@ -29,6 +30,12 @@ WITH Esperada (Tabla, Filas) AS (
         , COUNT(*) AS Filas
         , COUNT(DISTINCT CodigoCarrera) AS Claves
     FROM {{ ref('educacion_dim_carrera') }}
+    UNION ALL
+    SELECT
+        'dim_variable' AS Tabla
+        , COUNT(*) AS Filas
+        , COUNT(DISTINCT Variable) AS Claves
+    FROM {{ ref('educacion_dim_variable') }}
     UNION ALL
     SELECT
         'hecho_prediccion' AS Tabla
@@ -110,3 +117,12 @@ FULL OUTER JOIN GrupoDeDimension AS dim
         hec.Rasgo = dim.Rasgo
         AND hec.Grupo = dim.Grupo
 WHERE hec.Alumnos IS DISTINCT FROM dim.Alumnos
+UNION ALL
+-- D36: las variables que el tutor puede atender.
+SELECT
+    'dim_variable: atendibles' AS Control
+    , 11 AS Esperado
+    , COUNT(*) AS Obtenido
+FROM {{ ref('educacion_dim_variable') }}
+WHERE Atendible
+HAVING COUNT(*) <> 11

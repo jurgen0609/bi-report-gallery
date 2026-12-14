@@ -5,7 +5,8 @@ siguiente es R2 (datos). **Enmienda M1 firmada por Jurgen** (2026-12-13): D21 a 
 código del modelo, las cifras que la versión firmada dejaba sin regla (líneas base, orden, redondeo, deciles y la rama
 de respaldo). **D33, firmada el 2026-12-13** con el código escrito y la prueba sin abrir: qué cuenta `EnCapacidad`
 en `hecho_grupo`. **Enmienda R3 firmada por Jurgen** (2026-12-13): D38 a D47, sobre el prototipo publicado, con el
-[wireframe](diseno/wireframe.md); ninguna mueve una predicción. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
+[wireframe](diseno/wireframe.md); ninguna mueve una predicción. **D48, firmada por Jurgen** (2026-12-14) al aprobar el
+plan de R4: las frases de `dim_variable`; tampoco mueve una predicción. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
 entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
 se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
 cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
@@ -431,7 +432,7 @@ D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de e
 enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin mirar ningún resultado. D33 se firmó
 el 2026-12-13, antes de abrir la prueba. D34 a D37 son de la revisión M2, firmada el 2026-12-13 con la prueba ya
 abierta: por eso ninguna mueve una predicción. D38 a D47 son de la firma de R3, el 2026-12-13, sobre el prototipo
-publicado: tampoco mueven una predicción.
+publicado, y D48 es de la aprobación del plan de R4, el 2026-12-14: tampoco mueven una predicción.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -482,6 +483,7 @@ publicado: tampoco mueven una predicción.
 | D45 | El panel del chip permite elegir un turno completo, además de cada carrera; la marca de cada opción dice «13 a llamar de 160» | Solo carreras | El turno nocturno es una pregunta real del tutor y son 2 carreras |
 | D46 | Página 2 en 4 paneles de 900 × 426: captura (modelo sólido, regla discontinua, azar punteado, capacidad en el color de acción, K7 en las 2 muestras), calibración con la tabla de deciles, grupos, y los 12 pesos mayores con la sensibilidad (las 3 variables ambiguas marcadas) | Los 26 pesos | Los 14 menores suman poco y no entran a 24 px por fila |
 | D47 | R4 cambia el texto de la razón cuando el alumno no inscribió unidades: «no inscribió unidades en el 1er semestre» en vez de «aprobó 0 de 0 unidades» (25 alumnos, 1 en la capacidad). Cambia solo el texto de `hecho_razon`, no las predicciones ni C14 | Dejar el texto del catálogo | «0 de 0» se lee como un error |
+| D48 | `Frase` de las 26 variables en `ml/desercion/catalogo.py`, con el sentido medido en que sube el riesgo; en una nominal, «… con más riesgo», porque la categoría del alumno es la de más riesgo. A las 5 de R3 se suman 21, y cambian 5 nombres de razones frecuentes y 3 titulares (Educación Básica, Equinocultura y Biocombustibles) | La etiqueta en minúscula en las 21 | «Evaluaciones en el 1er semestre» como razón de riesgo no dice si el riesgo sube con pocas o con muchas |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

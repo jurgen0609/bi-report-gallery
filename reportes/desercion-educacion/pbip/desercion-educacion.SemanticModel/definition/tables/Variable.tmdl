@@ -1,0 +1,67 @@
+/// Propósito : variables del modelo, una fila por variable
+table Variable
+	lineageTag: d64e8ac4-ef23-4ff0-9b75-95166108564c
+
+	column Variable
+		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
+		lineageTag: 9b941918-5b16-43d4-86a7-f150b79ce906
+		summarizeBy: none
+		sourceColumn: Variable
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// Nombre de la variable, sin sentido del riesgo.
+	column Etiqueta
+		dataType: string
+		lineageTag: 45f43001-26e5-40c6-8413-4fb48989b7fd
+		summarizeBy: none
+		sourceColumn: Etiqueta
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sentido en que la variable sube el riesgo.
+	column Frase
+		dataType: string
+		lineageTag: aaec852d-18a4-41c0-93ee-18ff1d4cf642
+		summarizeBy: none
+		sourceColumn: Frase
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Si el tutor puede atender la razón en una llamada.
+	column Atendible
+		dataType: boolean
+		lineageTag: 79b5d666-af93-4b78-9236-a398c1852f24
+		summarizeBy: none
+		sourceColumn: Atendible
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grupo al que pertenece la variable.
+	column Familia
+		dataType: string
+		lineageTag: 84585a5c-6909-4c42-b959-e6c898ea0dc2
+		summarizeBy: none
+		sourceColumn: Familia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Variable = m
+		mode: import
+		source =
+				// Propósito : importa dim_variable a la tabla Variable del modelo.
+				// Entradas  : dim_variable.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Variable del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_variable.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
