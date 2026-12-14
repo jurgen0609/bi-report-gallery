@@ -28,7 +28,12 @@ from urllib.parse import unquote
 
 from herramientas.conformidad_modelos import ConformidadInvalidaError
 from herramientas.conformidad_modelos import evaluar_reporte as evaluar_conformidad
-from herramientas.construir_datos import CARPETA_HUELLAS, listar_carpetas_gold, listar_sectores
+from herramientas.construir_datos import (
+    CARPETA_HUELLAS,
+    MANIFIESTO_MODELO,
+    listar_carpetas_gold,
+    listar_sectores,
+)
 from herramientas.cuadre_modelo import CuadreInvalidoError, evaluar_reporte
 from herramientas.entorno import cargar_entorno
 from herramientas.esquemas_pbir import (
@@ -521,6 +526,7 @@ def leer_reproducibles(raiz: Path) -> dict[str, bytes]:
     """
     rutas = [f"generadores/{sector}/manifiesto.json" for sector in listar_sectores(raiz)]
     rutas += [f"{CARPETA_HUELLAS}/{carpeta}.json" for carpeta in listar_carpetas_gold(raiz)]
+    rutas.append(MANIFIESTO_MODELO)
     contenidos = {}
     for relativa in rutas:
         ruta = raiz / relativa

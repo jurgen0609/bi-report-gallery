@@ -3,7 +3,8 @@
 Estado: **firmada por Jurgen** (2026-12-13), con el nombre Brezania. Es el paso R1 de la receta de cada reporte de la vitrina; el
 siguiente es R2 (datos). **Enmienda M1 firmada por Jurgen** (2026-12-13): D21 a D32 fijan, antes de escribir el
 código del modelo, las cifras que la versión firmada dejaba sin regla (líneas base, orden, redondeo, deciles y la rama
-de respaldo). Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
+de respaldo). **D33, firmada el 2026-12-13** con el código escrito y la prueba sin abrir: qué cuenta `EnCapacidad`
+en `hecho_grupo`. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
 entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
 se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
 cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
@@ -313,6 +314,8 @@ dbt; DAX solo filtra y suma.
 
 **Reglas de modelado**
 
+- En `hecho_grupo`, `EnCapacidad` son los alumnos del grupo que quedan en la capacidad y suma 133 por rasgo (D33);
+  `Recall` son los abandonos del grupo en la capacidad sobre los abandonos del grupo.
 - La página 1 nunca muestra `Abandona`: al corte, el tutor no sabe quién abandonará (D12). La página 2 lo usa solo en
   agregados.
 - La capacidad es global (D9): elegir una carrera filtra la lista, no reparte los 133 entre carreras.
@@ -408,7 +411,8 @@ de la página 2 lo dice.
 ## 12. Decisiones
 
 D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de esta spec. D21 a D32 son de la
-enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin mirar ningún resultado.
+enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin mirar ningún resultado. D33 se firmó
+el 2026-12-13, antes de abrir la prueba.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -444,6 +448,7 @@ enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin
 | D30 | «Hacia arriba» en enteros, `(p × n + 99) // 100`; la mitad de la regla como `2 × aprobadas < inscritas` | `ceil` sobre un flotante | Con 15 % y estos tamaños da lo mismo, pero solo por suerte del binario: 0.07 × 100 da 7.000000000000001 y `ceil` lo sube a 8. La fórmula entera no depende de eso |
 | D31 | Un grupo sin abandonos en la prueba lleva `Recall` vacío | Recall 0 | Sin abandonos el recall no existe; un 0 se leería como que el modelo falló con ese grupo |
 | D32 | `scikit-learn==1.9.1` con `C=1.0`; M1 se detiene si la logística no converge o si la partición no da 885 y 284 | Cambiar de solver o de `max_iter` sobre la marcha | Un ajuste hecho en la corrida, sin firma, es una decisión de modelado tomada con datos a la vista |
+| D33 | `EnCapacidad` de `hecho_grupo` cuenta los alumnos del grupo en la capacidad | Contar solo sus abandonos en la capacidad | El nombre significa lo mismo que en `hecho_prediccion`; el recall del grupo ya va en `Recall` |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

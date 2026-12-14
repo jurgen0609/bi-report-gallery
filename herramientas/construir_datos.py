@@ -1,8 +1,8 @@
-"""Genera los datos de cada sector y construye el gold con dbt.
+"""Genera los datos de cada sector, corre el modelo de deserción y construye el gold con dbt.
 
-Entradas  : los paquetes ``generadores/<sector>`` y el proyecto ``transformacion/``.
-Salidas   : ``datos/<sector>/``, ``gold/<carpeta>/``, los manifiestos de cada generador y la
-            huella de cada carpeta de gold en ``transformacion/huellas/``.
+Entradas  : los paquetes ``generadores/<sector>``, ``ml/desercion`` y ``transformacion/``.
+Salidas   : ``datos/<sector>/``, ``gold/<carpeta>/``, los manifiestos de cada generador y del
+            modelo y la huella de cada carpeta de gold en ``transformacion/huellas/``.
 Ejecución : ``.venv/Scripts/python -m herramientas.construir_datos``; reejecutable.
 """
 
@@ -20,6 +20,9 @@ from generadores.comun.salida import calcular_sha256
 RAIZ = Path(__file__).resolve().parents[1]
 CARPETA_PROYECTO = "transformacion"
 CARPETA_HUELLAS = f"{CARPETA_PROYECTO}/huellas"
+MANIFIESTO_MODELO = "ml/desercion/manifiesto.json"
+# Lo que el modelo lee de la base: se crea antes de correrlo.
+MODELOS_PREVIOS_AL_ML = ("stg_alumno", "educacion_dim_carrera")
 
 logger = logging.getLogger(__name__)
 
@@ -90,8 +93,26 @@ def armar_comando_dbt(orden: str, proyecto: str = CARPETA_PROYECTO) -> list[str]
     ]  # fmt: skip
 
 
+def listar_comandos(raiz: Path) -> list[list[str]]:
+    """Arma los pasos de la construcción, en orden.
+
+    Args:
+        raiz: raíz del repo.
+
+    Returns:
+        Los generadores, los modelos que el ML lee, el ML y ``dbt build``.
+    """
+    comandos = [
+        [sys.executable, "-m", f"generadores.{sector}"] for sector in listar_sectores(raiz)
+    ]
+    comandos.append([*armar_comando_dbt("run"), "--select", *MODELOS_PREVIOS_AL_ML])
+    comandos.append([sys.executable, "-m", "ml.desercion", "--etapa", "completa"])
+    comandos.append(armar_comando_dbt("build"))
+    return comandos
+
+
 def main(argumentos: list[str] | None = None) -> int:
-    """Punto de entrada: corre los generadores y ``dbt build``, y escribe las huellas.
+    """Punto de entrada: corre los generadores, el ML y ``dbt build``, y escribe las huellas.
 
     Args:
         argumentos: argumentos de la línea de comandos; por defecto, los del proceso.
@@ -104,11 +125,7 @@ def main(argumentos: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     for carpeta in listar_carpetas_gold(RAIZ):
         (RAIZ / "gold" / carpeta).mkdir(parents=True, exist_ok=True)
-    comandos = [
-        [sys.executable, "-m", f"generadores.{sector}"] for sector in listar_sectores(RAIZ)
-    ]
-    comandos.append(armar_comando_dbt("build"))
-    for comando in comandos:
+    for comando in listar_comandos(RAIZ):
         codigo = subprocess.run(comando, cwd=RAIZ, check=False).returncode
         if codigo != 0:
             logger.error("No se pudo construir los datos: código de salida %d", codigo)
