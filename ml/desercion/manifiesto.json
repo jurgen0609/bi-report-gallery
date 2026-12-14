@@ -1,0 +1,630 @@
+{
+  "sector": "educacion",
+  "semilla": 20261213,
+  "archivos": [
+    {
+      "nombre": "calibracion.parquet",
+      "filas": 10,
+      "clave": [
+        "Decil"
+      ],
+      "sha256": "dca169be7d052289eed99f6d2d791f8cba51ffd05a0c6811d8b5e41a9e6c88bb"
+    },
+    {
+      "nombre": "captura.parquet",
+      "filas": 300,
+      "clave": [
+        "Percentil",
+        "Metodo"
+      ],
+      "sha256": "84b7a523d14a3dca47810b36125e7db2746e9d7ddcf23acd6942e86eada10311"
+    },
+    {
+      "nombre": "grupo.parquet",
+      "filas": 13,
+      "clave": [
+        "Rasgo",
+        "Grupo"
+      ],
+      "sha256": "6505576634ea5460c543fe44f55197018fad83efb02607b689672607e102be13"
+    },
+    {
+      "nombre": "metrica.parquet",
+      "filas": 129,
+      "clave": [
+        "Modelo",
+        "Metrica",
+        "Muestra"
+      ],
+      "sha256": "94c9e00ebc07012c1e08d7608f4da60fd517b079c98c9ec773a8e3f6ad3e0121"
+    },
+    {
+      "nombre": "peso.parquet",
+      "filas": 49,
+      "clave": [
+        "Modelo",
+        "Variable"
+      ],
+      "sha256": "b1ae1e0ee0ed3b2a1a5f05b78ec3f1c6286430c64f1070626337c6c7207b5ec6"
+    },
+    {
+      "nombre": "prediccion.parquet",
+      "filas": 885,
+      "clave": [
+        "IdAlumno"
+      ],
+      "sha256": "aeb5d54348ccf5ac44bb0b1fdb27b1af73af83ee64f771ea1fb3010a897ed2d1"
+    },
+    {
+      "nombre": "razon.parquet",
+      "filas": 2655,
+      "clave": [
+        "IdAlumno",
+        "Orden"
+      ],
+      "sha256": "1fd277772c171280a9b48ade9ddc7ff3a8cc06c67607ef8a79fde983834e00de"
+    }
+  ],
+  "totales": {
+    "c05_entrenamiento": {
+      "valor": "3539",
+      "decimales": 0
+    },
+    "c05_entrenamiento_abandonos": {
+      "valor": "1137",
+      "decimales": 0
+    },
+    "c05_prueba": {
+      "valor": "885",
+      "decimales": 0
+    },
+    "c05_prueba_abandonos": {
+      "valor": "284",
+      "decimales": 0
+    },
+    "c06_capacidad": {
+      "valor": "133",
+      "decimales": 0
+    },
+    "c07_variables": {
+      "valor": "26",
+      "decimales": 0
+    },
+    "c07_variables_sensibilidad": {
+      "valor": "23",
+      "decimales": 0
+    },
+    "c13_abandono_esperado": {
+      "valor": "128.8157",
+      "decimales": 4
+    },
+    "c15_azar_k1_media_de_validacion": {
+      "valor": "0.3213",
+      "decimales": 4
+    },
+    "c15_azar_k1_pliegue_1": {
+      "valor": "0.3220",
+      "decimales": 4
+    },
+    "c15_azar_k1_pliegue_2": {
+      "valor": "0.3220",
+      "decimales": 4
+    },
+    "c15_azar_k1_pliegue_3": {
+      "valor": "0.3206",
+      "decimales": 4
+    },
+    "c15_azar_k1_pliegue_4": {
+      "valor": "0.3206",
+      "decimales": 4
+    },
+    "c15_azar_k1_pliegue_5": {
+      "valor": "0.3211",
+      "decimales": 4
+    },
+    "c15_azar_k1_prueba": {
+      "valor": "0.3209",
+      "decimales": 4
+    },
+    "c15_azar_k2_media_de_validacion": {
+      "valor": "0.1511",
+      "decimales": 4
+    },
+    "c15_azar_k2_pliegue_1": {
+      "valor": "0.1511",
+      "decimales": 4
+    },
+    "c15_azar_k2_pliegue_2": {
+      "valor": "0.1511",
+      "decimales": 4
+    },
+    "c15_azar_k2_pliegue_3": {
+      "valor": "0.1511",
+      "decimales": 4
+    },
+    "c15_azar_k2_pliegue_4": {
+      "valor": "0.1511",
+      "decimales": 4
+    },
+    "c15_azar_k2_pliegue_5": {
+      "valor": "0.1513",
+      "decimales": 4
+    },
+    "c15_azar_k2_prueba": {
+      "valor": "0.1503",
+      "decimales": 4
+    },
+    "c15_azar_k3_media_de_validacion": {
+      "valor": "0.3213",
+      "decimales": 4
+    },
+    "c15_azar_k3_pliegue_1": {
+      "valor": "0.3220",
+      "decimales": 4
+    },
+    "c15_azar_k3_pliegue_2": {
+      "valor": "0.3220",
+      "decimales": 4
+    },
+    "c15_azar_k3_pliegue_3": {
+      "valor": "0.3206",
+      "decimales": 4
+    },
+    "c15_azar_k3_pliegue_4": {
+      "valor": "0.3206",
+      "decimales": 4
+    },
+    "c15_azar_k3_pliegue_5": {
+      "valor": "0.3211",
+      "decimales": 4
+    },
+    "c15_azar_k3_prueba": {
+      "valor": "0.3209",
+      "decimales": 4
+    },
+    "c15_azar_k5_media_de_validacion": {
+      "valor": "0.2180",
+      "decimales": 4
+    },
+    "c15_azar_k5_pliegue_1": {
+      "valor": "0.2183",
+      "decimales": 4
+    },
+    "c15_azar_k5_pliegue_2": {
+      "valor": "0.2183",
+      "decimales": 4
+    },
+    "c15_azar_k5_pliegue_3": {
+      "valor": "0.2178",
+      "decimales": 4
+    },
+    "c15_azar_k5_pliegue_4": {
+      "valor": "0.2178",
+      "decimales": 4
+    },
+    "c15_azar_k5_pliegue_5": {
+      "valor": "0.2180",
+      "decimales": 4
+    },
+    "c15_azar_k5_prueba": {
+      "valor": "0.2179",
+      "decimales": 4
+    },
+    "c15_boosting_k1_media_de_validacion": {
+      "valor": "0.8504",
+      "decimales": 4
+    },
+    "c15_boosting_k1_pliegue_1": {
+      "valor": "0.8518",
+      "decimales": 4
+    },
+    "c15_boosting_k1_pliegue_2": {
+      "valor": "0.8584",
+      "decimales": 4
+    },
+    "c15_boosting_k1_pliegue_3": {
+      "valor": "0.8385",
+      "decimales": 4
+    },
+    "c15_boosting_k1_pliegue_4": {
+      "valor": "0.8792",
+      "decimales": 4
+    },
+    "c15_boosting_k1_pliegue_5": {
+      "valor": "0.8240",
+      "decimales": 4
+    },
+    "c15_boosting_k2_media_de_validacion": {
+      "valor": "0.4468",
+      "decimales": 4
+    },
+    "c15_boosting_k2_pliegue_1": {
+      "valor": "0.4474",
+      "decimales": 4
+    },
+    "c15_boosting_k2_pliegue_2": {
+      "valor": "0.4474",
+      "decimales": 4
+    },
+    "c15_boosting_k2_pliegue_3": {
+      "valor": "0.4493",
+      "decimales": 4
+    },
+    "c15_boosting_k2_pliegue_4": {
+      "valor": "0.4493",
+      "decimales": 4
+    },
+    "c15_boosting_k2_pliegue_5": {
+      "valor": "0.4405",
+      "decimales": 4
+    },
+    "c15_boosting_k3_media_de_validacion": {
+      "valor": "0.9496",
+      "decimales": 4
+    },
+    "c15_boosting_k3_pliegue_1": {
+      "valor": "0.9533",
+      "decimales": 4
+    },
+    "c15_boosting_k3_pliegue_2": {
+      "valor": "0.9533",
+      "decimales": 4
+    },
+    "c15_boosting_k3_pliegue_3": {
+      "valor": "0.9533",
+      "decimales": 4
+    },
+    "c15_boosting_k3_pliegue_4": {
+      "valor": "0.9533",
+      "decimales": 4
+    },
+    "c15_boosting_k3_pliegue_5": {
+      "valor": "0.9346",
+      "decimales": 4
+    },
+    "c15_boosting_k5_media_de_validacion": {
+      "valor": "0.1094",
+      "decimales": 4
+    },
+    "c15_boosting_k5_pliegue_1": {
+      "valor": "0.1105",
+      "decimales": 4
+    },
+    "c15_boosting_k5_pliegue_2": {
+      "valor": "0.1048",
+      "decimales": 4
+    },
+    "c15_boosting_k5_pliegue_3": {
+      "valor": "0.1181",
+      "decimales": 4
+    },
+    "c15_boosting_k5_pliegue_4": {
+      "valor": "0.0929",
+      "decimales": 4
+    },
+    "c15_boosting_k5_pliegue_5": {
+      "valor": "0.1207",
+      "decimales": 4
+    },
+    "c15_logistica_k1_media_de_validacion": {
+      "valor": "0.8602",
+      "decimales": 4
+    },
+    "c15_logistica_k1_pliegue_1": {
+      "valor": "0.8572",
+      "decimales": 4
+    },
+    "c15_logistica_k1_pliegue_2": {
+      "valor": "0.8577",
+      "decimales": 4
+    },
+    "c15_logistica_k1_pliegue_3": {
+      "valor": "0.8448",
+      "decimales": 4
+    },
+    "c15_logistica_k1_pliegue_4": {
+      "valor": "0.8879",
+      "decimales": 4
+    },
+    "c15_logistica_k1_pliegue_5": {
+      "valor": "0.8536",
+      "decimales": 4
+    },
+    "c15_logistica_k1_prueba": {
+      "valor": "0.8498",
+      "decimales": 4
+    },
+    "c15_logistica_k2_media_de_validacion": {
+      "valor": "0.4477",
+      "decimales": 4
+    },
+    "c15_logistica_k2_pliegue_1": {
+      "valor": "0.4430",
+      "decimales": 4
+    },
+    "c15_logistica_k2_pliegue_2": {
+      "valor": "0.4430",
+      "decimales": 4
+    },
+    "c15_logistica_k2_pliegue_3": {
+      "valor": "0.4405",
+      "decimales": 4
+    },
+    "c15_logistica_k2_pliegue_4": {
+      "valor": "0.4581",
+      "decimales": 4
+    },
+    "c15_logistica_k2_pliegue_5": {
+      "valor": "0.4537",
+      "decimales": 4
+    },
+    "c15_logistica_k2_prueba": {
+      "valor": "0.4437",
+      "decimales": 4
+    },
+    "c15_logistica_k3_media_de_validacion": {
+      "valor": "0.9514",
+      "decimales": 4
+    },
+    "c15_logistica_k3_pliegue_1": {
+      "valor": "0.9439",
+      "decimales": 4
+    },
+    "c15_logistica_k3_pliegue_2": {
+      "valor": "0.9439",
+      "decimales": 4
+    },
+    "c15_logistica_k3_pliegue_3": {
+      "valor": "0.9346",
+      "decimales": 4
+    },
+    "c15_logistica_k3_pliegue_4": {
+      "valor": "0.9720",
+      "decimales": 4
+    },
+    "c15_logistica_k3_pliegue_5": {
+      "valor": "0.9626",
+      "decimales": 4
+    },
+    "c15_logistica_k3_prueba": {
+      "valor": "0.9474",
+      "decimales": 4
+    },
+    "c15_logistica_k5_media_de_validacion": {
+      "valor": "0.1050",
+      "decimales": 4
+    },
+    "c15_logistica_k5_pliegue_1": {
+      "valor": "0.1053",
+      "decimales": 4
+    },
+    "c15_logistica_k5_pliegue_2": {
+      "valor": "0.1056",
+      "decimales": 4
+    },
+    "c15_logistica_k5_pliegue_3": {
+      "valor": "0.1136",
+      "decimales": 4
+    },
+    "c15_logistica_k5_pliegue_4": {
+      "valor": "0.0935",
+      "decimales": 4
+    },
+    "c15_logistica_k5_pliegue_5": {
+      "valor": "0.1072",
+      "decimales": 4
+    },
+    "c15_logistica_k5_prueba": {
+      "valor": "0.1078",
+      "decimales": 4
+    },
+    "c15_regla_k1_media_de_validacion": {
+      "valor": "0.7410",
+      "decimales": 4
+    },
+    "c15_regla_k1_pliegue_1": {
+      "valor": "0.7213",
+      "decimales": 4
+    },
+    "c15_regla_k1_pliegue_2": {
+      "valor": "0.7514",
+      "decimales": 4
+    },
+    "c15_regla_k1_pliegue_3": {
+      "valor": "0.7305",
+      "decimales": 4
+    },
+    "c15_regla_k1_pliegue_4": {
+      "valor": "0.7713",
+      "decimales": 4
+    },
+    "c15_regla_k1_pliegue_5": {
+      "valor": "0.7303",
+      "decimales": 4
+    },
+    "c15_regla_k1_prueba": {
+      "valor": "0.7603",
+      "decimales": 4
+    },
+    "c15_regla_k2_media_de_validacion": {
+      "valor": "0.3861",
+      "decimales": 4
+    },
+    "c15_regla_k2_pliegue_1": {
+      "valor": "0.3772",
+      "decimales": 4
+    },
+    "c15_regla_k2_pliegue_2": {
+      "valor": "0.3860",
+      "decimales": 4
+    },
+    "c15_regla_k2_pliegue_3": {
+      "valor": "0.3789",
+      "decimales": 4
+    },
+    "c15_regla_k2_pliegue_4": {
+      "valor": "0.3965",
+      "decimales": 4
+    },
+    "c15_regla_k2_pliegue_5": {
+      "valor": "0.3921",
+      "decimales": 4
+    },
+    "c15_regla_k2_prueba": {
+      "valor": "0.4049",
+      "decimales": 4
+    },
+    "c15_regla_k3_media_de_validacion": {
+      "valor": "0.8205",
+      "decimales": 4
+    },
+    "c15_regla_k3_pliegue_1": {
+      "valor": "0.8037",
+      "decimales": 4
+    },
+    "c15_regla_k3_pliegue_2": {
+      "valor": "0.8224",
+      "decimales": 4
+    },
+    "c15_regla_k3_pliegue_3": {
+      "valor": "0.8037",
+      "decimales": 4
+    },
+    "c15_regla_k3_pliegue_4": {
+      "valor": "0.8411",
+      "decimales": 4
+    },
+    "c15_regla_k3_pliegue_5": {
+      "valor": "0.8318",
+      "decimales": 4
+    },
+    "c15_regla_k3_prueba": {
+      "valor": "0.8647",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k1_media_de_validacion": {
+      "valor": "0.8227",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k1_pliegue_1": {
+      "valor": "0.8260",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k1_pliegue_2": {
+      "valor": "0.8249",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k1_pliegue_3": {
+      "valor": "0.7964",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k1_pliegue_4": {
+      "valor": "0.8516",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k1_pliegue_5": {
+      "valor": "0.8146",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k1_prueba": {
+      "valor": "0.7952",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k2_media_de_validacion": {
+      "valor": "0.4345",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k2_pliegue_1": {
+      "valor": "0.4342",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k2_pliegue_2": {
+      "valor": "0.4298",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k2_pliegue_3": {
+      "valor": "0.4097",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k2_pliegue_4": {
+      "valor": "0.4581",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k2_pliegue_5": {
+      "valor": "0.4405",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k2_prueba": {
+      "valor": "0.4225",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k3_media_de_validacion": {
+      "valor": "0.9234",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k3_pliegue_1": {
+      "valor": "0.9252",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k3_pliegue_2": {
+      "valor": "0.9159",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k3_pliegue_3": {
+      "valor": "0.8692",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k3_pliegue_4": {
+      "valor": "0.9720",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k3_pliegue_5": {
+      "valor": "0.9346",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k3_prueba": {
+      "valor": "0.9023",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k5_media_de_validacion": {
+      "valor": "0.1213",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k5_pliegue_1": {
+      "valor": "0.1208",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k5_pliegue_2": {
+      "valor": "0.1177",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k5_pliegue_3": {
+      "valor": "0.1324",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k5_pliegue_4": {
+      "valor": "0.1091",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k5_pliegue_5": {
+      "valor": "0.1263",
+      "decimales": 4
+    },
+    "c15_sensibilidad_k5_prueba": {
+      "valor": "0.1243",
+      "decimales": 4
+    },
+    "c16_recall_azar": {
+      "valor": "0.1503",
+      "decimales": 4
+    }
+  },
+  "particion": {
+    "sha256_ids_prueba": "823ee5868141f252bb55d2f36ce9bd5491745b982d9a997367172d5b85ef2382"
+  },
+  "modelo": {
+    "elegido": "logística",
+    "metodo_lista": "modelo",
+    "scikit_learn": "1.9.1"
+  }
+}
