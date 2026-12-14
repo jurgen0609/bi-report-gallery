@@ -1,7 +1,10 @@
 # Spec V4: Alumnos en riesgo de abandono del Instituto Politécnico Brezania
 
 Estado: **firmada por Jurgen** (2026-12-13), con el nombre Brezania. Es el paso R1 de la receta de cada reporte de la vitrina; el
-siguiente es R2 (datos). Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
+siguiente es R2 (datos). **Enmienda M1 firmada por Jurgen** (2026-12-13): D21 a D32 fijan, antes de escribir el
+código del modelo, las cifras que la versión firmada dejaba sin regla (líneas base, orden, redondeo, deciles y la rama
+de respaldo). **D33, firmada el 2026-12-13** con el código escrito y la prueba sin abrir: qué cuenta `EnCapacidad`
+en `hecho_grupo`. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
 entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
 se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
 cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
@@ -93,9 +96,22 @@ positiva (sección 6). La capacidad es 133 alumnos (D9).
 | K3 | Precisión en la capacidad | Abandonos entre los 133 / 133 | Precisión de scikit-learn sobre los 133 primeros; convención propia |
 | K4 | Abandono esperado en la lista | Suma de las probabilidades de los 133: cuántos abandonos espera el modelo entre los que se llaman | Convención propia; en la página 2 se compara con K3 × 133 |
 | K5 | Brier | Media del cuadrado de la diferencia entre la probabilidad y el resultado (1 abandona, 0 no), de 0 a 1 | scikit-learn, `brier_score_loss` |
-| K6 | Calibración por decil | En 10 grupos de igual número de alumnos por probabilidad: probabilidad media dicha contra tasa real de abandono | scikit-learn, `calibration_curve` con `strategy="quantile"` y `n_bins=10` |
+| K6 | Calibración por decil | En 10 grupos de igual número de alumnos por probabilidad: probabilidad media dicha contra tasa real de abandono. Los deciles son por posición (D29): 89 alumnos en los deciles 1 a 5 y 88 en los 6 a 10 | La idea de `calibration_curve` de scikit-learn con `strategy="quantile"` y `n_bins=10`, con los grupos por posición en vez de por bordes |
 | K7 | Ventaja sobre la regla | K2 del modelo menos K2 de la regla simple, en puntos porcentuales | Convención propia; es el umbral de entrada de la decisión 4 |
 | K8 | Desempeño por grupo | K2 y K5 por grupo (sección 8, D11): de los abandonos del grupo, cuántos caen en los 133 | Mitchell et al. (2019): la model card reporta la evaluación desagregada por grupos |
+
+**Cómo se calcula cada método (enmienda M1).** Cada cifra se reproduce con lo publicado y no depende de nada
+arbitrario que se pueda evitar:
+
+- **K1 se calcula con empates.** `average_precision_score` toma cada grupo de puntajes iguales como un solo umbral, así
+  que K1 no depende del id. El puntaje del modelo es su probabilidad redondeada; el de la regla, su nivel y sus
+  unidades aprobadas (D21).
+- **Los cortes desempatan por id.** K2, K3, la captura y las listas necesitan un orden total: en empate, el id menor
+  va primero.
+- **El azar es la esperanza del sorteo**, no un sorteo (D23): K1 y K3 son la prevalencia de la muestra, K2 es la
+  capacidad sobre el tamaño de la muestra y K5 es el Brier de una probabilidad constante igual a la prevalencia del
+  entrenamiento.
+- **La regla no tiene K5** (D22): no da probabilidad.
 
 **Notación.** Gris para el contexto y un solo color de acción para los que están dentro de la capacidad. El rojo y
 el verde no se usan para un alumno: la lista dice «a llamar», no «malo». Los métodos de la página 2 llevan forma
@@ -167,9 +183,13 @@ y que mueva una cifra detiene M1 y vuelve a Opus.
 `20261213` (D17), que va también al ADR del corte y la partición. Prueba de 885 alumnos (284 abandonos) y
 entrenamiento de 3,539 (1,137 abandonos) (C5). La prueba se guarda sin abrir hasta el paso 6 de abajo.
 
+**Orden de las filas (D25).** `stg_alumno` es una vista sin orden garantizado: se lee ordenada por `id_alumno` antes
+de partir. Después de partir, cada parte vuelve a ordenarse por `id_alumno`, y en ese orden entra a
+`StratifiedKFold` y a cada entrenamiento. Las features entran en el orden de la lista blanca (sección 7).
+
 **Validación cruzada.** `StratifiedKFold` de 5 pliegues, con mezcla y la misma semilla, sobre los 3,539. Cada
 métrica de validación es la media de los 5 pliegues, con los 5 valores publicados. En cada pliegue, la capacidad es
-el 15 % de su validación, redondeado hacia arriba.
+el 15 % de su validación, redondeado hacia arriba con la fórmula entera de D30 (con 708 o 707 alumnos, 107).
 
 **Preparación, ajustada dentro de cada pliegue** (en un `Pipeline`). Las nominales (`modo_postulacion`,
 `codigo_carrera`, `calificacion_previa`, escolaridad y ocupación de los padres) van en one-hot, con las categorías
@@ -178,39 +198,63 @@ orden de postulación e indicadores del año) se estandariza. La misma preparaci
 
 **Líneas base (decisión 4).**
 
-- Azar: recall en la capacidad igual a 133 / 885 = 15.03 %, calculado, sin sorteo (C16).
+- Azar (D23): el valor esperado de un sorteo, calculado, sin sorteo. En la prueba, recall en la capacidad igual a
+  133 / 885 = 15.03 % (C16), precisión y K1 iguales a la prevalencia (284 / 885) y K5 igual al Brier de la
+  probabilidad constante 1,137 / 3,539, la prevalencia del entrenamiento. En cada pliegue, lo mismo con su
+  validación y con la prevalencia de su parte de entrenamiento. En la captura, `Hallados` = Contactados × abandonos /
+  alumnos, con decimales.
 - Regla simple (D8): marca al alumno si aprobó menos de la mitad de las unidades inscritas del primer semestre (con
-  0 inscritas, la razón vale 0) o si su pensión no está al día. Orden: primero los que cumplen las 2 condiciones,
-  después los que cumplen 1; dentro de cada nivel, menos unidades aprobadas primero y, al final, el id. Marca a
-  1,270 de 4,424 (28.71 %): más que la capacidad, así que su orden decide quién entra (C8).
+  0 inscritas, la razón vale 0) o si su pensión no está al día. En enteros (D30): `2 × aprobadas < inscritas`, o
+  `inscritas = 0`. Orden: primero los que cumplen las 2 condiciones (nivel 2), después los que cumplen 1 (nivel 1) y
+  al final los no marcados (nivel 0, D26); dentro de cada nivel, menos unidades aprobadas primero y, al final, el id.
+  Marca a 1,270 de 4,424 (28.71 %): más que la capacidad, así que su orden decide quién entra (C8). El orden de los
+  no marcados solo mueve la captura más allá de la marca y K1.
+- K1 de la regla (D21): sobre su puntaje, el par (nivel, unidades aprobadas) sin el id; los alumnos con el mismo par
+  forman un solo umbral. La regla no tiene K5 (D22).
 
 **Candidatos (decisión 3, D15).** Hiperparámetros de fábrica de scikit-learn, sin búsqueda y sin rebalanceo de
-clases; la versión se fija en M1 con 2 semanas o más en PyPI (hoy la estable es 1.10.0).
+clases. Versión fijada: `scikit-learn==1.9.1` (D32), la última con 2 semanas o más en PyPI al 2026-12-13; la 1.10.0
+salió el 2026-12-09.
 
-- Regresión logística con la regularización L2 de fábrica (`alpha=1.0`, el `C=1.0` de las versiones anteriores),
-  el solver de fábrica y `max_iter=1000`. Un aviso de convergencia hace fallar la corrida.
+- Regresión logística con la regularización L2 de fábrica, escrita explícita como `C=1.0` (en 1.10 pasa a
+  llamarse `alpha=1.0`), el solver de fábrica y `max_iter=1000`. Un aviso de convergencia hace fallar la corrida y
+  detiene M1 (D32).
 - `HistGradientBoostingClassifier` de fábrica (`learning_rate=0.1`, `max_iter=100`, `max_leaf_nodes=31`; sin early
   stopping, que la fábrica activa recién con más de 10,000 filas) y `random_state` con la semilla.
 
-**Selección.** Gana la logística si su PR-AUC de validación queda a 0.02 o menos de la del boosting. Si el boosting
-gana por más, M1 se detiene antes de abrir la prueba y la forma de dar las razones vuelve a Opus y a Jurgen: la
-decisión 3 descarta SHAP (D16).
+**Selección.** Gana la logística si su PR-AUC de validación queda a 0.02 o menos de la del boosting: con las medias
+publicadas (D27), si la del boosting menos la de la logística es 0.0200 o menos. Si el boosting gana por más, M1 se
+detiene antes de abrir la prueba y la forma de dar las razones vuelve a Opus y a Jurgen: la decisión 3 descarta SHAP
+(D16).
 
 **Umbral de entrada (decisión 4).** El elegido entra al reporte solo si su recall en la capacidad de validación
-supera al de la regla por 5 pp o más (K7). Si no, la lista del reporte es la de la regla, la página 2 lo dice y la
-model card lo publica.
+supera al de la regla por 5 pp o más (K7): con las medias publicadas, si la diferencia es 0.0500 o más. Si no, la
+lista del reporte es la de la regla, la página 2 lo dice y la model card lo publica. `MetodoLista` queda fijado
+aquí, antes de abrir la prueba (D28).
+
+**Paradas de M1 (D16 y D32).** M1 se detiene antes de abrir la prueba y vuelve a Opus si: el boosting gana por más
+de 0.02; la logística avisa de no convergencia en cualquier pliegue o en el reentrenamiento (no se cambia de solver
+ni de `max_iter` sin firma); o la partición no da 885 alumnos con 284 abandonos (C5).
 
 **Una sola corrida sobre la prueba.** El elegido se reentrena con los 3,539 y predice los 885 una vez. Esa corrida
-deja su registro (fecha, commit y huella) y produce K1 a K8 del elegido, de la regla y del azar. Si M2 pide
-reentrenar, la prueba ya no cuenta como intacta y la model card lo dice.
+deja su registro (fecha, commit y huella) y produce K1 a K8 del elegido, de la regla y del azar, y K1, K2, K3 y K5
+del modelo de sensibilidad. El candidato que no ganó no se mide sobre la prueba (D24): se publica solo su
+validación. Si M2 pide reentrenar, la prueba ya no cuenta como intacta y la model card lo dice.
+
+**Rama de respaldo (D28).** La corrida de prueba mide siempre al elegido y a la regla, pase o no el umbral; solo
+cambia qué se publica como lista. `hecho_calibracion` y el Brier de `hecho_grupo` son siempre del elegido (es el
+único que da probabilidad). `EnCapacidad` y `Recall` de `hecho_grupo` son del método de la lista. Si la lista es de
+la regla, K4 queda vacío y `hecho_razon` lleva las condiciones de la regla, con `Aporte` vacío.
 
 **Calibración.** Se mide con K5 y K6, sin recalibrar: la logística da probabilidades y la página 2 muestra cuánto se
 cumplen.
 
 **Razones por alumno (D10).** El aporte de cada columna es su coeficiente por su desvío de la media del
 entrenamiento, en la escala ya preparada. Los aportes se suman por variable original (las columnas one-hot de una
-carrera son una razón) y quedan las 3 mayores positivas, de mayor a menor. Si un alumno tiene menos de 3 aportes
-positivos, lleva menos razones. Cada variable tiene un texto corto en un catálogo versionado, con el valor del
+carrera son una razón) y quedan las 3 mayores positivas, de mayor a menor. El aporte se redondea a 4 decimales
+después de sumar; cuenta como positivo si es mayor que 0 ya redondeado, y en empate va primero la variable cuyo
+nombre en `stg_alumno` es menor en orden alfabético (D27). Si un alumno tiene menos de 3 aportes positivos, lleva
+menos razones. Cada variable tiene un texto corto en un catálogo versionado, con el valor del
 alumno: «aprobó 2 de 6 unidades del 1er semestre», «pensión no al día», «nota de admisión 102.0».
 
 **Grupos (decisión 2, D11).** Se fijaron con las distribuciones de una sola variable, sin mirar el resultado:
@@ -224,17 +268,32 @@ alumno: «aprobó 2 de 6 unidades del 1er semestre», «pensión no al día», �
 | Edad al ingresar | 19 o menos, 20 a 24, 25 o más (la mediana es 20; de 17 a 70 años) | 1,952, 1,334 y 1,138 |
 | Beca | no, sí | 3,325 y 1,099 |
 
-Un grupo con menos de 30 alumnos en la prueba se publica con la marca «grupo chico: no se concluye». Con el reparto
+Un grupo con menos de 30 alumnos en la prueba se publica con la marca «grupo chico: no se concluye». Un grupo sin
+abandonos en la prueba lleva `Recall` vacío, no 0 (D31). Con el reparto
 de los 4,424, «otra nacionalidad» tendría unos 22 en la prueba. La model card publica los 6 rasgos; la página 2, 4
 (género, nacionalidad, edad y beca): internacional repite a nacionalidad y estado civil queda en la card.
 
 **Sensibilidad (decisión 1).** El mismo candidato elegido, con la misma preparación y las 23 variables, en
-validación y en la misma corrida de prueba. Se publican sus K1 y K2 junto a los del modelo completo. La lista del
-reporte sale del modelo completo.
+validación y en la misma corrida de prueba. Se calculan sus K1, K2, K3 y K5 (van a `hecho_metrica`); la página 2
+muestra K1 y K2 junto a los del modelo completo. La lista del reporte sale del modelo completo.
 
 **Determinismo (decisión 6).** Las probabilidades se redondean a 4 decimales con `numpy.round` antes de ordenar y
 antes de la huella. El puesto ordena por probabilidad de mayor a menor y, en empate, por id. El CI compara la huella
 de las predicciones en Linux con la de Windows (C14).
+
+**Redondeo y decisiones (D27).** Todo número con decimales que sale de `ml/desercion/` se redondea a 4 decimales con
+`numpy.round`: probabilidad, aporte, peso, métricas, recall, hallados del azar, probabilidad media y tasa real de
+calibración. Las métricas se calculan sobre las probabilidades ya redondeadas. Cada valor de pliegue se redondea y
+la media de validación es la media de esos 5 valores, redondeada. La selección y el umbral de entrada se deciden con
+esas medias publicadas, para que cualquiera pueda rehacer la decisión con la model card.
+
+**Hacia arriba, en enteros (D30).** Toda cuenta «p % de n, hacia arriba» usa `(p × n + 99) // 100` y no `ceil` sobre
+un flotante: la capacidad (133), la de cada pliegue y `Contactados` de la captura.
+
+**Deciles de calibración (D29).** Los 885 se ordenan por probabilidad de menor a mayor, con desempate por id, y se
+parten con `numpy.array_split` en 10: el decil 1 es el de menor probabilidad; los deciles 1 a 5 tienen 89 alumnos y
+los 6 a 10, 88. `calibration_curve` no sirve tal cual: arma los grupos por bordes de cuantil, con empates puede dar
+menos de 10 y no devuelve cuántos alumnos hay en cada uno.
 
 ## 9. Hechos y grano
 
@@ -244,22 +303,26 @@ dbt; DAX solo filtra y suma.
 | Tabla | Grano | Filas esperadas | Columnas principales |
 |---|---|---|---|
 | `hecho_prediccion` | Alumno de la cohorte de prueba, al corte | 885 | `IdAlumno`, `Probabilidad` (4 decimales), `Puesto`, `EnCapacidad`, `MarcaRegla`, `PuestoRegla`, `EnCapacidadRegla`, `Abandona` (resultado real) y `MetodoLista` (modelo o regla, según el umbral de entrada) |
-| `hecho_razon` | Alumno por razón | 2,655 como máximo (885 × 3) | `IdAlumno`, `Orden` (1 a 3), `Variable`, `Aporte`, `Texto` |
-| `hecho_captura` | Percentil contactado por método | 300 (100 × 3) | `Percentil`, `Metodo` (modelo, regla, azar), `Contactados` (885 × percentil, hacia arriba), `Hallados`, `Recall` |
-| `hecho_calibracion` | Decil de probabilidad | 10 | `Decil`, `Alumnos`, `ProbabilidadMedia`, `TasaReal` |
+| `hecho_razon` | Alumno por razón | 2,655 como máximo (885 × 3) | `IdAlumno`, `Orden` (1 a 3), `Variable`, `Aporte`, `Texto`, `Atendible` (D36) |
+| `hecho_captura` | Percentil contactado por método | 300 (100 × 3) | `Percentil` (1 a 100), `Metodo` (modelo, regla, azar), `Contactados` (885 × percentil, hacia arriba, D30), `Hallados` (entero para modelo y regla; con 4 decimales para el azar, D23), `Recall` |
+| `hecho_calibracion` | Decil de probabilidad del elegido | 10 (89 alumnos en los deciles 1 a 5 y 88 en los 6 a 10, D29) | `Decil` (1 = menor probabilidad), `Alumnos`, `ProbabilidadMedia`, `TasaReal` |
 | `hecho_grupo` | Rasgo por grupo | 13 | `Rasgo`, `Grupo`, `Alumnos`, `Abandonos`, `EnCapacidad`, `Recall`, `Brier`, `GrupoChico` |
-| `hecho_metrica` | Modelo o método por métrica y muestra | se mide en M1 | `Modelo` (azar, regla, logística, boosting, sensibilidad), `Metrica` (K1, K2, K3, K5), `Muestra` (pliegue 1 a 5, media de validación, prueba), `Valor` |
-| `hecho_peso` | Variable original por modelo | 26 + 23 | `Modelo` (completo, sensibilidad), `Variable`, `Peso` (suma del valor absoluto de sus coeficientes en la escala preparada) |
+| `hecho_metrica` | Modelo o método por métrica y muestra | 129: azar 28 (4 métricas × 7 muestras), regla 21 (sin K5, D22), logística 28, boosting 24 (sin prueba, D24) y sensibilidad 28 | `Modelo` (azar, regla, logística, boosting, sensibilidad), `Metrica` (K1, K2, K3, K5), `Muestra` (pliegue 1 a 5, media de validación, prueba), `Valor` (4 decimales) |
+| `hecho_peso` | Variable original por modelo | 26 + 23 | `Modelo` (completo, sensibilidad), `Variable`, `Peso` (desviación estándar del aporte de la variable en el entrenamiento, D35) |
 | `dim_alumno` | Alumno de la cohorte de prueba | 885 | `IdAlumno`, `CodigoCarrera`, `Turno`, y los rasgos de grupo como texto, para los grupos y los chips |
 | `dim_carrera` | Carrera | 17 | `CodigoCarrera`, `Carrera` (español), `CarreraOriginal` (inglés de UCI), `Turno`, `DuracionAnios` (3; 4 en Enfermería) |
 
 **Reglas de modelado**
 
+- En `hecho_grupo`, `EnCapacidad` son los alumnos del grupo que quedan en la capacidad y suma 133 por rasgo (D33);
+  `Recall` son los abandonos del grupo en la capacidad sobre los abandonos del grupo.
 - La página 1 nunca muestra `Abandona`: al corte, el tutor no sabe quién abandonará (D12). La página 2 lo usa solo en
   agregados.
 - La capacidad es global (D9): elegir una carrera filtra la lista, no reparte los 133 entre carreras.
 - `hecho_razon` se escribe solo para el método de la lista: si la lista es de la regla, las razones son sus dos
-  condiciones.
+  condiciones, con `Aporte` vacío.
+- Rama de respaldo (D28): si la lista es de la regla, `hecho_calibracion` y el Brier de `hecho_grupo` siguen siendo
+  del elegido, `EnCapacidad` y `Recall` de `hecho_grupo` son de la regla y K4 queda vacío.
 
 **Carreras.** Los 17 códigos de UCI, traducidos, con sus alumnos (C4):
 
@@ -298,16 +361,16 @@ corrida; las **medidas en M1** salen del modelo: M1 las congela en el manifiesto
 | C3 | Clases | exacta | Graduate 2,209 (49.93 %), Dropout 1,421 (32.12 %), Enrolled 794 (17.95 %); abandona 1,421, no abandona 3,003 | `Target` |
 | C4 | Carreras | exacta | 17, de Enfermería (766) a Biocombustibles (12) | Tabla de la sección 9 |
 | C5 | Partición | exacta | Prueba 885 (284 abandonos, 601 no); entrenamiento 3,539 (1,137 y 2,402) | 20 % hacia arriba y reparto estratificado (284.26 y 600.74). M1 lo comprueba con la versión fijada |
-| C6 | Capacidad | exacta | 133 | 15 % de 885 = 132.75, hacia arriba (D9) |
+| C6 | Capacidad | exacta | 133 | 15 % de 885 = 132.75, hacia arriba (D9), en enteros: (15 × 885 + 99) // 100 (D30) |
 | C7 | Lista blanca | exacta | 26 variables en el modelo; 23 en el de sensibilidad | Sección 7 |
 | C8 | Regla simple | exacta | Marca a 1,270 de 4,424 (28.71 %): 1,028 aprobaron menos de la mitad (180 con 0 inscritas), 528 con la pensión no al día, 286 con las 2 | D8, sin mirar el resultado |
 | C9 | Grupos | exacta | Tabla de grupos de la sección 8; internacional = nacionalidad distinta de la portuguesa en los 4,424 | Una variable a la vez |
 | C10 | Prueba de fuga | igualdad | | Las features del modelo son exactamente las 26 de la lista blanca: ninguna `_s2`, ni `situacion_final`, ni sensible. La prueba se ve fallar con una columna del segundo semestre agregada a propósito |
 | C11 | Partición estable | igualdad | | Los 885 ids de la prueba son los mismos en cada corrida y en Windows y Linux (huella de la lista ordenada) |
-| C12 | Sumas del gold | igualdad | | `hecho_calibracion` suma 885 alumnos; cada rasgo de `hecho_grupo` suma 885; al percentil 100 los 3 métodos hallan 284 (recall 1); `EnCapacidad` y `EnCapacidadRegla` suman 133 cada una |
+| C12 | Sumas del gold | igualdad | | `hecho_calibracion` suma 885 alumnos, con 89 en los deciles 1 a 5 y 88 en los 6 a 10; cada rasgo de `hecho_grupo` suma 885; al percentil 100 los 3 métodos hallan 284 (recall 1); en el percentil 15, `Contactados` es 133 y el `Recall` de cada método es igual a su K2 de prueba en `hecho_metrica`; `EnCapacidad` y `EnCapacidadRegla` suman 133 cada una |
 | C13 | Abandono esperado | igualdad | | K4 igual en Python, SQL y DAX: la suma de las 133 probabilidades redondeadas |
 | C14 | Huella de predicciones | igualdad | | El sha256 del Parquet de predicciones es el mismo en Linux y en Windows (decisión 6) |
-| C15 | Métricas del modelo | medida en M1 | | K1, K2, K3 y K5 de azar, regla, logística, boosting y sensibilidad, por pliegue, media de validación y prueba; K6 y K8 de la prueba. Se congelan en el manifiesto |
+| C15 | Métricas del modelo | medida en M1 | | Las 129 filas de `hecho_metrica`: K1, K2, K3 y K5 por pliegue, media de validación y prueba, salvo K5 de la regla (D22) y el boosting en la prueba (D24); K6 y K8 de la prueba. Valores a 4 decimales (D27). Se congelan en el manifiesto |
 | C16 | Azar | exacta | Recall en la capacidad de 15.03 % | 133 / 885 |
 
 ## 11. Páginas
@@ -324,19 +387,24 @@ decisión es a quién llamar, alumno por alumno, así que la página abre con la
 - Titular de hallazgo dinámico, por ejemplo: «133 alumnos a llamar esta semana; el modelo espera hallar entre ellos
   N abandonos».
 - Cuatro cifras: alumnos a llamar dentro de la capacidad, abandono esperado en la lista (K4), ventaja sobre la regla
-  en validación (K7) y el corte con la cohorte.
+  en la prueba como abandonos hallados entre los 133 («126 contra 115 de la regla»), con «6.16 pp en validación,
+  umbral 5 pp» en texto menor (D34), y el corte con la cohorte.
 - La lista ordenada por riesgo: puesto, id, carrera, turno, probabilidad y las 3 razones como texto corto. Los que
-  están dentro de la capacidad, en el color de acción; el resto, en gris.
-- Razones más frecuentes en la lista.
+  están dentro de la capacidad, en el color de acción; el resto, en gris. Las razones de contexto (D36) van en gris
+  con la etiqueta «contexto», en el orden del modelo.
+- Razones más frecuentes en la lista, separadas en atendibles y de contexto.
 - Sin el resultado real (D12).
 
 **Página 2. Cómo decide el modelo.** Responde P3 a P6 con la cohorte de prueba.
 
 - Captura: % de abandonos hallados por % de alumnos contactados, modelo contra regla y azar, con la capacidad
-  marcada (K2, K7).
-- Calibración por decil (K5, K6).
-- Desempeño por grupo: género, nacionalidad, edad y beca, con la marca de grupo chico (K8).
-- Pesos del modelo y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento ambiguo).
+  marcada (K2), y K7 en las dos muestras: validación, que decidió la entrada, y prueba (D34).
+- Calibración por decil (K5, K6), con la nota de que, con 88 o 89 alumnos por decil, un desvío de unos 10 puntos en
+  la zona media cabe en el azar.
+- Desempeño por grupo: género, nacionalidad, edad y beca, con la marca de grupo chico (K8). Junto al recall, los
+  abandonos hallados sobre los del grupo («3 de 16») y la tasa de abandono del grupo, que explica por qué la
+  capacidad global llega menos a los grupos con poco abandono.
+- Pesos del modelo (D35) y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento ambiguo).
 
 **Overlays.** «¿Cómo leer?» (qué es el corte, qué es la capacidad, cómo se lee una probabilidad, de dónde salen las
 razones, por qué la lista es la cohorte de prueba y por qué no muestra quién abandonó) y «Origen y cifras de
@@ -347,7 +415,10 @@ de la página 2 lo dice.
 
 ## 12. Decisiones
 
-D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de esta spec.
+D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de esta spec. D21 a D32 son de la
+enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin mirar ningún resultado. D33 se firmó
+el 2026-12-13, antes de abrir la prueba. D34 a D37 son de la revisión M2, firmada el 2026-12-13 con la prueba ya
+abierta: por eso ninguna mueve una predicción.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -371,6 +442,23 @@ D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de e
 | D18 | Dos hechos más: `hecho_metrica` y `hecho_peso` | Escribir las métricas en el DAX | La página 2 muestra pesos y sensibilidad; en el gold se prueban y se cuadran (C15) |
 | D19 | Partición al azar, con la limitación declarada | Partición en el tiempo | El dataset no trae el año de ingreso: los indicadores del año marcan la cohorte, pero no su orden |
 | D20 | R1 midió solo distribuciones de una variable y el conteo de clases | Medir la regla o los grupos contra el resultado | Si la regla y los grupos se eligen mirando el abandono, la línea base deja de ser independiente |
+| D21 | K1 de la regla sobre su puntaje (nivel y unidades aprobadas), sin el id: los empates forman un solo umbral | AP sobre el orden completo, con el id | El id es arbitrario: movería K1 sin razón. Quedarse con los 3 niveles tiraría el desempate que D8 ya fijó |
+| D22 | La regla no publica K5 | Brier de su marca 0/1 | La regla no da probabilidad; ese Brier mide otra cosa y se leería como comparable con el del modelo |
+| D23 | El azar es la esperanza de un sorteo: K1 y K3 = prevalencia, K2 = capacidad / tamaño, K5 = Brier de la prevalencia del entrenamiento; `Hallados` con decimales | Sortear con la semilla | La línea base tiene valor esperado exacto; un sorteo agrega varianza y otra semilla |
+| D24 | El boosting se mide solo en validación | Medirlo también en la prueba, como referencia | Es una segunda mirada a la prueba que invita a reabrir la selección (D5) |
+| D25 | Filas ordenadas por `id_alumno` antes y después de partir; features en el orden de la lista blanca | Confiar en el orden de lectura | `stg_alumno` es una vista sin `ORDER BY`: DuckDB no garantiza el orden y la partición depende de él |
+| D26 | Los no marcados por la regla van al final, con el mismo desempate | Otro criterio para ellos | Sería una segunda regla sin firma; solo mueve la captura más allá de la marca y K1 |
+| D27 | Todo número con decimales del modelo a 4 decimales; métricas sobre probabilidades redondeadas; selección y umbral con las medias publicadas; empate de aportes por nombre | Redondear solo probabilidad, aporte y peso | Con flotantes crudos, la selección y el umbral podrían cambiar en el último bit entre Windows y Linux, y nadie podría rehacer la decisión con la model card |
+| D28 | `MetodoLista` se fija en validación; la prueba mide siempre al elegido y a la regla; calibración y Brier por grupo son del elegido | Definir la rama de respaldo si llega a pasar | Definirla después de ver el resultado sería elegir con la prueba a la vista |
+| D29 | Deciles por posición, con `numpy.array_split` (89 y 88 alumnos) | Bordes de cuantil de `calibration_curve` | Con empates, los bordes pueden dar menos de 10 grupos, y la función no devuelve cuántos alumnos hay en cada uno |
+| D30 | «Hacia arriba» en enteros, `(p × n + 99) // 100`; la mitad de la regla como `2 × aprobadas < inscritas` | `ceil` sobre un flotante | Con 15 % y estos tamaños da lo mismo, pero solo por suerte del binario: 0.07 × 100 da 7.000000000000001 y `ceil` lo sube a 8. La fórmula entera no depende de eso |
+| D31 | Un grupo sin abandonos en la prueba lleva `Recall` vacío | Recall 0 | Sin abandonos el recall no existe; un 0 se leería como que el modelo falló con ese grupo |
+| D32 | `scikit-learn==1.9.1` con `C=1.0`; M1 se detiene si la logística no converge o si la partición no da 885 y 284 | Cambiar de solver o de `max_iter` sobre la marcha | Un ajuste hecho en la corrida, sin firma, es una decisión de modelado tomada con datos a la vista |
+| D33 | `EnCapacidad` de `hecho_grupo` cuenta los alumnos del grupo en la capacidad | Contar solo sus abandonos en la capacidad | El nombre significa lo mismo que en `hecho_prediccion`; el recall del grupo ya va en `Recall` |
+| D34 | La página 1 da la ventaja sobre la regla en la prueba, como abandonos hallados (126 contra 115), y la de validación en texto menor; la página 2 da K7 en las dos muestras | Mostrar solo K7 de validación en la página 1 | La lista es de la cohorte de prueba, y ahí la ventaja (3.88 pp) queda bajo el umbral de 5. Dar solo la de validación (6.16) sería elegir la cifra favorable. El umbral no se reaplica: decidió con la validación, antes de abrir la prueba |
+| D35 | `Peso` es la desviación estándar del aporte de la variable en el entrenamiento | Suma del valor absoluto de sus coeficientes | La suma crece con el número de categorías: la carrera salía primera (9.09) y las unidades aprobadas octavas, aunque encabezan la lista de 99 de los 133. La desviación del aporte es la misma cantidad que da las razones, y en una variable estandarizada coincide con el coeficiente |
+| D36 | Cada razón lleva `Atendible`: 11 variables atendibles (las 6 académicas del 1er semestre, pensión, deudor, beca, desplazado y necesidades especiales) y 15 de contexto; la página 1 pinta las de contexto en gris | Quitar las de contexto de las razones o del modelo | Quitarlas escondería qué mueve el puntaje y cambiaría D10; sacarlas del modelo pide reentrenar con la prueba ya abierta |
+| D37 | M2 no reentrena ni recalibra: los recall bajos de becarios y de 19 años o menos y el desvío de los deciles 7 y 8 se publican con su explicación | Reservar capacidad por grupo o recalibrar | Las dos cambian la lista o las probabilidades después de abrir la prueba. Los desvíos de calibración son de 1.9 errores estándar, de signo opuesto; reservar capacidad es una decisión de la institución |
 
 ## 13. Fuentes consultadas el 2026-12-13
 
@@ -384,7 +472,8 @@ D1 a D7 son las del pitch aprobado el 2026-12-13 (plan de V4). D8 a D20 son de e
 - scikit-learn 1.10.0: `average_precision_score`, `brier_score_loss`, `train_test_split`, `calibration_curve`,
   `HistGradientBoostingClassifier` y `LogisticRegression` (en 1.10, `C` pasa a `alpha`):
   https://scikit-learn.org/stable/api/index.html. La documentación de `train_test_split` no dice si el 20 % se
-  redondea hacia arriba; M1 lo comprueba con la versión fijada (C5).
+  redondea hacia arriba; M1 lo comprueba con la versión fijada (C5). La versión fijada es 1.9.1 (PyPI, publicada el
+  2026-09-10; consultado el 2026-12-13): la 1.10.0 todavía no cumple las 2 semanas (D32).
 - Mitchell, M., Wu, S., et al. (2019). «Model Cards for Model Reporting». FAT* '19: https://arxiv.org/abs/1810.03993
 - Saito, T., & Rehmsmeier, M. (2015). «The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating
   Binary Classifiers on Imbalanced Datasets». PLoS ONE 10(3): e0118432: https://doi.org/10.1371/journal.pone.0118432

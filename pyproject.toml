@@ -19,6 +19,8 @@ datos = [
     "httpx2==2.16.2",
     "numpy==2.5.5",
     "pyarrow==26.0.1",
+    # Modelo de deserción (spec de educación, D32).
+    "scikit-learn==1.9.1",
 ]
 desarrollo = [
     {include-group = "datos"},
