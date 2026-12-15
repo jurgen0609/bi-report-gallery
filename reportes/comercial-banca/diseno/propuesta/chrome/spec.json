@@ -1,0 +1,40 @@
+{
+  "plantilla": "ejecutivo-84",
+  "tema": "reportes/comercial-banca/diseno/propuesta/chrome/tema.json",
+  "reporte": "Seguimiento comercial",
+  "salidaDir": "reportes/comercial-banca/diseno/propuesta/chrome/salida",
+  "riel": {
+    "nombre": "Plenabank",
+    "detalle": "Seguimiento comercial",
+    "monograma": "P",
+    "pie": "Datos de ejemplo"
+  },
+  "botonComoLeer": true,
+  "botonRestablecer": true,
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Metas de la semana",
+      "subtitulo": "Datos de ejemplo",
+      "filtros": [
+        { "etiqueta": "Año", "ancho": 216 },
+        { "etiqueta": "Mes", "ancho": 216 },
+        { "etiqueta": "Zona", "ancho": 216 },
+        { "etiqueta": "Agencia", "ancho": 216 }
+      ]
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Tendencia y equipo",
+      "subtitulo": "Datos de ejemplo",
+      "filtros": [
+        { "etiqueta": "Año", "ancho": 216 },
+        { "etiqueta": "Mes", "ancho": 216 },
+        { "etiqueta": "Zona", "ancho": 216 },
+        { "etiqueta": "Agencia", "ancho": 216 }
+      ]
+    }
+  ]
+}

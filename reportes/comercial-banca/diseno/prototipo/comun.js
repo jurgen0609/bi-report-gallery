@@ -1,6 +1,7 @@
-// Propósito : reúne lo que comparten las páginas del prototipo: estado de los filtros en la URL, lectura de
-//             datos.json por semana, zona y producto, formato de cifras, regla de madurez y piezas de SVG.
-// Entradas  : la URL de la página, las filas de datos.json y los colores de los tokens del nivel táctico.
+// Propósito : reúne lo que comparten las páginas del prototipo: estado de los filtros en la URL, la semana que
+//             eligen Año y Mes, lectura de datos.json por semana, zona y producto, formato de cifras, regla de
+//             madurez, textos en lenguaje llano y piezas de marcado.
+// Entradas  : la URL de la página y las filas de datos.json.
 // Salidas   : funciones puras que devuelven valores, textos o marcado.
 
 // Las cifras usan coma de miles y punto decimal, como la spec; el signo menos es U+2212.
@@ -8,8 +9,11 @@ const FORMATO = "en-US";
 const MENOS = "−";
 export const FECHA_CORTE = "30/09/2026";
 export const MES_CORTE = 202609;
-export const SEMANA_INICIAL = "2026-S39";
-// Regla de madurez: una cohorte con menos de este porcentaje de decididas no se compara con el año anterior.
+export const ANIO_INICIAL = 2026;
+export const MES_INICIAL = 9;
+// Cuántas semanas cerradas muestran la minigráfica y la tendencia, contando la elegida.
+export const SEMANAS_SERIE = 12;
+// Regla de madurez: unas solicitudes con menos de este porcentaje con respuesta no se comparan con el año anterior.
 export const UMBRAL_MADUREZ = 80;
 export const ZONAS = ["Centro", "Lima Centro", "Lima Norte", "Lima Sur y Este", "Norte", "Sur"];
 export const PRODUCTOS = ["Empresas", "MYPE", "Consumo", "Hipotecario"];
@@ -27,32 +31,67 @@ export const MESES = [
   "noviembre",
   "diciembre",
 ];
-const FILTROS = ["semana", "zona", "producto", "agencia", "panel", "ayuda"];
+const FILTROS = ["anio", "mes", "zona", "producto", "agencia", "tprod", "panel", "ayuda"];
 
 /**
  * Lee los colores del modo claro de un archivo de tokens DTCG.
- * @param {object} tokens - tokens.json del nivel.
+ * @param {object} tokens - tokens.json compuestos del reporte.
  * @returns {Record<string, string>} el color de cada rol.
  */
 export function leerColores(tokens) {
   return Object.fromEntries(Object.entries(tokens.color.claro).map(([rol, token]) => [rol, token.$value]));
 }
 
+// Semanas que eligen Año y Mes
+
+/**
+ * Las semanas del prototipo de un año, en orden.
+ * @param {object} datos - datos.json.
+ * @param {number} anio - año ISO.
+ * @returns {object[]} las filas de semanas.
+ */
+function semanasDelAnio(datos, anio) {
+  return datos.consultas.semanas.filter((semana) => semana.AnioIso === anio).sort((a, b) => a.SemanaIso - b.SemanaIso);
+}
+
+/**
+ * Los meses que se pueden elegir: los que cierran con una semana que tiene sus semanas previas en los datos.
+ * @param {object} datos - datos.json.
+ * @returns {{anio: number, mes: number, clave: string}[]} un mes por fila, del más antiguo al más reciente.
+ */
+export function mesesElegibles(datos) {
+  return datos.consultas.semanas
+    .filter((semana) => semana.EsCierreMes)
+    .filter((semana) => {
+      const previas = semanasDelAnio(datos, semana.AnioIso).filter(
+        (otra) => otra.SemanaIso < semana.SemanaIso && !otra.EnCurso,
+      );
+      return previas.length >= SEMANAS_SERIE - 1;
+    })
+    .map((semana) => ({ anio: semana.AnioIso, mes: semana.Mes % 100, clave: semana.Clave }))
+    .sort((a, b) => a.anio - b.anio || a.mes - b.mes);
+}
+
 // Estado en la URL
 
 /**
- * Lee el estado de los filtros de la URL y lo corrige contra los datos: una semana que no existe vuelve a la
- * inicial y una agencia fija su zona.
+ * Lee el estado de los filtros de la URL y lo corrige contra los datos: un año o mes sin semana de cierre vuelve
+ * al último mes de ese año (o al inicial), y una agencia fija su zona.
  * @param {URLSearchParams} parametros - los parámetros de la página.
  * @param {object} datos - datos.json.
- * @returns {{semana: string, zona: string, producto: string, agencia: string, panel: string, ayuda: string}}
- *   el estado, con cadena vacía en lo que no se eligió.
+ * @returns {object} el estado, con la clave de la semana elegida en «semana» y cadena vacía en lo que no se eligió.
  */
 export function leerEstado(parametros, datos) {
   const estado = Object.fromEntries(FILTROS.map((filtro) => [filtro, parametros.get(filtro) ?? ""]));
-  if (!datos.consultas.semanas.some((semana) => semana.Clave === estado.semana)) {
-    estado.semana = SEMANA_INICIAL;
-  }
+  const meses = mesesElegibles(datos);
+  const anio = Number(estado.anio) || ANIO_INICIAL;
+  const delAnio = meses.filter((mes) => mes.anio === anio);
+  const candidatos = delAnio.length ? delAnio : meses.filter((mes) => mes.anio === ANIO_INICIAL);
+  const pedido = Number(estado.mes) || MES_INICIAL;
+  const elegido = candidatos.find((mes) => mes.mes === pedido) ?? candidatos[candidatos.length - 1];
+  estado.anio = String(elegido.anio);
+  estado.mes = String(elegido.mes);
+  estado.semana = elegido.clave;
   const agencia = datos.consultas.agencias.find((candidata) => candidata.CodigoAgencia === estado.agencia);
   estado.agencia = agencia ? agencia.CodigoAgencia : "";
   if (agencia) {
@@ -60,11 +99,12 @@ export function leerEstado(parametros, datos) {
   }
   estado.zona = ZONAS.includes(estado.zona) ? estado.zona : "";
   estado.producto = PRODUCTOS.includes(estado.producto) ? estado.producto : "";
+  estado.tprod = PRODUCTOS.includes(estado.tprod) ? estado.tprod : "";
   return estado;
 }
 
 /**
- * Arma el enlace a otro estado: el actual con los cambios pedidos, sin los filtros vacíos.
+ * Arma el enlace a otro estado: el actual con los cambios pedidos, sin los filtros vacíos ni los iniciales.
  * @param {object} estado - el estado actual.
  * @param {object} cambios - filtros que cambian; cadena vacía para quitarlos.
  * @param {string} pagina - p1 o p2.
@@ -99,6 +139,32 @@ export function leerSemana(datos, clave) {
 }
 
 /**
+ * Las semanas cerradas que terminan en la elegida, de la más antigua a la elegida.
+ * @param {object} datos - datos.json.
+ * @param {object} semana - la semana elegida.
+ * @returns {object[]} hasta SEMANAS_SERIE filas de semanas.
+ */
+export function semanasHasta(datos, semana) {
+  const previas = semanasDelAnio(datos, semana.AnioIso).filter(
+    (otra) => otra.SemanaIso <= semana.SemanaIso && !otra.EnCurso,
+  );
+  return previas.slice(-SEMANAS_SERIE);
+}
+
+/**
+ * La semana en curso al corte, si sigue a la elegida.
+ * @param {object} datos - datos.json.
+ * @param {object} semana - la semana elegida.
+ * @returns {object|null} la fila de la semana en curso, o null.
+ */
+export function semanaEnCurso(datos, semana) {
+  const siguiente = datos.consultas.semanas.find(
+    (otra) => otra.AnioIso === semana.AnioIso && otra.SemanaIso === semana.SemanaIso + 1 && otra.EnCurso,
+  );
+  return siguiente ? leerSemana(datos, siguiente.Clave) : null;
+}
+
+/**
  * La fila de una consulta cubo (avance o solicitudes) para una semana, zona y producto; null es el total.
  * @param {object} datos - datos.json.
  * @param {string} consulta - avance o solicitudes.
@@ -119,7 +185,7 @@ export function celda(datos, consulta, clave, zona, producto) {
 }
 
 /**
- * El porcentaje de decididas de una cohorte y si ya maduró.
+ * El porcentaje de solicitudes con respuesta del banco y si ya se pueden comparar.
  * @param {object} solicitud - fila de solicitudes.
  * @returns {{decididaPct: number, esMadura: boolean}} la madurez.
  */
@@ -128,15 +194,7 @@ export function madurez(solicitud) {
   return { decididaPct, esMadura: decididaPct >= UMBRAL_MADUREZ };
 }
 
-/**
- * Nombre corto de una semana para un titular: S39, o S39 de 2025 fuera de 2026.
- * @param {object} semana - fila de semanas.
- * @returns {string} el nombre.
- */
-export function nombreSemana(semana) {
-  const corto = `S${String(semana.SemanaIso).padStart(2, "0")}`;
-  return semana.AnioIso === 2026 ? corto : `${corto} de ${semana.AnioIso}`;
-}
+// Fechas en lenguaje llano
 
 /**
  * Fecha ISO como dd/mm.
@@ -146,6 +204,38 @@ export function nombreSemana(semana) {
 export function fechaCorta(fecha) {
   const [, mes, dia] = fecha.split("-");
   return `${dia}/${mes}`;
+}
+
+/**
+ * Una fecha ISO como día, mes y año: «27/09/2026».
+ * @param {string} fecha - fecha AAAA-MM-DD.
+ * @returns {string} la fecha.
+ */
+export function fechaCompleta(fecha) {
+  return `${fechaCorta(fecha)}/${fecha.slice(0, 4)}`;
+}
+
+/**
+ * El rango de una semana con el mes escrito: «21 al 27 de setiembre» o «27 de julio al 2 de agosto».
+ * @param {object} semana - fila de semanas.
+ * @returns {string} el rango.
+ */
+export function rangoSemana(semana) {
+  const [, mesInicio, diaInicio] = semana.Inicio.split("-").map(Number);
+  const [, mesFin, diaFin] = semana.Fin.split("-").map(Number);
+  if (mesInicio === mesFin) {
+    return `${diaInicio} al ${diaFin} de ${MESES[mesFin - 1]}`;
+  }
+  return `${diaInicio} de ${MESES[mesInicio - 1]} al ${diaFin} de ${MESES[mesFin - 1]}`;
+}
+
+/**
+ * El nombre del mes de una semana.
+ * @param {object} semana - fila de semanas.
+ * @returns {string} el mes en minúscula.
+ */
+export function nombreMes(semana) {
+  return MESES[(semana.Mes % 100) - 1];
 }
 
 // Formato
@@ -165,36 +255,12 @@ export function formatear(valor, decimales) {
 }
 
 /**
- * Formatea una varianza con su signo siempre visible.
- * @param {number} valor - la varianza.
- * @param {number} decimales - decimales a mostrar.
- * @returns {string} la varianza con «+» o «−».
- */
-export function conSigno(valor, decimales) {
-  const texto = formatear(Math.abs(valor), decimales);
-  if (Number(texto.replace(/,/g, "")) === 0) {
-    return texto;
-  }
-  return (valor > 0 ? "+" : MENOS) + texto;
-}
-
-/**
  * Un porcentaje con un decimal.
  * @param {number} valor - el porcentaje.
  * @returns {string} el texto, 87.5 %.
  */
 export function porcentaje(valor) {
   return `${formatear(valor, 1)} %`;
-}
-
-/**
- * Color de una varianza: verde si mejora, rojo si empeora.
- * @param {number} delta - real menos referencia.
- * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el color de bien o de falla.
- */
-export function colorVarianza(delta, colores) {
-  return delta >= 0 ? colores.bien : colores.falla;
 }
 
 /**
@@ -209,15 +275,41 @@ export function escapar(texto) {
 // Piezas de marcado
 
 /**
+ * Chip de comparación con el mismo período del año pasado: flecha, cifra y su color de bien o de falla.
+ * @param {number} delta - la variación; positiva es mejor.
+ * @param {string} texto - la cifra y el resto de la frase, sin la flecha.
+ * @returns {string} el marcado del chip.
+ */
+export function chipVarianza(delta, texto) {
+  // Una variación que redondea a 0.0 no mejora ni empeora: va sin flecha ni color.
+  if (Math.abs(delta) < 0.05) {
+    return `<span class="chip neutro">${escapar(texto)}</span>`;
+  }
+  const estado = delta > 0 ? "bien" : "falla";
+  const flecha = delta > 0 ? "▲" : "▼";
+  return `<span class="chip ${estado}">${flecha} ${escapar(texto)}</span>`;
+}
+
+/**
+ * Aviso de unas solicitudes que todavía no se comparan.
+ * @param {number} decididaPct - porcentaje con respuesta del banco.
+ * @returns {string} el marcado del aviso.
+ */
+export function avisoMadurez(decididaPct) {
+  return `<span class="aviso-madurez">Aún en evaluación: ${formatear(decididaPct, 0)} % con respuesta</span>`;
+}
+
+/**
  * Patrón de rayado de la semana en curso, con un id propio por SVG.
  * @param {string} id - id del patrón.
  * @param {string} color - color de la raya.
+ * @param {string} fondo - color del fondo.
  * @returns {string} el bloque defs.
  */
-export function patronRayado(id, color) {
+export function patronRayado(id, color, fondo) {
   return (
     `<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-    `<rect width="6" height="6" fill="#FFFFFF"/><rect width="2.5" height="6" fill="${color}"/></pattern></defs>`
+    `<rect width="6" height="6" fill="${fondo}"/><rect width="2.5" height="6" fill="${color}"/></pattern></defs>`
   );
 }
 
@@ -226,21 +318,36 @@ export function patronRayado(id, color) {
  * @param {{x: number, y: number, w: number, h: number}} zona - posición y tamaño.
  * @param {string} contenido - marcado interior.
  * @param {string} [clase] - clases CSS.
- * @param {string} [estilo] - declaraciones CSS que se suman a la posición.
+ * @param {string} [atributos] - atributos extra, como data-bloque.
  * @returns {string} el div posicionado.
  */
-export function caja(zona, contenido, clase = "", estilo = "") {
+export function caja(zona, contenido, clase = "", atributos = "") {
   return (
-    `<div class="abs ${clase}" style="left:${zona.x}px;top:${zona.y}px;width:${zona.w}px;height:${zona.h}px;${estilo}">` +
+    `<div class="abs ${clase}" ${atributos} style="left:${zona.x}px;top:${zona.y}px;width:${zona.w}px;height:${zona.h}px">` +
     `${contenido}</div>`
   );
 }
 
 /**
- * Aviso de cohorte sin madurar, que reemplaza a la comparación con el año anterior.
- * @param {number} decididaPct - porcentaje de decididas de la cohorte.
- * @returns {string} el marcado del aviso.
+ * Minigráfica de línea, con la meta punteada si la hay; la escala es propia de la tarjeta.
+ * @param {number[]} serie - valores de la más antigua a la elegida.
+ * @param {(number|null)[]} guia - meta de cada semana, o vacía.
+ * @param {{ancho: number, alto: number}} medida - tamaño del dibujo.
+ * @returns {string} el SVG.
  */
-export function avisoMadurez(decididaPct) {
-  return `<span class="aviso-madurez">Cohorte en evaluación: ${formatear(decididaPct, 0)} % decidida</span>`;
+export function chispa(serie, guia, medida) {
+  const conGuia = guia.filter((valor) => valor !== null);
+  const todos = serie.concat(conGuia);
+  const minimo = Math.min(...todos) * 0.96;
+  const maximo = Math.max(...todos) * 1.02;
+  const rango = maximo - minimo || 1;
+  const punto = (valor, indice, total) =>
+    `${((indice * medida.ancho) / Math.max(total - 1, 1)).toFixed(1)},${(medida.alto - ((valor - minimo) / rango) * medida.alto).toFixed(1)}`;
+  const linea = (valores) => valores.map((valor, indice) => punto(valor, indice, valores.length)).join(" ");
+  const meta = conGuia.length === guia.length && guia.length ? `<polyline class="guia" points="${linea(guia)}"/>` : "";
+  const [x, y] = punto(serie[serie.length - 1], serie.length - 1, serie.length).split(",");
+  return (
+    `<svg class="chispa" width="${medida.ancho + 8}" height="${medida.alto + 8}" viewBox="-4 -4 ${medida.ancho + 8} ${medida.alto + 8}" aria-hidden="true">` +
+    `${meta}<polyline points="${linea(serie)}"/><circle cx="${x}" cy="${y}" r="3.5"/></svg>`
+  );
 }

@@ -1,168 +1,172 @@
 # Wireframe del reporte: seguimiento comercial de Plenabank
 
-Estado: **firmado por Jurgen** (2026-12-11, R3 de V3 Comercial), sobre el prototipo publicado. R5 cambió cómo se
-eligen la zona y la agencia (D25 y D26 de la spec): este documento describe lo construido y el prototipo conserva
-la interacción firmada en R3. Cada página responde
-preguntas de la sección 4 de la [spec](../spec.md) y cada KPI de la sección 5 tiene una casa. Las cifras de
-referencia son las del [prototipo](prototipo.html), que las lee del gold con `herramientas/extraer_prototipo.py` y
-las cuadra sin tolerancia con el manifiesto del generador (91 de 91 cifras de control: 45 de Comercial y 46 del
-embudo). Con la firma entraron a la spec D21 a D24 (ranking de agencias, alcance, ventana de ejecutivos y madurez).
+Estado: **firmado por Jurgen** (2026-12-15, rediseño visual de V3 Comercial, sesión R3b). Reemplaza al wireframe firmado
+en R3 (2026-12-11), que describe el reporte construido en R4 y R5: el PBIP sigue en ese diseño hasta la
+reconstrucción. Cada página responde preguntas de la sección 4 de la [spec](../spec.md) y cada KPI de la sección 5
+tiene una casa. Las cifras de referencia son las del [prototipo](prototipo.html), que las lee del gold con
+`herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con el manifiesto del generador (91 de 91 cifras de
+control). Las decisiones nuevas son D27 a D33 de la spec.
+
+El diseño nuevo vive en [propuesta/](propuesta/) (estilo, tokens, tema y chrome) para no mover el PBIP antes de la
+firma: el paso 1 de la reconstrucción lo pasa a `estilo.json` y `chrome/` y regenera los derivados.
+
+## Dirección de arte
+
+| Capa | Valor | Archivo |
+|---|---|---|
+| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `propuesta/estilo.json` |
+| Modo | claro | ídem |
+| Superficie | flotante: tarjetas blancas con sombra de una capa sobre el lienzo | ídem |
+| Radio | suave, 12 px | ídem |
+| Riel | ancho, 248 px, con páginas y filtros | `propuesta/chrome/spec.json` |
+
+**Silueta, contra lo ya rediseñado.** V4 Deserción es oscuro y plano, con riel compacto de íconos, una franja de
+puntos a todo el ancho y las fotos en columna. V3 es claro y flotante, con riel ancho que lleva los filtros, una
+fila de 4 tarjetas con minigráfica, una franja horizontal de 4 fotos y 2 paneles iguales. Comparten oficio (titular
+de hallazgo, ayuda numerada, fotos que filtran), no esqueleto. Queda escrito para V1 Finanzas, de la misma marca:
+abre con su puente, no con otra fila de tarjetas.
 
 ## Lienzo y chrome comunes
 
-Plantilla `ejecutivo-84` de layout-toolkit con el tema táctico (cabecera de 96 px), modo claro, 1920x1080 con
-grilla de 12 px. El chrome sale de [chrome/spec.json](chrome/spec.json) y es igual en las 2 páginas salvo la pestaña
-activa:
+Plantilla `ejecutivo-84` de layout-toolkit 1.9.0 con riel ancho, 1920x1080. El chrome sale de
+[propuesta/chrome/spec.json](propuesta/chrome/spec.json) y es igual en las 2 páginas salvo la página activa.
 
 | Zona | Posición | Contenido | Estático en el SVG | Lo pinta Power BI |
 |---|---|---|---|---|
-| Cabecera | y 0 a 96 | monograma «P», título «Seguimiento comercial», subtítulo «Plenabank. Semana ISO, millones de soles», pestañas, filete, titular y botón «¿Cómo leer?» | monograma, título, subtítulo, pestañas y filete | el titular, el botón y un botón transparente sobre cada pestaña |
-| Pestañas | «Metas de la semana» x 394.1, w 177.4; «Tendencia y equipo» x 579.5, w 175.6; y 28, h 40 | navegación propia, con la marca de la activa | las dos pestañas y la marca | la acción de navegar a la página, que conserva los filtros |
-| Titular | x 811.1, y 20, 918.1 x 56, a la derecha del filete (x 787.1) | titular de hallazgo de la página | nada | el titular, desde una medida |
-| Fila de filtros | y 106, h 40 | chips Semana (x 24, w 300), Zona (x 332, w 240), Producto (x 580, w 220) y Agencia (x 808, w 240); leyenda en x 1180, 716 x 40 | la etiqueta de cada chip | el valor de cada chip, su panel por bookmark y la leyenda |
-| Contenido | x 24, y 168, 1872 x 876 (hasta y 1044) | los visuales, sobre la grilla de [zonas.json](chrome/salida/zonas.json): 4 columnas de 459 px (x 24, 495, 966 y 1437) con canaleta de 12 | nada | todo |
-| Pie | y 1044 a 1080 | fuente y página a la izquierda; «Origen y cifras de control» y «Corte al 30/09/2026» en x 1372, 524 x 26 | fuente y número de página | el enlace al overlay y la fecha de corte |
+| Riel | x 0 a 248 | monograma «P», «Plenabank», «Seguimiento comercial»; páginas; filtros; pie «Datos de ejemplo» | todo menos el valor de cada filtro | botón transparente sobre cada página y el valor de cada filtro |
+| Páginas | «Metas de la semana» x 16, y 116; «Tendencia y equipo» x 16, y 164; 216 x 44 | navegación propia con la activa llena | las dos páginas y la marca | la acción de navegar, que conserva los filtros |
+| Filtros | Año y 288, Mes y 360, Zona y 432, Agencia y 504; x 24, 200 x 40 | listas desplegables; la lista abierta sale a la derecha del riel (x 236, 280 de ancho) | la etiqueta | el valor y la lista |
+| Titular | x 272, y 24, 1257 x 72 | titular de hallazgo y bajada | nada | los dos, desde medidas |
+| Botones | «Restablecer filtros» x 1553, 184 x 44; «¿Cómo leer?» x 1749, 147 x 44; y 24 | restablecer y ayuda | el dibujo | el marcador de cada uno (ADR 0025) |
+| Contenido | x 272, y 108, 1624 x 936 | 4 columnas de 397 px en x 272, 681, 1090 y 1499 | nada | todo |
+| Pie | y 1046 | «Origen y cifras de control» a la izquierda, «Página N de 2» al centro, «Datos al 30/09/2026» a la derecha | página | el enlace y la fecha |
 
-La navegación nativa de Power BI va apagada ([ADR 0016](../../../docs/adr/0016-marca-y-navegacion-propia.md)). Cada
-chip abre su panel con un bookmark ([ADR 0015](../../../docs/adr/0015-selector-en-panel-y-navegacion-propia.md),
-[ADR 0021](../../../docs/adr/0021-chips-en-panel-con-la-agencia-sincronizada.md)).
+La navegación nativa de Power BI va apagada ([ADR 0016](../../../docs/adr/0016-marca-y-navegacion-propia.md)).
 
-Reglas comunes:
+## Qué filtra a qué
 
-- **Semana** (chip, de la S01 de 2025 a la S40 de 2026, por defecto la S39): la etiqueta dice «S39, 21 al 27/09».
-  La S40 va «en curso» y se mide contra su meta a la fecha (3 de 5 días hábiles, 238.4). La S01 de 2025 se marca
-  «semana parcial» (D19).
-- **Sin año anterior en la S01 de 2026** (D19): K1 a K6 van sin ΔPY y la tarjeta dice «Sin ΔPY: la S01 de 2025 es
-  parcial». En una semana de 2025 dice «Sin ΔPY: 2024 no está en el reporte».
-- **Sin meta en 2025** (D9): la tarjeta dice «2025 no tiene meta», el ranking ordena por el monto y la fila «Toda la
-  red» no lleva barra (su monto aplastaría las demás).
-- **Mes a la fecha:** el mes del último día hábil de la semana, hasta ese día (la S39 llega al viernes 25/09; la S31,
-  que termina el domingo 02/08, mide julio completo). La meta del mes se reparte por días hábiles.
-- **Zona y producto filtran todo.** La agencia se elige en su chip, vale en las 2 páginas y en la página 1 solo
-  marca su fila del ranking (D22, D25). Si no es de la zona elegida, manda en la página 2 y el chip lo dice
-  («CEN-07, de Centro»).
-- **Paneles de los chips:** las semanas van de la más reciente a la más antigua y las de 2025 llevan el año
-  («S39, 22 al 28/09/2025»); la lista de agencias sigue a la zona; un segundo clic en la fila marcada quita la
-  selección. El panel de agencia de la página 1 suma «Ver sus ejecutivos ▸».
-- **Notación:** real sólido (`principal`), meta en contorno (`tinta`), año anterior como raya (`serieSecundaria`) y
-  la semana en curso rayada. Colores solo de `diseno/tactico/tokens.json`. Verde y rojo (`bien`, `falla`) solo en
-  varianzas con signo.
-- **Regla de madurez** (D24): con menos de 80 % de la cohorte decidida, la tasa va en `tintaSuave` (la marca con
-  opacidad), con el aviso «Cohorte en evaluación: N % decidida» y sin ΔPY. Aplica a las tarjetas 3 y 4, al embudo y
-  a K6.
-- **Datos sintéticos**: lo dice el pie de cada página y el overlay de origen.
+| Al elegir | Cambia | No cambia |
+|---|---|---|
+| Año o Mes (riel) | todo, en las 2 páginas: la semana es la última cerrada del mes (D27) | |
+| Zona (riel) | tarjetas, fotos, titular, solicitudes; el ranking baja a sus agencias; tendencia | ejecutivos (dependen de la agencia), tiempo de respuesta, colocaciones |
+| Agencia (riel, en las 2 páginas) | página 1: solo marca su fila del ranking; página 2: ejecutivos | las cifras de la página 1 (D22) |
+| Foto de producto (página 1) | tarjetas, titular, ranking de zonas, solicitudes; otro clic la quita (D28) | ranking de agencias (D22), página 2 |
+| Selector de producto (página 2) | tendencia (D30) | ejecutivos, tiempo de respuesta, página 1 |
+| Barras del ranking, pasos de solicitudes | nada: solo reciben filtros (D29) | |
+| «Restablecer filtros» | todo vuelve al inicio: 2026, setiembre, sin zona, producto ni agencia (ADR 0025) | |
 
-## Página 1. Metas de la semana (dirección T2)
+## Reglas comunes
+
+- **Año y Mes eligen la semana** (D27): la última semana cerrada cuyo último día hábil cae en el mes. Setiembre de
+  2026 abre en la del 21 al 27/09; julio, en la del 27/07 al 02/08; agosto, en la del 24 al 30/08; setiembre de 2025,
+  en la del 22 al 28/09. La semana en curso (del 28/09) solo aparece en la tendencia (D31).
+- **Mes a la fecha:** el mes del último día hábil de la semana, hasta ese día (la del 21 al 27/09 llega al viernes
+  25/09; la del 27/07 al 02/08 mide julio completo). La meta del mes se reparte por días hábiles.
+- **Sin meta en 2025** (D9): «2025 no tiene meta», el ranking ordena por monto y la fila de referencia va sin barra.
+  Sin año previo, una sola nota: «2025 no tiene meta ni año previo para comparar».
+- **Madurez** (D24): con menos de 80 % de las solicitudes con respuesta, la tasa va en `tintaSuave`, sin comparación
+  y con «Aún en evaluación: N % con respuesta». Lo atenuado baja el color del texto a `tintaSuave` y la opacidad
+  solo de imágenes y marcas: el texto sigue en AA.
+- **Notación:** real sólido (`accion`), meta en contorno o raya punteada, año pasado como raya, semana en curso
+  rayada. Verde y rojo (`bien`, `falla`) solo en variaciones con signo; bajo 0.05 el chip va neutro y sin flecha.
+- **Lenguaje llano:** «semana del 21 al 27/09» y no el número ISO; «contra el año pasado», «puntos», «monto
+  promedio», «solicitudes que entraron» y «Datos de ejemplo». Titular de 90 caracteres o menos; unas 60 palabras de
+  prosa por página.
+
+## Página 1. Metas de la semana
 
 Preguntas: P1 (¿llegamos a la meta de la semana y cómo va el mes?), P2 (¿qué zona, agencia o producto se quedó
 atrás?) y P3 (¿falta demanda o falta aprobación?).
 
-Titular, según la semana y los filtros (el sujeto es «La red», la zona, el producto o «{producto} en {zona}»):
+Titular (sujeto: «La red», la zona, el producto o «{producto} en {zona}»):
 
-- Semana cerrada: «{Sujeto} cerró la {semana} en {avance} de su meta; {fila más atrás del ranking} quedó en
-  {su avance}». Con la S39: «La red cerró la S39 en 87.5 % de su meta; Centro quedó en 61.0 %». Responde la
-  pregunta principal sin un clic (prueba de los 5 segundos).
-- Con zona elegida: «{Zona} cerró la {semana} en {avance} de su meta; {agencia} es la agencia más atrás en el mes,
-  con {avance del mes}». Con Centro: «Centro cerró la S39 en 61.0 % de su meta; CEN-07 es la agencia más atrás en
-  el mes, con 52.5 %».
-- Semana en curso: «La S40 va en 95.3 % de su meta a la fecha, con 3 de 5 días hábiles».
-- Semana de 2025: «La red desembolsó 376.1 M en la S39 de 2025; 2025 no tiene meta».
+- Por zona: «{Sujeto} llegó al {avance} de su meta de la semana; {zona más atrás}, al {su avance}». Sin filtros:
+  «La red llegó al 87.5 % de su meta de la semana; Centro, al 61.0 %».
+- Con zona: «{Zona} llegó al {avance} de su meta de la semana; {agencia} va más atrás en el mes, con {avance}». Con
+  Sur: «Sur llegó al 86.7 % de su meta de la semana; SUR-11 va más atrás en el mes, con 35.5 %».
+- 2025: «La red desembolsó 376.1 M en la semana del 22 al 28 de setiembre; 2025 no tiene meta».
 
-| Bloque | Posición | Visual | Tecnología | KPI | Referencia a la S39 |
+Bajada: «Semana del 21/09 al 27/09/2026, en millones de soles».
+
+| Bloque | Posición | Visual | Tecnología | KPI | Referencia (setiembre de 2026, sin filtros) |
 |---|---|---|---|---|---|
-| Tarjeta de desembolsos | x 24, y 168, 459 x 192 | cifra grande, barra real contra meta, avance, operaciones y ticket, ΔPY | HTML Content | K1, K2 | 347.6 M; 87.5 % de la meta: 397.4; 12,924 operaciones, ticket 26.9 K; −7.6 % contra 376.1 |
-| Tarjeta del mes a la fecha | x 495, mismas medidas | cifra grande, barra contra la meta a la fecha y operaciones | HTML Content | K1 | «Mes a la fecha: setiembre, al 25/09»: 1,432.9 M; 94.9 % de la meta a la fecha: 1,510.1; 49,120 operaciones |
-| Tarjeta de solicitudes | x 966 | ingresadas, barra del % decidida contra la marca de 80 % y ΔPY | HTML Content | K3 | 26,405; 90 % ya decidida, se compara desde 80 %; 23,713 decididas; +14.0 % contra 23,167 |
-| Tarjeta de aprobación | x 1437 | tasa, barra con la marca del año anterior, aprobadas sobre decididas | HTML Content | K4 | 60.1 %; 14,252 aprobadas de 23,713 decididas; año anterior 66.8 %, −6.7 pp |
-| Ranking de avance | x 24, y 372, 930 x 672 (columnas 1 y 2) | barras horizontales de menor a mayor, línea de 100 %, fila de referencia arriba, dos columnas de cifras | Deneb | K1 | Toda la red 87.5 % (mes 94.9 %); Centro 61.0 %, Lima Centro 82.1 %, Lima Norte 84.4 %, Sur 86.7 %, Lima Sur y Este 98.4 %, Norte 104.5 % |
-| Embudo de la cohorte | x 966, y 372, 930 x 330 (columnas 3 y 4) | 4 barras de ingresadas a desembolsadas, % decidida, K4 y K5 contra el año anterior | Deneb para las barras, HTML Content para las tasas | K3, K4, K5 | 26,405; 23,713 (90 %); 14,252; 12,112. Aprobación 60.1 % (66.8 %, −6.7 pp); conversión 88.7 % (88.6 %, +0.1 pp) |
-| Avance por producto | x 966, y 714, 930 x 330 | por producto: meta en contorno, real sólido y año anterior como raya; real, avance y ΔPY | Deneb | K1 | Empresas 111.4 de 146.6, 76.0 %, −21.0 %; MYPE 86.9 de 88.8, 97.8 %, +6.3 %; Consumo 107.2 de 113.5, 94.5 %, +1.4 %; Hipotecario 42.0 de 48.5, 86.7 %, −11.5 % |
+| Tarjeta 1 | x 272, y 120, 397 x 172 | cifra, minigráfica de 12 semanas con la meta punteada, avance y chip contra el año pasado, operaciones y monto promedio | HTML Content | K1, K2 | 347.6 M; 87.5 % de la meta: 397.4; ▼ 7.6 %; 12,924 operaciones, monto promedio 26.9 K |
+| Tarjeta 2 | x 681 | cifra del mes a la fecha, columnas de las semanas del mes con su meta | HTML Content | K1 | «Desembolsado en setiembre, al 25/09»: 1,432.9 M; 94.9 % de la meta a la fecha: 1,510.1; 49,120 operaciones |
+| Tarjeta 3 | x 1090 | solicitudes que entraron, minigráfica, chip contra el año pasado, % con respuesta | HTML Content | K3 | 26,405; ▲ 14.0 % contra 23,167; 90 % ya tiene respuesta: 23,713 |
+| Tarjeta 4 | x 1499 | tasa de aprobación, minigráfica, chip en puntos | HTML Content | K4 | 60.1 %; ▼ 6.7 puntos contra 66.8 %; 14,252 de 23,713 con respuesta |
+| Fotos de producto | y 342, 4 x (397 x 234) | foto, cifra, avance contra su meta con la marca de 100 %, chip contra el año pasado y casilla; clic filtra | HTML Content con botón por foto (D28) | K1 | Empresas 111.4 M, 76.0 %, ▼ 21.0 %; MYPE 86.9 M, 97.8 %, ▲ 6.3 %; Consumo 107.2 M, 94.5 %, ▲ 1.4 %; Hipotecario 42.0 M, 86.7 %, ▼ 11.5 % |
+| Ranking | x 272, y 592, 806 x 440 | barras de menor a mayor contra la meta punteada, «Toda la red» arriba, columnas Semana y Mes; la más atrasada en color con «la más lejos de su meta» | Deneb | K1 | Toda la red 87.5 % (94.9 %); Centro 61.0 %, Lima Centro 82.1 %, Lima Norte 84.4 %, Sur 86.7 %, Lima Sur y Este 98.4 %, Norte 104.5 % |
+| Solicitudes | x 1090, y 592, 806 x 440 | 4 pasos de la entrada al desembolso, cada uno sobre el anterior; en color la tasa que más cae | Deneb para las barras, HTML Content para las tasas | K3, K4, K5 | 26,405; 23,713 (90 %); 14,252 (60.1 %, ▼ 6.7 puntos); 12,112 (88.7 %, ▲ 0.1 puntos) |
 
-**Ranking (D7, D21).** Sin zona elegida: las 6 zonas por el avance de la semana, de menor a mayor, con «Toda la
-red» como fila de referencia; columnas «Semana» y «Mes». Con una zona en el chip Zona (D26): sus agencias por el avance del **mes a la
-fecha** (barra), con la semana como punto; columnas «Mes» y «Semana» y la fila «Toda {zona}». Con Centro en la S39:
-Toda Centro 78.0 % en el mes (61.0 % en la semana), de CEN-07 con 52.5 % (39.6 %) a CEN-01 con 106.3 % (71.7 %).
-El eje se ajusta a la cifra mayor, con tope de 260 %: una barra que lo pasa se corta en el borde y un punto que lo
-pasa va como flecha. En toda la red, el mes a la fecha de una agencia va de
-35.5 % a 256.5 % y la semana, de 14.9 % a 544.1 %. La agencia elegida en
-el chip queda marcada en esta lista. El clic en una fila no filtra: los subtítulos dicen «Elige una zona en el chip
-Zona para ver sus agencias» y «Elige una agencia en el chip Agencia para ver sus ejecutivos» (D25, D26).
+**Ranking con zona elegida (D7, D21, D32).** Sus agencias por el avance del mes a la fecha (barra), con la semana
+como punto; columnas Mes y Semana y la fila «Toda {zona}». Se muestran las 12 más atrasadas y una línea «y N
+agencias más, todas sobre X % en el mes»; la agencia elegida en el riel reemplaza a la 12.ª si estaba fuera. El eje
+tiene tope de 260 %: un punto que lo pasa va como triángulo en el borde y su cifra en la columna. En 2025, sin
+meta, las agencias van por el monto de la semana, de menor a mayor, como las zonas («Desembolsado en la semana,
+agencias de {zona}»).
 
-**Producto elegido.** Filtra las tarjetas, el ranking de zonas, el embudo y la tendencia; en el panel de producto
-los demás van atenuados. Las agencias no bajan a producto (D22): con zona y producto elegidos, el ranking de
-agencias muestra todos los productos y lo dice («Sin filtro de producto.»).
-
-Con la S40, la tarjeta 3 da 15,631 ingresadas con 61 % decidida: la tarjeta 4 y el embudo van atenuados y sin ΔPY.
-
-## Página 2. Tendencia y equipo (dirección T1)
+## Página 2. Tendencia y equipo
 
 Preguntas: P4 (¿qué ejecutivos van bajo sus pares?) y P5 (¿respondemos a tiempo?), con P1 en el tiempo.
 
-Titular: «{Lugar}: de S28 a S39, el avance fue de {mínimo} ({semana}) a {máximo} ({semana}); la S40 va en {avance}
-a la fecha». Sin filtros: «De S28 a S39, el avance fue de 81.8 % (S33) a 107.1 % (S38); la S40 va en 95.3 % a la
-fecha».
+Titular: «En 12 semanas, {lugar} cumplió entre {mínimo} y {máximo} de su meta semanal». Sin filtros: «En 12
+semanas, la red cumplió entre 81.8 % y 107.1 % de su meta semanal». 2025: «En 12 semanas de 2025, la red desembolsó
+entre {mínimo} M y {máximo} M por semana». Bajada: «Semanas del 06/07 al 27/09/2026, en millones de soles».
 
 | Bloque | Posición | Visual | Tecnología | KPI | Referencia |
 |---|---|---|---|---|---|
-| Trece semanas | x 24, y 168, 1872 x 380 (ancho completo) | columnas de real, meta en contorno, año anterior como raya, S40 rayada contra su meta a la fecha; la semana elegida con una banda de fondo | Deneb | K1 | S28 91.9 % a S39 87.5 %; mínimo S33 81.8 % (368.6 de 450.7), máximo S38 107.1 % (425.7 de 397.4); S40 227.2 de 238.4 a la fecha (meta de la semana 409.4) |
-| Ejecutivos contra sus pares | x 24, y 560, 1401 x 484 (columnas 1 a 3) | por ejecutivo, ordenado por cartera y monto: punto de monto y de operaciones sobre un eje con la mediana = 100 como raya, más las cifras | Deneb | K2 por ejecutivo | Ventana S36 a S39. CEN-07: 10 ejecutivos (1 de empresa, 2 de pyme y 7 de personas); EJ0981, empresa, 3.03 contra 1.56 de mediana y 7 operaciones contra 3.0 (12 pares en Centro) |
-| Colocaciones por zona | mismo lugar, sin agencia elegida | por zona, el avance como punto sobre la franja de su agencia más baja a la más alta, con la línea de 100 % | Deneb | K7 | Red 39,717.0 de 39,200.0, 101.3 %, agencias de 97.0 % a 106.2 %; zonas de 100.4 % (Norte) a 102.4 % (Sur) |
-| Tiempo de respuesta | x 1437, y 560, 459 x 484 (columna 4) | por producto: barra del % en estándar con la raya del año anterior, promedio de días y su estándar | HTML Content | K6 | Consumo 81.7 % (87.9 %, −6.1 pp), 0.8 días (0.7), estándar 1; MYPE 83.5 % (88.0 %, −4.5 pp), 1.4 días (1.3), estándar 2; Empresas atenuado, 40 % decidida; Hipotecario atenuado, 8 % decidida |
-
-**Ventana de ejecutivos (D15, D23).** Fija, de S36 a S39: es la de las 4 semanas cerradas hasta la S39 y la S40.
-Con otra semana elegida la ventana no se mueve y el subtítulo del panel suma «La ventana es fija: vale para la S39
-y la S40». Los pares son los ejecutivos de la misma cartera y zona (grupos de 12 a 182). No hay meta por ejecutivo:
-el panel dice «contra la mediana de sus pares». El pie del panel dice cómo volver a las colocaciones: quitar la agencia en el chip Agencia.
-
-**Colocaciones (K7).** Saldo de setiembre de 2026, el último mes del período (un saldo no se suma en el tiempo): no
-cambia con la semana y el subtítulo lo dice.
-
-## Orden de las categorías
-
-R4 crea la columna de orden en el modelo (pendiente de R2: `Estado` y `Cartera` llegan sin ella):
-
-- **`Estado`**, en el orden del embudo y de la tabla de la sección 7 de la spec: 1 Desembolsada, 2 Aprobada sin
-  desembolso, 3 Aprobada por desembolsar al corte, 4 Rechazada, 5 Desistida en evaluación, 6 En evaluación al corte.
-- **`Cartera`**: 1 Empresa, 2 Pyme, 3 Personas (el orden del panel de ejecutivos).
-- **Zonas y productos** sin orden fijo en los rankings (ordenan por la cifra). En los paneles y chips, las zonas por
-  nombre y los productos como en Finanzas: Empresas, MYPE, Consumo, Hipotecario.
+| Tendencia | x 272, y 120, 1624 x 408 | 12 semanas cerradas hasta la elegida y, en setiembre de 2026, la semana en curso rayada contra su meta al corte; real en barra, meta en contorno, año pasado en raya, avance encima, la elegida con banda; selector Todos, Empresas, MYPE, Consumo, Hipotecario (D30) | Deneb | K1 | del 06/07 (91.9 %) al 21/09 (87.5 %); mínimo 81.8 % (del 10/08), máximo 107.1 % (del 14/09); en curso 95.3 % (227.2 de 238.4) |
+| Colocaciones por zona | x 272, y 540, 1215 x 492, sin agencia | por zona, el avance como punto sobre la franja de su agencia más baja a la más alta, con la línea de 100 %; saldo, meta, avance y rango | Deneb | K7 | Red 39,717.0 de 39,200.0, 101.3 %, agencias de 97.0 % a 106.2 % |
+| Ejecutivos | mismo lugar, con agencia | por ejecutivo, monto y operaciones contra la mediana de sus pares de cartera y zona, ventana fija del 31/08 al 27/09 (D23) | Deneb | K2 por ejecutivo | CEN-07: 10 ejecutivos; EJ0981, empresa, 3.03 contra 1.56 de mediana |
+| Tiempo de respuesta | x 1499, y 540, 397 x 492 | por producto: barra del % en plazo con la raya del año pasado, chip en puntos, promedio de días; atenuado si está inmaduro | HTML Content | K6 | MYPE 83.5 % (▼ 4.5 puntos), 1.4 días (1.3); Consumo 81.7 % (▼ 6.1 puntos), 0.8 días (0.7); Empresas y Hipotecario aún en evaluación (40 % y 8 %) |
 
 ## Overlays
 
-- **«¿Cómo leer?»**, panel lateral a la derecha (x 1176, y 96, 744 x 984), abierto desde el botón de la cabecera:
-  notación; semana ISO, con la S01 de 2025 como semana parcial; meta de la semana y meta a la fecha; mes a la fecha;
-  cohorte de ingreso contra fecha de desembolso (por qué las desembolsadas del embudo no son las operaciones de la
-  tarjeta); cohortes sin madurar; los seis estados; el ranking de agencias por el mes a la fecha, y ejecutivos sin
-  meta propia, contra la mediana de sus pares en la ventana S36 a S39. Texto sin cifras que dependan de la semana.
-- **«Origen y cifras de control»**, ventana central (x 200, y 120, 1520 x 900), abierta desde el pie: semilla,
-  parámetros del embudo (sección 8 de la spec), la cita de HMDA, el corte y las 46 cifras de control C10 a C13 con
-  su valor en Python (manifiesto), SQL (dbt) y DAX en vivo, sin la selección de los chips, y su estado. C1 a C8 se
-  citan como cuadradas en el cuadre del modelo; C9 y C14 son pruebas de dbt y C15, del gate de datos.
+- **«¿Cómo leer?»**: marcadores numerados en la esquina de cada bloque y un panel a la derecha (x 1520, 400 x 1080)
+  con la misma numeración. Página 1: Tarjetas, Productos, Avance por zona, Solicitudes, Filtros, y «Por qué no
+  coinciden las desembolsadas». Página 2: Semanas, Equipo, Tiempo de respuesta, Filtros, y «Por qué no hay meta por
+  ejecutivo». Sin cifras que dependan del filtro.
+- **«Origen y cifras de control»** (x 272, y 96, 1624 x 872), desde el pie, en lenguaje llano: banco ficticio y datos
+  de ejemplo a la escala del agregado «Empresas Bancarias» del BCRP; cómo avanzan las solicitudes (tasas supuestas,
+  estados de HMDA); el corte; los créditos de las fotos; y las cifras de control con su valor, el origen, el
+  prototipo y su estado.
+
+## Fotos
+
+De `docs/rediseno-visual/fotos/elegidas/`, recortadas a 640x180 con `herramientas/fotos.py` ([fotos.json](fotos/fotos.json),
+créditos en [fotos/CREDITOS.md](fotos/CREDITOS.md)): Empresas (CC BY 2.0), MYPE (CC BY 2.0, recortada sobre las
+canastas, sin personas), Consumo (CC0, sin la marca de la tarjeta) e Hipotecario (CC BY 2.0).
+
+## Orden de las categorías
+
+- **`Estado`**: 1 Desembolsada, 2 Aprobada sin desembolso, 3 Aprobada por desembolsar al corte, 4 Rechazada, 5
+  Desistida en evaluación, 6 En evaluación al corte.
+- **`Cartera`**: 1 Empresa, 2 Pyme, 3 Personas.
+- **Zonas y productos** sin orden fijo en los rankings (ordenan por la cifra). En las listas, las zonas por nombre y
+  los productos como en Finanzas: Empresas, MYPE, Consumo, Hipotecario.
 
 ## Formato de las cifras
 
-Una sola convención en textos, tablas, gráficos y tooltips:
+- **Separadores:** coma de miles y punto decimal (1,432.9). **M** para millones y **K** para miles; nunca «mill.» ni
+  «mil».
+- **Decimales:** montos con 1 (ejecutivos y medianas con 2); conteos en enteros; avances y tasas con 1; el % con
+  respuesta en enteros; días con 1.
+- **Variaciones:** chip con flecha (▲ ▼) y el valor absoluto; en puntos para las tasas.
 
-- **Separadores:** coma de miles y punto decimal (1,432.9), como se usa en Perú. El prototipo formatea con en-US; en
-  R4, las medidas y los specs Deneb fijan los mismos separadores.
-- **Abreviaturas:** **M** para millones y **K** para miles cuando la unidad acompaña a la cifra (tarjetas,
-  titulares, tooltips). Nunca «mill.» ni «mil». El ticket va en miles (26.9 K).
-- **Decimales:** montos con 1 (los de ejecutivos y medianas, con 2); conteos en enteros; avances y tasas con 1;
-  el % decidida en enteros; días de respuesta con 1.
-- **Porcentajes y puntos:** con espacio antes de `%` y `pp`. Las varianzas llevan signo (−7.6 %, +0.1 pp).
+## Verificación del prototipo (2026-12-15)
 
-## Reglas para R4 y R5
+- `extraer_prototipo.py`: 91 de 91 cifras con su manifiesto.
+- Con filtros, `docs/rediseno-visual/verificar_v3.py` (cuartel): 190 estados (4 meses por zona y producto en la
+  página 1, la tendencia por zona, producto y agencia en la página 2) contra un SQL propio sobre el gold, sin
+  tolerancia; titular de 90 caracteres o menos y prosa de 60 palabras o menos en todos; jerga y lista negra en 0.
+- Contraste AA: los 14 pares de `propuesta/tokens.json` (el más justo, el chip desfavorable, 4.97).
 
-- **La meta semanal y la del mes a la fecha son medidas**, con el prorrateo por días hábiles de la sección 6 de la
-  spec; C1 a C4 y C7 se cuadran en DAX contra el manifiesto.
-- **Alcance de la página 1 (D22):** las cifras bajan hasta zona y producto. La agencia va en un chip sincronizado
-  con la página 2 (D25) y el ranking de agencias no se filtra por producto.
-- **Ventana de ejecutivos (D23):** S36 a S39, fija; no depende del chip Semana. El panel lo dice fuera de la S39 y la
-  S40.
-- **Madurez (D24):** una medida de % decidida de la cohorte y el umbral de 80 % como constante del modelo; debajo del
-  umbral, las medidas de ΔPY de K4 a K6 devuelven vacío y el formato condicional atenúa la tasa.
-- **Vacíos que se leen:** ΔPY vacío en la S01 de 2026 (D19) y meta vacía en 2025 (D9), con el texto de la tarjeta.
-- **Tecnología de cada bloque, confirmada en R5**
-  ([ADR 0010](../../../docs/adr/0010-paginas-con-html-content-y-deneb-en-vega.md)): los gráficos Deneb van en Vega.
-- **Las cifras de este wireframe son la referencia del cuadre**: el DAX tiene que dar los mismos valores que
-  `prototipo/datos.json` en la S39 (y en la S40 para la meta a la fecha).
+## Reglas para la reconstrucción
+
+- **Lo que filtra va en Deneb o en un botón por marcador** ([ADR 0025](../../../docs/adr/0025-lo-que-filtra-va-en-deneb.md)):
+  las fotos y el selector de producto; las barras del ranking y los pasos no filtran.
+- **Año y Mes** son segmentadores en el riel sobre columnas de la dimensión de semana; la semana elegida es una
+  medida (D27), no un segmentador de semana.
+- **Alcance de la página 1 (D22)**, **ventana de ejecutivos (D23)** y **madurez (D24)** siguen como en R5.
+- **Las cifras de este wireframe son la referencia del cuadre**: el DAX tiene que dar los valores de
+  `prototipo/datos.json` en setiembre de 2026 y los del script de filtros en los demás estados.
