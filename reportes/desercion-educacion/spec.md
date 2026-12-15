@@ -6,7 +6,8 @@ código del modelo, las cifras que la versión firmada dejaba sin regla (líneas
 de respaldo). **D33, firmada el 2026-12-13** con el código escrito y la prueba sin abrir: qué cuenta `EnCapacidad`
 en `hecho_grupo`. **Enmienda R3 firmada por Jurgen** (2026-12-13): D38 a D47, sobre el prototipo publicado, con el
 [wireframe](diseno/wireframe.md); ninguna mueve una predicción. **D48, firmada por Jurgen** (2026-12-14) al aprobar el
-plan de R4: las frases de `dim_variable`; tampoco mueve una predicción. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
+plan de R4: las frases de `dim_variable`; tampoco mueve una predicción. **Enmienda R3b firmada por Jurgen** (2026-12-14):
+D51 a D56, el rediseño de las 2 páginas sobre el prototipo nuevo; ninguna cifra cambia. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
 entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
 se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
 cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
@@ -72,7 +73,7 @@ sintético (D13).
 | Audiencia | Tutor o coordinador de bienestar estudiantil, en su escritorio |
 | Nivel | Operativo: una lista de acción ordenada, alumno por alumno, con el motivo de cada uno |
 | Ritmo | Semanal durante el segundo semestre: el tutor avanza la lista; el reporte es la foto del corte |
-| Interacción | Un chip Carrera, agrupado por turno, con su panel (D14); pestañas propias de página |
+| Interacción | Fotos de carrera, filtros Carrera y Turno y temas de la llamada, que filtran la página 1 (D52, D53); páginas propias en el riel |
 | Prueba de los 5 segundos | «¿A quién llamo primero y por qué?» se responde sin hacer un clic |
 
 ## 4. Preguntas de negocio
@@ -148,7 +149,7 @@ original de la columna 5 trae un tabulador al final (`'Daytime/evening attendanc
 | 2 | Application mode | `modo_postulacion` | matrícula | **entra** |
 | 3 | Application order | `orden_postulacion` | matrícula | **entra** |
 | 4 | Course | `codigo_carrera` | matrícula | **entra**; clave de `dim_carrera` |
-| 5 | Daytime/evening attendance | `turno_diurno` | matrícula | **entra**; agrupa el chip |
+| 5 | Daytime/evening attendance | `turno_diurno` | matrícula | **entra**; da el filtro Turno |
 | 6 | Previous qualification | `calificacion_previa` | matrícula | **entra** |
 | 7 | Previous qualification (grade) | `nota_calificacion_previa` | matrícula | **entra** |
 | 8 | Nacionality | `nacionalidad` | matrícula | sensible, fuera (D2); grupo |
@@ -311,7 +312,7 @@ dbt; DAX solo filtra y suma.
 | `hecho_grupo` | Rasgo por grupo | 13 | `Rasgo`, `Grupo`, `Alumnos`, `Abandonos`, `EnCapacidad`, `Recall`, `Brier`, `GrupoChico` |
 | `hecho_metrica` | Modelo o método por métrica y muestra | 129: azar 28 (4 métricas × 7 muestras), regla 21 (sin K5, D22), logística 28, boosting 24 (sin prueba, D24) y sensibilidad 28 | `Modelo` (azar, regla, logística, boosting, sensibilidad), `Metrica` (K1, K2, K3, K5), `Muestra` (pliegue 1 a 5, media de validación, prueba), `Valor` (4 decimales) |
 | `hecho_peso` | Variable original por modelo | 26 + 23 | `Modelo` (completo, sensibilidad), `Variable`, `Peso` (desviación estándar del aporte de la variable en el entrenamiento, D35) |
-| `dim_alumno` | Alumno de la cohorte de prueba | 885 | `IdAlumno`, `CodigoCarrera`, `Turno`, y los rasgos de grupo como texto, para los grupos y los chips |
+| `dim_alumno` | Alumno de la cohorte de prueba | 885 | `IdAlumno`, `CodigoCarrera`, `Turno`, y los rasgos de grupo como texto, para los grupos |
 | `dim_carrera` | Carrera | 17 | `CodigoCarrera`, `Carrera` (español), `CarreraOriginal` (inglés de UCI), `Turno`, `DuracionAnios` (3; 4 en Enfermería) |
 | `dim_variable` | Variable original del modelo (D38) | 26 | `Variable`, `Etiqueta` (nombra la variable), `Frase` (el sentido en que sube el riesgo: «pensión no al día»), `Atendible` (D36), `Familia` |
 
@@ -353,7 +354,8 @@ dbt; DAX solo filtra y suma.
 | 9556 | Higiene Oral | diurno | 86 |
 | 33 | Tecnologías de Producción de Biocombustibles | diurno | 12 |
 
-El turno nocturno son exactamente las carreras 8014 y 9991 (483 alumnos): por eso el chip es uno solo (D14).
+El turno nocturno son exactamente las carreras 8014 y 9991 (483 alumnos). Se dictan también de día:
+el reporte las muestra por nombre, como una sola carrera, y el filtro Turno las separa (D52).
 
 ## 10. Cifras de control
 
@@ -386,46 +388,38 @@ corrida; las **medidas en M1** salen del modelo: M1 las congela en el manifiesto
 
 ## 11. Páginas
 
-Plantilla de chrome `operativo` en oscuro, lienzo de 1920 × 1080 en la grilla de 12 px (decisión 7). Cabecera con
-el monograma «B», el título «Alumnos en riesgo», el corte («Cierre del 1er semestre») y 2 pestañas propias; la
-navegación de Power BI va apagada (ADR 0016). Un chip Carrera en el hueco de la cabecera, solo en la página 1 (D44),
-con su panel agrupado en diurno y nocturno (D14), donde también se elige un turno completo (D45). Cifras con coma de
-miles y punto decimal; la probabilidad, con 1 decimal (D41). Pie: «Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0.
-Alumnos reales y anónimos, 2008/09 a 2018/19; institución renombrada.» y el corte (D43); el origen completo, con
-Portugal, va en el overlay de origen. Posiciones, plantillas de titular y cifras de referencia: el
-[wireframe](diseno/wireframe.md).
+Marca Brezania en oscuro, superficie plana y riel compacto (ADR 0027), lienzo de 1920 × 1080. El riel lleva el monograma
+«B» y las 2 páginas numeradas; la navegación de Power BI va apagada (ADR 0016). Bajo el titular van los filtros Carrera y
+Turno, solo en la página 1 (D44, D52), y el corte («Cierre del 1er semestre»). Arriba a la derecha, «Restablecer filtros» y
+«¿Cómo leer?». Cifras con coma de miles y punto decimal; la probabilidad, con 1 decimal (D41). Pie: «Origen y cifras de
+control», el número de página y «Datos públicos anonimizados. Fuente: UCI 697, CC BY 4.0»; el origen completo, con
+Portugal, va en el panel de origen. Posiciones, titulares y cifras de referencia: el [wireframe](diseno/wireframe.md).
 
-**Página 1. Lista de acción (dirección O3).** La enmienda de la decisión 7: el tutor trabaja en su escritorio y su
-decisión es a quién llamar, alumno por alumno, así que la página abre con la lista y no con el muro de sala.
+**Página 1. Lista de acción (D54).** El tutor trabaja en su escritorio y su decisión es a quién llamar, alumno por alumno.
 
-- Titular de hallazgo dinámico con a cuántos llamar, el abandono esperado y el motivo más común; si no entra en una
-  línea, suelta primero el abandono esperado, que ya da la tarjeta, y después el motivo (D40). Por ejemplo: «133 a
-  llamar esta semana; motivo más común: pocas unidades aprobadas en el 1er semestre (124 de 133)».
-- La lista ordenada por riesgo, en las columnas 1 a 3 (D39): puesto, id, carrera (con el turno si es nocturno),
-  probabilidad y las 3 razones como texto corto. Los que están dentro de la capacidad, en el color de acción; el resto,
-  en gris. Las razones de contexto (D36) van en gris con la etiqueta «contexto», en el orden del modelo.
-- Tres cifras apiladas en la columna 4 (D39): alumnos a llamar dentro de la capacidad, abandono esperado en la lista
-  (K4), y ventaja sobre la regla en la prueba como abandonos hallados entre los 133 («126 contra 115 de la regla»),
-  con «6.16 pp en validación, umbral 5 pp» en texto menor (D34). El corte y la cohorte van solo en la cabecera.
-- Razones más frecuentes entre los a llamar, debajo de las cifras, separadas en atendibles y de contexto.
+- Titular de hallazgo con a cuántos llamar y la razón más común que se puede conversar, en 90 caracteres como máximo
+  (D51): «133 alumnos a llamar esta semana; 124 con pocas unidades aprobadas».
+- Un punto por alumno, los 885 en orden de riesgo, con los 133 a llamar encendidos. Al filtrar, los demás se apagan sin
+  moverse.
+- Las carreras con foto: todas y las 4 con más alumnos a llamar (D52).
+- De qué trata la llamada: los 133 en 3 temas que no se cruzan (D53). Debajo, el abandono esperado (K4) y los abandonos
+  que encuentra la lista contra la regla, 126 contra 115 (D34).
+- La lista en orden de riesgo: puesto, id, carrera, riesgo, qué conversar y, aparte y en gris, el contexto (D36).
 - Sin el resultado real (D12).
 
-**Página 2. Cómo decide el modelo.** Responde P3 a P6 con toda la cohorte de prueba, sin el chip (D44), en 4 paneles
-de 900 x 426 (D46).
+**Página 2. Cómo decide el modelo (D56).** Responde P3 a P6 con toda la muestra de prueba, sin filtros (D44), en 5 bloques:
 
-- Captura: % de abandonos hallados por % de alumnos contactados, modelo contra regla y azar, con la capacidad
-  marcada (K2), y K7 en las dos muestras: validación, que decidió la entrada, y prueba (D34).
-- Calibración por decil (K5, K6), con la nota de que, con 88 o 89 alumnos por decil, un desvío de unos 10 puntos en
-  la zona media cabe en el azar.
-- Desempeño por grupo: género, nacionalidad, estado civil, edad y beca, sin internacional, que repite nacionalidad
-  (D42), con la marca de grupo chico (K8). Junto al recall, los abandonos hallados sobre los del grupo («3 de 16») y la
-  tasa de abandono del grupo, que explica por qué la capacidad global llega menos a los grupos con poco abandono.
-- Los 12 pesos mayores del modelo (D35, D46) y la prueba de sensibilidad (K1 y K2 con y sin las 3 variables de momento
-  ambiguo, marcadas en los pesos).
+- Cuántos de los 284 abandonos encuentra cada método con 133 llamadas (K2), un punto por abandono, y la ventaja sobre la
+  regla en las dos muestras (K7, D34).
+- Qué pasa si se llama a más: la curva de captura completa.
+- Si se cumple lo que dice: el riesgo que dijo contra lo que pasó, en 10 grupos (K6).
+- Si encuentra igual a cada grupo: género, nacionalidad, estado civil, edad y beca (K8, D42), con la marca de grupo chico
+  y los encontrados sobre los del grupo («3 de 16»).
+- Los 12 pesos mayores del modelo (D35), con las variables de fecha dudosa marcadas y lo que encuentra sin ellas.
 
-**Overlays.** «¿Cómo leer?» (qué es el corte, qué es la capacidad, cómo se lee una probabilidad, de dónde salen las
-razones, por qué la lista es la cohorte de prueba y por qué no muestra quién abandonó) y «Origen y cifras de
-control» (cita de UCI y licencia, origen real y nombre ficticio, enlace a la model card, C1 a C16 con su estado).
+**Overlays.** «¿Cómo leer?», con marcadores numerados por página (D55), y «Origen y cifras de control»: cita de UCI y
+licencia, origen real y nombre ficticio, enlace a la ficha del modelo, créditos de las fotos, las medidas técnicas (recall,
+PR-AUC, Brier) con la tabla de los 10 grupos, y C1 a C16 con su estado.
 
 Si el modelo no pasa el umbral de entrada, las dos páginas quedan con la regla como método de la lista y el titular
 de la página 2 lo dice.
@@ -454,7 +448,7 @@ Jurgen el 2026-12-14: tampoco mueven una predicción.
 | D11 | Grupos fijados antes de entrenar, edad en 3 tramos, mínimo de 30 alumnos en la prueba para concluir | Tramos elegidos después de ver el desempeño | Elegir el corte de edad mirando el recall es buscar el resultado. Con 22 alumnos, un abandono mueve el recall varios puntos |
 | D12 | La página 1 no muestra quién abandonó | Mostrar el resultado en la lista | El tutor no lo sabe al corte; mostrarlo convierte la lista en una respuesta y no en una decisión |
 | D13 | Id sintético por la fila del archivo (A0001 a A4424), sin nombres | Nombres inventados | Un nombre hace que la lista parezca de personas reales (riesgo del pitch) |
-| D14 | Un chip Carrera agrupado por turno | Dos chips, Carrera y Turno | El turno nocturno son exactamente 2 carreras: dos chips repiten el mismo filtro y pueden dejar una combinación vacía |
+| D14 | **Reemplazada por D52.** Un chip Carrera agrupado por turno | Dos chips, Carrera y Turno | El turno nocturno son exactamente 2 carreras: dos chips repiten el mismo filtro y pueden dejar una combinación vacía |
 | D15 | Hiperparámetros de fábrica, sin búsqueda ni rebalanceo, con la misma preparación para los dos | Búsqueda en rejilla dentro de la CV | Con 3,539 filas, la búsqueda sobreajusta la validación que decide el desempate; el rebalanceo descalibra la probabilidad que lee el tutor |
 | D16 | Si el boosting gana por más de 0.02, M1 se detiene antes de abrir la prueba y vuelve a Opus | Dar las razones del boosting con otro método | La decisión 3 descarta SHAP; elegir otro método sin firma cambiaría lo aprobado |
 | D17 | Semilla `20261213`, la fecha de la spec | Otra semilla probada | Como banca y minería, la semilla es una fecha del proyecto y no se busca |
@@ -479,18 +473,24 @@ Jurgen el 2026-12-14: tampoco mueven una predicción.
 | D36 | Cada razón lleva `Atendible`: 11 variables atendibles (las 6 académicas del 1er semestre, pensión, deudor, beca, desplazado y necesidades especiales) y 15 de contexto; la página 1 pinta las de contexto en gris | Quitar las de contexto de las razones o del modelo | Quitarlas escondería qué mueve el puntaje y cambiaría D10; sacarlas del modelo pide reentrenar con la prueba ya abierta |
 | D37 | M2 no reentrena ni recalibra: los recall bajos de becarios y de 19 años o menos y el desvío de los deciles 7 y 8 se publican con su explicación | Reservar capacidad por grupo o recalibrar | Las dos cambian la lista o las probabilidades después de abrir la prueba. Los desvíos de calibración son de 1.9 errores estándar, de signo opuesto; reservar capacidad es una decisión de la institución |
 | D38 | `dim_variable` con 26 filas (`Variable`, `Etiqueta`, `Frase`, `Atendible`, `Familia`), del catálogo de `ml/desercion`; R4 la materializa en el gold y el cuadre la compara. `Frase` dice el sentido del riesgo («Pensión no al día»): la usan el titular y las razones frecuentes | Etiqueta neutra en todas partes | «Pensión al día» como razón de riesgo se lee al revés |
-| D39 | Dirección B: lista en las columnas 1 a 3 desde y 156; 3 cifras apiladas en la columna 4 (a llamar, K4 y hallados 126 contra 115 con K7 de validación en texto menor) y razones frecuentes; corte y cohorte solo en la cabecera | Dirección A, cifras arriba de la lista | La lista gana 2 filas a la vista y el corte no se repite |
-| D40 | Titular de la página 1 con el motivo más común. Con un filtro de nombre largo suelta primero el abandono esperado, que ya da la tarjeta, y después el motivo | Cortar el titular con puntos suspensivos | Un titular cortado pierde la cifra que le da sentido |
+| D39 | **Reemplazada por D54.** Dirección B: lista en las columnas 1 a 3 desde y 156; 3 cifras apiladas en la columna 4 (a llamar, K4 y hallados 126 contra 115 con K7 de validación en texto menor) y razones frecuentes; corte y cohorte solo en la cabecera | Dirección A, cifras arriba de la lista | La lista gana 2 filas a la vista y el corte no se repite |
+| D40 | **Reemplazada por D51.** Titular de la página 1 con el motivo más común. Con un filtro de nombre largo suelta primero el abandono esperado, que ya da la tarjeta, y después el motivo | Cortar el titular con puntos suspensivos | Un titular cortado pierde la cifra que le da sentido |
 | D41 | Probabilidad con 1 decimal; «más de 99.9 %» si redondea a 100, y «menos de 0.1 %» si redondea a 0 (hoy no hay ninguno) | 4 decimales, como en el gold | El tutor lee un porcentaje; 99.97 % no cambia la decisión |
 | D42 | Grupos con 5 rasgos (género, nacionalidad, estado civil, edad y beca), sin «internacional», con hallados «3 de 16», tasa de abandono, recall con la raya de toda la cohorte y Brier | Los 6 rasgos | Internacional repite nacionalidad (C9) |
-| D43 | Pie izquierdo acortado: «Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0. Alumnos reales y anónimos, 2008/09 a 2018/19; institución renombrada.» El origen completo, con Portugal, queda en el overlay de origen | El texto de la §11 tal cual | Pasa por debajo de «Página 1 de 2» |
-| D44 | La página 2 no lleva el chip Carrera: mide al modelo en toda la cohorte | Chip en las 2 páginas | K2 por carrera, con 3 a 160 alumnos, no concluye, y el chip sugeriría que sí |
-| D45 | El panel del chip permite elegir un turno completo, además de cada carrera; la marca de cada opción dice «13 a llamar de 160» | Solo carreras | El turno nocturno es una pregunta real del tutor y son 2 carreras |
-| D46 | Página 2 en 4 paneles de 900 × 426: captura (modelo sólido, regla discontinua, azar punteado, capacidad en el color de acción, K7 en las 2 muestras), calibración con la tabla de deciles, grupos, y los 12 pesos mayores con la sensibilidad (las 3 variables ambiguas marcadas) | Los 26 pesos | Los 14 menores suman poco y no entran a 24 px por fila |
+| D43 | **Reemplazada por D54.** Pie izquierdo acortado: «Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0. Alumnos reales y anónimos, 2008/09 a 2018/19; institución renombrada.» El origen completo, con Portugal, queda en el overlay de origen | El texto de la §11 tal cual | Pasa por debajo de «Página 1 de 2» |
+| D44 | La página 2 no lleva filtros (D52 reemplazó el chip): mide al modelo en toda la cohorte | Chip en las 2 páginas | K2 por carrera, con 3 a 160 alumnos, no concluye, y el chip sugeriría que sí |
+| D45 | **Reemplazada por D52.** El panel del chip permite elegir un turno completo, además de cada carrera; la marca de cada opción dice «13 a llamar de 160» | Solo carreras | El turno nocturno es una pregunta real del tutor y son 2 carreras |
+| D46 | **Reemplazada por D56.** Página 2 en 4 paneles de 900 × 426: captura (modelo sólido, regla discontinua, azar punteado, capacidad en el color de acción, K7 en las 2 muestras), calibración con la tabla de deciles, grupos, y los 12 pesos mayores con la sensibilidad (las 3 variables ambiguas marcadas) | Los 26 pesos | Los 14 menores suman poco y no entran a 24 px por fila |
 | D47 | R4 cambia el texto de la razón cuando el alumno no inscribió unidades: «no inscribió unidades en el 1er semestre» en vez de «aprobó 0 de 0 unidades» (25 alumnos, 1 en la capacidad). Cambia solo el texto de `hecho_razon`, no las predicciones ni C14 | Dejar el texto del catálogo | «0 de 0» se lee como un error |
 | D48 | `Frase` de las 26 variables en `ml/desercion/catalogo.py`, con el sentido medido en que sube el riesgo; en una nominal, «… con más riesgo», porque la categoría del alumno es la de más riesgo. A las 5 de R3 se suman 21, y cambian 5 nombres de razones frecuentes y 3 titulares (Educación Básica, Equinocultura y Biocombustibles) | La etiqueta en minúscula en las 21 | «Evaluaciones en el 1er semestre» como razón de riesgo no dice si el riesgo sube con pocas o con muchas |
 | D49 | Las 45 cifras de los 4,424 alumnos y del entrenamiento (C2, C3, C4 por carrera, C5 del entrenamiento, C8 y C9) se prueban en Python y SQL, y `qa/cuadre.json` las declara en `fuera_del_modelo`. El cuadre falla si una cifra del manifiesto no está en `cifras` ni en `fuera_del_modelo`, y vale para todos los reportes | Una tabla de los 4,424 en el gold y en el modelo | Ningún visual la usa (ADR 0009 y 0013), el BPA la marcaría y metería en el modelo el resultado de 3,539 alumnos de entrenamiento en un reporte que no muestra el resultado (D12). Contar una tabla cargada solo para contarla no agrega un camino independiente |
 | D50 | La probabilidad en texto (D41) se redondea a la mitad hacia arriba sobre sus 4 decimales, en enteros: `textoProbabilidad` de `comun.js` calcula `diezmilesimas = Math.round(p * 10000)` y `decimas = Math.floor((diezmilesimas + 5) / 10)`. El DAX no cambia: `FORMAT` reduce a 15 dígitos significativos antes de redondear y da la mitad hacia arriba en las 885 filas. El caso del puesto 139 (`A2822`, 0.8865, «88.7 %») queda fijado en el cuadre | Redondear el producto en coma flotante: 9 de 885 diferían del modelo por 0.1 (el prototipo redondeaba 88.64999999999999) | El resultado dependería del binario y no de una regla (misma razón que D30), y el cuadre ya usa `ROUND_HALF_UP` (ADR 0014). Ninguna está en la capacidad ni es la primera de una opción del chip, así que ningún titular cambia |
+| D51 | Titulares de 90 caracteres como máximo. Página 1: «{n} alumnos a llamar {alcance}; {m} con {razón corta}», con la razón más común de las atendibles; si no entra, solo el sujeto. Página 2: lo que encuentra el modelo contra la regla | La razón más común a secas | Puede ser de contexto, que no ayuda en la llamada (con D40, Equinocultura decía «carrera con más riesgo») |
+| D52 | Carrera se elige con fotos (todas y las 4 con más alumnos a llamar) o con los filtros Carrera y Turno bajo el titular, sobre la tabla `Carrera`. Gestión y Servicio Social son una fila con sus 2 turnos. «Restablecer filtros» limpia todo con un marcador (ADR 0025) | El chip con panel sobre `SelectorCarrera` | El chip escondía las carreras detrás de un clic y mostraba Gestión dos veces |
+| D53 | Tema de la llamada: cada alumno queda en uno solo según sus 3 razones. Estudios, si alguna es de la familia «Avance del 1er semestre»; pagos, si alguna es de «Situación económica»; estudios y pagos, si tiene de las dos. Con el gold, 76, 52 y 5, que suman 133. Filtra los puntos y la lista, no las cifras. Vive en su propia tabla, relacionada con `Alumno` | Las razones más frecuentes, una por una | Un alumno tiene hasta 3 razones: las barras no sumaban 133 y no decían cuántas conversaciones de cada tipo hay. «Solo estudios» no afirma que el alumno esté al día en sus pagos |
+| D54 | Página 1: un punto por alumno a todo el ancho y, debajo, carreras, temas y lista. Superficie plana y riel compacto (ADR 0027). Pie con la fuente acortada | La lista en 3 columnas con 3 tarjetas de cifras (D39) | Con tarjetas y barras se parecía al reporte de Comercial. El punto muestra de un vistazo cuántos son 133 de 885 y dónde cae cada filtro |
+| D55 | «¿Cómo leer?» con marcadores numerados en cada bloque y el panel de 440 px a la derecha: 4 en la página 1 y 5 en la página 2 | Un panel con 7 secciones | El lector ubica cada explicación en la página |
+| D56 | Página 2 en 5 bloques: franjas de 284 puntos por método, curva completa en cantidad de alumnos, riesgo dicho contra lo que pasó, grupos y pesos. Las medidas técnicas y la tabla de 10 grupos pasan al panel de origen | 4 paneles con sus tablas al costado (D46) | El tutor lee alumnos, no puntos porcentuales; quien revisa el modelo encuentra las medidas en el origen |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

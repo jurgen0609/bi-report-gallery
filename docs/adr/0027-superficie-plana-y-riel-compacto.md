@@ -1,6 +1,6 @@
 # ADR 0027: un reporte puede ir sobre un solo plano y con el riel compacto
 
-- Estado: propuesta, se acepta con la firma del prototipo
+- Estado: aceptada
 - Fecha: 2026-12-14
 - Tramo: Rediseño visual, V4 R3b
 

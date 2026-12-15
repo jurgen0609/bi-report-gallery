@@ -1,45 +1,45 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.160.json",
-  "name": "Vitrina operativa (oscuro)",
+  "name": "Brezania (oscuro)",
   "dataColors": [
-    "#7D8794",
-    "#C9D1DA",
-    "#A3ACB8"
+    "#61D0E5",
+    "#6D7679",
+    "#A7B4B7"
   ],
-  "foreground": "#E8ECF1",
-  "foregroundNeutralSecondary": "#A3ACB8",
-  "background": "#22262B",
-  "backgroundLight": "#16191D",
-  "backgroundNeutral": "#2E3642",
-  "tableAccent": "#7D8794",
-  "good": "#A3ACB8",
+  "foreground": "#E9F0F2",
+  "foregroundNeutralSecondary": "#A7B4B7",
+  "background": "#141E20",
+  "backgroundLight": "#0D1416",
+  "backgroundNeutral": "#233033",
+  "tableAccent": "#61D0E5",
+  "good": "#4FBF8A",
   "neutral": "#E2B04B",
   "bad": "#FF7B66",
-  "maximum": "#7D8794",
-  "center": "#C9D1DA",
-  "minimum": "#22262B",
-  "hyperlink": "#7D8794",
-  "visitedHyperlink": "#7D8794",
+  "maximum": "#61D0E5",
+  "center": "#6D7679",
+  "minimum": "#141E20",
+  "hyperlink": "#61D0E5",
+  "visitedHyperlink": "#61D0E5",
   "textClasses": {
     "callout": {
       "fontSize": 60,
       "fontFace": "Segoe UI",
-      "color": "#E8ECF1"
+      "color": "#E9F0F2"
     },
     "title": {
       "fontSize": 18.0,
       "fontFace": "Segoe UI Semibold",
-      "color": "#E8ECF1"
+      "color": "#E9F0F2"
     },
     "header": {
       "fontSize": 18.0,
       "fontFace": "Segoe UI Semibold",
-      "color": "#E8ECF1"
+      "color": "#E9F0F2"
     },
     "label": {
       "fontSize": 13.5,
       "fontFace": "Segoe UI",
-      "color": "#A3ACB8"
+      "color": "#A7B4B7"
     }
   },
   "visualStyles": {
@@ -47,10 +47,10 @@
       "*": {
         "background": [
           {
-            "show": true,
+            "show": false,
             "color": {
               "solid": {
-                "color": "#22262B"
+                "color": "#141E20"
               }
             },
             "transparency": 0
@@ -58,10 +58,10 @@
         ],
         "border": [
           {
-            "show": true,
+            "show": false,
             "color": {
               "solid": {
-                "color": "#2E3642"
+                "color": "#141E20"
               }
             },
             "radius": 0
@@ -78,7 +78,7 @@
             "fontSize": 18.0,
             "fontColor": {
               "solid": {
-                "color": "#E8ECF1"
+                "color": "#E9F0F2"
               }
             }
           }
@@ -96,7 +96,7 @@
           {
             "color": {
               "solid": {
-                "color": "#16191D"
+                "color": "#0D1416"
               }
             }
           }

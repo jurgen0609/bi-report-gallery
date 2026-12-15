@@ -27,22 +27,13 @@ Resultado: **cumple**.
 
 ## Cobertura
 
-El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 10 colores
+El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 14 colores
 distintos. Todo color que no es token tiene que estar en la lista de colores sin rol:
 
 | Color | Por qué no es token |
 |---|---|
 
-**8 color(es) sin token ni rol:**
-
-- `#16191D`: desercion-educacion.Report/StaticResources/RegisteredResources/p1.svg, desercion-educacion.Report/StaticResources/RegisteredResources/p2.svg, desercion-educacion.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json
-- `#22262B`: desercion-educacion.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json
-- `#2E3642`: desercion-educacion.Report/StaticResources/RegisteredResources/p1.svg, desercion-educacion.Report/StaticResources/RegisteredResources/p2.svg, desercion-educacion.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json
-- `#6FA3FF`: desercion-educacion.Report/StaticResources/RegisteredResources/p1.svg, desercion-educacion.Report/StaticResources/RegisteredResources/p2.svg
-- `#7D8794`: desercion-educacion.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json
-- `#A3ACB8`: desercion-educacion.Report/StaticResources/RegisteredResources/p1.svg, desercion-educacion.Report/StaticResources/RegisteredResources/p2.svg, desercion-educacion.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json
-- `#C9D1DA`: desercion-educacion.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json
-- `#E8ECF1`: desercion-educacion.Report/StaticResources/RegisteredResources/p1.svg, desercion-educacion.Report/StaticResources/RegisteredResources/p2.svg, desercion-educacion.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json
+Ningún otro color: los pares medidos son los colores que se pintan.
 
 ## Límites de la medición
 

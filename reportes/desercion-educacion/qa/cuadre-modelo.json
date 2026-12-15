@@ -1,7 +1,7 @@
 {
-  "medido": "2026-12-14 14:16",
+  "medido": "2026-12-14 22:55",
   "desktop": "2.160.1233.0 (26.11)+c7736d51e1221b7978546b3998b0728e3c283091",
-  "huella": "0ec427743c89aaf585657bce0f4c193cfab731d9cd6db1130c84157635b1f92d",
+  "huella": "fbb775e28f363739aa468beaca579946b950953e0997b45bccc7985f6db781f6",
   "cifras": [
     {"codigo": "c05_prueba", "esperado": "885", "obtenido": 885, "cuadra": true},
     {"codigo": "c05_prueba_abandonos", "esperado": "284", "obtenido": 284, "cuadra": true},

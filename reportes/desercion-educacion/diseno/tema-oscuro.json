@@ -47,7 +47,7 @@
       "*": {
         "background": [
           {
-            "show": true,
+            "show": false,
             "color": {
               "solid": {
                 "color": "#141E20"
@@ -58,13 +58,13 @@
         ],
         "border": [
           {
-            "show": true,
+            "show": false,
             "color": {
               "solid": {
                 "color": "#141E20"
               }
             },
-            "radius": 12
+            "radius": 0
           }
         ],
         "dropShadow": [
