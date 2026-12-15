@@ -124,7 +124,7 @@ const CIFRAS_CONTROL = [
     nombre: "C3 Clases",
     valor: (v) => `Abandona ${v("c03_abandona")}, no abandona ${v("c03_no_abandona")}`,
   },
-  { codigo: "c04", nombre: "C4 Carreras", valor: (v) => `${v("c04_carreras")}, con 2 que se dictan en dos turnos` },
+  { codigo: "c04", nombre: "C4 Carreras", valor: (v) => `${v("c04_carreras")}, cada una en un solo turno` },
   {
     codigo: "c05",
     nombre: "C5 Partición",

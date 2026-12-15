@@ -1,7 +1,7 @@
 """Pruebas de la convención de formato de las cifras de cada reporte (wireframe del reporte).
 
 Entradas  : las medidas y los visuales Deneb del PBIP de ``finanzas-banca``, de
-            ``operaciones-mineria`` y de ``comercial-banca``.
+            ``operaciones-mineria``, de ``comercial-banca`` y de ``desercion-educacion``.
 Salidas   : una prueba por regla y por reporte: locale de las medidas, separadores,
             abreviaturas y unidad de los tooltips.
 """
@@ -24,8 +24,11 @@ class Reporte:
     graficos_deneb: int
     # Todo format() de un tooltip declara su unidad: la alternancia de unidades del reporte.
     unidades: str
-    # Gráficos sin tooltip a propósito: su visual queda debajo de otro y no recibe el puntero.
+    # Gráficos sin tooltip a propósito: su visual queda debajo de otro y no recibe el puntero, o el
+    # prototipo firmado no lo dibuja.
     sin_tooltip: frozenset[str] = frozenset()
+    # Cultura con que las medidas formatean los textos.
+    locale: str = "es-PE"
 
     @property
     def carpeta_pbip(self) -> Path:
@@ -47,7 +50,8 @@ class Reporte:
 
     @property
     def patron_formato_sin_unidad(self) -> re.Pattern[str]:
-        return re.compile(rf"format\([^()]*\)(?!\s*\+\s*' (?:{self.unidades})')")
+        # El argumento admite un nivel de paréntesis: ``format(round(x * 100) / 100, ',.1f')``.
+        return re.compile(rf"format\((?:[^()]|\([^()]*\))*\)(?!\s*\+\s*' (?:{self.unidades})')")
 
 
 REPORTES = [
@@ -58,6 +62,15 @@ REPORTES = [
         graficos_deneb=6,
         unidades="M|K|%|pp|solicitudes",
         sin_tooltip=frozenset({"p2_grf_colocaciones"}),
+    ),
+    # Los porcentajes de la calibración son los únicos con format() en un tooltip; la curva y las
+    # franjas de la página 2 no llevan tooltip, igual que el prototipo.
+    Reporte(
+        "desercion-educacion",
+        graficos_deneb=6,
+        unidades="%",
+        sin_tooltip=frozenset({"p2_grf_curva", "p2_grf_franjas"}),
+        locale="en-US",
     ),
 ]
 CASOS_DENEB = [
@@ -88,7 +101,7 @@ def buscar_valores(nodo: object, clave: str) -> list:
 def test_las_medidas_escriben_con_la_locale_de_la_convencion(reporte: Reporte) -> None:
     texto = reporte.ruta_medidas.read_text(encoding="utf-8")
 
-    assert "measure 'PA Locale' = \"es-PE\"" in texto
+    assert f"measure 'PA Locale' = \"{reporte.locale}\"" in texto
     assert '"es-ES"' not in texto
 
 

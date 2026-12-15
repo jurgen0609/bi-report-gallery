@@ -418,8 +418,9 @@ Portugal, va en el panel de origen. Posiciones, titulares y cifras de referencia
 - Los 12 pesos mayores del modelo (D35), con las variables de fecha dudosa marcadas y lo que encuentra sin ellas.
 
 **Overlays.** «¿Cómo leer?», con marcadores numerados por página (D55), y «Origen y cifras de control»: cita de UCI y
-licencia, origen real y nombre ficticio, enlace a la ficha del modelo, créditos de las fotos, las medidas técnicas (recall,
-PR-AUC, Brier) con la tabla de los 10 grupos, y C1 a C16 con su estado.
+licencia, origen real y nombre ficticio, la ficha del modelo por su ruta, créditos de las fotos, las medidas técnicas (recall,
+PR-AUC, Brier) con la tabla de los 10 grupos, y C1 a C16 con su estado. La cita, la ficha y los créditos van como texto,
+no como enlaces: el HTML Content no abre pestañas nuevas en el servicio (verificado en R5).
 
 Si el modelo no pasa el umbral de entrada, las dos páginas quedan con la regla como método de la lista y el titular
 de la página 2 lo dice.
@@ -491,7 +492,7 @@ Jurgen el 2026-12-14: tampoco mueven una predicción.
 | D54 | Página 1: un punto por alumno a todo el ancho y, debajo, carreras, temas y lista. Superficie plana y riel compacto (ADR 0027). Pie con la fuente acortada | La lista en 3 columnas con 3 tarjetas de cifras (D39) | Con tarjetas y barras se parecía al reporte de Comercial. El punto muestra de un vistazo cuántos son 133 de 885 y dónde cae cada filtro |
 | D55 | «¿Cómo leer?» con marcadores numerados en cada bloque y el panel de 440 px a la derecha: 4 en la página 1 y 5 en la página 2 | Un panel con 7 secciones | El lector ubica cada explicación en la página |
 | D56 | Página 2 en 5 bloques: franjas de 284 puntos por método, curva completa en cantidad de alumnos, riesgo dicho contra lo que pasó, grupos y pesos. Las medidas técnicas y la tabla de 10 grupos pasan al panel de origen | 4 paneles con sus tablas al costado (D46) | El tutor lee alumnos, no puntos porcentuales; quien revisa el modelo encuentra las medidas en el origen |
-| D57 | La foto de una carrera y el tema no se suman: elegir uno suelta el otro, como hace Power BI con la selección de dos visuales. Para ver un tema dentro de una carrera, la carrera se elige en el filtro Carrera, que convive con el tema. El prototipo hace lo mismo | La foto en un estado propio, con una tabla desconectada; o sumar con Ctrl+clic | Una tabla desconectada también se elige con una selección, y se suelta igual al hacer clic en otro visual: solo un filtro convive con una selección. Ctrl+clic no se descubre sin leer la ayuda. El filtro Carrera ya da el cruce, verificado en el servicio en R5 |
+| D57 | La foto de una carrera y el tema no se suman: elegir uno suelta el otro, como hace Power BI con la selección de dos visuales. Para ver un tema dentro de una carrera, la carrera se elige en el filtro Carrera, que convive con el tema. El prototipo hace lo mismo | La foto en un estado propio, con una tabla desconectada; o sumar con Ctrl+clic | Una tabla desconectada también se elige con una selección, y se suelta igual al hacer clic en otro visual: solo un filtro convive con una selección. Ctrl+clic sí suma foto y tema en el servicio (verificado en R5), pero no se descubre solo: la ayuda de «De qué trata la llamada» lo dice. El filtro Carrera ya da el cruce, verificado en el servicio en R5 |
 
 ## 13. Fuentes consultadas el 2026-12-13
 
