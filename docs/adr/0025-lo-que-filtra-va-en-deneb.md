@@ -2,6 +2,7 @@
 
 - Estado: aceptada
 - Fecha: 2026-12-14
+- Modificada: 2026-12-15, V4 Deserción, R6
 - Tramo: Rediseño visual, F3b
 
 ## Contexto
@@ -29,6 +30,11 @@ reconstruir los reportes se midió en el servicio con un informe de prueba (`red
   0010: sigue valiendo para lo que dibuja, no para lo que se hace clic para filtrar.
 - **El botón «Restablecer» es un marcador** sin filtros ni selecciones, nunca la acción «Limpiar todos los
   segmentadores». El marcador deja los slicers en «Todas» y apaga la selección de los gráficos.
+- **El marcador declara ocultos los visuales que su página arranca ocultos** (`display.mode: hidden`), porque el servicio
+  muestra los que un marcador de página completa no lista, aunque su `visual.json` diga `isHidden`. En Deserción, sin
+  esa declaración, «Restablecer filtros» abrió a la vez los dos overlays de la página 1. Se descartó acotarlo con
+  `applyOnlyToTargetVisuals`, porque cambia el alcance del borrado de filtros y de selecciones ya probado, y
+  `suppressDisplay`, porque no se sabe si deja de limpiar la selección cruzada.
 - **Las fotos viven en una tabla del modelo**, una fila por foto con la imagen como texto base64, de 23 KB o menos, con su
   crédito en el archivo `CREDITOS.md` que escribe `herramientas/fotos.py`.
 
@@ -44,8 +50,9 @@ reconstruir los reportes se midió en el servicio con un informe de prueba (`red
 
 ## Consecuencias
 
-Cada reporte con tarjetas que filtran necesita un marcador de restablecer por página, y su prueba de navegación debe
-cubrir el botón. `herramientas/fotos.py` y `pruebas/unitarias/test_fotos.py` protegen el tope de 23 KB, la licencia
+Cada reporte con tarjetas que filtran necesita un marcador de restablecer por página con filtros o selección, y su
+prueba de navegación debe cubrir el botón. `pruebas/unitarias/test_marcadores.py` vigila que todo marcador de página
+completa declare ocultos los visuales que su página arranca ocultos. `herramientas/fotos.py` y `pruebas/unitarias/test_fotos.py` protegen el tope de 23 KB, la licencia
 abierta y el crédito de cada foto. Un HTML Content al que se le pida filtrar se rehace como Deneb. La sombra, el radio y
 el fondo de los contenedores no pasan por este ADR: el comodín del tema no los dibuja en el servicio y se declaran por
 visual, como lo anota la bitácora de `docs/planes/rediseno-visual.md` en su entrada de F3b.
