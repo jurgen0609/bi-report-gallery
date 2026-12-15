@@ -21,7 +21,7 @@ igual en las 2 páginas, salvo la página activa y la fila de filtros:
 | Filtro Carrera | x 194.8, y 72, 260 x 32; solo en la página 1 | lista desplegable de 15 nombres, con «Todas» | la etiqueta y la línea bajo el valor | el slicer |
 | Filtro Turno | x 536.8, y 72, 120 x 32; solo en la página 1 | lista desplegable: «Todos», diurno y nocturno | la etiqueta y la línea bajo el valor | el slicer |
 | Corte | a continuación de los filtros, y 72 | «Corte: cierre del 1er semestre». Es el único lugar del corte | nada | el texto |
-| «Restablecer filtros» | x 1589.2, y 24, 148 x 44 | ícono y texto, sin relleno | nada | el botón, con un marcador sin filtros ni selecciones ([ADR 0025](../../../docs/adr/0025-lo-que-filtra-va-en-deneb.md)) |
+| «Restablecer filtros» | x 1589.2, y 24, 148 x 44 | ícono y texto, sin relleno | nada | el botón, con un marcador sin filtros ni selecciones que declara ocultos los 10 visuales de sus overlays ([ADR 0025](../../../docs/adr/0025-lo-que-filtra-va-en-deneb.md)) |
 | «¿Cómo leer?» | x 1761.2, y 24, 110.8 x 44 | ícono y texto, sin relleno | nada | el botón, que abre la ayuda |
 | Contenido | x 136, y 128, 1736 x 904 (hasta y 1032) | los visuales | nada | todo |
 | Pie | y 1046 | «Origen y cifras de control» a la izquierda, «Página n de 2» al centro y la fuente a la derecha | número de página y fuente | el botón que abre el origen |
