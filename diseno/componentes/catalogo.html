@@ -70,19 +70,21 @@
   </section>
 </template>
 <script>
+  // Solo la superficie flotante dibuja sombra: la tarjeta de muestra no aparece en las marcas por luz.
   // La sección de Plenabank suma la sombra de 2 capas de la maqueta, para compararla en la firma.
   const MARCAS = [
-    ["plenabank", "Plenabank", "claro, superficie flotante"],
-    ["brezania", "Brezania", "oscuro, superficie por luz"],
-    ["cuprandes", "Cuprandes", "oscuro, superficie por luz"],
-    ["p1", "Mesa de servicio (P1)", "claro, superficie flotante"],
+    ["plenabank", "Plenabank", "claro, superficie flotante", true],
+    ["brezania", "Brezania", "oscuro, superficie por luz", false],
+    ["cuprandes", "Cuprandes", "oscuro, superficie por luz", false],
+    ["p1", "Mesa de servicio (P1)", "claro, superficie flotante", true],
   ];
   const plantilla = document.getElementById("seccion");
-  for (const [marca, nombre, direccion] of MARCAS) {
+  for (const [marca, nombre, direccion, conSombra] of MARCAS) {
     const seccion = plantilla.content.firstElementChild.cloneNode(true);
     seccion.dataset.marca = marca;
     seccion.querySelector("h2").textContent = nombre;
     seccion.querySelector(".encabezado span").textContent = `${direccion}. Datos de ejemplo`;
+    if (!conSombra) seccion.querySelector(".muestra-sombra").remove();
     if (marca === "plenabank") {
       const comparacion = seccion.querySelector(".muestra-sombra").cloneNode(true);
       comparacion.classList.add("dos-capas");
