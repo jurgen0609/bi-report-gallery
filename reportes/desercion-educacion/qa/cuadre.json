@@ -213,7 +213,10 @@
       "resumen",
       "CodigoCarrera",
       "Carrera",
-      "Turno"
+      "Turno",
+      "Variable1",
+      "Variable2",
+      "Variable3"
     ]
   },
   "referencias": [

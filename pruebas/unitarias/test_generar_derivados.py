@@ -1,21 +1,28 @@
-"""Pruebas de los derivados de un reporte rediseñado: chrome, Vega, medidas de color y catálogo.
+"""Pruebas de los derivados de un reporte rediseñado: chrome, Vega, color, contenedor y catálogo.
 
 Entradas  : ``herramientas.generar_derivados``, las capas de ``diseno/`` y los reportes cero.
 Salidas   : una prueba por regla de generación.
 """
 
+import json
+import shutil
 from pathlib import Path
 
 import pytest
 
 from herramientas.componer_tokens import componer_estilo
+from herramientas.gate_qa import revisar_diseno
 from herramientas.generar_derivados import (
     COLORES_RIEL,
+    PATRON_VISUALES,
+    aplicar_contenedor,
     armar_config_vega,
+    armar_contenedor,
     armar_medidas_color,
     armar_tema_chrome,
     armar_variables_marcas,
     derivados_reporte,
+    es_superficie,
     nombrar_medida_color,
     reemplazar_medidas_color,
 )
@@ -34,6 +41,22 @@ TABLA = (
     "\n"
     "\tcolumn Columna1\n"
 )
+ESTILO_PLANO = {
+    "nivel": "operativo",
+    "marca": "brezania",
+    "direccion": {
+        "modo": "oscuro",
+        "superficie": "plana",
+        "radio": "recto",
+        "riel": "compacto",
+    },
+}
+APAGADO = {"expr": {"Literal": {"Value": "false"}}}
+REDISENADOS = [
+    ruta.parents[1]
+    for ruta in sorted(RAIZ.glob("reportes/*/diseno/tokens.json"))
+    if derivados_reporte(ruta.parents[1])
+]
 
 
 @pytest.fixture(scope="module")
@@ -55,6 +78,15 @@ def test_el_tema_del_chrome_no_escribe_colores_fuera_de_los_iconos(tokens: dict)
     assert PATRON_COLOR_LITERAL.findall(str(tema["colores"])) == []
     assert tema["plantilla"] == "ejecutivo-84"
     assert "corte" not in tema["geometria"]
+
+
+def test_el_riel_compacto_reemplaza_al_ancho_y_deja_la_marca_para_los_datos():
+    tokens = componer_estilo(RAIZ, ESTILO_PLANO)
+    tema = armar_tema_chrome(tokens, "operativo", "reportes/x/diseno/tokens.json")
+    assert "rielAncho" not in tema["geometria"]
+    assert tema["geometria"]["rielCompacto"]["filtros"]["y"] > tema["geometria"]["titular"]["y"]
+    assert tema["colores"]["rielPaginaActiva"] == "{color.oscuro.tinta}"
+    assert PATRON_COLOR_LITERAL.findall(str(tema["colores"])) == []
 
 
 def test_la_config_de_vega_toma_el_foco_de_los_tokens(tokens: dict):
@@ -86,6 +118,100 @@ def test_una_tabla_sin_la_columna_se_rechaza(tokens: dict):
 
 def test_un_reporte_con_superficie_vigente_no_tiene_derivados_nuevos():
     assert derivados_reporte(RAIZ / "reportes" / "comercial-banca") == {}
+
+
+def leer_literales(contenedor: dict, nombre: str) -> dict[str, str]:
+    """Deja cada propiedad del contenedor con su literal."""
+    literales = {}
+    for clave, valor in contenedor[nombre][0]["properties"].items():
+        expresion = valor["solid"]["color"] if "solid" in valor else valor
+        literales[clave] = expresion["expr"]["Literal"]["Value"]
+    return literales
+
+
+def armar_visual(contenedor: dict) -> str:
+    """Arma un ``visual.json`` mínimo con el contenedor dado."""
+    visual = {"name": "kpi", "visual": {"visualType": "x", "visualContainerObjects": contenedor}}
+    return json.dumps(visual, ensure_ascii=False, indent=2)
+
+
+def test_el_contenedor_flotante_lleva_los_literales_probados_en_el_servicio(tokens: dict):
+    contenedor = armar_contenedor(tokens)
+    assert leer_literales(contenedor, "background") == {
+        "show": "true",
+        "color": "'#FFFFFF'",
+        "transparency": "0D",
+    }
+    assert leer_literales(contenedor, "border")["show"] == "true"
+    assert leer_literales(contenedor, "dropShadow") == {
+        "show": "true",
+        "position": "'Outer'",
+        "preset": "'Custom'",
+        "color": "'#000000'",
+        "transparency": "93D",
+        "angle": "90D",
+        "shadowDistance": "6D",
+        "shadowBlur": "20D",
+        "shadowSpread": "0D",
+    }
+
+
+def test_el_contenedor_por_luz_apaga_la_sombra_y_conserva_el_radio():
+    direccion = {"modo": "oscuro", "superficie": "luz", "radio": "suave"}
+    estilo = {"nivel": "operativo", "marca": "brezania", "direccion": direccion}
+    contenedor = armar_contenedor(componer_estilo(RAIZ, estilo))
+    assert leer_literales(contenedor, "dropShadow") == {"show": "false"}
+    assert leer_literales(contenedor, "border")["radius"] == "12D"
+
+
+def test_la_superficie_plana_apaga_la_caja_del_visual():
+    contenedor = armar_contenedor(componer_estilo(RAIZ, ESTILO_PLANO))
+    assert leer_literales(contenedor, "background")["show"] == "false"
+    assert leer_literales(contenedor, "border")["show"] == "false"
+    assert leer_literales(contenedor, "dropShadow") == {"show": "false"}
+    primera = aplicar_contenedor(armar_visual({}), contenedor)
+    assert aplicar_contenedor(primera, contenedor) == primera
+
+
+def test_un_visual_sin_superficie_no_se_toca(tokens: dict):
+    texto = armar_visual({"background": [{"properties": {"show": APAGADO}}]})
+    assert aplicar_contenedor(texto, armar_contenedor(tokens)) == texto
+    grupo = '{"name": "grp", "visualGroup": {}}'
+    assert aplicar_contenedor(grupo, armar_contenedor(tokens)) == grupo
+
+
+def test_aplicar_el_contenedor_conserva_lo_demas_y_el_formato_de_desktop(tokens: dict):
+    contenedor = armar_contenedor(tokens)
+    titulo = [{"properties": {"show": APAGADO}}]
+    primera = aplicar_contenedor(armar_visual({"title": titulo}), contenedor)
+    objetos = json.loads(primera)["visual"]["visualContainerObjects"]
+    assert objetos == {"title": titulo, **contenedor}
+    compacto = json.dumps(json.loads(primera))
+    assert aplicar_contenedor(compacto, contenedor) == compacto
+
+
+def listar_superficies(carpeta: Path) -> list[Path]:
+    return [
+        ruta
+        for ruta in sorted(carpeta.glob(PATRON_VISUALES))
+        if es_superficie(json.loads(ruta.read_text(encoding="utf-8")))
+    ]
+
+
+# Un reporte rediseñado que no tiene visuales no tiene contenedor que revisar: entra al tenerlos.
+CON_SUPERFICIES = [carpeta for carpeta in REDISENADOS if listar_superficies(carpeta)]
+
+
+@pytest.mark.parametrize("carpeta", CON_SUPERFICIES, ids=lambda carpeta: carpeta.name)
+def test_el_gate_detecta_un_visual_sin_su_contenedor(carpeta: Path, tmp_path: Path):
+    copia = tmp_path / carpeta.name
+    shutil.copytree(carpeta, copia, ignore=shutil.ignore_patterns("*.abf"))
+    superficies = listar_superficies(copia)
+    visual = json.loads(superficies[0].read_text(encoding="utf-8"))
+    del visual["visual"]["visualContainerObjects"]["background"]
+    superficies[0].write_text(json.dumps(visual), encoding="utf-8")
+    relativa = superficies[0].relative_to(copia).as_posix()
+    assert f"{carpeta.name}: {relativa} desactualizado" in revisar_diseno(copia)
 
 
 def test_el_catalogo_trae_una_regla_por_marca():

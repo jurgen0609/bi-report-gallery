@@ -31,3 +31,5 @@ agrega un ADR que la reemplaza.
 | [0023](0023-modelo-de-desercion.md) | El modelo de Deserción carga la cohorte de prueba y cuadra 138 de sus 183 cifras | V4 Deserción, R4 | 2026-12-14 | aceptada |
 | [0024](0024-tokens-en-capas-y-paleta-por-empresa.md) | Los tokens se componen en capas, la paleta es de la empresa y las cifras llevan huella | Rediseño visual, F1 | 2026-12-14 | aceptada |
 | [0025](0025-lo-que-filtra-va-en-deneb.md) | Lo que filtra va en Deneb, HTML Content solo recibe y el restablecer es un marcador | Rediseño visual, F3b | 2026-12-14 | aceptada |
+| [0026](0026-contenedor-explicito-por-visual.md) | El contenedor de cada visual va explícito y se genera desde los tokens | Rediseño visual, V4 R3b | 2026-12-14 | aceptada |
+| [0027](0027-superficie-plana-y-riel-compacto.md) | Un reporte puede ir sobre un solo plano y con el riel compacto | Rediseño visual, V4 R3b | 2026-12-14 | aceptada |

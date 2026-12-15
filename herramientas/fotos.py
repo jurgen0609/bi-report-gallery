@@ -5,7 +5,8 @@ Entradas  : con ``buscar``, pares ``categoria=término`` y la red hacia api.open
             carpeta.
 Salidas   : con ``buscar``, ``candidatas/<categoria>-<n>.jpg`` y ``candidatas.json``, una entrada
             por foto con la forma del manifiesto; con ``preparar``, ``fotos.csv`` (una fila por
-            foto, con la imagen como texto base64) y ``CREDITOS.md`` (un crédito por foto).
+            foto, con la imagen como texto base64), ``recortes/<id>.jpg`` (las mismas imágenes,
+            para el prototipo) y ``CREDITOS.md`` (un crédito por foto).
 Ejecución : ``.venv/Scripts/python -m herramientas.fotos buscar --salida <carpeta> <par>...``
             y ``.venv/Scripts/python -m herramientas.fotos preparar <carpeta>/fotos.json``;
             reejecutable, reescribe sus salidas.
@@ -40,6 +41,9 @@ PASO_CALIDAD = 5
 FACTOR_REDUCCION = 0.9
 REDUCCIONES_MAXIMAS = 6
 PREFIJO_DATA_URI = "data:image/jpeg;base64,"
+# Separación entre las 4 fotos de un mosaico, en píxeles del recorte final.
+SEPARACION_MOSAICO = 4
+FOTOS_POR_MOSAICO = 4
 COLUMNAS_CSV = ["IdFoto", "Categoria", "Foto", "Bytes"]
 SEGUNDOS_ESPERA_CURL = "40"
 
@@ -122,11 +126,14 @@ def validar_entrada(entrada: dict) -> None:
         entrada: una foto del manifiesto.
 
     Raises:
-        ValueError: si falta un campo, o si la licencia no es abierta.
+        ValueError: si falta un campo, la licencia no es abierta o el mosaico no trae 4 fotos.
     """
-    for campo in ("id", "categoria", "archivo", "licencia", "atribucion", "origen"):
+    imagen = "mosaico" if "mosaico" in entrada else "archivo"
+    for campo in ("id", "categoria", imagen, "licencia", "atribucion", "origen"):
         if not entrada.get(campo):
             raise ValueError(f"Foto inválida en el manifiesto, falta {campo}: {entrada}")
+    if imagen == "mosaico" and len(entrada["mosaico"]) != FOTOS_POR_MOSAICO:
+        raise ValueError(f"El mosaico {entrada['id']} lleva {FOTOS_POR_MOSAICO} fotos")
     licencia = entrada["licencia"].split()[0].lower()
     if licencia not in LICENCIAS_ABIERTAS:
         raise ValueError(f"Licencia no admitida en {entrada['id']}: {entrada['licencia']}")
@@ -147,6 +154,30 @@ def recortar(
         La foto recortada, en RGB.
     """
     return ImageOps.fit(imagen.convert("RGB"), (ancho, alto), Image.Resampling.LANCZOS, 0, centro)
+
+
+def componer_mosaico(rutas: list[Path], ancho: int, alto: int) -> Image.Image:
+    """Arma una foto con otras 4, en dos filas de dos, para la tarjeta que reúne a todas.
+
+    Args:
+        rutas: archivos de las 4 fotos, por filas.
+        ancho: ancho final en píxeles.
+        alto: alto final en píxeles.
+
+    Returns:
+        El mosaico en RGB, con una separación negra entre fotos.
+    """
+    celda = ((ancho - SEPARACION_MOSAICO) // 2, (alto - SEPARACION_MOSAICO) // 2)
+    mosaico = Image.new("RGB", (ancho, alto))
+    for indice, ruta in enumerate(rutas):
+        fila, columna = divmod(indice, 2)
+        esquina = (
+            columna * (celda[0] + SEPARACION_MOSAICO),
+            fila * (celda[1] + SEPARACION_MOSAICO),
+        )
+        with Image.open(ruta) as origen:
+            mosaico.paste(recortar(origen, *celda, (0.5, 0.5)), esquina)
+    return mosaico
 
 
 def comprimir(imagen: Image.Image, maximo_bytes: int) -> tuple[bytes, int]:
@@ -195,7 +226,8 @@ def preparar_foto(entrada: dict, carpeta: Path, ancho: int, alto: int, maximo: i
     """Recorta y comprime una foto del manifiesto.
 
     Args:
-        entrada: foto del manifiesto, con ``centro`` opcional.
+        entrada: foto del manifiesto, con ``centro`` opcional; o un mosaico, con los archivos de
+            sus 4 fotos en ``mosaico`` en lugar de ``archivo``.
         carpeta: carpeta del manifiesto, donde está el archivo de origen.
         ancho: ancho final en píxeles.
         alto: alto final en píxeles.
@@ -205,9 +237,14 @@ def preparar_foto(entrada: dict, carpeta: Path, ancho: int, alto: int, maximo: i
         Una fila de ``fotos.csv``, con la calidad usada.
     """
     validar_entrada(entrada)
-    centro = tuple(entrada.get("centro", (0.5, 0.5)))
-    with Image.open(carpeta / entrada["archivo"]) as origen:
-        jpeg, calidad = comprimir(recortar(origen, ancho, alto, centro), maximo)
+    if "mosaico" in entrada:
+        rutas = [carpeta / archivo for archivo in entrada["mosaico"]]
+        recorte = componer_mosaico(rutas, ancho, alto)
+    else:
+        centro = tuple(entrada.get("centro", (0.5, 0.5)))
+        with Image.open(carpeta / entrada["archivo"]) as origen:
+            recorte = recortar(origen, ancho, alto, centro)
+    jpeg, calidad = comprimir(recorte, maximo)
     logger.info("Preparada %s: %d bytes, calidad %d", entrada["id"], len(jpeg), calidad)
     return {
         "IdFoto": entrada["id"],
@@ -228,6 +265,19 @@ def escribir_csv(filas: list[dict], ruta: Path) -> None:
         escritor = csv.DictWriter(archivo, fieldnames=COLUMNAS_CSV, lineterminator="\n")
         escritor.writeheader()
         escritor.writerows(filas)
+
+
+def escribir_recortes(filas: list[dict], carpeta: Path) -> None:
+    """Escribe cada foto de la tabla como archivo JPEG, con los mismos bytes que su texto base64.
+
+    Args:
+        filas: filas devueltas por ``preparar_foto``.
+        carpeta: carpeta destino; se crea si falta.
+    """
+    carpeta.mkdir(exist_ok=True)
+    for fila in filas:
+        jpeg = base64.b64decode(fila["Foto"].removeprefix(PREFIJO_DATA_URI))
+        (carpeta / f"{fila['IdFoto']}.jpg").write_bytes(jpeg)
 
 
 def escribir_creditos(entradas: list[dict], ruta: Path) -> None:
@@ -267,6 +317,7 @@ def ejecutar_preparar(ruta_manifiesto: Path) -> int:
             logger.error("No se pudo preparar %s: %s", entrada.get("id"), error)
             return 1
     escribir_csv(filas, carpeta / "fotos.csv")
+    escribir_recortes(filas, carpeta / "recortes")
     escribir_creditos(manifiesto["fotos"], carpeta / "CREDITOS.md")
     logger.info("Escritas %d fotos en %s", len(filas), carpeta / "fotos.csv")
     return 0

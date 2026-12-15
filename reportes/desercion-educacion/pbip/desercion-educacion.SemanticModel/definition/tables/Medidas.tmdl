@@ -1096,6 +1096,158 @@ table Medidas
 		lineageTag: 77d06db8-58a0-5a48-9f4e-6129a30b3831
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
+	/// Propósito : color del rol lienzo, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Lienzo' = "#0D1416"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 7ebe7afb-1da7-52e5-b329-e49080fd118b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol panel, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Panel' = "#141E20"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: de3416f0-0820-55dc-b5a4-96a4385c542e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol borde, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Borde' = "#233033"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 42322bf6-497d-5068-834d-a5db6d3f3f6d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol tinta, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Tinta' = "#E9F0F2"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 4d2c8572-ed20-5571-9812-c717facaa877
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol tintaSuave, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Tinta Suave' = "#A7B4B7"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: db23b84a-4817-5d72-918f-1965ffef6417
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol accion, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Accion' = "#61D0E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f572c7dc-8959-5ca9-924b-36b55a40b679
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol accionSuave, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Accion Suave' = "#0E3C44"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 711ef82e-09be-59b0-8c7c-bb7e04f74c72
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol marcaTinta, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Marca Tinta' = "#B0E9F5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: cbdaf339-99b2-592b-aba9-848f0f0f51ba
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol contexto, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Contexto' = "#6D7679"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 7f68528d-c24a-5017-ac7d-50fa0f3ce1ac
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol sobreAccion, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Sobre Accion' = "#0D1416"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: ad044826-252f-58df-b363-f4eb76c4f587
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol principal, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Principal' = "#61D0E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 6501df93-4718-5a4b-a25a-24c42b61113c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol serieSecundaria, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Serie Secundaria' = "#6D7679"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 94da9164-1532-50c7-ba17-db873bbd9ba1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bordePanel, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Borde Panel' = "#233033"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 7744a855-70ab-5e0c-87d9-373f5630aee0
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol foco, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Foco' = "#61D0E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 130fbd88-fb8b-5a1c-8f7b-ed63d7c318c2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bien, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Bien' = "#4FBF8A"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 3b882717-826a-5f68-814c-f39e7406aff2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol aviso, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Aviso' = "#E2B04B"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 78c1cdea-ea36-5a71-b6e0-96ef5c077131
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol falla, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Falla' = "#FF7B66"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 475fd45d-43ad-5952-b451-a31f49f0326e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol bienSuave, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Bien Suave' = "#143A2B"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 67266569-b747-5802-ae9a-92c0f0fbf3bf
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol fallaSuave, modo oscuro; se genera de los tokens y no se edita.
+	measure 'CO Falla Suave' = "#3E1E1A"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f1a7d8b8-cad7-5979-8b6e-2e6252af61d2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
 	column Columna1
 		dataType: string
 		isHidden

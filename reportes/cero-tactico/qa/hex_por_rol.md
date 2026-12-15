@@ -9,7 +9,7 @@ Antes de recolorear, decidir a mano a qué rol sigue cada uso de estos colores.
 | #07657D | claro: accion, principal, foco | 10 en 3 archivos: cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (5), cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (3), cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (2) |
 | #7697A2 | claro: contexto, serieSecundaria | 6 en 3 archivos: cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (2), cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (2), cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (2) |
 | #D8E2E5 | claro: borde, bordePanel | 5 en 3 archivos: cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (2), cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (2), cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (1) |
-| #FFFFFF | claro: panel, sobreAccion | 13 en 3 archivos: cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (7), cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (4), cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (2) |
+| #FFFFFF | claro: panel, sobreAccion | 17 en 5 archivos: cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (7), cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (4), cero-tactico.Report/definition/pages/p1cero/visuals/kpi_cantidad/visual.json (2) |
 
 ## Todos los colores
 
@@ -28,4 +28,4 @@ Antes de recolorear, decidir a mano a qué rol sigue cada uso de estos colores.
 | #E0F7E9 | claro: bienSuave | 1 en 1 archivos: cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (1) |
 | #F1F7F9 | claro: lienzo | 4 en 3 archivos: cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (2), cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (1), cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (1) |
 | #FEEBE8 | claro: fallaSuave | 1 en 1 archivos: cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (1) |
-| #FFFFFF | claro: panel, sobreAccion | 13 en 3 archivos: cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (7), cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (4), cero-tactico.SemanticModel/definition/tables/Medidas.tmdl (2) |
+| #FFFFFF | claro: panel, sobreAccion | 17 en 5 archivos: cero-tactico.Report/StaticResources/RegisteredResources/p1.svg (7), cero-tactico.Report/StaticResources/SharedResources/BaseThemes/vitrina-tactico.json (4), cero-tactico.Report/definition/pages/p1cero/visuals/kpi_cantidad/visual.json (2) |

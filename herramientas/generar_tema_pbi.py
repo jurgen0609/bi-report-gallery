@@ -31,6 +31,7 @@ ALFA_OPACO = "FF"
 ALFA_MAXIMO = 255
 # Visuales que van sobre el riel o la cabecera: no son una superficie y no llevan sombra.
 VISUALES_SIN_SOMBRA = ("slicer", "actionButton")
+SUPERFICIE_PLANA = "plana"
 
 logger = logging.getLogger(__name__)
 
@@ -146,6 +147,46 @@ def armar_sombra(tokens: dict) -> dict:
     }
 
 
+def armar_superficie(tokens: dict, modo: str) -> dict:
+    """Arma la superficie de un visual: fondo, borde con su radio y sombra.
+
+    La usan el comodín del tema y el contenedor explícito de cada visual.
+
+    Args:
+        tokens: contenido del archivo de tokens.
+        modo: ``claro`` u ``oscuro``.
+
+    Returns:
+        Las propiedades ``background``, ``border`` y ``dropShadow``.
+
+    Raises:
+        KeyError: si el modo o un rol de color no existe en los tokens.
+    """
+    colores = {
+        rol: nodo["$value"]
+        for rol, nodo in tokens["color"][modo].items()
+        if not rol.startswith("$")
+    }
+    # Las superficies flotante y por luz no dibujan borde: lleva el color del panel, con su radio.
+    es_rediseno = "superficie" in tokens["$extensions"]["galeria"]
+    color_borde = colores["panel"] if es_rediseno else resolver_color_borde(colores)
+    # En la superficie plana los visuales van directo sobre el lienzo, sin caja.
+    lleva_caja = tokens["$extensions"]["galeria"].get("superficie") != SUPERFICIE_PLANA
+    return {
+        "background": {
+            "show": lleva_caja,
+            "color": armar_color_solido(colores["panel"]),
+            "transparency": 0,
+        },
+        "border": {
+            "show": lleva_caja,
+            "color": armar_color_solido(color_borde),
+            "radius": leer_pixeles(tokens, "dimension", "radio"),
+        },
+        "dropShadow": armar_sombra(tokens),
+    }
+
+
 def armar_tema(tokens: dict, modo: str) -> dict:
     """Arma el tema de Power BI de un modo.
 
@@ -172,13 +213,10 @@ def armar_tema(tokens: dict, modo: str) -> dict:
     tamano_kpi = min(
         convertir_a_puntos(leer_pixeles(tokens, "tipo", "tamano", "kpi")), MAXIMO_PUNTOS_CALLOUT
     )
-    radio = leer_pixeles(tokens, "dimension", "radio")
-    # Las superficies flotante y por luz no dibujan borde: lleva el color del panel, con su radio.
-    color_borde = colores["panel"] if "superficie" in extension else resolver_color_borde(colores)
-    sombra = armar_sombra(tokens)
+    superficie = armar_superficie(tokens, modo)
     estilos_sin_sombra = (
         {visual: {"*": {"dropShadow": [{"show": False}]}} for visual in VISUALES_SIN_SOMBRA}
-        if sombra["show"]
+        if superficie["dropShadow"]["show"]
         else {}
     )
     return {
@@ -220,21 +258,7 @@ def armar_tema(tokens: dict, modo: str) -> dict:
         "visualStyles": {
             "*": {
                 "*": {
-                    "background": [
-                        {
-                            "show": True,
-                            "color": armar_color_solido(colores["panel"]),
-                            "transparency": 0,
-                        }
-                    ],
-                    "border": [
-                        {
-                            "show": True,
-                            "color": armar_color_solido(color_borde),
-                            "radius": radio,
-                        }
-                    ],
-                    "dropShadow": [sombra],
+                    **{nombre: [valores] for nombre, valores in superficie.items()},
                     "title": [
                         {
                             "fontFamily": familia_semibold,

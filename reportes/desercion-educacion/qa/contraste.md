@@ -8,33 +8,26 @@ Resultado: **cumple**.
 
 | Modo | Frente | Fondo | Colores | Razón | Mínimo | Resultado | Uso |
 |---|---|---|---|---|---|---|---|
-| oscuro | `tinta` | `lienzo` | #E8ECF1 sobre #16191D | 14.86 | 4.5 | AA | Texto sobre el lienzo |
-| oscuro | `tinta` | `panel` | #E8ECF1 sobre #22262B | 12.82 | 4.5 | AA | Cifras sobre panel |
-| oscuro | `tintaSuave` | `lienzo` | #A3ACB8 sobre #16191D | 7.68 | 4.5 | AA | Subtítulo y pie |
-| oscuro | `tintaSuave` | `panel` | #A3ACB8 sobre #22262B | 6.63 | 4.5 | AA | Etiquetas sobre panel |
-| oscuro | `aviso` | `panel` | #E2B04B sobre #22262B | 7.64 | 4.5 | AA | Prioridad 2 |
-| oscuro | `falla` | `panel` | #FF7B66 sobre #22262B | 6.00 | 4.5 | AA | Prioridad 1 |
-| oscuro | `aviso` | `lienzo` | #E2B04B sobre #16191D | 8.85 | 4.5 | AA | Prioridad 2 sobre el lienzo |
-| oscuro | `falla` | `lienzo` | #FF7B66 sobre #16191D | 6.95 | 4.5 | AA | Prioridad 1 sobre el lienzo |
-| oscuro | `lienzo` | `aviso` | #16191D sobre #E2B04B | 8.85 | 4.5 | AA | Número dentro de la marca de prioridad 2 |
-| oscuro | `lienzo` | `falla` | #16191D sobre #FF7B66 | 6.95 | 4.5 | AA | Número dentro de la marca de prioridad 1 |
-| oscuro | `lienzo` | `principal` | #16191D sobre #7D8794 | 4.84 | 4.5 | AA | Rótulo dentro de la barra del turno |
-| oscuro | `sobreAccion` | `accion` | #16191D sobre #6FA3FF | 7.02 | 4.5 | AA | Texto de los botones |
-| oscuro | `principal` | `panel` | #7D8794 sobre #22262B | 4.18 | 3.0 | AA | Equipo en operación normal |
-| oscuro | `principal` | `lienzo` | #7D8794 sobre #16191D | 4.84 | 3.0 | AA | Barras sobre el lienzo |
-| oscuro | `serieSecundaria` | `panel` | #C9D1DA sobre #22262B | 9.87 | 3.0 | AA | Línea de plan |
-| oscuro | `serieSecundaria` | `lienzo` | #C9D1DA sobre #16191D | 11.43 | 3.0 | AA | Marca del plan al corte y líneas por hora sobre el lienzo |
-| oscuro | `lienzo` | `tintaSuave` | #16191D sobre #A3ACB8 | 7.68 | 4.5 | AA | Número dentro de la marca de prioridad 3 |
-| oscuro | `accion` | `lienzo` | #6FA3FF sobre #16191D | 7.02 | 4.5 | AA | Enlace del pie |
-| oscuro | `accion` | `panel` | #6FA3FF sobre #22262B | 6.06 | 4.5 | AA | Enlace de cierre de un overlay |
-| oscuro | `cabeceraTexto` | `cabecera` | #E8ECF1 sobre #16191D | 14.86 | 4.5 | AA | Título de la cabecera y pestaña activa |
-| oscuro | `cabeceraSuave` | `cabecera` | #A3ACB8 sobre #16191D | 7.68 | 4.5 | AA | Subtítulo de la cabecera y pestañas inactivas |
-| oscuro | `accion` | `cabecera` | #6FA3FF sobre #16191D | 7.02 | 3.0 | AA | Marca de la pestaña activa |
-| oscuro | `cabecera` | `cabeceraTexto` | #16191D sobre #E8ECF1 | 14.86 | 3.0 | AA | Letra del monograma sobre su círculo |
+| oscuro | `tinta` | `lienzo` | #E9F0F2 sobre #0D1416 | 16.13 | 4.5 | AA | Titular sobre el lienzo |
+| oscuro | `tinta` | `panel` | #E9F0F2 sobre #141E20 | 14.73 | 4.5 | AA | Cifras sobre panel |
+| oscuro | `tintaSuave` | `panel` | #A7B4B7 sobre #141E20 | 7.97 | 4.5 | AA | Etiquetas sobre panel |
+| oscuro | `tintaSuave` | `lienzo` | #A7B4B7 sobre #0D1416 | 8.73 | 4.5 | AA | Pie sobre el lienzo |
+| oscuro | `accion` | `panel` | #61D0E5 sobre #141E20 | 9.43 | 4.5 | AA | Puesto y cifra en foco |
+| oscuro | `sobreAccion` | `accion` | #0D1416 sobre #61D0E5 | 10.33 | 4.5 | AA | Letra del monograma |
+| oscuro | `marcaTinta` | `accionSuave` | #B0E9F5 sobre #0E3C44 | 9.05 | 4.5 | AA | Marca sobre su fondo suave |
+| oscuro | `aviso` | `panel` | #E2B04B sobre #141E20 | 8.53 | 4.5 | AA | Prioridad 2 |
+| oscuro | `falla` | `panel` | #FF7B66 sobre #141E20 | 6.69 | 4.5 | AA | Prioridad 1 |
+| oscuro | `accion` | `panel` | #61D0E5 sobre #141E20 | 9.43 | 3.0 | AA | Barra en foco |
+| oscuro | `contexto` | `panel` | #6D7679 sobre #141E20 | 3.65 | 3.0 | AA | Barra de contexto |
+| oscuro | `foco` | `panel` | #61D0E5 sobre #141E20 | 9.43 | 3.0 | AA | Anillo de lo elegido sobre panel |
+| oscuro | `foco` | `lienzo` | #61D0E5 sobre #0D1416 | 10.33 | 3.0 | AA | Anillo de lo elegido sobre el lienzo |
+| oscuro | `bien` | `panel` | #4FBF8A sobre #141E20 | 7.40 | 4.5 | AA | Valor favorable sobre panel |
+| oscuro | `bien` | `bienSuave` | #4FBF8A sobre #143A2B | 5.48 | 4.5 | AA | Chip de variación favorable |
+| oscuro | `falla` | `fallaSuave` | #FF7B66 sobre #3E1E1A | 5.89 | 4.5 | AA | Chip de variación desfavorable |
 
 ## Cobertura
 
-El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 10 colores
+El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 14 colores
 distintos. Todo color que no es token tiene que estar en la lista de colores sin rol:
 
 | Color | Por qué no es token |

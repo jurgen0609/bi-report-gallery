@@ -1,0 +1,83 @@
+{
+  "formato": {
+    "ancho": 312,
+    "alto": 204
+  },
+  "fotos": [
+    {
+      "id": "todas",
+      "categoria": "Todas",
+      "credito": "Mosaico de las 4 fotos de carrera",
+      "mosaico": [
+        "gestion.jpg",
+        "servicio-social.jpg",
+        "enfermeria.jpg",
+        "educacion-basica.jpg"
+      ],
+      "licencia": "by-sa 2.0",
+      "atribucion": "Mosaico de las fotos gestion, servicio-social, enfermeria y educacion-basica, con los autores que se indican abajo. Se publica con licencia CC BY-SA 2.0, la más estricta de sus fotos: https://creativecommons.org/licenses/by-sa/2.0/.",
+      "origen": "compuesto con herramientas/fotos.py"
+    },
+    {
+      "id": "gestion",
+      "categoria": "Gestión",
+      "credito": "«My New Desk», de DaveFayram",
+      "archivo": "gestion.jpg",
+      "licencia": "by 2.0",
+      "atribucion": "\"My New Desk\" by DaveFayram is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+      "origen": "https://www.flickr.com/photos/9511824@N05/5141876846",
+      "centro": [
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "id": "servicio-social",
+      "categoria": "Servicio Social",
+      "credito": "Foto de rawpixel, dominio público",
+      "archivo": "servicio-social.jpg",
+      "licencia": "cc0 1.0",
+      "atribucion": "This work is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "origen": "https://www.rawpixel.com/image/5964427/free-public-domain-cc0-photo",
+      "centro": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "id": "enfermeria",
+      "categoria": "Enfermería",
+      "credito": "«stethoscope», de jasleen_kaur",
+      "archivo": "enfermeria.jpg",
+      "licencia": "by-sa 2.0",
+      "atribucion": "\"stethoscope\" by jasleen_kaur is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.",
+      "origen": "https://www.flickr.com/photos/25384802@N08/4952166117",
+      "centro": [
+        0.2,
+        0.5
+      ]
+    },
+    {
+      "id": "educacion-basica",
+      "categoria": "Educación Básica",
+      "credito": "«Village School Classroom», de ToGa Wanderings",
+      "archivo": "educacion-basica.jpg",
+      "licencia": "by 2.0",
+      "atribucion": "\"Village School Classroom\" by ToGa Wanderings is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+      "origen": "https://www.flickr.com/photos/69031678@N00/6416193813",
+      "centro": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "id": "otras-carreras",
+      "categoria": "Otras carreras",
+      "credito": "«Books», de speedoflife",
+      "archivo": "otras-carreras.jpg",
+      "licencia": "by 2.0",
+      "atribucion": "\"Books\" by speedoflife is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+      "origen": "https://www.flickr.com/photos/25637957@N02/8345885557"
+    }
+  ]
+}
