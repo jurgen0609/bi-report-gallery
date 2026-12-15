@@ -17,7 +17,7 @@ Antes de recolorear, decidir a mano a qué rol sigue cada uso de estos colores.
 |---|---|---|
 | #0D1416 | oscuro: lienzo, sobreAccion | 9 en 3 archivos: cero-operativo.Report/StaticResources/RegisteredResources/p1.svg (5), cero-operativo.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json (2), cero-operativo.SemanticModel/definition/tables/Medidas.tmdl (2) |
 | #0E3C44 | oscuro: accionSuave | 1 en 1 archivos: cero-operativo.SemanticModel/definition/tables/Medidas.tmdl (1) |
-| #141E20 | oscuro: panel | 8 en 3 archivos: cero-operativo.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json (4), cero-operativo.Report/StaticResources/RegisteredResources/p1.svg (3), cero-operativo.SemanticModel/definition/tables/Medidas.tmdl (1) |
+| #141E20 | oscuro: panel | 12 en 5 archivos: cero-operativo.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json (4), cero-operativo.Report/StaticResources/RegisteredResources/p1.svg (3), cero-operativo.Report/definition/pages/p1cero/visuals/kpi_cantidad/visual.json (2) |
 | #143A2B | oscuro: bienSuave | 1 en 1 archivos: cero-operativo.SemanticModel/definition/tables/Medidas.tmdl (1) |
 | #233033 | oscuro: borde, bordePanel | 3 en 2 archivos: cero-operativo.SemanticModel/definition/tables/Medidas.tmdl (2), cero-operativo.Report/StaticResources/SharedResources/BaseThemes/vitrina-operativo.json (1) |
 | #3E1E1A | oscuro: fallaSuave | 1 en 1 archivos: cero-operativo.SemanticModel/definition/tables/Medidas.tmdl (1) |

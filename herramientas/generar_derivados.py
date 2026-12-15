@@ -2,8 +2,9 @@
 
 Entradas  : ``reportes/<reporte>/diseno/tokens.json`` y ``estilo.json`` de cada reporte con una
             superficie del sistema nuevo; para el catálogo, las capas de ``diseno/``.
-Salidas   : por reporte, ``diseno/chrome/tema.json`` (riel ancho), ``diseno/vega-config.json`` y el
-            bloque de medidas ``CO *`` de su ``Medidas.tmdl``; del catálogo,
+Salidas   : por reporte, ``diseno/chrome/tema.json`` (riel ancho), ``diseno/vega-config.json``, el
+            bloque de medidas ``CO *`` de su ``Medidas.tmdl`` y el contenedor (fondo, borde y
+            sombra) de cada ``visual.json`` que es una superficie; del catálogo,
             ``diseno/componentes/marcas.css``. Todo se genera y no se edita.
 Ejecución : ``.venv/Scripts/python -m herramientas.generar_derivados``; determinista y
             reejecutable. La capa ``diseno`` del gate exige estos derivados al día.
@@ -17,7 +18,7 @@ import uuid
 from pathlib import Path
 
 from herramientas.componer_tokens import componer_estilo, leer_json, serializar
-from herramientas.generar_tema_pbi import leer_pixeles
+from herramientas.generar_tema_pbi import armar_superficie, leer_pixeles
 
 RAIZ = Path(__file__).resolve().parents[1]
 RUTA_CATALOGO = "diseno/componentes/marcas.css"
@@ -60,6 +61,7 @@ ICONO_AYUDA = (
 )
 ICONO_RESTABLECER = '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/><path d="M16 15l5 5M21 15l-5 5"/>'
 
+PATRON_VISUALES = "pbip/*.Report/definition/pages/*/visuals/*/visual.json"
 PATRON_MAYUSCULA = re.compile(r"(?<!^)(?=[A-Z])")
 # Un bloque CO propio empieza en esta descripción y sigue hasta el próximo objeto de la tabla.
 MARCA_CO = "se genera de los tokens y no se edita."
@@ -307,6 +309,83 @@ def reemplazar_medidas_color(tmdl: str, bloque: str) -> str:
     return "\n".join(resto[:lugar] + bloque.removesuffix("\n").split("\n") + resto[lugar:])
 
 
+def convertir_a_literal(valor: bool | float | str | dict) -> dict:
+    """Convierte un valor del tema a la forma en que el PBIR guarda una propiedad.
+
+    Args:
+        valor: lógico, número, texto o color sólido.
+
+    Returns:
+        La expresión literal; un color conserva su envoltura ``solid``.
+    """
+    if isinstance(valor, dict):
+        color = convertir_a_literal(valor["solid"]["color"])
+        return {"solid": {"color": color}}
+    # bool es subclase de int: se mira primero.
+    if isinstance(valor, bool):
+        texto = str(valor).lower()
+    elif isinstance(valor, int | float):
+        texto = f"{valor:g}D"
+    else:
+        texto = f"'{valor}'"
+    return {"expr": {"Literal": {"Value": texto}}}
+
+
+def armar_contenedor(tokens: dict) -> dict:
+    """Arma el contenedor explícito de un visual: el servicio no dibuja el del comodín del tema.
+
+    Args:
+        tokens: tokens compuestos, con un solo modo.
+
+    Returns:
+        ``background``, ``border`` y ``dropShadow`` como los guarda ``visualContainerObjects``.
+    """
+    modo, _ = leer_roles(tokens)
+    return {
+        nombre: [
+            {"properties": {clave: convertir_a_literal(valor) for clave, valor in valores.items()}}
+        ]
+        for nombre, valores in armar_superficie(tokens, modo).items()
+    }
+
+
+def es_superficie(visual: dict) -> bool:
+    """Dice si un visual dibuja su contenedor; los que van sobre otra pieza apagan su fondo.
+
+    Args:
+        visual: contenido de un ``visual.json``.
+
+    Returns:
+        Falso para un grupo y para un visual con ``background.show`` en ``false``.
+    """
+    if "visual" not in visual:
+        return False
+    fondos = visual["visual"].get("visualContainerObjects", {}).get("background", [])
+    apagado = convertir_a_literal(valor=False)
+    return not any(fondo["properties"].get("show") == apagado for fondo in fondos)
+
+
+def aplicar_contenedor(texto: str, contenedor: dict) -> str:
+    """Escribe el contenedor en un ``visual.json`` que es una superficie.
+
+    Args:
+        texto: contenido del archivo, con saltos LF.
+        contenedor: el de ``armar_contenedor``.
+
+    Returns:
+        El archivo con su contenedor; el mismo texto si no es una superficie o si ya lo lleva.
+    """
+    visual = json.loads(texto)
+    if not es_superficie(visual):
+        return texto
+    actual = visual["visual"].setdefault("visualContainerObjects", {})
+    # El texto vuelve intacto si el contenido ya coincide: Desktop guarda con otro formato.
+    if all(actual.get(nombre) == valor for nombre, valor in contenedor.items()):
+        return texto
+    actual.update(contenedor)
+    return json.dumps(visual, ensure_ascii=False, indent=2)
+
+
 def derivados_reporte(carpeta: Path) -> dict[str, str]:
     """Arma los derivados de un reporte rediseñado.
 
@@ -330,6 +409,10 @@ def derivados_reporte(carpeta: Path) -> dict[str, str]:
     for ruta in sorted(carpeta.glob("pbip/*.SemanticModel/definition/tables/Medidas.tmdl")):
         tmdl = ruta.read_text(encoding="utf-8")
         derivados[ruta.relative_to(carpeta).as_posix()] = reemplazar_medidas_color(tmdl, bloque)
+    contenedor = armar_contenedor(tokens)
+    for ruta in sorted(carpeta.glob(PATRON_VISUALES)):
+        texto = ruta.read_text(encoding="utf-8")
+        derivados[ruta.relative_to(carpeta).as_posix()] = aplicar_contenedor(texto, contenedor)
     return derivados
 
 
