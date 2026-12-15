@@ -5,7 +5,7 @@ de R3. Cada página responde preguntas de la sección 4 de la [spec](../spec.md)
 Las cifras de referencia son las del [prototipo](prototipo.html), que las lee del gold con
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con los 2 manifiestos: el del generador
 (`generadores/educacion/manifiesto.json`) y el del modelo (`ml/desercion/manifiesto.json`). Cuadran 226 de 226 cifras.
-Con esta firma la spec suma D51 a D56.
+Con esta firma la spec suma D51 a D56; D57 se sumó en R5.
 
 ## Lienzo y marco comunes
 
@@ -46,10 +46,14 @@ Reglas comunes:
 
 | Al hacer clic en | Cambia | No cambia |
 |---|---|---|
-| Foto de una carrera | titular, puntos, temas y lista. Otro clic, o la foto de todas, limpia | página 2 |
-| Filtro Carrera o Turno | lo mismo, y las fotos: quedan la de todas y la elegida, o las 4 primeras del turno | página 2 |
-| Un tema | puntos y lista. Otro clic limpia | titular, cifras de carreras y de temas, página 2 |
+| Foto de una carrera | titular, puntos, temas y lista, y suelta el tema elegido. Otro clic, o la foto de todas, limpia | página 2 |
+| Filtro Carrera o Turno | titular, puntos, temas, lista y fotos: quedan la de todas y la elegida, o las 4 primeras del turno | el tema elegido, página 2 |
+| Un tema | puntos y lista, y suelta la foto elegida. Otro clic limpia | cifras de carreras y de temas, la carrera del filtro, página 2. El titular, si no había una foto elegida |
 | «Restablecer filtros» | todo vuelve al inicio | |
+
+La foto y el tema no se suman (D57): Power BI guarda la selección de un solo visual a la vez, así que elegir uno suelta
+el otro. Para ver un tema dentro de una carrera, la carrera se elige en el filtro Carrera, que convive con el tema. La
+ayuda de «De qué trata la llamada» lo dice.
 
 Los 2 filtros y las fotos van sobre `Carrera[Carrera]` y `Carrera[Turno]`: Gestión y Servicio Social, con un código por
 turno, son una sola fila y el filtro Turno las separa.

@@ -37,7 +37,8 @@ const AYUDA = {
         titulo: "De qué trata la llamada",
         texto:
           "Cada alumno está en un solo tema, según lo que más sube su riesgo. Un clic en un tema deja encendidos sus " +
-          "puntos y solo sus alumnos en la lista.",
+          "puntos y solo sus alumnos en la lista. Para verlo dentro de una carrera, elígela en el filtro Carrera: un " +
+          "clic en una foto suelta el tema.",
       },
       {
         x: 872,

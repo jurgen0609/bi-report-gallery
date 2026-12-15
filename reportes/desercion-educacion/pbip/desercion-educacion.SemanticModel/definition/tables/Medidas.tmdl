@@ -447,31 +447,6 @@ table Medidas
 		displayFolder: Razones
 		lineageTag: 5909e53c-ec4e-5de4-a088-42afcb9d59cc
 
-	/// Propósito : nombre técnico de la variable más repetida entre los a llamar del filtro.
-	measure 'PA Razón Más Común' =
-			VAR _Tabla =
-			    ADDCOLUMNS( ALL( Variable ), "@Alumnos", [Razón Alumnos] )
-			
-			// Empate por nombre técnico, como el prototipo.
-			VAR _Primera =
-			    TOPN( 1, FILTER( _Tabla, [@Alumnos] > 0 ), [@Alumnos], DESC, Variable[Variable], ASC )
-			
-			VAR _Variable =
-			    MAXX( _Primera, Variable[Variable] )
-			
-			RETURN _Variable
-		isHidden
-		displayFolder: Razones
-		lineageTag: 8da6746c-02ed-5c42-88b8-47b884d3de68
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : caracteres que entran en una línea del titular de la página 1.
-	measure 'PA Largo Titular' = 125
-		formatString: #,0
-		isHidden
-		displayFolder: Titular Lista
-		lineageTag: 9cf1a315-afe3-592b-a10c-d002d4f27674
-
 	/// Propósito : el filtro dentro de una frase: del turno nocturno o de Enfermería.
 	measure 'LA Del Filtro' =
 			VAR _Opcion =
@@ -487,110 +462,6 @@ table Medidas
 			RETURN _Texto
 		displayFolder: Titular Lista
 		lineageTag: e44a1113-496c-55cc-ac58-f00c4e8dce0c
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : titular de hallazgo de la página 1 (D40).
-	measure 'LA Titular Lista' =
-			VAR _Locale =
-			    [PA Locale]
-			
-			VAR _Capacidad =
-			    [PA Capacidad]
-			
-			VAR _ALlamar =
-			    [Cifra A Llamar]
-			
-			VAR _Tipo =
-			    [PA Tipo Elegido]
-			
-			VAR _DelFiltro =
-			    [LA Del Filtro]
-			
-			VAR _Sujeto =
-			    IF(
-			        ISBLANK( _Tipo )
-			        , FORMAT( _Capacidad, "#,0", _Locale ) & " a llamar esta semana"
-			        , FORMAT( _ALlamar, "#,0", _Locale ) & " de los " & FORMAT( _Capacidad, "#,0", _Locale )
-			            & " a llamar " & IF( _ALlamar = 1, "es", "son" ) & " " & _DelFiltro
-			    )
-			
-			// Sin nadie en la capacidad se nombra al alumno de mayor riesgo del filtro.
-			VAR _EsRegla =
-			    [PA Es Regla]
-			
-			VAR _PrimerPuesto =
-			    IF( _EsRegla = 1, MIN( Prediccion[PuestoRegla] ), MIN( Prediccion[Puesto] ) )
-			
-			VAR _PrimerAlumno =
-			    CALCULATETABLE(
-			        VALUES( Prediccion[IdAlumno] )
-			        , KEEPFILTERS(
-			            FILTER(
-			                Prediccion
-			                , IF( _EsRegla = 1, Prediccion[PuestoRegla], Prediccion[Puesto] ) = _PrimerPuesto
-			            )
-			        )
-			    )
-			
-			VAR _PrimeraProbabilidad =
-			    CALCULATE( [LA Probabilidad], REMOVEFILTERS(), TREATAS( _PrimerAlumno, Prediccion[IdAlumno] ) )
-			
-			VAR _Ninguno =
-			    "Ninguno de los " & FORMAT( _Capacidad, "#,0", _Locale ) & " a llamar es " & _DelFiltro
-			        & ": su alumno de mayor riesgo está en el puesto " & _PrimerPuesto & ", con " & _PrimeraProbabilidad
-			
-			VAR _Esperado =
-			    [Cifra Abandono Esperado]
-			
-			VAR _HayEsperado =
-			    NOT ISBLANK( _Esperado )
-			
-			VAR _Abandonos =
-			    IF(
-			        _Esperado < 1
-			        , "menos de 1 abandono esperado"
-			        , "unos " & FORMAT( _Esperado, "#,0", _Locale ) & " abandonos esperados"
-			    )
-			
-			VAR _Variable =
-			    [PA Razón Más Común]
-			
-			VAR _Frase =
-			    LOOKUPVALUE( Variable[Frase], Variable[Variable], _Variable )
-			
-			VAR _AlumnosMotivo =
-			    CALCULATE( [Razón Alumnos], Variable[Variable] = _Variable )
-			
-			VAR _Motivo =
-			    "motivo más común: " & _Frase & " (" & FORMAT( _AlumnosMotivo, "#,0", _Locale ) & " de "
-			        & FORMAT( _ALlamar, "#,0", _Locale ) & ")"
-			
-			VAR _Completa =
-			    _Sujeto & ", con " & _Abandonos & "; " & _Motivo
-			
-			VAR _SinAbandonos =
-			    _Sujeto & "; " & _Motivo
-			
-			VAR _SinMotivo =
-			    _Sujeto & ", con " & _Abandonos
-			
-			VAR _Largo =
-			    [PA Largo Titular]
-			
-			// Se suelta primero el abandono esperado, que la tarjeta ya da, y después el motivo.
-			VAR _Titular =
-			    SWITCH(
-			        TRUE()
-			        , _ALlamar = 0, _Ninguno
-			        , _HayEsperado && LEN( _Completa ) <= _Largo, _Completa
-			        , LEN( _SinAbandonos ) <= _Largo, _SinAbandonos
-			        , _HayEsperado && LEN( _SinMotivo ) <= _Largo, _SinMotivo
-			        , _Sujeto
-			    )
-			
-			RETURN _Titular
-		displayFolder: Titular Lista
-		lineageTag: 661ab54e-6d0c-5acf-b6b5-cade01818397
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : alumnos contactados en el percentil.
@@ -1656,7 +1527,7 @@ table Medidas
 				    "<div style='display:flex;align-items:center;gap:14px;box-sizing:border-box;height:44px;"
 				        & "padding:0 12px 0 0;border-top:1px solid " & [CO Borde] & ";font-family:Segoe UI;font-size:14px;"
 				        & "line-height:18px;color:" & _ColorTexto & "'>"
-				        & "<div style='flex:none;width:44px;overflow:hidden;max-height:36px;font-weight:600;color:" & _ColorPuesto & ";'>" & _Puesto & "</div>" & "<div style='flex:none;width:50px;overflow:hidden;max-height:36px;font-weight:600;'>" & _Id & "</div>" & "<div style='flex:none;width:186px;overflow:hidden;max-height:36px;'>" & [Punto Carrera] & "</div>" & "<div style='flex:none;width:96px;overflow:hidden;max-height:36px;font-variant-numeric:tabular-nums;'>" & [LA Probabilidad] & "</div>" & "<div style='flex:none;width:296px;overflow:hidden;max-height:36px;'>" & _Conversar & "</div>" & "<div style='flex:1;min-width:0;overflow:hidden;max-height:36px;font-size:13px;color:" & [CO Tinta Suave] & ";'>" & _Contexto & "</div>"
+				        & "<div style='flex:none;width:44px;overflow:hidden;max-height:36px;text-align:right;font-weight:600;color:" & _ColorPuesto & ";'>" & _Puesto & "</div>" & "<div style='flex:none;width:50px;overflow:hidden;max-height:36px;font-weight:600;'>" & _Id & "</div>" & "<div style='flex:none;width:186px;overflow:hidden;max-height:36px;'>" & [Punto Carrera] & "</div>" & "<div style='flex:none;width:96px;overflow:hidden;max-height:36px;text-align:right;font-variant-numeric:tabular-nums;'>" & [LA Probabilidad] & "</div>" & "<div style='flex:none;width:296px;overflow:hidden;max-height:36px;'>" & _Conversar & "</div>" & "<div style='flex:1;min-width:0;overflow:hidden;max-height:36px;font-size:13px;color:" & [CO Tinta Suave] & ";'>" & _Contexto & "</div>"
 				        & "</div>"
 				
 				VAR _Corte =
@@ -1721,7 +1592,7 @@ table Medidas
 				        & "</div>"
 				        & "<div style='display:flex;align-items:center;gap:14px;height:32px;margin-top:4px;padding-right:12px;"
 				        & "font-size:13px;color:" & [CO Tinta Suave] & "'>"
-				        & "<div style='flex:none;width:44px'>Puesto</div>" & "<div style='flex:none;width:50px'>Alumno</div>" & "<div style='flex:none;width:186px'>Carrera</div>" & "<div style='flex:none;width:96px'>Riesgo</div>" & "<div style='flex:none;width:296px'>Qué conversar</div>" & "<div style='flex:1;min-width:0'>Contexto, no se atiende</div>"
+				        & "<div style='flex:none;width:44px;text-align:right'>Puesto</div>" & "<div style='flex:none;width:50px'>Alumno</div>" & "<div style='flex:none;width:186px'>Carrera</div>" & "<div style='flex:none;width:96px;text-align:right'>Riesgo</div>" & "<div style='flex:none;width:296px'>Qué conversar</div>" & "<div style='flex:1;min-width:0'>Contexto, no se atiende</div>"
 				        & "</div></div>"
 				
 				RETURN _Html
@@ -1740,6 +1611,238 @@ table Medidas
 		isHidden
 		displayFolder: Lista de acción
 		lineageTag: 651a7341-9884-56f8-a540-bd469e5eba1c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : caracteres que entran en el titular de las páginas (D51).
+	measure 'PA Largo Titular' =
+				90
+		formatString: #,0
+		isHidden
+		displayFolder: Titular Lista
+		lineageTag: 6ef37bc6-f0f9-5929-8607-dae4b28a0f3c
+
+	/// Propósito : variable atendible más repetida entre los a llamar del filtro; vacía si no hay ninguna.
+	measure 'PA Razón Corta Variable' =
+				VAR _Tabla =
+				    ADDCOLUMNS( ALL( Variable ), "@Alumnos", [Razón Alumnos] )
+				
+				// Empate por nombre técnico, como el prototipo.
+				VAR _Primera =
+				    TOPN(
+				        1
+				        , FILTER( _Tabla, [@Alumnos] > 0 && Variable[Atendible] = TRUE() )
+				        , [@Alumnos]
+				        , DESC
+				        , Variable[Variable]
+				        , ASC
+				    )
+				
+				VAR _Variable =
+				    MAXX( _Primera, Variable[Variable] )
+				
+				RETURN _Variable
+		isHidden
+		displayFolder: Titular Lista
+		lineageTag: e66082d4-a95d-53f4-b224-3265ba906d19
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : frase de la razón más común sin lo que el contexto ya dice, en minúscula (D48).
+	measure 'LA Razón Corta' =
+				VAR _Frase =
+				    LOOKUPVALUE( Variable[Frase], Variable[Variable], [PA Razón Corta Variable] )
+				
+				VAR _Texto =
+				    SUBSTITUTE(
+				        SUBSTITUTE( SUBSTITUTE( _Frase, " en el 1er semestre", "" ), " en el año de ingreso", "" )
+				        , " con más riesgo"
+				        , ""
+				    )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Titular Lista
+		lineageTag: 70f532f3-67fa-5295-8397-46c463d90699
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : dónde cae el titular: esta semana, de una carrera, de un turno o de las dos cosas.
+	measure 'LA Alcance Titular' =
+				VAR _HayCarrera =
+				    ISFILTERED( Carrera[Carrera] ) || ISFILTERED( Carrera[CodigoCarrera] )
+				
+				VAR _HayTurno =
+				    ISFILTERED( Carrera[Turno] )
+				
+				VAR _Carrera =
+				    SELECTEDVALUE( Carrera[Carrera], "las carreras elegidas" )
+				
+				VAR _Turno =
+				    SELECTEDVALUE( Carrera[Turno] )
+				
+				VAR _ParteCarrera =
+				    IF( _HayCarrera, "de " & _Carrera, "" )
+				
+				VAR _ParteTurno =
+				    IF( _HayTurno && NOT ISBLANK( _Turno ), "del turno " & _Turno, "" )
+				
+				VAR _Unida =
+				    IF( _ParteCarrera <> "" && _ParteTurno <> "", _ParteCarrera & ", " & _ParteTurno, _ParteCarrera & _ParteTurno )
+				
+				VAR _Alcance =
+				    IF( _Unida = "", "esta semana", _Unida )
+				
+				RETURN _Alcance
+		isHidden
+		displayFolder: Titular Lista
+		lineageTag: 103a5033-048e-57e9-9673-251f773e71e4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de hallazgo de la página 1: cuántos llamar y la razón más común que se puede conversar (D51).
+	measure 'LA Titular Lista' =
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _ALlamar =
+				    [Cifra A Llamar]
+				
+				VAR _Alcance =
+				    [LA Alcance Titular]
+				
+				VAR _Sujeto =
+				    FORMAT( _ALlamar, "#,0", _Locale ) & IF( _ALlamar = 1, " alumno", " alumnos" ) & " a llamar " & _Alcance
+				
+				VAR _Variable =
+				    [PA Razón Corta Variable]
+				
+				VAR _Texto =
+				    [LA Razón Corta]
+				
+				VAR _AlumnosRazon =
+				    CALCULATE( [Razón Alumnos], Variable[Variable] = _Variable )
+				
+				VAR _Parte =
+				    IF( _AlumnosRazon = _ALlamar, "todos ", FORMAT( _AlumnosRazon, "#,0", _Locale ) & " " )
+				
+				VAR _Union =
+				    IF( _ALlamar = 1, ", ", "; " & _Parte )
+				
+				VAR _Completo =
+				    _Sujeto & _Union & IF( LEFT( _Texto, 4 ) = "sin ", "", "con " ) & _Texto
+				
+				VAR _Titular =
+				    SWITCH(
+				        TRUE()
+				        , _ALlamar = 0, "Ningún alumno a llamar " & _Alcance
+				        , ISBLANK( _Variable ), _Sujeto
+				        , LEN( _Completo ) <= [PA Largo Titular], _Completo
+				        , _Sujeto
+				    )
+				
+				RETURN _Titular
+		isHidden
+		displayFolder: Titular Lista
+		lineageTag: 462eb0b7-7155-5c63-938c-8f3ce194e988
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de la página 1 en una línea, a la izquierda de los botones de la cabecera.
+	measure 'HTML Titular Lista' =
+				VAR _Html =
+				    "<div style='display:table;width:100%;height:40px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
+				        & "<div style='font-size:28px;font-weight:600;line-height:36px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:"
+				        & [CO Tinta] & "'>" & [LA Titular Lista] & "</div></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Titular Lista
+		lineageTag: b4be1224-13fc-51c7-ab03-14ae3c961943
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : bajo los temas: cuántos abandonos espera el modelo entre los a llamar y cuántos encuentra frente a la regla.
+	measure 'HTML Confianza' =
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _Esperado =
+				    [Cifra Abandono Esperado]
+				
+				VAR _Estilo =
+				    "margin:0 0 10px;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'>"
+				
+				VAR _Cifra =
+				    "<b style='font-weight:700;color:" & [CO Tinta] & "'>"
+				
+				VAR _Esperado_Texto =
+				    IF(
+				        NOT ISBLANK( _Esperado )
+				        , "<p style='" & _Estilo & "De los " & _Cifra & FORMAT( [Cifra A Llamar], "#,0", _Locale ) & "</b>, el modelo espera que abandonen "
+				            & _Cifra & FORMAT( _Esperado, "#,0.0", _Locale ) & "</b></p>"
+				    )
+				
+				VAR _Hallados =
+				    "<p style='" & _Estilo & "Con " & FORMAT( [PA Capacidad], "#,0", _Locale ) & " llamadas, la lista encuentra "
+				        & FORMAT( [Cifra Hallados Modelo], "#,0", _Locale ) & " abandonos; una regla simple, "
+				        & FORMAT( [Cifra Hallados Regla], "#,0", _Locale ) & "</p>"
+				
+				VAR _Html =
+				    "<div style='font-family:Segoe UI;box-sizing:border-box;border-top:1px solid " & [CO Borde] & ";padding-top:12px'>"
+				        & _Esperado_Texto & _Hallados & "</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Confianza
+		lineageTag: aae37623-94a3-5b76-9d9f-0628f918f814
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : bajo las carreras con foto: cuántas quedan sin foto y cuántos a llamar suman; vacía si todas llevan foto.
+	measure 'HTML Nota Otras' =
+				VAR _Carreras =
+				    CALCULATETABLE(
+				        VALUES( Carrera[Carrera] )
+				        , REMOVEFILTERS( Carrera[Carrera] )
+				        , REMOVEFILTERS( Carrera[CodigoCarrera] )
+				    )
+				
+				VAR _Tabla =
+				    ADDCOLUMNS(
+				        _Carreras
+				        , "@ALlamar"
+				        , VAR _Nombre = Carrera[Carrera]
+				          RETURN CALCULATE( [Cifra A Llamar], REMOVEFILTERS( Carrera[CodigoCarrera] ), Carrera[Carrera] = _Nombre )
+				    )
+				
+				VAR _ConFoto =
+				    TOPN( 4, _Tabla, [@ALlamar], DESC, Carrera[Carrera], ASC )
+				
+				VAR _Otras =
+				    COUNTROWS( _Tabla ) - COUNTROWS( _ConFoto )
+				
+				VAR _SumaOtras =
+				    SUMX( _Tabla, [@ALlamar] ) - SUMX( _ConFoto, [@ALlamar] )
+				
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _Texto =
+				    "Las otras " & FORMAT( _Otras, "#,0", _Locale ) & " suman " & FORMAT( _SumaOtras, "#,0", _Locale )
+				        & ": están en el filtro Carrera"
+				
+				VAR _Html =
+				    IF(
+				        [Tarjeta Hay Elegida] = 0 && _Otras > 0
+				        , "<div style='font-family:Segoe UI;box-sizing:border-box;border-top:1px solid " & [CO Borde]
+				            & ";padding-top:12px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>" & _Texto & "</div>"
+				    )
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 46bcd567-b115-564c-b2f2-c38a6a0f1427
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 

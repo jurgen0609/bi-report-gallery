@@ -181,7 +181,8 @@ function notaOtras(datos, estado, conFoto) {
 
 /**
  * Las carreras en una lista vertical, cada una con su foto y cuántos llamar. Un clic filtra la página; en la elegida o
- * en la de todas, la limpia.
+ * en la de todas, la limpia. Elegir una foto suelta el tema (D57), como en Power BI, que guarda la selección de un solo
+ * visual a la vez.
  * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
  * @param {Map<string, string>} fotos - la imagen de cada categoría.
@@ -196,7 +197,7 @@ function dibujarCarreras(datos, estado, fotos) {
       `<img src="${foto}" alt=""><span><span class="nombre-carrera">${escapar(fila.Carrera || "Todas las carreras")}</span>` +
       `<span class="detalle">${porcentaje(fila.ALlamar / fila.Alumnos)} de ${formatear(fila.Alumnos, 0)} alumnos</span></span>` +
       `<b class="cantidad">${fila.ALlamar}</b>`;
-    const cambio = fila.Carrera && !esElegida ? { carrera: fila.Carrera, via: VIA_FOTO } : SIN_FILTROS;
+    const cambio = fila.Carrera && !esElegida ? { carrera: fila.Carrera, via: VIA_FOTO, tema: "" } : SIN_FILTROS;
     return pulsador(cambio, contenido, "carrera", esElegida);
   });
   return caja(ZONAS.carreras, `<h2>A llamar, por carrera</h2>${filas.join("")}${notaOtras(datos, estado, carreras)}`);
@@ -206,13 +207,15 @@ function dibujarCarreras(datos, estado, fotos) {
 
 /**
  * De qué trata la llamada: los que hay que llamar, partidos en 3 grupos sin cruce. Un clic en un tema filtra los
- * puntos y la lista; otro clic lo limpia.
+ * puntos y la lista; otro clic lo limpia. Si la carrera se eligió con una foto, el tema la suelta (D57); la elegida
+ * en el filtro Carrera se mantiene.
  * @param {object} estado - el estado.
  * @param {object} recorte - el recorte de lo elegido.
  * @param {Record<string, string>} colores - colores de los tokens.
  * @returns {string} el marcado.
  */
 function dibujarTemas(estado, { aLlamar, esperado, resumen }, colores) {
+  const sueltaFoto = estado.via === VIA_FOTO ? { carrera: "", via: "" } : {};
   const temas = TEMAS.map(({ clave, nombre, detalle }) => {
     const filas = aLlamar.filter((fila) => temaDe(fila) === clave);
     const esElegido = clave === estado.tema;
@@ -227,7 +230,7 @@ function dibujarTemas(estado, { aLlamar, esperado, resumen }, colores) {
       `<span class="nombre-tema"><span>${nombre}</span><b class="cantidad">${filas.length}</b></span>` +
       `<span class="detalle">${detalle}</span><svg width="${ZONAS.temas.w}" height="${alto.toFixed(1)}" aria-hidden="true" ` +
       `fill="${colores.principal}" opacity="${opacidad}">${puntos.join("")}</svg>`;
-    return pulsador({ tema: esElegido ? "" : clave }, contenido, "tema", esElegido);
+    return pulsador({ ...sueltaFoto, tema: esElegido ? "" : clave }, contenido, "tema", esElegido);
   });
   const sirve =
     `<p class="sirve" data-prosa>De los <b>${aLlamar.length}</b>, el modelo espera que abandonen <b>${formatear(esperado, 1)}</b></p>` +

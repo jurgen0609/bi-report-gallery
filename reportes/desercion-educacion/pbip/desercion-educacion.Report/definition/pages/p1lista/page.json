@@ -50,6 +50,11 @@
   "visualInteractions": [
     {
       "source": "p1_grf_temas",
+      "target": "p1_txt_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_temas",
       "target": "p1_seg_carrera",
       "type": "NoFilter"
     },
@@ -79,6 +84,16 @@
       "type": "NoFilter"
     },
     {
+      "source": "p1_grf_temas",
+      "target": "p1_txt_nota_otras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_temas",
+      "target": "p1_txt_confianza",
+      "type": "NoFilter"
+    },
+    {
       "source": "p1_grf_carreras",
       "target": "p1_seg_carrera",
       "type": "NoFilter"
@@ -91,6 +106,11 @@
     {
       "source": "p1_grf_carreras",
       "target": "p1_txt_corte",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_carreras",
+      "target": "p1_txt_nota_otras",
       "type": "NoFilter"
     }
   ]

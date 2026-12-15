@@ -7,7 +7,7 @@ de respaldo). **D33, firmada el 2026-12-13** con el código escrito y la prueba 
 en `hecho_grupo`. **Enmienda R3 firmada por Jurgen** (2026-12-13): D38 a D47, sobre el prototipo publicado, con el
 [wireframe](diseno/wireframe.md); ninguna mueve una predicción. **D48, firmada por Jurgen** (2026-12-14) al aprobar el
 plan de R4: las frases de `dim_variable`; tampoco mueve una predicción. **Enmienda R3b firmada por Jurgen** (2026-12-14):
-D51 a D56, el rediseño de las 2 páginas sobre el prototipo nuevo; ninguna cifra cambia. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
+D51 a D56, el rediseño de las 2 páginas sobre el prototipo nuevo; ninguna cifra cambia. **D57, decidida en R5** (2026-12-15): la foto de una carrera y el tema no se suman, como en Power BI. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
 entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
 se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
 cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
@@ -402,7 +402,7 @@ Portugal, va en el panel de origen. Posiciones, titulares y cifras de referencia
 - Un punto por alumno, los 885 en orden de riesgo, con los 133 a llamar encendidos. Al filtrar, los demás se apagan sin
   moverse.
 - Las carreras con foto: todas y las 4 con más alumnos a llamar (D52).
-- De qué trata la llamada: los 133 en 3 temas que no se cruzan (D53). Debajo, el abandono esperado (K4) y los abandonos
+- De qué trata la llamada: los 133 en 3 temas que no se cruzan (D53); un tema y una foto no se suman (D57). Debajo, el abandono esperado (K4) y los abandonos
   que encuentra la lista contra la regla, 126 contra 115 (D34).
 - La lista en orden de riesgo: puesto, id, carrera, riesgo, qué conversar y, aparte y en gris, el contexto (D36).
 - Sin el resultado real (D12).
@@ -491,6 +491,7 @@ Jurgen el 2026-12-14: tampoco mueven una predicción.
 | D54 | Página 1: un punto por alumno a todo el ancho y, debajo, carreras, temas y lista. Superficie plana y riel compacto (ADR 0027). Pie con la fuente acortada | La lista en 3 columnas con 3 tarjetas de cifras (D39) | Con tarjetas y barras se parecía al reporte de Comercial. El punto muestra de un vistazo cuántos son 133 de 885 y dónde cae cada filtro |
 | D55 | «¿Cómo leer?» con marcadores numerados en cada bloque y el panel de 440 px a la derecha: 4 en la página 1 y 5 en la página 2 | Un panel con 7 secciones | El lector ubica cada explicación en la página |
 | D56 | Página 2 en 5 bloques: franjas de 284 puntos por método, curva completa en cantidad de alumnos, riesgo dicho contra lo que pasó, grupos y pesos. Las medidas técnicas y la tabla de 10 grupos pasan al panel de origen | 4 paneles con sus tablas al costado (D46) | El tutor lee alumnos, no puntos porcentuales; quien revisa el modelo encuentra las medidas en el origen |
+| D57 | La foto de una carrera y el tema no se suman: elegir uno suelta el otro, como hace Power BI con la selección de dos visuales. Para ver un tema dentro de una carrera, la carrera se elige en el filtro Carrera, que convive con el tema. El prototipo hace lo mismo | La foto en un estado propio, con una tabla desconectada; o sumar con Ctrl+clic | Una tabla desconectada también se elige con una selección, y se suelta igual al hacer clic en otro visual: solo un filtro convive con una selección. Ctrl+clic no se descubre sin leer la ayuda. El filtro Carrera ya da el cruce, verificado en el servicio en R5 |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

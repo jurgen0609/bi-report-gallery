@@ -5,7 +5,7 @@
     "x": 194.8,
     "y": 72,
     "z": 2000,
-    "height": 32,
+    "height": 30,
     "width": 260,
     "tabOrder": 2000
   },
@@ -110,7 +110,7 @@
                           "Entity": "Medidas"
                         }
                       },
-                      "Property": "CO Panel"
+                      "Property": "CO Lienzo"
                     }
                   }
                 }
@@ -119,7 +119,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -146,7 +146,7 @@
                           "Entity": "Medidas"
                         }
                       },
-                      "Property": "CO Panel"
+                      "Property": "CO Borde"
                     }
                   }
                 }
