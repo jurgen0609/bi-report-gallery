@@ -32,6 +32,18 @@
       },
       "sobreAccion": {
         "$value": "#FFFFFF"
+      },
+      "principal": {
+        "$value": "{color.claro.accion}"
+      },
+      "serieSecundaria": {
+        "$value": "{color.claro.contexto}"
+      },
+      "bordePanel": {
+        "$value": "{color.claro.borde}"
+      },
+      "foco": {
+        "$value": "{color.claro.accion}"
       }
     }
   },
@@ -46,6 +58,12 @@
       "estados": "base"
     },
     "galeria": {
+      "nombreTema": "Plenabank",
+      "series": [
+        "principal",
+        "serieSecundaria",
+        "tintaSuave"
+      ],
       "pares": [
         {
           "frente": "tinta",
@@ -118,6 +136,18 @@
           "fondo": "panel",
           "tipo": "grafico",
           "uso": "Barra de contexto"
+        },
+        {
+          "frente": "foco",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Anillo de lo elegido sobre panel"
+        },
+        {
+          "frente": "foco",
+          "fondo": "lienzo",
+          "tipo": "grafico",
+          "uso": "Anillo de lo elegido sobre el lienzo"
         }
       ]
     }

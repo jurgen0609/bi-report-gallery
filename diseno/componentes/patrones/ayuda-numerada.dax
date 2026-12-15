@@ -1,0 +1,43 @@
+// Propósito : capa de «¿Cómo leer?»: velo, marcadores numerados sobre la página y panel lateral.
+// Entradas  : las entradas de la página, con su marcador, y las medidas CO.
+// Salidas   : el HTML de un visual HTML Content del tamaño de la página, oculto al abrir.
+// Uso       : el marcador Entradas es una lista de filas (número, título, texto, x, y). El panel va del lado
+//             que no tapa lo explicado (LadoPanel: left o right). Un botón abre la capa con un
+//             bookmark que la muestra y otro la cierra con un bookmark que la oculta.
+VAR _Entradas =
+    {
+        {{Entradas}}
+    }
+VAR _Marcador =
+    "display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;"
+        & "font-weight:700;flex:none;background:" & [CO Accion] & ";color:" & [CO Sobre Accion]
+VAR _Marcadores =
+    CONCATENATEX(
+        _Entradas,
+        "<div style='position:absolute;left:" & [Value4] & "px;top:" & [Value5] & "px;box-shadow:0 0 0 3px "
+            & [CO Lienzo] & ";" & _Marcador & "'>" & [Value1] & "</div>",
+        "",
+        [Value1], ASC
+    )
+VAR _Lista =
+    CONCATENATEX(
+        _Entradas,
+        "<div style='display:flex;gap:14px;padding:14px 0;border-top:1px solid " & [CO Borde] & "'>"
+            & "<div style='" & _Marcador & "'>" & [Value1] & "</div><div><div style='font-weight:600'>"
+            & [Value2] & "</div><div style='font-size:13px;line-height:1.5;margin-top:4px;color:"
+            & [CO Tinta Suave] & "'>" & [Value3] & "</div></div></div>",
+        "",
+        [Value1], ASC
+    )
+VAR _Html =
+    "<div style=""position:relative;width:1920px;height:1080px;font-family:'Segoe UI';color:" & [CO Tinta]
+        & """><div style='position:absolute;inset:0;background:" & [CO Tinta] & ";opacity:0.18'></div>"
+        & _Marcadores
+        & "<div style='position:absolute;top:0;{{LadoPanel}}:0;width:440px;height:1080px;padding:28px;"
+        & "box-sizing:border-box;background:" & [CO Panel] & "'>"
+        & "<div style='font-size:20px;font-weight:600'>¿Cómo leer esta página?</div>"
+        & "<div style='font-size:13px;margin:6px 0 16px;color:" & [CO Tinta Suave]
+        & "'>Los números coinciden con los marcadores sobre la página.</div>"
+        & _Lista & "</div></div>"
+RETURN
+    _Html

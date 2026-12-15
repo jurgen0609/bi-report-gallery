@@ -1,17 +1,32 @@
 {
   "plantilla": "estrategico",
-  "tema": "diseno/estrategico/chrome/tema.json",
+  "tema": "reportes/cero-estrategico/diseno/chrome/tema.json",
   "reporte": "Cero estrategico",
   "salidaDir": "reportes/cero-estrategico/diseno/chrome/salida",
-  "pie": {
-    "izquierda": "Fuente: generador sintético con semilla fija. Datos de muestra."
+  "riel": {
+    "nombre": "Plenabank",
+    "detalle": "Plantilla estratégica",
+    "monograma": "P",
+    "pie": "Datos de ejemplo"
   },
+  "botonComoLeer": true,
+  "botonRestablecer": true,
   "paginas": [
     {
       "id": "p1cero",
       "archivo": "p1.svg",
-      "titulo": "Plantilla estratégica",
-      "subtitulo": "Cifras de control sobre datos sintéticos de muestra"
+      "titulo": "Cifras de control",
+      "subtitulo": "Datos de ejemplo",
+      "filtros": [
+        {
+          "etiqueta": "Año",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Mes",
+          "ancho": 216
+        }
+      ]
     }
   ]
 }

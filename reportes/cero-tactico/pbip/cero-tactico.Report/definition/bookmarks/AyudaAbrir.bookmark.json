@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Cómo leer, abrir",
+  "name": "AyudaAbrir",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "pnl_leer",
+      "btn_cerrar_leer"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p1cero",
+    "sections": {
+      "p1cero": {
+        "visualContainers": {
+          "pnl_leer": {
+            "singleVisual": {}
+          },
+          "btn_cerrar_leer": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

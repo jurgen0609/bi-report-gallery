@@ -1,0 +1,66 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Tarjetas de categoría con foto, cifra, avance y casilla; un clic filtra la página (Deneb, selección de Power BI activada). Datos: dataset con Categoria, Foto (data URI), Cifra (texto), Avance (0 a 1) y los colores CO como columnas. La config sale de vega-config.json del reporte.",
+  "data": { "name": "dataset" },
+  "transform": [
+    { "window": [{ "op": "row_number", "as": "orden" }] },
+    { "calculate": "datum.__selected__ === 'on'", "as": "elegida" }
+  ],
+  "facet": { "column": { "field": "Categoria", "type": "nominal", "header": { "title": null, "labels": false } } },
+  "spacing": 16,
+  "spec": {
+    "width": 370,
+    "height": 208,
+    "layer": [
+      {
+        "mark": { "type": "rect", "cornerRadius": 12 },
+        "encoding": {
+          "x": { "value": 0 },
+          "x2": { "value": 370 },
+          "y": { "value": 0 },
+          "y2": { "value": 208 },
+          "fill": { "field": "ColorPanel", "type": "nominal", "scale": null },
+          "stroke": { "condition": { "test": "datum.elegida", "field": "ColorFoco", "type": "nominal", "scale": null }, "value": null },
+          "strokeWidth": { "value": 2 }
+        }
+      },
+      {
+        "mark": { "type": "image", "width": 366, "height": 112, "aspect": false },
+        "encoding": { "url": { "field": "Foto", "type": "nominal" }, "x": { "value": 185 }, "y": { "value": 58 } }
+      },
+      {
+        "mark": { "type": "text", "align": "left", "fontWeight": 600, "fontSize": 14 },
+        "encoding": { "text": { "field": "Categoria" }, "x": { "value": 14 }, "y": { "value": 134 } }
+      },
+      {
+        "mark": { "type": "text", "align": "left", "fontWeight": 700, "fontSize": 22 },
+        "encoding": { "text": { "field": "Cifra" }, "x": { "value": 14 }, "y": { "value": 164 } }
+      },
+      {
+        "mark": { "type": "point", "shape": "circle", "size": 220, "strokeWidth": 1.5 },
+        "encoding": {
+          "x": { "value": 346 },
+          "y": { "value": 134 },
+          "stroke": { "field": "ColorContexto", "type": "nominal", "scale": null },
+          "fill": { "condition": { "test": "datum.elegida", "field": "ColorFoco", "type": "nominal", "scale": null }, "value": "transparent" }
+        }
+      },
+      {
+        "mark": { "type": "rect", "cornerRadius": 3 },
+        "encoding": {
+          "x": { "value": 14 }, "x2": { "value": 356 }, "y": { "value": 186 }, "y2": { "value": 192 },
+          "fill": { "field": "ColorPista", "type": "nominal", "scale": null }
+        }
+      },
+      {
+        "transform": [{ "calculate": "14 + 342 * min(datum.Avance, 1)", "as": "fin" }],
+        "mark": { "type": "rect", "cornerRadius": 3 },
+        "encoding": {
+          "x": { "value": 14 }, "x2": { "field": "fin", "type": "quantitative", "scale": null },
+          "y": { "value": 186 }, "y2": { "value": 192 },
+          "fill": { "condition": { "test": "datum.elegida", "field": "ColorPrincipal", "type": "nominal", "scale": null }, "field": "ColorContexto", "type": "nominal", "scale": null }
+        }
+      }
+    ]
+  }
+}

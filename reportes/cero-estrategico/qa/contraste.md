@@ -8,25 +8,24 @@ Resultado: **cumple**.
 
 | Modo | Frente | Fondo | Colores | Razón | Mínimo | Resultado | Uso |
 |---|---|---|---|---|---|---|---|
-| claro | `tinta` | `panel` | #1C2128 sobre #FFFFFF | 16.18 | 4.5 | AA | Texto sobre panel |
-| claro | `tinta` | `lienzo` | #1C2128 sobre #F3F4F6 | 14.71 | 4.5 | AA | Titular y texto sobre el lienzo |
-| claro | `tintaSuave` | `panel` | #59616E sobre #FFFFFF | 6.25 | 4.5 | AA | Etiquetas sobre panel |
-| claro | `tintaSuave` | `lienzo` | #59616E sobre #F3F4F6 | 5.68 | 4.5 | AA | Pie sobre el lienzo |
-| claro | `bien` | `panel` | #1C7355 sobre #FFFFFF | 5.78 | 4.5 | AA | Varianza favorable, con signo y lado de barra |
-| claro | `falla` | `panel` | #B83A28 sobre #FFFFFF | 5.72 | 4.5 | AA | Varianza desfavorable, con signo y lado de barra |
+| claro | `tinta` | `panel` | #112228 sobre #FFFFFF | 16.36 | 4.5 | AA | Texto sobre panel |
+| claro | `tinta` | `lienzo` | #112228 sobre #F1F7F9 | 15.13 | 4.5 | AA | Titular sobre el lienzo |
+| claro | `tintaSuave` | `panel` | #4C5E65 sobre #FFFFFF | 6.78 | 4.5 | AA | Etiquetas sobre panel |
+| claro | `tintaSuave` | `lienzo` | #4C5E65 sobre #F1F7F9 | 6.27 | 4.5 | AA | Pie sobre el lienzo |
+| claro | `accion` | `panel` | #07657D sobre #FFFFFF | 6.63 | 4.5 | AA | Enlace y cifra en foco |
+| claro | `sobreAccion` | `accion` | #FFFFFF sobre #07657D | 6.63 | 4.5 | AA | Letra del monograma y botón lleno |
+| claro | `marcaTinta` | `accionSuave` | #003948 sobre #D6F0FA | 10.55 | 4.5 | AA | Marca sobre su fondo suave |
+| claro | `bien` | `bienSuave` | #1C7355 sobre #E0F7E9 | 5.13 | 4.5 | AA | Chip de variación favorable |
+| claro | `falla` | `fallaSuave` | #B83A28 sobre #FEEBE8 | 4.97 | 4.5 | AA | Chip de variación desfavorable |
 | claro | `aviso` | `panel` | #946000 sobre #FFFFFF | 5.34 | 4.5 | AA | Valor cerca de la meta |
-| claro | `cabeceraTexto` | `cabecera` | #FFFFFF sobre #1C2128 | 16.18 | 4.5 | AA | Título de la cabecera y pestaña activa |
-| claro | `cabeceraSuave` | `cabecera` | #A9BCEB sobre #1C2128 | 8.54 | 4.5 | AA | Subtítulo de la cabecera y pestañas inactivas |
-| claro | `cabeceraSuave` | `cabecera` | #A9BCEB sobre #1C2128 | 8.54 | 3.0 | AA | Marca de la pestaña activa |
-| claro | `cabecera` | `cabeceraTexto` | #1C2128 sobre #FFFFFF | 16.18 | 3.0 | AA | Letra del monograma sobre su círculo |
-| claro | `sobreAccion` | `accion` | #FFFFFF sobre #2952B8 | 7.02 | 4.5 | AA | Texto de los botones |
-| claro | `principal` | `panel` | #33373E sobre #FFFFFF | 11.95 | 3.0 | AA | Serie principal |
-| claro | `serieSecundaria` | `panel` | #8A929E sobre #FFFFFF | 3.14 | 3.0 | AA | Serie de referencia |
-| claro | `conector` | `panel` | #848D9A sobre #FFFFFF | 3.36 | 3.0 | AA | Conectores del puente |
+| claro | `accion` | `panel` | #07657D sobre #FFFFFF | 6.63 | 3.0 | AA | Barra en foco |
+| claro | `contexto` | `panel` | #7697A2 sobre #FFFFFF | 3.13 | 3.0 | AA | Barra de contexto |
+| claro | `foco` | `panel` | #07657D sobre #FFFFFF | 6.63 | 3.0 | AA | Anillo de lo elegido sobre panel |
+| claro | `foco` | `lienzo` | #07657D sobre #F1F7F9 | 6.13 | 3.0 | AA | Anillo de lo elegido sobre el lienzo |
 
 ## Cobertura
 
-El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 12 colores
+El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 15 colores
 distintos. Todo color que no es token tiene que estar en la lista de colores sin rol:
 
 | Color | Por qué no es token |

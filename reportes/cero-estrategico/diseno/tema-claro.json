@@ -1,45 +1,45 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.160.json",
-  "name": "Vitrina estratégica (claro)",
+  "name": "Plenabank (claro)",
   "dataColors": [
-    "#33373E",
-    "#8A929E",
-    "#2952B8"
+    "#07657D",
+    "#7697A2",
+    "#4C5E65"
   ],
-  "foreground": "#1C2128",
-  "foregroundNeutralSecondary": "#59616E",
+  "foreground": "#112228",
+  "foregroundNeutralSecondary": "#4C5E65",
   "background": "#FFFFFF",
-  "backgroundLight": "#F3F4F6",
-  "backgroundNeutral": "#D5D9E0",
-  "tableAccent": "#33373E",
+  "backgroundLight": "#F1F7F9",
+  "backgroundNeutral": "#D8E2E5",
+  "tableAccent": "#07657D",
   "good": "#1C7355",
   "neutral": "#946000",
   "bad": "#B83A28",
-  "maximum": "#33373E",
-  "center": "#8A929E",
+  "maximum": "#07657D",
+  "center": "#7697A2",
   "minimum": "#FFFFFF",
-  "hyperlink": "#33373E",
-  "visitedHyperlink": "#33373E",
+  "hyperlink": "#07657D",
+  "visitedHyperlink": "#07657D",
   "textClasses": {
     "callout": {
       "fontSize": 48.0,
       "fontFace": "Segoe UI",
-      "color": "#1C2128"
+      "color": "#112228"
     },
     "title": {
       "fontSize": 12.0,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1C2128"
+      "color": "#112228"
     },
     "header": {
       "fontSize": 12.0,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1C2128"
+      "color": "#112228"
     },
     "label": {
       "fontSize": 10.0,
       "fontFace": "Segoe UI",
-      "color": "#59616E"
+      "color": "#4C5E65"
     }
   },
   "visualStyles": {
@@ -61,7 +61,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#D5D9E0"
+                "color": "#FFFFFF"
               }
             },
             "radius": 12
@@ -69,7 +69,19 @@
         ],
         "dropShadow": [
           {
-            "show": false
+            "show": true,
+            "position": "Outer",
+            "preset": "Custom",
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "transparency": 93,
+            "angle": 90,
+            "shadowDistance": 6,
+            "shadowBlur": 20,
+            "shadowSpread": 0
           }
         ],
         "title": [
@@ -78,7 +90,7 @@
             "fontSize": 12.0,
             "fontColor": {
               "solid": {
-                "color": "#1C2128"
+                "color": "#112228"
               }
             }
           }
@@ -96,9 +108,27 @@
           {
             "color": {
               "solid": {
-                "color": "#F3F4F6"
+                "color": "#F1F7F9"
               }
             }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "actionButton": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
           }
         ]
       }

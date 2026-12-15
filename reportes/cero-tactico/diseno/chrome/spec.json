@@ -1,21 +1,30 @@
 {
   "plantilla": "ejecutivo-84",
-  "tema": "diseno/tactico/chrome/tema.json",
+  "tema": "reportes/cero-tactico/diseno/chrome/tema.json",
   "reporte": "Cero tactico",
   "salidaDir": "reportes/cero-tactico/diseno/chrome/salida",
-  "pie": {
-    "izquierda": "Fuente: generador sintético con semilla fija. Datos de muestra."
+  "riel": {
+    "nombre": "Plenabank",
+    "detalle": "Plantilla táctica",
+    "monograma": "P",
+    "pie": "Datos de ejemplo"
   },
+  "botonComoLeer": true,
+  "botonRestablecer": true,
   "paginas": [
     {
       "id": "p1cero",
       "archivo": "p1.svg",
-      "titulo": "Plantilla táctica",
-      "subtitulo": "Cifras de control sobre datos sintéticos de muestra",
+      "titulo": "Cifras de control",
+      "subtitulo": "Datos de ejemplo",
       "filtros": [
         {
-          "etiqueta": "Período",
-          "ancho": 300
+          "etiqueta": "Año",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Mes",
+          "ancho": 216
         }
       ]
     }

@@ -30,6 +30,7 @@ SUPERFICIE_VIGENTE = "vigente"
 # Valor de ``$extensions.marca.estados`` de una marca que toma los colores de estado de la base.
 ESTADOS_DE_LA_BASE = "base"
 PATRON_ALIAS = re.compile(r"^\{(?P<grupo>\w+)\.(?P<nombre>\w+)\}$")
+PATRON_ALIAS_COLOR = re.compile(r"^\{color\.(?P<modo>\w+)\.(?P<rol>\w+)\}$")
 
 logger = logging.getLogger(__name__)
 
@@ -89,6 +90,36 @@ def resolver_alias(nodo: Any, grupos: dict[str, Any]) -> Any:
     return nodo
 
 
+def resolver_alias_color(roles: dict[str, Any], modo: str) -> dict[str, Any]:
+    """Reemplaza cada alias de color, como ``{color.claro.accion}``, por el hex del rol que nombra.
+
+    Args:
+        roles: los tokens de color de un modo, por rol.
+        modo: ``claro`` u ``oscuro``.
+
+    Returns:
+        Los roles con el hex literal.
+
+    Raises:
+        ValueError: si el alias apunta a otro modo, a un rol que no existe o a otro alias.
+    """
+    resueltos = {}
+    for rol, token in roles.items():
+        valor = token["$value"]
+        if not valor.startswith("{"):
+            resueltos[rol] = token
+            continue
+        alias = PATRON_ALIAS_COLOR.match(valor)
+        if not alias or alias["modo"] != modo or alias["rol"] not in roles:
+            raise ValueError(f"Marca inválida: el alias de {rol} apunta a un rol que no existe")
+        destino = roles[alias["rol"]]["$value"]
+        # Un solo nivel: con cadenas, el color de un rol dejaría de vivir en un solo lugar visible.
+        if destino.startswith("{"):
+            raise ValueError(f"Marca inválida: el alias de {rol} apunta a otro alias")
+        resueltos[rol] = {**token, "$value": destino}
+    return resueltos
+
+
 def armar_color(
     marca: dict[str, Any], estados: dict[str, Any], modo: str
 ) -> dict[str, dict[str, Any] | str]:
@@ -114,7 +145,7 @@ def armar_color(
         if repetidos:
             raise ValueError(f"Marca inválida: los estados son de la base: {', '.join(repetidos)}")
         roles.update(estados[modo])
-    return {"$type": declarado["$type"], modo: roles}
+    return {"$type": declarado["$type"], modo: resolver_alias_color(roles, modo)}
 
 
 def componer(raiz: Path, carpeta: Path) -> dict[str, Any]:
@@ -129,10 +160,26 @@ def componer(raiz: Path, carpeta: Path) -> dict[str, Any]:
 
     Raises:
         KeyError: si falta una clave en el estilo o en una capa.
-        ValueError: si falta un archivo, el modo o la superficie no existen o la marca
+        ValueError: si falta un archivo o la dirección de arte es inválida.
+    """
+    return componer_estilo(raiz, leer_json(carpeta / "estilo.json"))
+
+
+def componer_estilo(raiz: Path, estilo: dict[str, Any]) -> dict[str, Any]:
+    """Compone los tokens que pide un estilo: nivel, marca y dirección de arte.
+
+    Args:
+        raiz: raíz del repo.
+        estilo: el contenido de un ``estilo.json``.
+
+    Returns:
+        Los tokens DTCG.
+
+    Raises:
+        KeyError: si falta una clave en el estilo o en una capa.
+        ValueError: si falta un archivo, el modo, la superficie o el radio no existen o la marca
             redeclara un estado.
     """
-    estilo = leer_json(carpeta / "estilo.json")
     base = leer_json(raiz / RUTA_BASE)
     nivel = leer_json(raiz / "diseno" / estilo["nivel"] / "capa.json")
     marca = leer_json(raiz / "diseno" / "marcas" / estilo["marca"] / "marca.json")
@@ -146,11 +193,20 @@ def componer(raiz: Path, carpeta: Path) -> dict[str, Any]:
             raise ValueError(f"Estilo inválido: superficie {superficie} no está en la base")
         tokens = fusionar(tokens, sistema["rediseno"])
         tokens = fusionar(tokens, sistema["superficies"][superficie])
+    radio = estilo["direccion"].get("radio")
+    if radio is not None:
+        if radio not in sistema["radios"]:
+            raise ValueError(f"Estilo inválido: radio {radio} no está en la base")
+        tokens = fusionar(tokens, {"dimension": {"radio": {"$value": f"{{radios.{radio}}}"}}})
+    galeria = dict(marca["$extensions"]["galeria"])
+    if superficie != SUPERFICIE_VIGENTE:
+        # El generador del tema y el de componentes deciden el borde y la sombra por la superficie.
+        galeria["superficie"] = superficie
     return {
         "$description": marca["$description"],
         "color": armar_color(marca, sistema["estados"], estilo["direccion"]["modo"]),
         **resolver_alias(tokens, sistema),
-        "$extensions": {"galeria": marca["$extensions"]["galeria"]},
+        "$extensions": {"galeria": galeria},
     }
 
 

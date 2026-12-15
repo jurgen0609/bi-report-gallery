@@ -1,17 +1,32 @@
 {
   "plantilla": "operativo",
-  "tema": "diseno/operativo/chrome/tema.json",
+  "tema": "reportes/cero-operativo/diseno/chrome/tema.json",
   "reporte": "Cero operativo",
   "salidaDir": "reportes/cero-operativo/diseno/chrome/salida",
-  "pie": {
-    "izquierda": "Fuente: generador sintético con semilla fija. Datos de muestra."
+  "riel": {
+    "nombre": "Brezania",
+    "detalle": "Plantilla operativa",
+    "monograma": "B",
+    "pie": "Datos de ejemplo"
   },
+  "botonComoLeer": true,
+  "botonRestablecer": true,
   "paginas": [
     {
       "id": "p1cero",
       "archivo": "p1.svg",
-      "titulo": "Plantilla operativa",
-      "subtitulo": "Cifras de control sobre datos sintéticos de muestra"
+      "titulo": "Cifras de control",
+      "subtitulo": "Datos de ejemplo",
+      "filtros": [
+        {
+          "etiqueta": "Año",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Mes",
+          "ancho": 216
+        }
+      ]
     }
   ]
 }
