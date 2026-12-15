@@ -47,6 +47,7 @@ orderly-set==5.5.0
 packaging==26.4
 parsedatetime==2.6
 pathspec==1.0.4
+pillow==13.0.0
 platformdirs==4.14.8
 pluggy==1.7.0
 protobuf==6.33.6

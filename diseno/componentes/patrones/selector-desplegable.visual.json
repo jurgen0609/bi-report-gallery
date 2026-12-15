@@ -1,0 +1,27 @@
+{
+  "$comment": "Patrón de selector desplegable (Año, Mes): el bloque objects.dropdown de un slicer en modo Dropdown. El marco interior del desplegable solo se estila en el visual: el tema no lo alcanza y outlineColor no lo gobierna. Va en el relleno de la caja del chrome (CO Panel, por campo), así queda solo el borde que dibuja el chrome. Probado en Desktop en claro y en oscuro.",
+  "objects": {
+    "dropdown": [
+      {
+        "properties": {
+          "borderColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Medidas"
+                      }
+                    },
+                    "Property": "CO Panel"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
