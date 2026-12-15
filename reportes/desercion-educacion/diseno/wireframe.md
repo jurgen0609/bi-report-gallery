@@ -125,7 +125,8 @@ Una sola convención en textos, tablas, gráficos y tooltips:
 - **Decimales:** conteos en enteros; probabilidades, recall y tasas con 1 (D41); K4 con 1;
   K7 con 2 (6.16 puntos); K1 y K5 con 4; pesos con 2; los hallados del azar con 1 (42.7).
 - **Redondeo de la probabilidad en texto (D50):** a la mitad hacia arriba sobre sus 4 decimales, en enteros: 0.8865 es
-  «88.7 %» y 0.9755 es «97.6 %». El prototipo y el modelo dan el mismo texto en los 885 puestos.
+  «88.7 %» y 0.9755 es «97.6 %». El prototipo y el modelo dan el mismo texto en los 885 puestos. Lo mismo vale para el recall, la tasa de
+  abandono y la probabilidad media, que llegan con 4 decimales (`porcentajeDato` de `comun.js`).
 - **Porcentajes y puntos:** con espacio antes de `%`. El signo menos es el tipográfico.
 
 ## Reglas para R4 y R5

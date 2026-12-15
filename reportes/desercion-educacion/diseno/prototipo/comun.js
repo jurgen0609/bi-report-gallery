@@ -113,6 +113,17 @@ export function porcentaje(fraccion, decimales = 1) {
 }
 
 /**
+ * Un dato que llega con 4 decimales (recall, tasa, probabilidad) como porcentaje, a la mitad hacia arriba sobre esos 4
+ * decimales (D50): el producto en coma flotante daría 41.4 % para 0.4145 y el modelo semántico da 41.5 %.
+ * @param {number} fraccion - valor de 0 a 1, con 4 decimales.
+ * @param {number} [decimales] - decimales a mostrar; 1 por defecto.
+ * @returns {string} el texto, 41.5 %.
+ */
+export function porcentajeDato(fraccion, decimales = 1) {
+  return `${formatear(Math.round(fraccion * 10000) / 100, decimales)} %`;
+}
+
+/**
  * Una probabilidad del modelo con un decimal, o su cota si redondea a 0.0 % o a 100.0 %.
  * Redondea a la mitad hacia arriba sobre sus 4 decimales, en enteros (D50): el producto en coma
  * flotante daría 88.6 % para 0.8865 y el modelo semántico da 88.7 %.

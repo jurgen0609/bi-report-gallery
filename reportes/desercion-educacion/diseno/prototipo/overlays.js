@@ -4,7 +4,7 @@
 // Entradas  : datos.json, las fotos del manifiesto y los colores de los tokens.
 // Salidas   : el marcado de cada overlay, en coordenadas del lienzo de 1920x1080.
 
-import { caja, escapar, formatear, metrica, porcentaje, pulsador } from "./comun.js";
+import { caja, escapar, formatear, metrica, porcentaje, porcentajeDato, pulsador } from "./comun.js";
 
 const ZONA_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
 const ZONA_ORIGEN = { x: 136, y: 96, w: 1736, h: 720 };
@@ -268,7 +268,7 @@ function dibujarMedidas(datos) {
   const grupos = datos.consultas.calibracion.map(
     (fila) =>
       `<tr><td class="num">${fila.Decil}</td><td class="num">${fila.Alumnos}</td>` +
-      `<td class="num">${porcentaje(fila.ProbabilidadMedia)}</td><td class="num">${porcentaje(fila.TasaReal)}</td></tr>`,
+      `<td class="num">${porcentajeDato(fila.ProbabilidadMedia)}</td><td class="num">${porcentajeDato(fila.TasaReal)}</td></tr>`,
   );
   return (
     `<h3>Medidas técnicas, en la prueba</h3><table><thead><tr><th></th><th class="num">Recall</th>` +

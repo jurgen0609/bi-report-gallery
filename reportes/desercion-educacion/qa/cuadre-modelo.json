@@ -1,7 +1,7 @@
 {
-  "medido": "2026-12-15 03:05",
+  "medido": "2026-12-15 09:12",
   "desktop": "2.160.1233.0 (26.11)+c7736d51e1221b7978546b3998b0728e3c283091",
-  "huella": "62c54d705c9d10306e3cc5ff6ec2961a9385112cceb775ea94171039eb2b2f88",
+  "huella": "98403963cadaad9487342d2e192ba717880cf966ee75d67062bc94a8033221d8",
   "cifras": [
     {"codigo": "c05_prueba", "esperado": "885", "obtenido": 885, "cuadra": true},
     {"codigo": "c05_prueba_abandonos", "esperado": "284", "obtenido": 284, "cuadra": true},
@@ -9664,7 +9664,11 @@
     {"codigo": "referencias/pesos/en_top", "esperado": "12", "obtenido": 12, "cuadra": true},
     {"codigo": "referencias/pesos/maximo", "esperado": "2.6346", "obtenido": 2.6346, "cuadra": true},
     {"codigo": "referencias/sensibilidad/hallados_sin", "esperado": "120", "obtenido": 120, "cuadra": true},
-    {"codigo": "referencias/titular/modelo", "esperado": "Con 133 llamadas, el modelo halla 126 de 284 abandonos, la regla 115 y el azar 42.7: 6.16 pp de ventaja en validación y 3.88 pp en la prueba", "obtenido": "Con 133 llamadas, el modelo halla 126 de 284 abandonos, la regla 115 y el azar 42.7: 6.16 pp de ventaja en validación y 3.88 pp en la prueba", "cuadra": true},
+    {"codigo": "referencias/ventaja/validacion", "esperado": "0.0616", "obtenido": 0.06159999999999999, "cuadra": true},
+    {"codigo": "referencias/ventaja/prueba", "esperado": "0.0388", "obtenido": 0.0388, "cuadra": true},
+    {"codigo": "referencias/captura/azar_hallados_capacidad", "esperado": "42.6802", "obtenido": 42.6802, "cuadra": true},
+    {"codigo": "referencias/captura/percentil_capacidad", "esperado": "15", "obtenido": 15, "cuadra": true},
+    {"codigo": "referencias/titular/modelo", "esperado": "Con 133 llamadas, el modelo encuentra 126 de 284 abandonos; la regla simple, 115", "obtenido": "Con 133 llamadas, el modelo encuentra 126 de 284 abandonos; la regla simple, 115", "cuadra": true},
     {"codigo": "referencias/tema/ambos/todas", "esperado": "76", "obtenido": 76, "cuadra": true},
     {"codigo": "referencias/tema/ambos/diurno", "esperado": "61", "obtenido": 61, "cuadra": true},
     {"codigo": "referencias/tema/ambos/nocturno", "esperado": "15", "obtenido": 15, "cuadra": true},

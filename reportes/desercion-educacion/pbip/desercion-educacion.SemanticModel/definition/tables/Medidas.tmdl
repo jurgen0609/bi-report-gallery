@@ -830,55 +830,6 @@ table Medidas
 		displayFolder: Pesos
 		lineageTag: a9b20e2b-5ed3-5a29-acfa-e92e5c4619d7
 
-	/// Propósito : titular de hallazgo de la página 2 (D46).
-	measure 'LA Titular Modelo' =
-			VAR _Locale =
-			    [PA Locale]
-			
-			VAR _EsRegla =
-			    [PA Es Regla]
-			
-			VAR _Capacidad =
-			    FORMAT( [PA Capacidad], "#,0", _Locale )
-			
-			VAR _Modelo =
-			    FORMAT( [Cifra Hallados Modelo], "#,0", _Locale )
-			
-			VAR _Abandonos =
-			    FORMAT( [PA Abandonos], "#,0", _Locale )
-			
-			VAR _Regla =
-			    FORMAT( [Cifra Hallados Regla], "#,0", _Locale )
-			
-			VAR _Azar =
-			    FORMAT( CALCULATE( [Captura Hallados Capacidad], Captura[Metodo] = "azar" ), "#,0.0", _Locale )
-			
-			VAR _VentajaValidacion =
-			    FORMAT( [Métrica K7 Validación] * 100, "#,0.00;−#,0.00;0.00", _Locale ) & " pp"
-			
-			VAR _VentajaPrueba =
-			    FORMAT( [Métrica K7 Prueba] * 100, "#,0.00;−#,0.00;0.00", _Locale ) & " pp"
-			
-			VAR _Umbral =
-			    FORMAT( [PA Umbral Entrada] * 100, "#,0", _Locale ) & " pp"
-			
-			VAR _DeLaRegla =
-			    "El modelo no pasó el umbral de " & _Umbral & " sobre la regla: la lista es de la regla simple"
-			
-			VAR _DelModelo =
-			    "Con " & _Capacidad & " llamadas, el modelo halla " & _Modelo & " de " & _Abandonos
-			        & " abandonos, la regla " & _Regla & " y el azar " & _Azar & ": " & _VentajaValidacion
-			        & " de ventaja en validación y "
-			        & _VentajaPrueba & " en la prueba"
-			
-			VAR _Titular =
-			    IF( _EsRegla = 1, _DeLaRegla, _DelModelo )
-			
-			RETURN _Titular
-		displayFolder: Titular Modelo
-		lineageTag: 6caa6ce5-8b96-5e43-9dc6-89efaae9ece2
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
 	/// Propósito : carreras de la dimensión, sin filtro (C4).
 	measure 'Control Carreras' =
 			VAR _Carreras =
@@ -1843,6 +1794,229 @@ table Medidas
 		isHidden
 		displayFolder: Lista de acción
 		lineageTag: 46bcd567-b115-564c-b2f2-c38a6a0f1427
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : colores de los gráficos de Deneb de la página 2, separados por punto y coma: principal, tinta, tinta suave, contexto, borde y lienzo.
+	measure 'CO Paleta Modelo' =
+				VAR _Paleta =
+				    [CO Principal] & ";" & [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Contexto] & ";" & [CO Borde]
+				        & ";" & [CO Lienzo]
+				
+				RETURN _Paleta
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 1de80c0d-3a49-59c4-8084-8b46793d632c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de hallazgo de la página 2: lo que encuentra el modelo con las llamadas de la semana, contra la regla simple (D51).
+	measure 'LA Titular Modelo' =
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _Umbral =
+				    FORMAT( [PA Umbral Entrada] * 100, "#,0", _Locale )
+				
+				VAR _DeLaRegla =
+				    "El modelo no superó a la regla por " & _Umbral & " puntos: la lista es de la regla simple"
+				
+				VAR _DelModelo =
+				    "Con " & FORMAT( [PA Capacidad], "#,0", _Locale ) & " llamadas, el modelo encuentra "
+				        & FORMAT( [Cifra Hallados Modelo], "#,0", _Locale ) & " de " & FORMAT( [PA Abandonos], "#,0", _Locale )
+				        & " abandonos; la regla simple, " & FORMAT( [Cifra Hallados Regla], "#,0", _Locale )
+				
+				VAR _Titular =
+				    IF( [PA Es Regla] = 1, _DeLaRegla, _DelModelo )
+				
+				RETURN _Titular
+		isHidden
+		displayFolder: Titular Modelo
+		lineageTag: 2b7c858c-a03e-5046-a43b-548e7bc4f40f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de la página 2 en una línea, a la izquierda de los botones de la cabecera.
+	measure 'HTML Titular Modelo' =
+				VAR _Html =
+				    "<div style='display:table;width:100%;height:40px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
+				        & "<div style='font-size:28px;font-weight:600;line-height:36px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:"
+				        & [CO Tinta] & "'>" & [LA Titular Modelo] & "</div></div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Titular Modelo
+		lineageTag: 406b0f9b-5130-58ab-8e4c-e577c82810cc
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : fracción de los abandonos que encuentra el método de la fila con las llamadas de la semana.
+	measure 'Franja Recall' =
+				VAR _Percentil =
+				    [PA Percentil Capacidad]
+				
+				VAR _Recall =
+				    CALCULATE( [Captura Recall], Captura[Percentil] = _Percentil )
+				
+				RETURN _Recall
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		isHidden
+		displayFolder: Cómo decide
+		lineageTag: a13751ad-f60c-5d69-b630-30145a1d9646
+
+	/// Propósito : bajo las franjas: la ventaja del modelo sobre la regla al elegirlo y en la prueba final, en puntos (D34).
+	measure 'HTML Ventaja' =
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _Formato =
+				    "#,0.00;−#,0.00;0.00"
+				
+				VAR _Cifra =
+				    "<b style='font-weight:600;color:" & [CO Tinta] & "'>"
+				
+				VAR _Umbral =
+				    FORMAT( [PA Umbral Entrada] * 100, "#,0", _Locale )
+				
+				VAR _Html =
+				    "<div style='font-family:Segoe UI;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'>"
+				        & "Ventaja sobre la regla: " & _Cifra & FORMAT( [Métrica K7 Validación] * 100, _Formato, _Locale )
+				        & " puntos</b> al elegirlo, se pedían " & _Umbral & "; "
+				        & _Cifra & FORMAT( [Métrica K7 Prueba] * 100, _Formato, _Locale ) & "</b> en la prueba final</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cómo decide
+		lineageTag: 95ed403e-2322-59ad-9535-55f94ee5c7b5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : grupos de alumnos: un punto por grupo sobre una línea de 0 a 100 %, con la raya de lo que encuentra el modelo en el total (D42).
+	measure 'HTML Grupos' =
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _Total =
+				    CALCULATE(
+				        [Métrica Valor]
+				        , Metrica[Modelo] = "logística"
+				        , Metrica[Metrica] = "K2"
+				        , Metrica[Muestra] = "prueba"
+				    )
+				
+				VAR _Rasgos =
+				    { ( "Género", 1 ), ( "Nacionalidad", 2 ), ( "Estado civil", 3 ), ( "Edad al ingresar", 4 ), ( "Beca", 5 ) }
+				
+				VAR _Estilo =
+				    "style='margin:0;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'"
+				
+				VAR _Cabeza =
+				    "<h2 style='margin:0;font-size:17px;font-weight:600;line-height:24px;color:" & [CO Tinta] & "'>"
+				        & "¿Encuentra igual a cada grupo de alumnos?</h2><p " & _Estilo & ">La raya es el total, "
+				        & FORMAT( _Total * 100, "#,0.0", _Locale ) & " %</p>"
+				
+				VAR _Filas =
+				    CONCATENATEX(
+				        _Rasgos
+				        , VAR _Rasgo = [Value1]
+				          VAR _Grupos =
+				              FILTER( ALL( Grupo ), Grupo[Rasgo] = _Rasgo )
+				          VAR _Primero =
+				              MINX( _Grupos, Grupo[Grupo] )
+				          RETURN
+				              CONCATENATEX(
+				                  _Grupos
+				                  , VAR _Recall = Grupo[Recall]
+				                    VAR _Chico = IF( Grupo[GrupoChico], ", muy pocos", "" )
+				                    VAR _Hallados =
+				                        CALCULATE( [Grupo Hallados], REMOVEFILTERS( Carrera ), REMOVEFILTERS( Tema ) )
+				                    VAR _EsPrimero = Grupo[Grupo] = _Primero
+				                    RETURN
+				                        "<div style='display:flex;align-items:center;gap:12px;box-sizing:border-box;height:40px;font-size:14px;"
+				                            & IF( _EsPrimero, "border-top:1px solid " & [CO Borde] & ";", "" ) & "'>"
+				                            & "<div style='flex:none;width:112px;color:" & [CO Tinta Suave] & "'>"
+				                            & IF( _EsPrimero, Grupo[Rasgo], "" ) & "</div>"
+				                            & "<div style='flex:none;width:124px;color:" & [CO Tinta] & "'>" & Grupo[Grupo] & _Chico & "</div>"
+				                            & "<div style='flex:1;position:relative;height:100%'>" & "<i style='position:absolute;left:0;right:0;top:50%;height:1px;background:" & [CO Borde] & "'></i>"
+				                            & "<i style='position:absolute;top:0;bottom:0;left:" & FORMAT( _Total * 100, "0.00", "en-US" ) & "%;width:2px;margin-left:-1px;background:" & [CO Tinta Suave] & "'></i>"
+				                            & "<i style='position:absolute;top:50%;left:" & FORMAT( _Recall * 100, "0.00", "en-US" ) & "%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:" & [CO Principal] & "'></i>" & "</div>"
+				                            & "<div style='flex:none;width:56px;text-align:right;color:" & [CO Tinta] & "'>"
+				                            & FORMAT( _Recall * 100, "#,0.0", _Locale ) & " %</div>"
+				                            & "<div style='flex:none;width:74px;text-align:right;color:" & [CO Tinta Suave] & "'>"
+				                            & FORMAT( _Hallados, "#,0", _Locale ) & " de " & FORMAT( Grupo[Abandonos], "#,0", _Locale ) & "</div></div>"
+				                  , ""
+				                  , Grupo[Grupo]
+				                  , ASC
+				              )
+				        , ""
+				        , [Value2]
+				        , ASC
+				    )
+				
+				VAR _Html =
+				    "<div style='font-family:Segoe UI;color:" & [CO Tinta] & "'>" & _Cabeza
+				        & "<div style='margin-top:12px'>" & _Filas & "</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cómo decide
+		lineageTag: 5feb0b2a-737b-536c-99e8-718f0c374820
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : los pesos mayores del modelo (D35): un punto por variable sobre una línea, y lo que encuentra sin los datos de fecha dudosa.
+	measure 'HTML Pesos' =
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _Maximo =
+				    [Peso Máximo]
+				
+				VAR _Estilo =
+				    "style='margin:0;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'"
+				
+				VAR _Llave =
+				    "<span style='display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:"
+				
+				VAR _Cabeza =
+				    "<h2 style='margin:0;font-size:17px;font-weight:600;line-height:24px;color:" & [CO Tinta] & "'>"
+				        & "¿Qué pesa más en el puntaje?</h2><p " & _Estilo & ">"
+				        & "<span style='display:inline-block;margin-right:24px'>" & _Llave & [CO Principal] & "'></span>Se puede conversar</span>"
+				        & "<span>" & _Llave & [CO Contexto] & "'></span>Contexto</span></p>"
+				
+				VAR _Variables =
+				    FILTER( ALL( Variable ), [Peso Es Top] = 1 )
+				
+				VAR _Filas =
+				    CONCATENATEX(
+				        _Variables
+				        , VAR _Peso = CALCULATE( [Peso Valor], Peso[Modelo] = "completo" )
+				          VAR _Marca = IF( [Peso Ambigua] = 1, " *", "" )
+				          RETURN
+				              "<div style='display:flex;align-items:center;gap:18px;box-sizing:border-box;height:35px;font-size:14px'>"
+				                  & "<div style='flex:none;width:282px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:"
+				                  & [CO Tinta] & "'>" & Variable[Etiqueta] & _Marca & "</div>"
+				                  & "<div style='flex:1;position:relative;height:100%'>" & "<i style='position:absolute;left:0;right:0;top:50%;height:1px;background:" & [CO Borde] & "'></i>"
+				                  & "<i style='position:absolute;top:50%;left:" & FORMAT( DIVIDE( _Peso, _Maximo ) * 100, "0.00", "en-US" ) & "%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:" & IF( Variable[Atendible], [CO Principal], [CO Contexto] ) & "'></i>" & "</div>"
+				                  & "<div style='flex:none;width:40px;text-align:right;color:" & [CO Tinta] & "'>"
+				                  & FORMAT( _Peso, "#,0.00", _Locale ) & "</div></div>"
+				        , ""
+				        , [Peso Puesto]
+				        , ASC
+				    )
+				
+				VAR _Nota =
+				    "<p style='margin:10px 0 0;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>"
+				        & "* Sin pensión, deuda ni beca, encuentra " & FORMAT( [Sensibilidad Hallados Sin], "#,0", _Locale ) & "</p>"
+				
+				VAR _Html =
+				    "<div style='font-family:Segoe UI;color:" & [CO Tinta] & "'>" & _Cabeza
+				        & "<div style='margin-top:12px'>" & _Filas & "</div>" & _Nota & "</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cómo decide
+		lineageTag: 3c317dd6-baba-52e9-b8c0-94c844c97286
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 

@@ -5,7 +5,7 @@
 // Entradas  : datos.json y los colores de los tokens. No se filtra por carrera ni por turno.
 // Salidas   : el titular y el marcado de la página, en coordenadas del lienzo de 1920x1080.
 
-import { caja, escapar, formatear, iniciarMayuscula, leerVariable, metrica, porcentaje, ventaja } from "./comun.js";
+import { caja, escapar, formatear, iniciarMayuscula, leerVariable, metrica, porcentajeDato, ventaja } from "./comun.js";
 import { METODOS, campoPuntos, curvas, ejes, enCapacidad, escalas } from "./graficos.js";
 
 const ZONAS = {
@@ -50,7 +50,7 @@ function dibujarMetodos(datos, colores) {
     return (
       `<div class="metodo ${clave}"><span>${iniciarMayuscula(nombre)}</span><b>${texto}</b>` +
       `<svg width="${Math.ceil(ancho)}" height="${Math.ceil(alto)}" aria-hidden="true">${marcado}</svg>` +
-      `<span class="num suave">${porcentaje(Recall)}</span></div>`
+      `<span class="num suave">${porcentajeDato(Recall)}</span></div>`
     );
   });
   return caja(
@@ -103,8 +103,8 @@ function dibujarCumple(datos, colores) {
     .map(
       (fila) =>
         `<circle cx="${escala.x(fila.ProbabilidadMedia)}" cy="${escala.y(fila.TasaReal)}" r="7" fill="${colores.principal}" ` +
-        `stroke="${colores.lienzo}" stroke-width="2"><title>Dice ${porcentaje(fila.ProbabilidadMedia)}, abandonan ` +
-        `${porcentaje(fila.TasaReal)}</title></circle>`,
+        `stroke="${colores.lienzo}" stroke-width="2"><title>Dice ${porcentajeDato(fila.ProbabilidadMedia)}, abandonan ` +
+        `${porcentajeDato(fila.TasaReal)}</title></circle>`,
     )
     .join("");
   const rotulos =
@@ -146,7 +146,7 @@ function dibujarGrupos(datos) {
         return (
           `<div class="grupo${indice === 0 ? " primero" : ""}"><span class="suave">${indice === 0 ? escapar(rasgo) : ""}</span>` +
           `<span>${escapar(grupo.Grupo)}${chico}</span>${dibujarPosicion(grupo.Recall, true, total)}` +
-          `<span class="num">${porcentaje(grupo.Recall)}</span>` +
+          `<span class="num">${porcentajeDato(grupo.Recall)}</span>` +
           `<span class="num suave">${grupo.Hallados} de ${grupo.Abandonos}</span></div>`
         );
       }),
@@ -154,7 +154,7 @@ function dibujarGrupos(datos) {
   return caja(
     ZONAS.grupos,
     `<h2>¿Encuentra igual a cada grupo de alumnos?</h2>` +
-      `<p class="sub" data-prosa>La raya es el total, ${porcentaje(total)}</p><div class="filas">${filas.join("")}</div>`,
+      `<p class="sub" data-prosa>La raya es el total, ${porcentajeDato(total)}</p><div class="filas">${filas.join("")}</div>`,
   );
 }
 
