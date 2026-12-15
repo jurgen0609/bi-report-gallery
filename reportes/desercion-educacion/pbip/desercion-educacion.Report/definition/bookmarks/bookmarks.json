@@ -3,6 +3,30 @@
   "items": [
     {
       "name": "RestablecerP1"
+    },
+    {
+      "name": "AyudaAbrirP1"
+    },
+    {
+      "name": "AyudaCerrarP1"
+    },
+    {
+      "name": "OrigenAbrirP1"
+    },
+    {
+      "name": "OrigenCerrarP1"
+    },
+    {
+      "name": "AyudaAbrirP2"
+    },
+    {
+      "name": "AyudaCerrarP2"
+    },
+    {
+      "name": "OrigenAbrirP2"
+    },
+    {
+      "name": "OrigenCerrarP2"
     }
   ]
 }

@@ -12,7 +12,7 @@ const LADO_MARCADOR = 28;
 const URL_MODELO = "https://github.com/jurgen0609/bi-report-gallery/blob/main/ml/desercion/model_card.md";
 const URL_DATOS = "https://doi.org/10.24432/C5MC89";
 // Cada entrada lleva el punto donde se dibuja su marcador, en el margen izquierdo de lo que explica.
-const AYUDA = {
+export const AYUDA = {
   p1: {
     entradas: [
       {
@@ -38,7 +38,7 @@ const AYUDA = {
         texto:
           "Cada alumno está en un solo tema, según lo que más sube su riesgo. Un clic en un tema deja encendidos sus " +
           "puntos y solo sus alumnos en la lista. Para verlo dentro de una carrera, elígela en el filtro Carrera: un " +
-          "clic en una foto suelta el tema.",
+          "clic en una foto suelta el tema. Con Ctrl, el clic en un tema conserva la foto.",
       },
       {
         x: 872,

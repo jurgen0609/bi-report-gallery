@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Ayuda P2, abrir",
+  "name": "AyudaAbrirP2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p2_btn_velo_ayuda",
+      "p2_mrk_ayuda_1",
+      "p2_mrk_ayuda_2",
+      "p2_mrk_ayuda_3",
+      "p2_mrk_ayuda_4",
+      "p2_mrk_ayuda_5",
+      "p2_pnl_ayuda",
+      "p2_btn_cerrar_ayuda"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p2modelo",
+    "sections": {
+      "p2modelo": {
+        "visualContainers": {
+          "p2_btn_velo_ayuda": {
+            "singleVisual": {}
+          },
+          "p2_mrk_ayuda_1": {
+            "singleVisual": {}
+          },
+          "p2_mrk_ayuda_2": {
+            "singleVisual": {}
+          },
+          "p2_mrk_ayuda_3": {
+            "singleVisual": {}
+          },
+          "p2_mrk_ayuda_4": {
+            "singleVisual": {}
+          },
+          "p2_mrk_ayuda_5": {
+            "singleVisual": {}
+          },
+          "p2_pnl_ayuda": {
+            "singleVisual": {}
+          },
+          "p2_btn_cerrar_ayuda": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}
