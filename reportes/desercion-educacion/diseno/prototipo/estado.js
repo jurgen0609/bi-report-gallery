@@ -6,7 +6,8 @@
 export const TURNOS = ["diurno", "nocturno"];
 const AYUDAS = ["leer", "origen"];
 const MENUS = ["carrera", "turno"];
-// Por dónde se eligió la carrera: el filtro recorta también la lista de fotos; un clic en una foto, no.
+// Por dónde se eligió la carrera: el filtro recorta también la lista de fotos; un clic en una foto, no. La carrera de
+// una foto y el tema no se suman (D57): elegir uno suelta el otro. La del filtro convive con el tema.
 export const VIA_FOTO = "foto";
 export const VIA_RIEL = "riel";
 // De qué trata la llamada, según las razones del alumno que se pueden conversar. Son grupos sin cruce: suman a todos

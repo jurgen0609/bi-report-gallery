@@ -4,7 +4,7 @@
 // Entradas  : datos.json, las fotos del manifiesto y los colores de los tokens.
 // Salidas   : el marcado de cada overlay, en coordenadas del lienzo de 1920x1080.
 
-import { caja, escapar, formatear, metrica, porcentaje, pulsador } from "./comun.js";
+import { caja, escapar, formatear, metrica, porcentaje, porcentajeDato, pulsador } from "./comun.js";
 
 const ZONA_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
 const ZONA_ORIGEN = { x: 136, y: 96, w: 1736, h: 720 };
@@ -12,7 +12,7 @@ const LADO_MARCADOR = 28;
 const URL_MODELO = "https://github.com/jurgen0609/bi-report-gallery/blob/main/ml/desercion/model_card.md";
 const URL_DATOS = "https://doi.org/10.24432/C5MC89";
 // Cada entrada lleva el punto donde se dibuja su marcador, en el margen izquierdo de lo que explica.
-const AYUDA = {
+export const AYUDA = {
   p1: {
     entradas: [
       {
@@ -37,7 +37,8 @@ const AYUDA = {
         titulo: "De qué trata la llamada",
         texto:
           "Cada alumno está en un solo tema, según lo que más sube su riesgo. Un clic en un tema deja encendidos sus " +
-          "puntos y solo sus alumnos en la lista.",
+          "puntos y solo sus alumnos en la lista. Para verlo dentro de una carrera, elígela en el filtro Carrera: un " +
+          "clic en una foto suelta el tema. Con Ctrl, el clic en un tema conserva la foto.",
       },
       {
         x: 872,
@@ -123,7 +124,7 @@ const CIFRAS_CONTROL = [
     nombre: "C3 Clases",
     valor: (v) => `Abandona ${v("c03_abandona")}, no abandona ${v("c03_no_abandona")}`,
   },
-  { codigo: "c04", nombre: "C4 Carreras", valor: (v) => `${v("c04_carreras")}, con 2 que se dictan en dos turnos` },
+  { codigo: "c04", nombre: "C4 Carreras", valor: (v) => `${v("c04_carreras")}, cada una en un solo turno` },
   {
     codigo: "c05",
     nombre: "C5 Partición",
@@ -267,7 +268,7 @@ function dibujarMedidas(datos) {
   const grupos = datos.consultas.calibracion.map(
     (fila) =>
       `<tr><td class="num">${fila.Decil}</td><td class="num">${fila.Alumnos}</td>` +
-      `<td class="num">${porcentaje(fila.ProbabilidadMedia)}</td><td class="num">${porcentaje(fila.TasaReal)}</td></tr>`,
+      `<td class="num">${porcentajeDato(fila.ProbabilidadMedia)}</td><td class="num">${porcentajeDato(fila.TasaReal)}</td></tr>`,
   );
   return (
     `<h3>Medidas técnicas, en la prueba</h3><table><thead><tr><th></th><th class="num">Recall</th>` +

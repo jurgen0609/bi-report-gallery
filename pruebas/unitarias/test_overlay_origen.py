@@ -2,8 +2,12 @@
 
 Entradas  : la medida del overlay de origen del PBIP, ``generadores/<sector>/manifiesto.json`` y
             la consulta de cifras de ``diseno/prototipo/datos.json``, de ``finanzas-banca``, de
-            ``operaciones-mineria`` y de ``comercial-banca``.
+            ``operaciones-mineria`` y de ``comercial-banca``. De ``desercion-educacion``: la medida
+            del origen, ``qa/cuadre.json`` y los manifiestos de ``generadores/educacion`` y de
+            ``ml/desercion``.
 Salidas   : una prueba por columna escrita en la medida y por reporte: Python, SQL y la semilla.
+            Para ``desercion-educacion``, que mide en vivo y solo escribe el valor de Python: las
+            cifras que declara, su valor con los decimales y la frase de la fila C4.
 """
 
 import json
@@ -122,3 +126,65 @@ def test_la_columna_sql_es_la_de_dbt_en_el_prototipo(reporte, filas):
 
 def test_la_semilla_citada_es_la_del_manifiesto(medidas, manifiesto):
     assert re.findall(r"semilla (\d+)", medidas) == [str(manifiesto["semilla"])]
+
+
+# Deserción escribe una fila por cifra, ``( "codigo", python, decimales, DAX )``, sin la columna
+# SQL ni la semilla: el SQL lo prueba el cuadre del modelo y las cifras salen de dos manifiestos.
+DESERCION = RAIZ / "reportes" / "desercion-educacion"
+MEDIDAS_DESERCION = (
+    DESERCION
+    / "pbip"
+    / "desercion-educacion.SemanticModel"
+    / "definition"
+    / "tables"
+    / "Medidas.tmdl"
+)
+PATRON_CIFRA_DESERCION = re.compile(
+    r'\(\s*"(?P<codigo>[a-z0-9_]+)",\s*(?P<python>-?[\d.]+),\s*(?P<decimales>\d+),'
+)
+FRASE_C4 = "cada una en un solo turno"
+
+
+@pytest.fixture(scope="module")
+def cifras_desercion() -> list[dict[str, str]]:
+    texto = MEDIDAS_DESERCION.read_text(encoding="utf-8")
+    inicio = texto.index("measure 'HTML Origen Desercion'")
+    fin = texto.find("\n\tmeasure ", inicio + 1)
+    cuerpo = texto[inicio : fin if fin != -1 else len(texto)]
+    return [c.groupdict() for c in PATRON_CIFRA_DESERCION.finditer(cuerpo)]
+
+
+@pytest.fixture(scope="module")
+def totales_desercion() -> dict[str, dict]:
+    cuadre = leer_json(DESERCION / "qa" / "cuadre.json")
+    manifiestos = [cuadre["manifiesto"], *(x["manifiesto"] for x in cuadre["adicionales"])]
+    return {
+        codigo: total
+        for ruta in manifiestos
+        for codigo, total in leer_json(RAIZ / ruta)["totales"].items()
+    }
+
+
+def test_desercion_la_medida_declara_las_cifras_que_cuadran(cifras_desercion):
+    declaradas = [c["codigo"] for c in cifras_desercion]
+
+    assert declaradas == sorted(set(declaradas))
+    assert declaradas == sorted(leer_json(DESERCION / "qa" / "cuadre.json")["cifras"])
+
+
+def test_desercion_el_valor_y_los_decimales_son_los_de_los_manifiestos(
+    cifras_desercion, totales_desercion
+):
+    for cifra in cifras_desercion:
+        total = totales_desercion[cifra["codigo"]]
+        assert Decimal(cifra["python"]) == Decimal(total["valor"]), cifra["codigo"]
+        assert int(cifra["decimales"]) == total["decimales"], cifra["codigo"]
+
+
+def test_desercion_la_fila_c4_dice_lo_que_miden_sus_cifras(totales_desercion):
+    # La frase afirma que ninguna carrera se dicta en dos turnos: vale mientras la cifra sea 0.
+    assert Decimal(totales_desercion["c04_carreras_con_dos_turnos"]["valor"]) == 0
+    assert FRASE_C4 in MEDIDAS_DESERCION.read_text(encoding="utf-8")
+    assert FRASE_C4 in (DESERCION / "diseno" / "prototipo" / "overlays.js").read_text(
+        encoding="utf-8"
+    )

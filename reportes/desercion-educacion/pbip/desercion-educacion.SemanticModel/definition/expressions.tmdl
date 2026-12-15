@@ -3,3 +3,7 @@ expression CarpetaGold = "C:\Projects\portafolio\vitrina-reportes\gold\educacion
 
 	annotation PBI_ResultType = Text
 
+expression CarpetaFotos = "C:\Projects\portafolio\vitrina-reportes\reportes\desercion-educacion\diseno\fotos" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9a9acc42-3891-551f-9955-c30a0e424516
+
+	annotation PBI_ResultType = Text

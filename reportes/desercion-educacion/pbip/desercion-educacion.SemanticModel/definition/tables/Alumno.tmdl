@@ -71,6 +71,19 @@ table Alumno
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Tema de la llamada del alumno, según la familia de sus 3 razones.
+	column Tema
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 777d6920-9d1b-5caa-a14e-56e308385a89
+		summarizeBy: none
+		sourceColumn: Tema
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
 	partition Alumno = m
 		mode: import
 		source =

@@ -5,7 +5,7 @@ de R3. Cada página responde preguntas de la sección 4 de la [spec](../spec.md)
 Las cifras de referencia son las del [prototipo](prototipo.html), que las lee del gold con
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con los 2 manifiestos: el del generador
 (`generadores/educacion/manifiesto.json`) y el del modelo (`ml/desercion/manifiesto.json`). Cuadran 226 de 226 cifras.
-Con esta firma la spec suma D51 a D56.
+Con esta firma la spec suma D51 a D56; D57 se sumó en R5.
 
 ## Lienzo y marco comunes
 
@@ -24,7 +24,7 @@ igual en las 2 páginas, salvo la página activa y la fila de filtros:
 | «Restablecer filtros» | x 1589.2, y 24, 148 x 44 | ícono y texto, sin relleno | nada | el botón, con un marcador sin filtros ni selecciones ([ADR 0025](../../../docs/adr/0025-lo-que-filtra-va-en-deneb.md)) |
 | «¿Cómo leer?» | x 1761.2, y 24, 110.8 x 44 | ícono y texto, sin relleno | nada | el botón, que abre la ayuda |
 | Contenido | x 136, y 128, 1736 x 904 (hasta y 1032) | los visuales | nada | todo |
-| Pie | y 1046 | «Origen y cifras de control» a la izquierda, «Página n de 2» al centro y la fuente a la derecha | número de página y fuente | el enlace al origen |
+| Pie | y 1046 | «Origen y cifras de control» a la izquierda, «Página n de 2» al centro y la fuente a la derecha | número de página y fuente | el botón que abre el origen |
 
 Las posiciones exactas están en [zonas.json](chrome/salida/zonas.json). La navegación nativa de Power BI va apagada
 ([ADR 0016](../../../docs/adr/0016-marca-y-navegacion-propia.md)).
@@ -46,10 +46,15 @@ Reglas comunes:
 
 | Al hacer clic en | Cambia | No cambia |
 |---|---|---|
-| Foto de una carrera | titular, puntos, temas y lista. Otro clic, o la foto de todas, limpia | página 2 |
-| Filtro Carrera o Turno | lo mismo, y las fotos: quedan la de todas y la elegida, o las 4 primeras del turno | página 2 |
-| Un tema | puntos y lista. Otro clic limpia | titular, cifras de carreras y de temas, página 2 |
+| Foto de una carrera | titular, puntos, temas y lista, y suelta el tema elegido. Otro clic, o la foto de todas, limpia | página 2 |
+| Filtro Carrera o Turno | titular, puntos, temas, lista y fotos: quedan la de todas y la elegida, o las 4 primeras del turno | el tema elegido, página 2 |
+| Un tema | puntos y lista, y suelta la foto elegida. Otro clic limpia | cifras de carreras y de temas, la carrera del filtro, página 2. El titular, si no había una foto elegida |
 | «Restablecer filtros» | todo vuelve al inicio | |
+
+La foto y el tema no se suman (D57): Power BI guarda la selección de un solo visual a la vez, así que elegir uno suelta
+el otro. Para ver un tema dentro de una carrera, la carrera se elige en el filtro Carrera, que convive con el tema. La
+ayuda de «De qué trata la llamada» lo dice, y dice también que con Ctrl el clic en un tema conserva la foto (verificado
+en el servicio).
 
 Los 2 filtros y las fotos van sobre `Carrera[Carrera]` y `Carrera[Turno]`: Gestión y Servicio Social, con un código por
 turno, son una sola fila y el filtro Turno las separa.
@@ -107,10 +112,11 @@ simple».
   abandonó» en la página 1 y «Con qué alumnos se midió» en la página 2. Aclara que los puntos encendidos de la página 2
   son una cantidad, no alumnos concretos. Sin cifras que dependan del filtro.
 - **«Origen y cifras de control»**: ventana (x 136, y 96, 1736 x 720), abierta desde el pie, en 3 columnas: datos reales
-  con la institución renombrada, cita de UCI con su licencia, el modelo con el enlace a su ficha y los créditos de las
-  fotos; las medidas técnicas (recall, PR-AUC y Brier) y la tabla de los 10 grupos; y C1 a C16 con su valor, cuántas
+  con la institución renombrada, cita de UCI con su licencia, el modelo con la ruta de su ficha y los créditos de las
+  fotos, todo como texto (el HTML Content no abre enlaces en el servicio); las medidas técnicas (recall, PR-AUC y Brier) y la tabla de los 10 grupos; y C1 a C16 con su valor, cuántas
   cifras tienen en Python y cuántas cuadra el reporte. C1, C10, C11, C12 y C14 dicen dónde se prueban. C2, C3, C8 y C9
-  se prueban en Python y SQL (D49), porque el modelo no carga los 4,424 alumnos.
+  se prueban en Python y SQL (D49), porque el modelo no carga los 4,424 alumnos. C4 dice «cada una en un solo turno»,
+  porque `c04_carreras_con_dos_turnos` vale 0.
 
 ## Formato de las cifras
 
@@ -121,7 +127,8 @@ Una sola convención en textos, tablas, gráficos y tooltips:
 - **Decimales:** conteos en enteros; probabilidades, recall y tasas con 1 (D41); K4 con 1;
   K7 con 2 (6.16 puntos); K1 y K5 con 4; pesos con 2; los hallados del azar con 1 (42.7).
 - **Redondeo de la probabilidad en texto (D50):** a la mitad hacia arriba sobre sus 4 decimales, en enteros: 0.8865 es
-  «88.7 %» y 0.9755 es «97.6 %». El prototipo y el modelo dan el mismo texto en los 885 puestos.
+  «88.7 %» y 0.9755 es «97.6 %». El prototipo y el modelo dan el mismo texto en los 885 puestos. Lo mismo vale para el recall, la tasa de
+  abandono y la probabilidad media, que llegan con 4 decimales (`porcentajeDato` de `comun.js`).
 - **Porcentajes y puntos:** con espacio antes de `%`. El signo menos es el tipográfico.
 
 ## Reglas para R4 y R5

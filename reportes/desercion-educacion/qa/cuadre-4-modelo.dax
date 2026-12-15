@@ -187,5 +187,13 @@ UNION(
     )
     , ROW( "Codigo", "referencias/pesos/maximo", "Obtenido", [Peso Máximo], "Texto", "" )
     , ROW( "Codigo", "referencias/sensibilidad/hallados_sin", "Obtenido", [Sensibilidad Hallados Sin], "Texto", "" )
+    , ROW( "Codigo", "referencias/ventaja/validacion", "Obtenido", [Métrica K7 Validación], "Texto", "" )
+    , ROW( "Codigo", "referencias/ventaja/prueba", "Obtenido", [Métrica K7 Prueba], "Texto", "" )
+    , ROW(
+        "Codigo", "referencias/captura/azar_hallados_capacidad"
+        , "Obtenido", CALCULATE( [Captura Hallados Capacidad], Captura[Metodo] = "azar" )
+        , "Texto", ""
+    )
+    , ROW( "Codigo", "referencias/captura/percentil_capacidad", "Obtenido", [PA Percentil Capacidad], "Texto", "" )
     , ROW( "Codigo", "referencias/titular/modelo", "Obtenido", BLANK(), "Texto", [LA Titular Modelo] )
 )

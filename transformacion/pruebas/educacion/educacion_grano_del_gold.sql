@@ -7,6 +7,7 @@ WITH Esperada (Tabla, Filas) AS (
     ('dim_alumno', 885)
     , ('dim_carrera', 17)
     , ('dim_variable', 26)
+    , ('dim_tema', 4)
     , ('hecho_prediccion', 885)
     -- 885 alumnos con 3 razones cada uno.
     , ('hecho_razon', 2655)
@@ -36,6 +37,12 @@ WITH Esperada (Tabla, Filas) AS (
         , COUNT(*) AS Filas
         , COUNT(DISTINCT Variable) AS Claves
     FROM {{ ref('educacion_dim_variable') }}
+    UNION ALL
+    SELECT
+        'dim_tema' AS Tabla
+        , COUNT(*) AS Filas
+        , COUNT(DISTINCT Tema) AS Claves
+    FROM {{ ref('educacion_dim_tema') }}
     UNION ALL
     SELECT
         'hecho_prediccion' AS Tabla

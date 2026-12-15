@@ -12,11 +12,13 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["Alumno", "Carrera", "Variable", "Prediccion", "Razon", "Captura", "Calibracion", "Grupo", "Metrica", "Peso", "Medidas", "CarpetaGold"]
+annotation PBI_QueryOrder = ["Alumno", "Carrera", "Variable", "Tema", "Foto", "Prediccion", "Razon", "Captura", "Calibracion", "Grupo", "Metrica", "Peso", "Medidas", "CarpetaGold", "CarpetaFotos"]
 
 ref table Alumno
 ref table Carrera
 ref table Variable
+ref table Tema
+ref table Foto
 ref table Prediccion
 ref table Razon
 ref table Captura
@@ -24,6 +26,5 @@ ref table Calibracion
 ref table Grupo
 ref table Metrica
 ref table Peso
-ref table SelectorCarrera
 ref table Medidas
 

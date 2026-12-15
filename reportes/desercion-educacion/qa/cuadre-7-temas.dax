@@ -1,0 +1,30 @@
+// Propósito : devuelve cuántos de los alumnos a llamar tiene cada tema de la llamada, sin filtro, por turno y por carrera (D53).
+// Entradas  : las medidas del modelo, la tabla Tema y los filtros de Carrera, como en los filtros de la página.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto.
+DEFINE
+    VAR _Temas =
+        VALUES( Tema[Tema] )
+
+    VAR _Todas =
+        ADDCOLUMNS( _Temas, "@Alcance", "todas", "@Cifra", [Cifra A Llamar] )
+
+    VAR _PorTurno =
+        ADDCOLUMNS(
+            GENERATE( _Temas, VALUES( Carrera[Turno] ) )
+            , "@Alcance", Carrera[Turno]
+            , "@Cifra", [Cifra A Llamar]
+        )
+
+    VAR _PorCarrera =
+        ADDCOLUMNS(
+            GENERATE( _Temas, VALUES( Carrera[CodigoCarrera] ) )
+            , "@Alcance", "" & Carrera[CodigoCarrera]
+            , "@Cifra", [Cifra A Llamar]
+        )
+
+EVALUATE
+UNION(
+    SELECTCOLUMNS( _Todas, "Codigo", "referencias/tema/" & Tema[Tema] & "/" & [@Alcance], "Obtenido", [@Cifra], "Texto", "" )
+    , SELECTCOLUMNS( _PorTurno, "Codigo", "referencias/tema/" & Tema[Tema] & "/" & [@Alcance], "Obtenido", [@Cifra], "Texto", "" )
+    , SELECTCOLUMNS( _PorCarrera, "Codigo", "referencias/tema/" & Tema[Tema] & "/" & [@Alcance], "Obtenido", [@Cifra], "Texto", "" )
+)

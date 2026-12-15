@@ -113,6 +113,21 @@ models:
         data_tests:
           - not_null
           - relationships: {arguments: {to: ref('educacion_dim_carrera'), field: CodigoCarrera}}
+      # D53: cada alumno está en uno de los 4 temas de la llamada.
+      - name: Tema
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_tema'), field: Tema}}
+  # D53: los 4 temas de la llamada, con su nombre y detalle.
+  - name: educacion_dim_tema
+    columns:
+      - name: Tema
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values: {arguments: {values: [ambos, estudios, pagos, otro]}}
+      - name: Orden
+        data_tests: [unique, not_null]
   # D38: las 26 variables del modelo; los hechos que las nombran se relacionan por Variable.
   - name: educacion_dim_variable
     columns:
