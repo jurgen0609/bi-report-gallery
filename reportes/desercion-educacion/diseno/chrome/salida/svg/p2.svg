@@ -1,21 +1,19 @@
-<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="1920" height="1080" fill="#16191D"/>
-<rect width="1920" height="84" fill="#16191D"/>
-<circle cx="70" cy="44" r="22" fill="#E8ECF1"/>
-<rect x="55" y="29" width="30" height="30" fill="url(#logo_p2)"/>
-<rect y="83" width="1920" height="1" fill="#2E3642"/>
-<text x="108" y="42" text-anchor="start" font-family="Segoe UI Semibold" font-size="28" font-weight="600" fill="#E8ECF1">Alumnos en riesgo</text>
-<text x="108" y="66" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#A3ACB8">Instituto Politécnico Brezania. Cohorte de prueba</text>
-<text x="483.9" y="42" text-anchor="start" font-family="Segoe UI Semibold" font-size="16" font-weight="600" fill="#A3ACB8">Lista de acción</text>
-<rect x="630.9" y="52" width="183.2" height="3" fill="#6FA3FF"/>
-<text x="630.9" y="42" text-anchor="start" font-family="Segoe UI Semibold" font-size="16" font-weight="600" fill="#E8ECF1">Cómo decide el modelo</text>
-<text x="48" y="1064" text-anchor="start" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A3ACB8">Fuente: UCI 697 (Realinho et al., 2021), CC BY 4.0. Alumnos reales y anónimos, 2008/09 a 2018/19; institución renombrada.</text>
-<text x="960" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A3ACB8">Página 2 de 2</text>
-<rect x="48" y="1044" width="1824" height="1" fill="#2E3642"/>
-<defs>
-<pattern id="logo_p2" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#logo_p2_img" transform="matrix(0.00694444 0 0 0.00694444 0 0)"/>
-</pattern>
-<image id="logo_p2_img" width="144" height="144" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUaSURBVHhe7d0vkNtGFMfxwLJ2piN5ddkdBxYGBhYGFhYGHjwYWHYwsNAwMNDwYOHBg4UHDxam8yTbcVZKspL2+fS038/Mo36S/Bv9Xa1evAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMqq6uXtdNuFtQ7asm/HVedRNuNpuXv1fV1sXLj2cmf0zdhM9WqnL+Pwla1fi/qya8r+uXb+J1wgVZC9Bw+UcJVN34P+L1g7J1BOisnH+qG7/7tdn+Fq8rFKwuQF+V33HepGzdATqcMzl/+/N2+0u87shg7QE6VtX4fzmsKSglQG05/yTrG28DzFBUgA6HtGoT3sXbAROVFqAvxSV/FgUH6JErtAzKDVBb+3h7YKTCA/S5duE63iYYofQAyeV9vE0wQukBkuLSfgadAPnHgWEa36uB37hk+V28XZBIKUCj/5DtdvtTuywuXFcufOr/pl7JvSHpHy8TEiwlQDF5dtUOJmufrse/n78q59/Gy4AESw3QkQRJLrf7PfIWd6cnWnqAjuQ3+33ylezt4p5IYCVAco5Su3Df75WnZERj3BMJrARIHF4AGOg3v+TEPe6HBJYCJGrnH/r9shSPNaYwGKDbfr8cpbfMq2YtQHK11O+XoZy/jXshgbkAOf+23y9L3cS9kMBagGQgWL/f/JIT9LgXEpgLkAvX/X4zy/mnuA8S2QuQxkm03vKunrUAVU34p99vbjE+ejJLAZIxzP1es+su7oMRTAWonUAh7jWvOHmeyUqAdB5j5F/O4lgI0GazfSVjl/t9ZpTzDwwiy2DpAZL32XOHR0Yg8p58JksOkMxAdpiRbKDHtGpfbWb0YT5LC5BcaXXzIrYD8wd+e3oRHgU6AQp7+d0flfyZp8k0XfiY+1D1VTn/RHgUKAVoaXXHe/BK1hyg9pDVhPfxOiOjNQbocK7zgb3OBawqQN15DsG5JOsB6vY24SMPRJ+J9QC1E0XJXmcT3vFc6xnYD9Bg7dt37DmU6VtpgE4l73vx2rKitQfoVPJWKx9mya+YAB2qvePNoS2f0gLUlX/khDuTMgN0/O4Yl/6zlRqgY3GCPVPpAZKSbRBvFyQiQMePsGxfxdsGCZQClDQeaKjaO8rOf7j47K0u3DNGegKdAE0fkXhO/tDDbBzqcyQeigkWxlpygM7JTUDNKe664gMso1kJ0JHOu/FfSg6fcU98h7UAiW7QfdwzTzHp+EgWAySkR79vruIGYzKrAeomIM//6o8UU/6OYDVAQgbM93vPLz4BNYLlAMnNv37vPMXVWCLLARJal/Y8rU9kPkBKNxllu8S9MMB+gHSuxnhKn4gADRcBSmQ9QFpfN9xc+T/jXhhgPkAqs7ZyDpTMcoDap/WZJ6A6FuODElkOkNZnD6TkTnfcDwMsB0jr/Ef2anEvfIPVAGnufWQG17gfvsFigFSm/T0vvh2WzlqA1MMjxSvQ6SwFSP5Y7fDwJH4kCwFqx/4oD2U9FYevcZYcoG7Z/E7rXs9gcfgaRyVALtyf5n8eWzLbmNLd5R8V346fQCVABkv2ctx9noAAdSV7v3jbIAEB6q68eJVnIgLUHr74hsZUpQeIgWMzlRwgwpNBqQEiPJmUFqD20wiEJ5+SAiQ3KPlWamYlBIjvhilae4DY6yhbY4AOc0DveDB6AasKkPMP8pUeBsRfkOkASWC6N1NvmAzhmSw7QO0EUjLd77H28tBTlpm9DAAAAAAAAAAAAAAAAAAAAAAAAAAAWLX/AQOvP0N0xmoDAAAAAElFTkSuQmCC"/>
-</defs>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<rect width="1920" height="1080" fill="#0D1416"/>
+<text x="1084" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A7B4B7">Página 2 de 2</text>
+<text x="1872" y="1064" text-anchor="end" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A7B4B7">Fuente: UCI 697, CC BY 4.0</text>
+<rect width="248" height="1080" fill="#141E20"/>
+<rect x="24" y="24" width="40" height="40" rx="10" fill="#61D0E5"/>
+<text x="44" y="51" text-anchor="middle" font-family="Segoe UI" font-size="20" font-weight="700" fill="#0D1416">B</text>
+<text x="76" y="41" text-anchor="start" font-family="Segoe UI" font-size="17" font-weight="700" fill="#E9F0F2">Brezania</text>
+<text x="76" y="59" text-anchor="start" font-family="Segoe UI" font-size="12.5" font-weight="400" fill="#A7B4B7">Alumnos en riesgo</text>
+<text x="24" y="106.2" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#A7B4B7">Páginas</text>
+<rect x="28" y="127" width="22" height="22" rx="6" fill="#0E3C44"/>
+<text x="39" y="142.2" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#B0E9F5">1</text>
+<text x="60" y="143.3" text-anchor="start" font-family="Segoe UI" font-size="15" font-weight="400" fill="#E9F0F2">Lista de acción</text>
+<rect x="16" y="164" width="216" height="44" rx="10" fill="#61D0E5"/>
+<rect x="28" y="175" width="22" height="22" rx="6" fill="#0D1416" fill-opacity="0.22"/>
+<text x="39" y="190.2" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#0D1416">2</text>
+<text x="60" y="191.3" text-anchor="start" font-family="Segoe UI Semibold" font-size="15" font-weight="600" fill="#0D1416">Cómo decide</text>
+<text x="24" y="1056" text-anchor="start" font-family="Segoe UI" font-size="12.5" font-weight="400" fill="#A7B4B7">Datos públicos anonimizados</text>
 </svg>

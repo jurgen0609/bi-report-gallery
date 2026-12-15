@@ -1,8 +1,9 @@
 {
   "nivel": "operativo",
-  "marca": "transicion-operativo",
+  "marca": "brezania",
   "direccion": {
     "modo": "oscuro",
-    "superficie": "vigente"
+    "superficie": "luz",
+    "radio": "suave"
   }
 }

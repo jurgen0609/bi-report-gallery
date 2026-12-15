@@ -40,3 +40,6 @@ diseno/*/chrome/muestra/
 
 # Chrome de cada reporte: se versionan svg/ y zonas.json; el mockup HTML y CSS se regenera.
 reportes/*/diseno/chrome/salida/chrome.*
+
+# Tabla de fotos en base64: se regenera con herramientas/fotos.py preparar.
+reportes/*/diseno/fotos/fotos.csv

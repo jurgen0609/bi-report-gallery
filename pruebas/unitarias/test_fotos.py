@@ -118,6 +118,24 @@ def test_una_foto_sin_credito_se_rechaza(campo: str):
         fotos.validar_entrada(entrada(**{campo: ""}))
 
 
+def test_el_mosaico_reune_4_fotos_en_el_tamano_de_la_tarjeta(tmp_path: Path):
+    colores = [(200, 0, 0), (0, 200, 0), (0, 0, 200), (200, 200, 0)]
+    rutas = [tmp_path / f"{indice}.png" for indice in range(4)]
+    for ruta, color in zip(rutas, colores, strict=True):
+        Image.new("RGB", (600, 420), color).save(ruta)
+    mosaico = fotos.componer_mosaico(rutas, ANCHO, ALTO)
+    esquinas = [(10, 10), (ANCHO - 10, 10), (10, ALTO - 10), (ANCHO - 10, ALTO - 10)]
+    assert mosaico.size == (ANCHO, ALTO)
+    assert [mosaico.getpixel(esquina) for esquina in esquinas] == colores
+
+
+def test_un_mosaico_con_otra_cantidad_de_fotos_se_rechaza():
+    mosaico = entrada(mosaico=["a.jpg", "b.jpg"])
+    del mosaico["archivo"]
+    with pytest.raises(ValueError, match="lleva 4 fotos"):
+        fotos.validar_entrada(mosaico)
+
+
 def test_preparar_escribe_la_tabla_y_los_creditos_con_el_tope(tmp_path: Path):
     crear_degradado(tmp_path / "empresas.jpg")
     crear_ruido(tmp_path / "mype.jpg")
@@ -133,6 +151,8 @@ def test_preparar_escribe_la_tabla_y_los_creditos_con_el_tope(tmp_path: Path):
     for fila in filas:
         assert int(fila["Bytes"]) <= fotos.MAXIMO_BYTES
         assert len(fila["Foto"]) < 32_000
+        recorte = (tmp_path / "recortes" / f"{fila['IdFoto']}.jpg").read_bytes()
+        assert fotos.codificar(recorte) == fila["Foto"]
     creditos = (tmp_path / "CREDITOS.md").read_text(encoding="utf-8")
     assert "- `mype`:" in creditos
     assert "https://example.org/foto" in creditos
