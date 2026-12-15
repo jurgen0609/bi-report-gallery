@@ -190,17 +190,23 @@ def test_aplicar_el_contenedor_conserva_lo_demas_y_el_formato_de_desktop(tokens:
     assert aplicar_contenedor(compacto, contenedor) == compacto
 
 
-@pytest.mark.parametrize("carpeta", REDISENADOS, ids=lambda carpeta: carpeta.name)
+def listar_superficies(carpeta: Path) -> list[Path]:
+    return [
+        ruta
+        for ruta in sorted(carpeta.glob(PATRON_VISUALES))
+        if es_superficie(json.loads(ruta.read_text(encoding="utf-8")))
+    ]
+
+
+# Un reporte rediseñado que no tiene visuales no tiene contenedor que revisar: entra al tenerlos.
+CON_SUPERFICIES = [carpeta for carpeta in REDISENADOS if listar_superficies(carpeta)]
+
+
+@pytest.mark.parametrize("carpeta", CON_SUPERFICIES, ids=lambda carpeta: carpeta.name)
 def test_el_gate_detecta_un_visual_sin_su_contenedor(carpeta: Path, tmp_path: Path):
     copia = tmp_path / carpeta.name
     shutil.copytree(carpeta, copia, ignore=shutil.ignore_patterns("*.abf"))
-    superficies = [
-        ruta
-        for ruta in sorted(copia.glob(PATRON_VISUALES))
-        if es_superficie(json.loads(ruta.read_text(encoding="utf-8")))
-    ]
-    if not superficies:
-        pytest.skip("el reporte todavía no tiene visuales de superficie")
+    superficies = listar_superficies(copia)
     visual = json.loads(superficies[0].read_text(encoding="utf-8"))
     del visual["visual"]["visualContainerObjects"]["background"]
     superficies[0].write_text(json.dumps(visual), encoding="utf-8")
