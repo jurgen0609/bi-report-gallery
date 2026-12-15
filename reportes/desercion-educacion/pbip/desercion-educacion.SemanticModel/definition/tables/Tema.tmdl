@@ -1,0 +1,59 @@
+/// Propósito : temas de la llamada, uno por grupo de razones y uno para quien no tiene ninguno
+table Tema
+	lineageTag: ce56fccf-4e4f-53c3-9dfd-5b9b884c60fe
+
+	column Tema
+		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
+		lineageTag: 78cf82ba-bd87-5bb5-9962-f49eb05e663e
+		summarizeBy: none
+		sourceColumn: Tema
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// Nombre del tema, como lo lee el tutor.
+	column Nombre
+		dataType: string
+		lineageTag: 3d493992-fdb3-57a5-9abd-075195ac7495
+		summarizeBy: none
+		sourceColumn: Nombre
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Qué razones del alumno lo ponen en el tema.
+	column Detalle
+		dataType: string
+		lineageTag: 03f6278d-331c-5e87-bee9-d64b5029802b
+		summarizeBy: none
+		sourceColumn: Detalle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52e51686-20bb-5d5c-a4ef-e79cd68f3c4c
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tema = m
+		mode: import
+		source =
+				// Propósito : importa dim_tema a la tabla Tema del modelo.
+				// Entradas  : dim_tema.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Tema del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_tema.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table

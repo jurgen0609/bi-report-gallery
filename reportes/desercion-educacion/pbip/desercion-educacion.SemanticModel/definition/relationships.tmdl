@@ -18,3 +18,6 @@ relationship a053068e-ae89-416d-ae17-68d920b776c2
 	fromColumn: Peso.Variable
 	toColumn: Variable.Variable
 
+relationship f7640a98-941f-51d2-b274-85bc8839263a
+	fromColumn: Alumno.Tema
+	toColumn: Tema.Tema

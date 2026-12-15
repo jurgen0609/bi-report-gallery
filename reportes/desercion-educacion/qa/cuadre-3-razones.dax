@@ -1,15 +1,12 @@
-// Propósito : devuelve las razones frecuentes por carrera y turno, las marcas del chip y los titulares de la página 1.
-// Entradas  : las medidas del modelo; el filtro entra por SelectorCarrera, como en el chip.
+// Propósito : devuelve las razones frecuentes por carrera y turno y los titulares de la página 1.
+// Entradas  : las medidas del modelo; el filtro entra por Carrera, como en los filtros de la página.
 // Salidas   : una fila por cifra, con Codigo, Obtenido y Texto.
 DEFINE
     VAR _Carreras =
-        CALCULATETABLE(
-            SUMMARIZE( SelectorCarrera, SelectorCarrera[Opcion], SelectorCarrera[CodigoCarrera] )
-            , SelectorCarrera[Tipo] = "carrera"
-        )
+        VALUES( Carrera[CodigoCarrera] )
 
     VAR _Turnos =
-        CALCULATETABLE( VALUES( SelectorCarrera[Opcion] ), SelectorCarrera[Tipo] = "turno" )
+        VALUES( Carrera[Turno] )
 
     VAR _Opciones =
         ADDCOLUMNS(
@@ -41,19 +38,9 @@ DEFINE
 
     VAR _Filtros =
         UNION(
-            ROW(
-                "Codigo", "todas", "Titular", [LA Titular Lista], "Chip", [LA Chip Marca]
-            )
-            , ROW(
-                "Codigo", "diurno"
-                , "Titular", CALCULATE( [LA Titular Lista], SelectorCarrera[Opcion] = "Turno diurno" )
-                , "Chip", CALCULATE( [LA Chip Marca], SelectorCarrera[Opcion] = "Turno diurno" )
-            )
-            , ROW(
-                "Codigo", "nocturno"
-                , "Titular", CALCULATE( [LA Titular Lista], SelectorCarrera[Opcion] = "Turno nocturno" )
-                , "Chip", CALCULATE( [LA Chip Marca], SelectorCarrera[Opcion] = "Turno nocturno" )
-            )
+            ROW( "Codigo", "todas", "Titular", [LA Titular Lista] )
+            , ROW( "Codigo", "diurno", "Titular", CALCULATE( [LA Titular Lista], Carrera[Turno] = "diurno" ) )
+            , ROW( "Codigo", "nocturno", "Titular", CALCULATE( [LA Titular Lista], Carrera[Turno] = "nocturno" ) )
         )
 
     VAR _PorCarrera =
@@ -64,21 +51,7 @@ DEFINE
                 VAR _Codigo =
                     [Value]
                 VAR _Texto =
-                    CALCULATE(
-                        [LA Titular Lista]
-                        , SelectorCarrera[CodigoCarrera] = _Codigo
-                        , SelectorCarrera[Tipo] = "carrera"
-                    )
-                RETURN _Texto
-            , "Chip",
-                VAR _Codigo =
-                    [Value]
-                VAR _Texto =
-                    CALCULATE(
-                        [LA Chip Marca]
-                        , SelectorCarrera[CodigoCarrera] = _Codigo
-                        , SelectorCarrera[Tipo] = "carrera"
-                    )
+                    CALCULATE( [LA Titular Lista], Carrera[CodigoCarrera] = _Codigo )
                 RETURN _Texto
         )
 
@@ -89,36 +62,35 @@ EVALUATE
 UNION(
     SELECTCOLUMNS(
         _Opciones
-        , "Codigo", "carreras/" & SelectorCarrera[CodigoCarrera] & "/Alumnos"
+        , "Codigo", "carreras/" & Carrera[CodigoCarrera] & "/Alumnos"
         , "Obtenido", [@Alumnos]
         , "Texto", ""
     )
     , SELECTCOLUMNS(
         _Opciones
-        , "Codigo", "carreras/" & SelectorCarrera[CodigoCarrera] & "/EnCapacidad"
+        , "Codigo", "carreras/" & Carrera[CodigoCarrera] & "/EnCapacidad"
         , "Obtenido", [@ALlamar]
         , "Texto", ""
     )
     , SELECTCOLUMNS(
         _Usadas
-        , "Codigo", "razones/" & SelectorCarrera[CodigoCarrera] & "|" & Variable[Variable] & "/Alumnos"
+        , "Codigo", "razones/" & Carrera[CodigoCarrera] & "|" & Variable[Variable] & "/Alumnos"
         , "Obtenido", [@Alumnos]
         , "Texto", ""
     )
     , SELECTCOLUMNS(
         _Usadas
-        , "Codigo", "razones/" & SelectorCarrera[CodigoCarrera] & "|" & Variable[Variable] & "/Atendible"
+        , "Codigo", "razones/" & Carrera[CodigoCarrera] & "|" & Variable[Variable] & "/Atendible"
         , "Obtenido", [@Atendible]
         , "Texto", ""
     )
     , SELECTCOLUMNS(
         _Frecuentes
         , "Codigo",
-            "referencias/turno/" & SUBSTITUTE( SelectorCarrera[Opcion], "Turno ", "" )
+            "referencias/turno/" & Carrera[Turno]
                 & "/frecuente/" & Variable[Variable]
         , "Obtenido", [@Alumnos]
         , "Texto", ""
     )
     , SELECTCOLUMNS( _Textos, "Codigo", "referencias/titular/" & [Codigo], "Obtenido", BLANK(), "Texto", [Titular] )
-    , SELECTCOLUMNS( _Textos, "Codigo", "referencias/chip/" & [Codigo], "Obtenido", BLANK(), "Texto", [Chip] )
 )

@@ -140,19 +140,6 @@
         },
         {
           "location": {
-            "x": 2559.7560924801146,
-            "y": 292.16006912160361
-          },
-          "nodeIndex": "SelectorCarrera",
-          "nodeLineageTag": "7a25d42b-1104-4d26-a901-e232633a607d",
-          "size": {
-            "height": 176,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
             "x": 334.21709463982143,
             "y": 213.253308069017
           },

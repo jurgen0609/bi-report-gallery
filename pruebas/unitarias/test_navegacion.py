@@ -150,7 +150,7 @@ def tiene_navegacion(carpeta: Path) -> bool:
 
 # Reportes de varias páginas cuyo modelo ya está y sus páginas no: el tramo de páginas los saca.
 # Hoy, el modelo de deserción: las páginas y sus botones son el tramo R5.
-ESPERAN_NAVEGACION: set[str] = {"desercion-educacion"}
+ESPERAN_NAVEGACION: set[str] = set()
 
 VARIAS_PAGINAS = sorted(
     ruta.parents[4].name

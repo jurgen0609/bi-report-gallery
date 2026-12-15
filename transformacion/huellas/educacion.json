@@ -4,12 +4,17 @@
     {
       "nombre": "dim_alumno.parquet",
       "filas": 885,
-      "sha256": "9184305c622a8c19ac6ddbda29cd57ef52cf7734cc880da21519b43fdae8b2f8"
+      "sha256": "d4a4d0dca8578188c2e63e79c9602d589e03b628f2299db35b1a6c01fa4f1758"
     },
     {
       "nombre": "dim_carrera.parquet",
       "filas": 17,
       "sha256": "38c170aa17b44ad8c27e148f1489a012bcee0e96f834959f60c6b04ce4ca725b"
+    },
+    {
+      "nombre": "dim_tema.parquet",
+      "filas": 4,
+      "sha256": "54c0e9cee99431a531e367a9cbfd3ca2e4e399b3f824ebb8fcf52258c58e2ef8"
     },
     {
       "nombre": "dim_variable.parquet",

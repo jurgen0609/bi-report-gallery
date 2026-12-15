@@ -1,0 +1,403 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p1_grf_temas",
+  "position": {
+    "x": 536,
+    "y": 356,
+    "z": 1020,
+    "height": 676,
+    "width": 304,
+    "tabOrder": 1020
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tema"
+                    }
+                  },
+                  "Property": "Tema"
+                }
+              },
+              "queryRef": "Tema.Tema",
+              "nativeQueryRef": "Tema",
+              "displayName": "Tema"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tema"
+                    }
+                  },
+                  "Property": "Nombre"
+                }
+              },
+              "queryRef": "Tema.Nombre",
+              "nativeQueryRef": "Nombre",
+              "displayName": "Nombre"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tema"
+                    }
+                  },
+                  "Property": "Detalle"
+                }
+              },
+              "queryRef": "Tema.Detalle",
+              "nativeQueryRef": "Detalle",
+              "displayName": "Detalle"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tema"
+                    }
+                  },
+                  "Property": "Orden"
+                }
+              },
+              "queryRef": "Tema.Orden",
+              "nativeQueryRef": "Orden",
+              "displayName": "Orden"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Tema A Llamar"
+                }
+              },
+              "queryRef": "Medidas.Tema A Llamar",
+              "nativeQueryRef": "Tema A Llamar",
+              "displayName": "ALlamar"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "CO Paleta Alumnos"
+                }
+              },
+              "queryRef": "Medidas.CO Paleta Alumnos",
+              "nativeQueryRef": "CO Paleta Alumnos",
+              "displayName": "Paleta"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"De qué trata la llamada: los alumnos a llamar partidos en 3 temas sin cruce, con un punto por alumno. Un clic en un tema filtra los puntos y la lista; otro clic lo limpia.\",\"padding\":0,\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"ancho\",\"value\":304},{\"name\":\"fila0\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 ? split(fila0.Paleta, \\u0027;\\u0027) : [\\u0027#61D0E5\\u0027, \\u0027#E9F0F2\\u0027, \\u0027#A7B4B7\\u0027, \\u0027#6D7679\\u0027, \\u0027#233033\\u0027, \\u0027#141E20\\u0027]\"},{\"name\":\"paso\",\"value\":12.6},{\"name\":\"radio\",\"value\":4.4},{\"name\":\"porFila\",\"value\":24},{\"name\":\"hayElegido\",\"update\":\"length(data(\\u0027elegidos\\u0027)) > 0\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"elegidos\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.__selected__ == \\u0027on\\u0027\"}]},{\"name\":\"bloques\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.Tema != \\u0027otro\\u0027\"},{\"type\":\"collect\",\"sort\":{\"field\":\"Orden\"}},{\"type\":\"formula\",\"as\":\"n\",\"expr\":\"datum.ALlamar || 0\"},{\"type\":\"formula\",\"as\":\"filas\",\"expr\":\"max(1, ceil(datum.n / porFila))\"},{\"type\":\"formula\",\"as\":\"alto\",\"expr\":\"100 + datum.filas * paso\"},{\"type\":\"window\",\"ops\":[\"sum\"],\"fields\":[\"alto\"],\"as\":[\"acumulado\"],\"frame\":[null,0]},{\"type\":\"formula\",\"as\":\"y0\",\"expr\":\"32 + datum.acumulado - datum.alto\"},{\"type\":\"formula\",\"as\":\"elegido\",\"expr\":\"datum.__selected__ == \\u0027on\\u0027\"},{\"type\":\"formula\",\"as\":\"opacidad\",\"expr\":\"hayElegido && !datum.elegido ? 0.3 : 1\"}]},{\"name\":\"puntos\",\"source\":\"bloques\",\"transform\":[{\"type\":\"formula\",\"as\":\"lista\",\"expr\":\"sequence(datum.n)\"},{\"type\":\"flatten\",\"fields\":[\"lista\"],\"as\":[\"indice\"]},{\"type\":\"formula\",\"as\":\"cx\",\"expr\":\"(datum.indice % porFila) * paso + radio\"},{\"type\":\"formula\",\"as\":\"cy\",\"expr\":\"datum.y0 + 76 + floor(datum.indice / porFila) * paso + radio\"}]}],\"marks\":[{\"type\":\"text\",\"name\":\"titulo\",\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"value\":18},\"text\":{\"value\":\"De qué trata la llamada\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":17},\"fontWeight\":{\"value\":600},\"fill\":{\"signal\":\"pal[1]\"}}}},{\"type\":\"rect\",\"name\":\"borde\",\"from\":{\"data\":\"bloques\"},\"encode\":{\"update\":{\"x\":{\"value\":0},\"x2\":{\"signal\":\"ancho\"},\"y\":{\"field\":\"y0\"},\"height\":{\"signal\":\"datum.elegido ? 2 : 1\"},\"fill\":{\"signal\":\"datum.elegido ? pal[1] : pal[4]\"}}}},{\"type\":\"text\",\"name\":\"nombre\",\"from\":{\"data\":\"bloques\"},\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"signal\":\"datum.y0 + 30\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"field\":\"Nombre\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":15},\"fontWeight\":{\"signal\":\"datum.elegido ? 600 : 400\"},\"fill\":{\"signal\":\"pal[1]\"}}}},{\"type\":\"text\",\"name\":\"cantidad\",\"from\":{\"data\":\"bloques\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"ancho\"},\"y\":{\"signal\":\"datum.y0 + 30\"},\"align\":{\"value\":\"right\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"signal\":\"format(datum.n, \\u0027,.0f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":26},\"fontWeight\":{\"value\":\"bold\"},\"fill\":{\"signal\":\"datum.elegido ? pal[0] : pal[1]\"}}}},{\"type\":\"text\",\"name\":\"detalle\",\"from\":{\"data\":\"bloques\"},\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"signal\":\"datum.y0 + 60\"},\"text\":{\"field\":\"Detalle\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13.5},\"fill\":{\"signal\":\"pal[2]\"}}}},{\"type\":\"symbol\",\"name\":\"alumno\",\"from\":{\"data\":\"puntos\"},\"encode\":{\"update\":{\"x\":{\"field\":\"cx\"},\"y\":{\"field\":\"cy\"},\"size\":{\"signal\":\"4 * radio * radio\"},\"shape\":{\"value\":\"circle\"},\"fill\":{\"signal\":\"pal[0]\"},\"opacity\":{\"field\":\"opacidad\"}}}},{\"type\":\"rect\",\"name\":\"zonaClic\",\"from\":{\"data\":\"bloques\"},\"encode\":{\"update\":{\"x\":{\"value\":0},\"width\":{\"signal\":\"ancho\"},\"y\":{\"field\":\"y0\"},\"height\":{\"field\":\"alto\"},\"fill\":{\"value\":\"#141E20\"},\"fillOpacity\":{\"value\":0.001},\"cursor\":{\"value\":\"pointer\"},\"tooltip\":{\"signal\":\"{\\u0027Tema\\u0027: datum.Nombre, \\u0027A llamar\\u0027: datum.n}\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.2.0'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "676D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "304D"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#141E20'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GRF Temas'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#141E20'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

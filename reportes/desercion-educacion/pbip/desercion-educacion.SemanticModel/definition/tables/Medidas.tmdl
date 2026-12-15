@@ -45,15 +45,38 @@ table Medidas
 		displayFolder: Soporte
 		lineageTag: 2685f2f2-a1e5-5e00-9ed3-49b50e02b98b
 
-	/// Propósito : turno o carrera elegida en el chip; vacía sin selección.
-	measure 'PA Opcion Elegida' = SELECTEDVALUE( SelectorCarrera[Opcion] )
+	/// Propósito : turno o carrera elegida en los filtros; vacía sin selección.
+	measure 'PA Opcion Elegida' =
+			VAR _Tipo =
+			    [PA Tipo Elegido]
+			
+			VAR _Turno =
+			    SELECTEDVALUE( Carrera[Turno] )
+			
+			// La carrera de un turno solo se nombra con su turno si es el nocturno.
+			VAR _Opcion =
+			    SWITCH(
+			        _Tipo
+			        , "carrera", SELECTEDVALUE( Carrera[Carrera] ) & IF( _Turno = "nocturno", " (nocturno)" )
+			        , "turno", "Turno " & _Turno
+			    )
+			
+			RETURN _Opcion
 		isHidden
 		displayFolder: Soporte
 		lineageTag: d9afc905-74bd-531d-84ce-618fa95b9464
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : tipo de la opción elegida en el chip, turno o carrera; vacío sin selección.
-	measure 'PA Tipo Elegido' = SELECTEDVALUE( SelectorCarrera[Tipo] )
+	/// Propósito : tipo de lo elegido en los filtros, carrera o turno; vacío sin selección.
+	measure 'PA Tipo Elegido' =
+			VAR _Tipo =
+			    IF(
+			        ISFILTERED( Carrera[Carrera] ) || ISFILTERED( Carrera[CodigoCarrera] )
+			        , "carrera"
+			        , IF( ISFILTERED( Carrera[Turno] ), "turno" )
+			    )
+			
+			RETURN _Tipo
 		isHidden
 		displayFolder: Soporte
 		lineageTag: 826667b7-48ad-5667-a123-9c441d62d42f
@@ -95,10 +118,7 @@ table Medidas
 			    [PA Es Regla]
 			
 			VAR _Puesto =
-			    CALCULATE(
-			        IF( _EsRegla = 1, SELECTEDVALUE( Prediccion[PuestoRegla] ), SELECTEDVALUE( Prediccion[Puesto] ) )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
-			    )
+			    IF( _EsRegla = 1, SELECTEDVALUE( Prediccion[PuestoRegla] ), SELECTEDVALUE( Prediccion[Puesto] ) )
 			
 			RETURN _Puesto
 		formatString: #,0
@@ -108,10 +128,7 @@ table Medidas
 	/// Propósito : probabilidad de abandono del alumno, de 0 a 1.
 	measure 'Lista Probabilidad' =
 			VAR _Probabilidad =
-			    CALCULATE(
-			        CONVERT( SELECTEDVALUE( Prediccion[Probabilidad] ), DOUBLE )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
-			    )
+			    CONVERT( SELECTEDVALUE( Prediccion[Probabilidad] ), DOUBLE )
 			
 			RETURN _Probabilidad
 		formatString: #,0.0%;-#,0.0%;#,0.0%
@@ -146,13 +163,10 @@ table Medidas
 			    [PA Es Regla]
 			
 			VAR _EnCapacidad =
-			    CALCULATE(
-			        IF(
-			            _EsRegla = 1
-			            , SELECTEDVALUE( Prediccion[EnCapacidadRegla] )
-			            , SELECTEDVALUE( Prediccion[EnCapacidad] )
-			        )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
+			    IF(
+			        _EsRegla = 1
+			        , SELECTEDVALUE( Prediccion[EnCapacidadRegla] )
+			        , SELECTEDVALUE( Prediccion[EnCapacidad] )
 			    )
 			
 			VAR _Marca =
@@ -169,7 +183,6 @@ table Medidas
 			    CALCULATE(
 			        SELECTEDVALUE( Razon[Texto] )
 			        , Razon[Orden] = 1
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			RETURN _Texto
@@ -183,7 +196,6 @@ table Medidas
 			    CALCULATE(
 			        SELECTEDVALUE( Razon[Atendible] )
 			        , Razon[Orden] = 1
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			VAR _Marca =
@@ -200,7 +212,6 @@ table Medidas
 			    CALCULATE(
 			        SELECTEDVALUE( Razon[Texto] )
 			        , Razon[Orden] = 2
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			RETURN _Texto
@@ -214,7 +225,6 @@ table Medidas
 			    CALCULATE(
 			        SELECTEDVALUE( Razon[Atendible] )
 			        , Razon[Orden] = 2
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			VAR _Marca =
@@ -231,7 +241,6 @@ table Medidas
 			    CALCULATE(
 			        SELECTEDVALUE( Razon[Texto] )
 			        , Razon[Orden] = 3
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			RETURN _Texto
@@ -245,7 +254,6 @@ table Medidas
 			    CALCULATE(
 			        SELECTEDVALUE( Razon[Atendible] )
 			        , Razon[Orden] = 3
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			VAR _Marca =
@@ -267,7 +275,6 @@ table Medidas
 			        , KEEPFILTERS(
 			            FILTER( Prediccion, IF( _EsRegla = 1, Prediccion[EnCapacidadRegla], Prediccion[EnCapacidad] ) )
 			        )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			VAR _ALlamar =
@@ -281,10 +288,7 @@ table Medidas
 	/// Propósito : alumnos de la cohorte de prueba que entran en el filtro.
 	measure 'Cifra Alumnos Filtro' =
 			VAR _Alumnos =
-			    CALCULATE(
-			        COUNTROWS( Prediccion )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
-			    )
+			    COUNTROWS( Prediccion )
 			
 			RETURN _Alumnos
 		formatString: #,0
@@ -300,7 +304,6 @@ table Medidas
 			    CALCULATE(
 			        SUMX( Prediccion, CONVERT( Prediccion[Probabilidad], DOUBLE ) )
 			        , KEEPFILTERS( FILTER( Prediccion, Prediccion[EnCapacidad] ) )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			// La regla no da probabilidades: K4 queda vacío (D28).
@@ -357,7 +360,6 @@ table Medidas
 			        , KEEPFILTERS(
 			            FILTER( Prediccion, IF( _EsRegla = 1, Prediccion[EnCapacidadRegla], Prediccion[EnCapacidad] ) )
 			        )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			// Cada alumno nombra una variable una sola vez: las filas son alumnos.
@@ -517,10 +519,7 @@ table Medidas
 			    [PA Es Regla]
 			
 			VAR _PrimerPuesto =
-			    CALCULATE(
-			        IF( _EsRegla = 1, MIN( Prediccion[PuestoRegla] ), MIN( Prediccion[Puesto] ) )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
-			    )
+			    IF( _EsRegla = 1, MIN( Prediccion[PuestoRegla] ), MIN( Prediccion[Puesto] ) )
 			
 			VAR _PrimerAlumno =
 			    CALCULATETABLE(
@@ -531,7 +530,6 @@ table Medidas
 			                , IF( _EsRegla = 1, Prediccion[PuestoRegla], Prediccion[Puesto] ) = _PrimerPuesto
 			            )
 			        )
-			        , KEEPFILTERS( TREATAS( VALUES( SelectorCarrera[CodigoCarrera] ), Carrera[CodigoCarrera] ) )
 			    )
 			
 			VAR _PrimeraProbabilidad =
@@ -593,30 +591,6 @@ table Medidas
 			RETURN _Titular
 		displayFolder: Titular Lista
 		lineageTag: 661ab54e-6d0c-5acf-b6b5-cade01818397
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : texto del chip Carrera: Todas, el turno o la carrera.
-	measure 'LA Chip Valor' =
-			VAR _Valor =
-			    COALESCE( [PA Opcion Elegida], "Todas" )
-			
-			RETURN _Valor
-		displayFolder: Chip
-		lineageTag: fe377354-c1d2-5667-ac69-13f0eb00c16d
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : a cuántos llamar y de cuántos, para cada opción del chip (D45).
-	measure 'LA Chip Marca' =
-			VAR _Locale =
-			    [PA Locale]
-			
-			VAR _Marca =
-			    FORMAT( [Cifra A Llamar], "#,0", _Locale ) & " a llamar de "
-			        & FORMAT( [Cifra Alumnos Filtro], "#,0", _Locale )
-			
-			RETURN _Marca
-		displayFolder: Chip
-		lineageTag: 70b0ddc7-cf66-505c-8a04-86c1f05fd41a
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : alumnos contactados en el percentil.
@@ -1247,6 +1221,527 @@ table Medidas
 		lineageTag: f1a7d8b8-cad7-5979-8b6e-2e6252af61d2
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : colores de los gráficos de Deneb de la lista, separados por punto y coma.
+	measure 'CO Paleta Alumnos' =
+				VAR _Paleta =
+				    [CO Principal] & ";" & [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Contexto] & ";" & [CO Borde]
+				        & ";" & [CO Panel]
+				
+				RETURN _Paleta
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 2f64c072-46bf-5060-a1f0-101aca81f507
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : texto del corte de los datos, a continuación de los filtros.
+	measure 'HTML Corte' =
+				VAR _Html =
+				    "<div style='height:32px;font-family:Segoe UI;font-size:14px;line-height:32px;white-space:nowrap;color:"
+				        & [CO Tinta Suave] & "'>Corte: cierre del 1er semestre</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: e923bbdc-e237-5972-8fd9-8cef480488f1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : puesto del alumno en la lista de toda la cohorte, sin los filtros de la página.
+	measure 'Punto Puesto' =
+				VAR _Puesto =
+				    CALCULATE(
+				        [Lista Puesto]
+				        , REMOVEFILTERS( Carrera )
+				        , REMOVEFILTERS( Tema )
+				    )
+				
+				RETURN _Puesto
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 9443c69e-0aca-5da4-b718-e1f597caa018
+
+	/// Propósito : probabilidad del alumno, de 0 a 1, sin los filtros de la página.
+	measure 'Punto Riesgo' =
+				VAR _Riesgo =
+				    CALCULATE(
+				        [Lista Probabilidad]
+				        , REMOVEFILTERS( Carrera )
+				        , REMOVEFILTERS( Tema )
+				    )
+				
+				RETURN _Riesgo
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 10395a45-8b51-5a03-88c6-504f0eedd731
+
+	/// Propósito : 1 si el alumno está entre los que se van a llamar, sin los filtros de la página.
+	measure 'Punto A Llamar' =
+				VAR _ALlamar =
+				    CALCULATE(
+				        [Lista En Capacidad]
+				        , REMOVEFILTERS( Carrera )
+				        , REMOVEFILTERS( Tema )
+				    )
+				
+				RETURN _ALlamar
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 3bbfd714-026c-5491-be86-8bfee033de12
+
+	/// Propósito : 1 si el alumno entra en la carrera, el turno y el tema elegidos, 0 si no.
+	measure 'Punto Entra' =
+				VAR _Entra =
+				    IF( COUNTROWS( Prediccion ) > 0, 1, 0 )
+				
+				RETURN _Entra
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 8bd08386-e464-570d-bbfc-3bf4c8234198
+
+	/// Propósito : 1 si el alumno entra en la carrera y el turno elegidos, sin mirar el tema.
+	measure 'Punto Entra Filtro' =
+				VAR _Entra =
+				    IF( CALCULATE( COUNTROWS( Prediccion ), REMOVEFILTERS( Tema ) ) > 0, 1, 0 )
+				
+				RETURN _Entra
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 66c65bf7-882d-513d-ae2a-6bd8e269f302
+
+	/// Propósito : carrera del alumno, con su turno si es el nocturno.
+	measure 'Punto Carrera' =
+				VAR _Codigo =
+				    CALCULATE(
+				        SELECTEDVALUE( Alumno[CodigoCarrera] )
+				        , REMOVEFILTERS( Carrera )
+				        , REMOVEFILTERS( Tema )
+				    )
+				
+				VAR _Nombre =
+				    CALCULATE(
+				        LOOKUPVALUE( Carrera[Carrera], Carrera[CodigoCarrera], _Codigo )
+				        , REMOVEFILTERS( Carrera )
+				        , REMOVEFILTERS( Tema )
+				    )
+				
+				VAR _Turno =
+				    CALCULATE(
+				        LOOKUPVALUE( Carrera[Turno], Carrera[CodigoCarrera], _Codigo )
+				        , REMOVEFILTERS( Carrera )
+				        , REMOVEFILTERS( Tema )
+				    )
+				
+				// La carrera de un turno solo se nombra con su turno si es el nocturno.
+				VAR _Texto =
+				    _Nombre & IF( _Turno = "nocturno", " (nocturno)" )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 8afa78ee-2809-5f93-9d5c-01230d060b2f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : riesgo del alumno como texto, con su cota si redondea a 0 o a 100.
+	measure 'Punto Texto Riesgo' =
+				VAR _Texto =
+				    CALCULATE(
+				        [LA Probabilidad]
+				        , REMOVEFILTERS( Carrera )
+				        , REMOVEFILTERS( Tema )
+				    )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 859d6392-c7b9-556d-bc1d-42b2c61da2c9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : nombre del tema elegido en el gráfico de temas; vacío sin elección.
+	measure 'Punto Tema Elegido' =
+				VAR _Tema =
+				    IF( HASONEVALUE( Tema[Tema] ), SELECTEDVALUE( Tema[Nombre] ), "" )
+				
+				RETURN _Tema
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: d5b27f46-2f23-5c7d-965a-1a49e1734624
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : 1 si el filtro Carrera dejó una parte de las carreras del turno, 0 si no.
+	measure 'Tarjeta Hay Elegida' =
+				// ALLSELECTED conserva lo elegido en los filtros y suelta la fila del gráfico, que ISFILTERED sí vería.
+				VAR _Elegidas =
+				    COUNTROWS( ALLSELECTED( Carrera[Carrera] ) )
+				
+				VAR _DelTurno =
+				    COUNTROWS(
+				        CALCULATETABLE(
+				            VALUES( Carrera[Carrera] )
+				            , REMOVEFILTERS( Carrera[Carrera] )
+				            , REMOVEFILTERS( Carrera[CodigoCarrera] )
+				        )
+				    )
+				
+				VAR _Hay =
+				    IF( _Elegidas < _DelTurno, 1, 0 )
+				
+				RETURN _Hay
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: dceb7adf-0e60-5bc9-80b6-6d3cbc21d8df
+
+	/// Propósito : puesto de la carrera por alumnos a llamar en el turno, con el nombre como desempate.
+	measure 'Tarjeta Puesto' =
+				VAR _Nombre =
+				    SELECTEDVALUE( Carrera[Carrera] )
+				
+				VAR _ALlamar =
+				    [Cifra A Llamar]
+				
+				VAR _Carreras =
+				    CALCULATETABLE(
+				        VALUES( Carrera[Carrera] )
+				        , REMOVEFILTERS( Carrera[Carrera] )
+				        , REMOVEFILTERS( Carrera[CodigoCarrera] )
+				    )
+				
+				VAR _Delante =
+				    COUNTROWS(
+				        FILTER(
+				            _Carreras
+				            , VAR _Otra = Carrera[Carrera]
+				              VAR _OtraALlamar =
+				                  CALCULATE( [Cifra A Llamar], REMOVEFILTERS( Carrera[CodigoCarrera] ), Carrera[Carrera] = _Otra )
+				              RETURN _OtraALlamar > _ALlamar || ( _OtraALlamar = _ALlamar && _Otra < _Nombre )
+				        )
+				    )
+				
+				VAR _Puesto =
+				    _Delante + 1
+				
+				RETURN _Puesto
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 724aee98-2835-5209-a63d-589f239e6405
+
+	/// Propósito : 1 si la carrera lleva foto: la elegida en el filtro o las 4 con más alumnos a llamar.
+	measure 'Tarjeta Visible' =
+				VAR _Visible =
+				    IF( [Tarjeta Hay Elegida] = 1 || [Tarjeta Puesto] <= 4, 1 )
+				
+				RETURN _Visible
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: ab0be8f2-82dc-51fa-a49c-2f76d3b774a1
+
+	/// Propósito : puesto de la carrera entre las que llevan foto; ordena las tarjetas.
+	measure 'Tarjeta Orden' =
+				VAR _Orden =
+				    IF( [Tarjeta Visible] = 1, [Tarjeta Puesto] )
+				
+				RETURN _Orden
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 002297e9-64b8-5191-bffd-a53b92fbe2fb
+
+	/// Propósito : 1 si la tarjeta es la de la carrera elegida en el filtro Carrera.
+	measure 'Tarjeta Elegida' =
+				VAR _Elegida =
+				    IF( [Tarjeta Visible] = 1, [Tarjeta Hay Elegida] )
+				
+				RETURN _Elegida
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: bca0219b-b0d2-5ad5-aabd-5d27c6643145
+
+	/// Propósito : paleta de las tarjetas, solo en las carreras que llevan foto.
+	measure 'Tarjeta Paleta' =
+				VAR _Paleta =
+				    IF( [Tarjeta Visible] = 1, [CO Paleta Alumnos] )
+				
+				RETURN _Paleta
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 2d548b5d-2a76-5ae2-9567-734a4378aca4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : alumnos a llamar de la carrera, solo si lleva foto.
+	measure 'Tarjeta A Llamar' =
+				VAR _ALlamar =
+				    IF( [Tarjeta Visible] = 1, [Cifra A Llamar] )
+				
+				RETURN _ALlamar
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: ab56a89e-d74c-5359-a8f7-e47943c2cd04
+
+	/// Propósito : alumnos de la carrera, solo si lleva foto.
+	measure 'Tarjeta Alumnos' =
+				VAR _Alumnos =
+				    IF( [Tarjeta Visible] = 1, [Cifra Alumnos Filtro] )
+				
+				RETURN _Alumnos
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 0c133db9-9b1c-5924-9b63-8de1276c07f1
+
+	/// Propósito : foto de la carrera como data URI, con la de otras carreras de respaldo; solo si lleva foto.
+	measure 'Tarjeta Foto' =
+				VAR _Foto =
+				    LOOKUPVALUE( Foto[Foto], Foto[Categoria], SELECTEDVALUE( Carrera[Carrera] ) )
+				
+				VAR _Respaldo =
+				    LOOKUPVALUE( Foto[Foto], Foto[IdFoto], "otras-carreras" )
+				
+				VAR _Resultado =
+				    IF( [Tarjeta Visible] = 1, COALESCE( _Foto, _Respaldo ) )
+				
+				RETURN _Resultado
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 2aa3b05a-0fff-520f-aeff-0076195c8f98
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : alumnos a llamar de todas las carreras del turno elegido, solo si la carrera lleva foto.
+	measure 'Tarjeta Todas A Llamar' =
+				VAR _ALlamar =
+				    CALCULATE(
+				        [Cifra A Llamar]
+				        , REMOVEFILTERS( Carrera[Carrera] )
+				        , REMOVEFILTERS( Carrera[CodigoCarrera] )
+				    )
+				
+				VAR _Resultado =
+				    IF( [Tarjeta Visible] = 1, _ALlamar )
+				
+				RETURN _Resultado
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 1bfc50ab-b73a-5fae-b3aa-e31f4b29320b
+
+	/// Propósito : alumnos de todas las carreras del turno elegido, solo si la carrera lleva foto.
+	measure 'Tarjeta Todas Alumnos' =
+				VAR _Alumnos =
+				    CALCULATE(
+				        [Cifra Alumnos Filtro]
+				        , REMOVEFILTERS( Carrera[Carrera] )
+				        , REMOVEFILTERS( Carrera[CodigoCarrera] )
+				    )
+				
+				VAR _Resultado =
+				    IF( [Tarjeta Visible] = 1, _Alumnos )
+				
+				RETURN _Resultado
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: c4581f48-9c01-5d71-836f-5d0ff233751a
+
+	/// Propósito : foto de la tarjeta de todas las carreras como data URI, solo si la carrera lleva foto.
+	measure 'Tarjeta Foto Todas' =
+				VAR _Foto =
+				    LOOKUPVALUE( Foto[Foto], Foto[IdFoto], "todas" )
+				
+				VAR _Resultado =
+				    IF( [Tarjeta Visible] = 1, _Foto )
+				
+				RETURN _Resultado
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 4a32c174-80e0-57a3-b647-9f0d901154e5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : alumnos a llamar de cada tema, dentro de la carrera y el turno elegidos.
+	measure 'Tema A Llamar' =
+				VAR _ALlamar =
+				    [Cifra A Llamar]
+				
+				RETURN _ALlamar
+		formatString: #,0
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: a42f29af-6d25-5a6d-ab73-1d7b005b963b
+
+	/// Propósito : fila de la lista de un alumno, con lo que se conversa y el contexto; la del último a llamar cierra con su corte.
+	measure 'HTML Fila Alumno' =
+				VAR _Puesto =
+				    [Lista Puesto]
+				
+				VAR _Id =
+				    SELECTEDVALUE( Alumno[IdAlumno] )
+				
+				VAR _EsALlamar =
+				    [Lista En Capacidad] = 1
+				
+				VAR _EsRegla =
+				    [PA Es Regla]
+				
+				VAR _R1 =
+				    SUBSTITUTE( SUBSTITUTE( [LA Razón 1], " del 1er semestre", "" ), " en el 1er semestre", "" )
+				
+				VAR _R2 =
+				    SUBSTITUTE( SUBSTITUTE( [LA Razón 2], " del 1er semestre", "" ), " en el 1er semestre", "" )
+				
+				VAR _R3 =
+				    SUBSTITUTE( SUBSTITUTE( [LA Razón 3], " del 1er semestre", "" ), " en el 1er semestre", "" )
+				
+				VAR _A1 =
+				    [Lista Razón 1 Atendible]
+				
+				VAR _A2 =
+				    [Lista Razón 2 Atendible]
+				
+				VAR _A3 =
+				    [Lista Razón 3 Atendible]
+				
+				// Una razón sin marca de atendible no existe: BLANK = 0 sería verdadero.
+				VAR _ConversarBruto =
+				    IF( _A1 = 1, _R1 & "; " ) & IF( _A2 = 1, _R2 & "; " ) & IF( _A3 = 1, _R3 & "; " )
+				
+				VAR _ContextoBruto =
+				    IF( NOT ISBLANK( _A1 ) && _A1 = 0, _R1 & "; " )
+				        & IF( NOT ISBLANK( _A2 ) && _A2 = 0, _R2 & "; " )
+				        & IF( NOT ISBLANK( _A3 ) && _A3 = 0, _R3 & "; " )
+				
+				VAR _ConversarSinCola =
+				    IF( LEN( _ConversarBruto ) > 0, LEFT( _ConversarBruto, LEN( _ConversarBruto ) - 2 ), "" )
+				
+				VAR _ContextoSinCola =
+				    IF( LEN( _ContextoBruto ) > 0, LEFT( _ContextoBruto, LEN( _ContextoBruto ) - 2 ), "" )
+				
+				VAR _Conversar =
+				    UPPER( LEFT( _ConversarSinCola, 1 ) ) & MID( _ConversarSinCola, 2, LEN( _ConversarSinCola ) )
+				
+				VAR _Contexto =
+				    UPPER( LEFT( _ContextoSinCola, 1 ) ) & MID( _ContextoSinCola, 2, LEN( _ContextoSinCola ) )
+				
+				VAR _UltimoPuesto =
+				    CALCULATE(
+				        IF(
+				            _EsRegla = 1
+				            , CALCULATE( MAX( Prediccion[PuestoRegla] ), Prediccion[EnCapacidadRegla] = TRUE() )
+				            , CALCULATE( MAX( Prediccion[Puesto] ), Prediccion[EnCapacidad] = TRUE() )
+				        )
+				        , REMOVEFILTERS( Alumno[IdAlumno] )
+				    )
+				
+				VAR _ColorTexto =
+				    IF( _EsALlamar, [CO Tinta], [CO Tinta Suave] )
+				
+				VAR _ColorPuesto =
+				    IF( _EsALlamar, [CO Accion], [CO Tinta Suave] )
+				
+				VAR _Fila =
+				    "<div style='display:flex;align-items:center;gap:14px;box-sizing:border-box;height:44px;"
+				        & "padding:0 12px 0 0;border-top:1px solid " & [CO Borde] & ";font-family:Segoe UI;font-size:14px;"
+				        & "line-height:18px;color:" & _ColorTexto & "'>"
+				        & "<div style='flex:none;width:44px;overflow:hidden;max-height:36px;font-weight:600;color:" & _ColorPuesto & ";'>" & _Puesto & "</div>" & "<div style='flex:none;width:50px;overflow:hidden;max-height:36px;font-weight:600;'>" & _Id & "</div>" & "<div style='flex:none;width:186px;overflow:hidden;max-height:36px;'>" & [Punto Carrera] & "</div>" & "<div style='flex:none;width:96px;overflow:hidden;max-height:36px;font-variant-numeric:tabular-nums;'>" & [LA Probabilidad] & "</div>" & "<div style='flex:none;width:296px;overflow:hidden;max-height:36px;'>" & _Conversar & "</div>" & "<div style='flex:1;min-width:0;overflow:hidden;max-height:36px;font-size:13px;color:" & [CO Tinta Suave] & ";'>" & _Contexto & "</div>"
+				        & "</div>"
+				
+				VAR _Corte =
+				    IF(
+				        _Puesto = _UltimoPuesto
+				        , "<div style='padding:10px 0;border-top:2px solid " & [CO Tinta] & ";font-family:Segoe UI;font-size:14px;"
+				            & "line-height:18px;font-weight:600;color:" & [CO Tinta] & "'>Hasta aquí, las llamadas de esta semana</div>"
+				    )
+				
+				VAR _Html =
+				    _Fila & _Corte
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: ed729bbe-e7c5-5ea1-8456-b0e08f48f7e2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : línea bajo el título de la lista: qué alumnos trae según lo elegido.
+	measure 'LA Alcance Lista' =
+				VAR _Locale =
+				    [PA Locale]
+				
+				VAR _ConTema =
+				    [Cifra A Llamar]
+				
+				VAR _ATodos =
+				    CALCULATE( [Cifra A Llamar], REMOVEFILTERS( Tema ) )
+				
+				VAR _Alumnos =
+				    CALCULATE( [Cifra Alumnos Filtro], REMOVEFILTERS( Tema ) )
+				
+				VAR _HayTema =
+				    ISFILTERED( Tema[Tema] )
+				
+				VAR _HayFiltro =
+				    ISFILTERED( Carrera[Carrera] ) || ISFILTERED( Carrera[CodigoCarrera] ) || ISFILTERED( Carrera[Turno] )
+				
+				VAR _Texto =
+				    SWITCH(
+				        TRUE()
+				        , _HayTema, "Tema «" & SELECTEDVALUE( Tema[Nombre] ) & "»: " & _ConTema & " de los " & _ATodos & " a llamar"
+				        , _HayFiltro, _ATodos & " a llamar de sus " & FORMAT( _Alumnos, "#,0", _Locale ) & " alumnos"
+				        , "Los " & _ATodos & " primeros de " & FORMAT( _Alumnos, "#,0", _Locale ) & ", en orden de riesgo"
+				    )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 3c64a827-66ba-5e92-be3e-55c743718bf8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : título de la lista, su alcance y el encabezado de las columnas; queda fijo sobre las filas.
+	measure 'HTML Cabeza Lista' =
+				VAR _Html =
+				    "<div style='font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+				        & "<div style='display:flex;align-items:baseline;gap:14px'>"
+				        & "<span style='font-size:17px;font-weight:600;line-height:24px'>A quién llamar</span>"
+				        & "<span style='font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'>" & [LA Alcance Lista] & "</span>"
+				        & "</div>"
+				        & "<div style='display:flex;align-items:center;gap:14px;height:32px;margin-top:4px;padding-right:12px;"
+				        & "font-size:13px;color:" & [CO Tinta Suave] & "'>"
+				        & "<div style='flex:none;width:44px'>Puesto</div>" & "<div style='flex:none;width:50px'>Alumno</div>" & "<div style='flex:none;width:186px'>Carrera</div>" & "<div style='flex:none;width:96px'>Riesgo</div>" & "<div style='flex:none;width:296px'>Qué conversar</div>" & "<div style='flex:1;min-width:0'>Contexto, no se atiende</div>"
+				        & "</div></div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: fcf963fb-7162-50f2-8ac8-f00e1141047f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : filas de todos los alumnos del filtro en un solo HTML, en orden de puesto.
+	measure 'HTML Lista Alumnos' =
+				VAR _Html =
+				    CONCATENATEX( VALUES( Alumno[IdAlumno] ), [HTML Fila Alumno], "", [Lista Puesto], ASC )
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Lista de acción
+		lineageTag: 651a7341-9884-56f8-a540-bd469e5eba1c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	column Columna1
 		dataType: string
