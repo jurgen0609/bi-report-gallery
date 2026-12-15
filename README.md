@@ -5,7 +5,7 @@ reproducibles: generador con semilla fija o fuente pública, estrella en DuckDB 
 
 *Power BI reports by business area, each designed for its audience and built on reproducible data. Written in Spanish.*
 
-Estado: 3 reportes publicados.
+Estado: 4 reportes publicados.
 
 ## Reportes
 
@@ -14,6 +14,7 @@ Estado: 3 reportes publicados.
 | [Planeamiento financiero](#planeamiento-financiero) | Finanzas, banca | Estratégico | Gerencia de Finanzas y directorio | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZDkzNzkxMDItNTc1Yi00YThlLTgwNTgtZjE3NjE3ODI5ZWYyIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 | [Seguimiento comercial](#seguimiento-comercial) | Comercial, banca | Táctico | Gerencia comercial, jefes zonales y de agencia | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiY2VkNGE0NGEtYjUwYy00YzQ5LTgwMGMtM2YwZTJmZGZmMmQwIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 | [Carguío y acarreo](#carguío-y-acarreo) | Operaciones, minería | Operativo | Supervisor de turno de carguío y acarreo | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
+| [Deserción estudiantil](#deserción-estudiantil) | Retención, educación superior | Operativo | Tutor o coordinador de bienestar estudiantil | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiMjc0M2JiY2UtZGIyOS00ODgxLWJkZDMtZDhmNjU5ZjU3ZjZlIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 
 ## Planeamiento financiero
 
@@ -136,6 +137,53 @@ detalle en la [spec](reportes/operaciones-mineria/spec.md) y en el [diccionario 
 operational, two-page Power BI report (actual vs. plan at the cut-off hour, required rate and a ranked action list) on
 synthetic fleet data. The model ties out on 12,804 of 12,804 control figures.*
 
+## Deserción estudiantil
+
+**La pregunta de los 5 segundos:** ¿a qué alumnos llamo primero y por qué? Se responde sin hacer un clic.
+
+Dos páginas de nivel operativo para el tutor o coordinador de bienestar estudiantil del Instituto Politécnico Brezania,
+una institución ficticia: una lista de 885 alumnos ordenada por riesgo de abandono al cierre del primer semestre, con las
+tres razones de cada uno y los 133 que caben en la semana encendidos. La segunda página muestra cómo decide el modelo y
+cuánto creerle. El reporte se filtra por carrera y turno y por la foto de cada carrera.
+
+[![Página 1, Lista de acción: titular con a cuántos llamar, un punto por alumno, carreras con foto, temas de la llamada y lista de alumnos con sus razones](docs/img/desercion-educacion-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiMjc0M2JiY2UtZGIyOS00ODgxLWJkZDMtZDhmNjU5ZjU3ZjZlIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
+
+Cifras del cierre del primer semestre, sobre 885 alumnos de prueba, datos públicos anonimizados (UCI 697, de una
+institución de Portugal):
+
+| Cifra | Valor |
+|---|---|
+| Alumnos a llamar esta semana, con una capacidad del 15 % | 133 de 885 |
+| Alumnos de la lista con pocas unidades aprobadas | 124 |
+| Abandonos que encuentra la lista con 133 llamadas, contra una regla simple de dos condiciones | 126 de 284, contra 115 |
+| Abandonos que el modelo espera entre los 133 | 128.8 |
+| Precisión de la lista (PR-AUC) y error de la probabilidad (Brier) en la prueba | 0.8498 y 0.1078 |
+
+**La historia del dato:** la ventaja del modelo sobre la regla es de 6.16 puntos en validación y de 3.88 en la prueba,
+bajo el umbral de 5 que se fijó antes de abrirla. El reporte lo dice: la lista sale del modelo porque así se decidió con
+la validación, y la página 2 muestra que la ventaja es real pero de tamaño incierto. Lo que el tutor puede conversar
+(estudios, pagos) va aparte de lo que solo es contexto, y el desempeño por grupo se publica para todos.
+
+**Decisiones:**
+
+- La prueba se abre una vez y el corte es el cierre del primer semestre ([ADR 0022](docs/adr/0022-corte-y-particion.md)).
+- El modelo carga solo la cohorte de prueba y cuadra sus 138 cifras con Python ([ADR 0023](docs/adr/0023-modelo-de-desercion.md)).
+- Cada reporte usa su modelo ([ADR 0017](docs/adr/0017-un-modelo-por-reporte.md)) y su paleta ([ADR 0024](docs/adr/0024-tokens-en-capas-y-paleta-por-empresa.md)).
+- Lo que filtra va en Deneb, y el restablecer es un marcador que declara ocultos los paneles ([ADR 0025](docs/adr/0025-lo-que-filtra-va-en-deneb.md)).
+- Un solo plano y un riel compacto ([ADR 0027](docs/adr/0027-superficie-plana-y-riel-compacto.md)).
+- Lo que se publica de cada reporte sale de `main` ([ADR 0011](docs/adr/0011-lo-publicado-sale-de-main.md)).
+
+**Cómo se verificó:** Python, dbt y DAX calculan las cifras de control por separado y el modelo cuadra en
+[9,746 de 9,746 cifras](reportes/desercion-educacion/qa/cuadre-modelo.json); la [ficha del modelo](ml/desercion/model_card.md)
+documenta su uso y sus límites; un [gate de calidad](docs/qa/gate.md) recorre el repo; y el reporte publicado se probó
+[en el servicio](reportes/desercion-educacion/qa/servicio.md), con sus tiempos de carga. Más detalle en la
+[spec](reportes/desercion-educacion/spec.md) y en el [diccionario de datos](docs/diccionario/educacion.md).
+
+*Dropout-risk call list for a fictional polytechnic institute: who should a tutor call first, and why? An operational,
+two-page Power BI report (a ranked list of 885 students with three reasons each, plus how the model decides) on public
+anonymised data (UCI 697). The list finds 126 of 284 dropouts within 133 calls, against 115 for a simple rule. The model
+ties out on 9,746 of 9,746 control figures.*
+
 ## Estructura
 
 | Carpeta | Contenido |
@@ -147,7 +195,7 @@ synthetic fleet data. The model ties out on 12,804 of 12,804 control figures.*
 | `reportes/cero-<nivel>/` | Plantilla de arranque de cada nivel y prueba de humo del gate, no un reporte de la vitrina ([ADR 0006](docs/adr/0006-pbip-cero-por-nivel.md)) |
 | `herramientas/` | Gate de calidad, composición de tokens, contraste, tema, cuadre del modelo, huella de cifras y esquemas del PBIP |
 | `docs/adr/` | [Decisiones de arquitectura](docs/adr/README.md) |
-| `docs/diccionario/` | Diccionarios del gold de [banca](docs/diccionario/banca.md) y de [minería](docs/diccionario/mineria.md) |
+| `docs/diccionario/` | Diccionarios del gold de [banca](docs/diccionario/banca.md), de [minería](docs/diccionario/mineria.md) y de [educación](docs/diccionario/educacion.md) |
 
 ## Desarrollo
 
@@ -177,6 +225,11 @@ La mina sintética Minera Cuprandes (`generadores/mineria/`) no tiene fuente ext
 semilla fija. Las definiciones de tiempo (disponibilidad, uso y eficiencia) siguen la guía del Global Mining Guidelines
 Group (GMG), «Marco normalizado de clasificación del tiempo para equipos móviles en la minería a cielo abierto» (2020),
 citada con su enlace en la [sección 14 de la spec](reportes/operaciones-mineria/spec.md#14-fuentes-consultadas-el-2026-12-08).
+
+Los alumnos del Instituto Politécnico Brezania (`generadores/educacion/`) vienen de «Predict Students' Dropout and
+Academic Success» (UCI 697, de una institución de educación superior de Portugal), con licencia CC BY 4.0. El archivo se
+descarga con su sha256 y no se versiona; el nombre de la institución, su marca y las fotos son propios de la vitrina.
+Las citas y los créditos están en la [sección 13 de la spec](reportes/desercion-educacion/spec.md#13-fuentes-consultadas-el-2026-12-13).
 
 ## Licencia
 

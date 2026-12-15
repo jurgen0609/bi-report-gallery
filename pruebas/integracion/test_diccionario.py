@@ -13,13 +13,14 @@ import pytest
 from herramientas.introspectar_gold import introspectar
 
 RAIZ = Path(__file__).resolve().parents[2]
-SECTORES = ("banca", "mineria")
+SECTORES = ("banca", "mineria", "educacion")
 RUTA_DICCIONARIO = RAIZ / "docs/diccionario/banca.md"
 # Cada mapa de KPI: sector del diccionario, reporte dueño de las medidas y encabezado de su tabla.
 MAPAS_KPI = (
     ("banca", "finanzas-banca", "### Planeamiento financiero"),
     ("banca", "comercial-banca", "### Seguimiento comercial"),
     ("mineria", "operaciones-mineria", "## KPI y medidas"),
+    ("educacion", "desercion-educacion", "## KPI y medidas"),
 )
 PATRON_TABLA = re.compile(r"^## `(?P<tabla>(?:dim|hecho)_\w+)`$")
 PATRON_COLUMNA = re.compile(r"^\| `(?P<columna>\w+)` \|")
