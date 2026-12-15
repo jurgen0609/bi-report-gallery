@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Propósito : catálogo de los componentes comunes en cada marca, en claro y en oscuro, para su firma.
+     Entradas  : marcas.css (generado desde los tokens) y componentes.css.
+     Salidas   : una sección por marca con todas las variantes. Las cifras son de ejemplo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Catálogo de componentes</title>
+<link rel="stylesheet" href="marcas.css">
+<link rel="stylesheet" href="componentes.css">
+</head>
+<body>
+<template id="seccion">
+  <section data-marca="">
+    <div class="encabezado"><h2></h2><span></span></div>
+    <div class="fila">
+      <div class="superficie tarjeta">
+        <div class="etq">Desembolsado en la semana</div>
+        <div class="cifra num">347.6M</div>
+        <svg class="chispa" viewBox="0 0 150 40"><polyline points="0,12 14,6 27,22 41,38 55,24 68,18 82,8 95,8 109,16 123,18 136,9 150,22"/><circle cx="150" cy="22" r="3.5"/></svg>
+        <div class="chips"><span class="chip falla">▼ 7.6 % contra el año pasado</span></div>
+      </div>
+      <div class="superficie tarjeta">
+        <div class="etq">Solicitudes que entraron</div>
+        <div class="cifra num">26,405</div>
+        <svg class="chispa" viewBox="0 0 150 40"><polyline points="0,2 14,4 27,26 41,40 55,30 68,14 82,12 95,16 109,22 123,22 136,20 150,20"/><circle cx="150" cy="20" r="3.5"/></svg>
+        <div class="chips"><span class="chip bien">▲ 14.0 % contra el año pasado</span></div>
+      </div>
+      <div class="superficie categoria elegida">
+        <div class="foto">Foto de la categoría (F3b)</div>
+        <div class="cuerpo">
+          <div class="nombre">Empresas<span class="casilla"></span></div>
+          <div class="etq num">111.4M, 76.0 % de su meta</div>
+          <div class="pista"><div class="barra" style="width: 69%"></div></div>
+        </div>
+      </div>
+      <div class="superficie categoria">
+        <div class="foto">Foto de la categoría (F3b)</div>
+        <div class="cuerpo">
+          <div class="nombre">MYPE<span class="casilla"></span></div>
+          <div class="etq num">86.9M, 97.8 % de su meta</div>
+          <div class="pista"><div class="barra" style="width: 89%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fila" style="margin-top: 16px">
+      <div class="botones">
+        <span class="boton contorno"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/><path d="M16 15l5 5M21 15l-5 5"/></svg>Restablecer filtros</span>
+        <span class="boton lleno"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/></svg>¿Cómo leer?</span>
+        <span class="boton lleno activo">Con foco</span>
+      </div>
+      <div class="superficie panel-ayuda">
+        <h3>¿Cómo leer esta página?</h3>
+        <div class="entrada"><span class="marcador">1</span><div><b>Tarjetas</b><p>La cifra es de lo elegido; la línea, semana a semana.</p></div></div>
+        <div class="entrada"><span class="marcador">2</span><div><b>Productos</b><p>Un clic en una foto filtra la página.</p></div></div>
+      </div>
+      <div class="superficie lista">
+        <h3>A quién llamar primero</h3>
+        <ul>
+          <li><span>Agencia Centro 03</span><b class="num">61.0 %</b></li>
+          <li><span>Agencia Lima Norte 07</span><b class="num">72.4 %</b></li>
+          <li><span>Agencia Sur 02</span><b class="num">78.9 %</b></li>
+        </ul>
+      </div>
+      <div class="superficie tarjeta muestra-sombra">
+        <div class="etq">Sombra de una capa (la del reporte)</div>
+        <div class="nota" style="grid-column: 1 / -1">La que dibuja Power BI: 7 %, 6 px abajo y 20 px de desenfoque.</div>
+      </div>
+    </div>
+  </section>
+</template>
+<script>
+  // La sección de Plenabank suma la sombra de 2 capas de la maqueta, para compararla en la firma.
+  const MARCAS = [
+    ["plenabank", "Plenabank", "claro, superficie flotante"],
+    ["brezania", "Brezania", "oscuro, superficie por luz"],
+    ["cuprandes", "Cuprandes", "oscuro, superficie por luz"],
+    ["p1", "Mesa de servicio (P1)", "claro, superficie flotante"],
+  ];
+  const plantilla = document.getElementById("seccion");
+  for (const [marca, nombre, direccion] of MARCAS) {
+    const seccion = plantilla.content.firstElementChild.cloneNode(true);
+    seccion.dataset.marca = marca;
+    seccion.querySelector("h2").textContent = nombre;
+    seccion.querySelector(".encabezado span").textContent = `${direccion}. Datos de ejemplo`;
+    if (marca === "plenabank") {
+      const comparacion = seccion.querySelector(".muestra-sombra").cloneNode(true);
+      comparacion.classList.add("dos-capas");
+      comparacion.querySelector(".etq").textContent = "Sombra de 2 capas (la maqueta de V3)";
+      comparacion.querySelector(".nota").textContent = "Solo para comparar: Power BI dibuja una sola capa.";
+      seccion.querySelector(".muestra-sombra").after(comparacion);
+    }
+    document.body.append(seccion);
+  }
+</script>
+</body>
+</html>

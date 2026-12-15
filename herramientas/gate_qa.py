@@ -44,6 +44,11 @@ from herramientas.esquemas_pbir import (
     tipar_temas,
     validar_contra_esquemas,
 )
+from herramientas.generar_derivados import (
+    RUTA_CATALOGO,
+    armar_variables_marcas,
+    derivados_reporte,
+)
 from herramientas.generar_tema_pbi import armar_temas
 from herramientas.huella_medidas import HuellaInvalidaError, evaluar_huella
 from herramientas.lista_negra import buscar_lista_negra, compilar_excepciones
@@ -437,6 +442,7 @@ def revisar_diseno(carpeta: Path) -> list[str]:
     generados = {"qa/contraste.md": texto}
     for nombre, tema in armar_temas(carpeta / "diseno" / "tokens.json").items():
         generados[f"diseno/{nombre}"] = tema
+    generados.update(derivados_reporte(carpeta))
     for relativa, esperado in generados.items():
         ruta = carpeta / relativa
         if not ruta.is_file() or ruta.read_text(encoding="utf-8") != esperado:
@@ -464,6 +470,23 @@ def revisar_nivel(carpeta: Path) -> list[str]:
         for r in resultados
         if not r.cumple
     ]
+
+
+def revisar_catalogo(raiz: Path) -> list[str]:
+    """Exige al día las variables de marca del catálogo de componentes.
+
+    Args:
+        raiz: raíz del repo.
+
+    Returns:
+        Un problema si ``marcas.css`` falta o no sale de los tokens.
+    """
+    ruta = raiz / RUTA_CATALOGO
+    if not ruta.parent.is_dir():
+        return []
+    if not ruta.is_file() or ruta.read_text(encoding="utf-8") != armar_variables_marcas(raiz):
+        return [f"{RUTA_CATALOGO} desactualizado: correr herramientas.generar_derivados"]
+    return []
 
 
 # Capas
@@ -585,6 +608,7 @@ def capa_diseno(_modo: str) -> str | NoAplica:
     problemas = [problema for carpeta in niveles for problema in revisar_nivel(carpeta)]
     problemas += [problema for carpeta in reportes for problema in revisar_diseno(carpeta)]
     problemas += revisar_derivados(RAIZ)
+    problemas += revisar_catalogo(RAIZ)
     if problemas:
         raise CapaFallidaError(
             f"{len(problemas)} problemas de diseño", ultimas_lineas("\n".join(problemas))

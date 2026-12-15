@@ -32,6 +32,18 @@
       },
       "sobreAccion": {
         "$value": "#17110E"
+      },
+      "principal": {
+        "$value": "{color.oscuro.accion}"
+      },
+      "serieSecundaria": {
+        "$value": "{color.oscuro.contexto}"
+      },
+      "bordePanel": {
+        "$value": "{color.oscuro.borde}"
+      },
+      "foco": {
+        "$value": "{color.oscuro.accion}"
       }
     }
   },
@@ -46,6 +58,12 @@
       "estados": "base"
     },
     "galeria": {
+      "nombreTema": "Cuprandes",
+      "series": [
+        "principal",
+        "serieSecundaria",
+        "tintaSuave"
+      ],
       "pares": [
         {
           "frente": "tinta",
@@ -112,6 +130,36 @@
           "fondo": "panel",
           "tipo": "grafico",
           "uso": "Barra de contexto"
+        },
+        {
+          "frente": "foco",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Anillo de lo elegido sobre panel"
+        },
+        {
+          "frente": "foco",
+          "fondo": "lienzo",
+          "tipo": "grafico",
+          "uso": "Anillo de lo elegido sobre el lienzo"
+        },
+        {
+          "frente": "bien",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Valor favorable sobre panel"
+        },
+        {
+          "frente": "bien",
+          "fondo": "bienSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación favorable"
+        },
+        {
+          "frente": "falla",
+          "fondo": "fallaSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación desfavorable"
         }
       ]
     }

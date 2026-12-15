@@ -16,6 +16,369 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
+	/// Propósito : color del rol lienzo, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Lienzo' = "#F1F7F9"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 2d1750ba-c069-5f24-b152-6a670db9d21c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol borde, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Borde' = "#D8E2E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: d37b7e88-a1a6-51db-956a-4401db80582b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol tinta, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Tinta' = "#112228"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 1bebe815-6dc0-553f-8f00-ac48983d6bb7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol tintaSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Tinta Suave' = "#4C5E65"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 39a957ce-f626-5d20-9273-64fa750f117c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol accion, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Accion' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 063099ce-c2d1-5973-9996-7c89d2736908
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol accionSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Accion Suave' = "#D6F0FA"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: caab9fb9-e5dd-50dc-8ac4-51a48eb1d0a2
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol marcaTinta, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Marca Tinta' = "#003948"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: ddbd687d-dd76-54fa-b6f4-a55f9bcec038
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol contexto, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Contexto' = "#7697A2"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 0723f553-e339-5d94-b314-a0049240e1f9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol panel, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Panel' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 25e27ec8-dc0e-55fc-97e4-82acb9b51d68
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol sobreAccion, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Sobre Accion' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: be02d88e-ab80-5b97-b4e0-663d1218a669
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol principal, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Principal' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 789b3bab-3a9c-53e6-ada0-11eb12543db6
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol serieSecundaria, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Serie Secundaria' = "#7697A2"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 9d796225-f47e-5fa1-8bc7-058db49c0f63
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bordePanel, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Borde Panel' = "#D8E2E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f86d94a1-2283-5f7e-acc9-fe636b04d603
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol foco, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Foco' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 1312cd90-1a94-53e7-ab51-9ad250361f49
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bien, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Bien' = "#1C7355"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 8005b294-b8f5-511f-aba1-583fbc6b26e9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol aviso, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Aviso' = "#946000"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 70f3a04a-056d-590c-9b6b-8ee7ad40f811
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol falla, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Falla' = "#B83A28"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 1a58759e-b00c-5e1a-8535-40a80817a2a9
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol bienSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Bien Suave' = "#E0F7E9"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 5c9e8595-7489-5102-bf4f-4822f18a1772
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol fallaSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Falla Suave' = "#FEEBE8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: d9809826-a72c-51ab-a043-67ebff80a605
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : tarjeta del monto vendido, con su minigráfica semanal.
+	measure 'HTML Tarjeta Monto' =
+			VAR _Valor = [Monto Ventas]
+			// El lunes de cada semana la identifica sin repetirse entre años.
+			VAR _Dias = ADDCOLUMNS( VALUES( Fecha[Fecha] ), "@Semana", Fecha[Fecha] - WEEKDAY( Fecha[Fecha], 3 ) )
+			VAR _Semanas = DISTINCT( SELECTCOLUMNS( _Dias, "@Semana", [@Semana] ) )
+			VAR _Serie =
+			    FILTER(
+			        ADDCOLUMNS(
+			            _Semanas,
+			            "@Valor",
+			                VAR _Semana = [@Semana]
+			                VAR _DeLaSemana =
+			                    SELECTCOLUMNS( FILTER( _Dias, [@Semana] = _Semana ), "@Fecha", Fecha[Fecha] )
+			                RETURN CALCULATE( [Monto Ventas], TREATAS( _DeLaSemana, Fecha[Fecha] ) )
+			        ),
+			        NOT ISBLANK( [@Valor] )
+			    )
+			VAR _Cuantas = COUNTROWS( _Serie )
+			VAR _Minimo = MINX( _Serie, [@Valor] )
+			VAR _Rango = MAXX( _Serie, [@Valor] ) - _Minimo
+			VAR _Ancho = 150
+			VAR _Alto = MIN( 40, 40 )
+			// El + 0 evita que el primer punto salga sin X: contar una tabla vacía devuelve BLANK.
+			VAR _Puntos =
+			    ADDCOLUMNS(
+			        _Serie,
+			        "@X",
+			            VAR _Semana = [@Semana]
+			            RETURN DIVIDE( COUNTROWS( FILTER( _Serie, [@Semana] < _Semana ) ) * _Ancho, _Cuantas - 1, 0 ) + 0,
+			        "@Y", _Alto - DIVIDE( [@Valor] - _Minimo, _Rango, 0.5 ) * _Alto
+			    )
+			VAR _Linea =
+			    CONCATENATEX(
+			        _Puntos,
+			        FORMAT( [@X], "0.0", "en-US" ) & "," & FORMAT( [@Y], "0.0", "en-US" ),
+			        " ",
+			        [@Semana], ASC
+			    )
+			VAR _Ultimo = TOPN( 1, _Puntos, [@Semana], DESC )
+			VAR _Chispa =
+			    IF(
+			        _Cuantas > 1,
+			        "<svg width='" & _Ancho & "' height='" & _Alto & "' viewBox='0 0 " & _Ancho & " " & _Alto
+			            & "' style='overflow:visible'><polyline fill='none' stroke='" & [CO Accion]
+			            & "' stroke-width='2.2' stroke-linejoin='round' points='" & _Linea & "'/><circle r='3.5' fill='"
+			            & [CO Accion] & "' cx='" & FORMAT( MAXX( _Ultimo, [@X] ), "0.0", "en-US" )
+			            & "' cy='" & FORMAT( MAXX( _Ultimo, [@Y] ), "0.0", "en-US" ) & "'/></svg>"
+			    )
+			VAR _Cifra =
+			    SWITCH(
+			        TRUE(),
+			        ABS( _Valor ) >= 1000000, FORMAT( _Valor / 1000000, "#,0.0", "en-US" ) & "M",
+			        ABS( _Valor ) >= 10000, FORMAT( _Valor / 1000, "#,0.0", "en-US" ) & "K",
+			        FORMAT( COALESCE( _Valor, 0 ), "#,0", "en-US" )
+			    )
+			VAR _Previo = CALCULATE( [Monto Ventas], SAMEPERIODLASTYEAR( Fecha[Fecha] ) )
+			VAR _Cambio = DIVIDE( _Valor - _Previo, _Previo )
+			// Sin el mismo período del año anterior no hay chip.
+			VAR _Chip =
+			    IF(
+			        NOT ISBLANK( _Previo ) && NOT ISBLANK( _Cambio ),
+			        "<span style='display:inline-block;margin-top:12px;padding:3px 10px;border-radius:999px;"
+			            & "font-size:12.5px;font-weight:600;background:" & IF( _Cambio >= 0, [CO Bien Suave], [CO Falla Suave] )
+			            & ";color:" & IF( _Cambio >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( _Cambio >= 0, "▲ ", "▼ " )
+			            & FORMAT( ABS( _Cambio ), "0.0 %", "en-US" ) & " contra el año pasado</span>"
+			    )
+			VAR _Html =
+			    "<div style=""font-family:'Segoe UI';color:" & [CO Tinta]
+			        & ";padding:16px 22px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-content:start"">"
+			        & "<div style='grid-column:1/-1;font-size:13px;color:" & [CO Tinta Suave] & "'>Monto vendido</div>"
+			        & "<div style='font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums'>"
+			        & _Cifra & "</div><div style='align-self:center'>" & _Chispa & "</div>"
+			        & "<div style='grid-column:1/-1'>" & _Chip & "</div>"
+			        & "<div style='grid-column:1/-1;margin-top:8px;font-size:13px;color:" & [CO Tinta Suave] & "'>suma de las ventas elegidas</div>"
+			        & "</div>"
+			RETURN
+			    _Html
+		displayFolder: Componentes
+		lineageTag: 0ff35e80-6a78-5659-b2bd-9ee89ff093cf
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tarjeta de la cantidad de ventas, con su minigráfica semanal.
+	measure 'HTML Tarjeta Cantidad' =
+			VAR _Valor = [Cantidad Ventas]
+			// El lunes de cada semana la identifica sin repetirse entre años.
+			VAR _Dias = ADDCOLUMNS( VALUES( Fecha[Fecha] ), "@Semana", Fecha[Fecha] - WEEKDAY( Fecha[Fecha], 3 ) )
+			VAR _Semanas = DISTINCT( SELECTCOLUMNS( _Dias, "@Semana", [@Semana] ) )
+			VAR _Serie =
+			    FILTER(
+			        ADDCOLUMNS(
+			            _Semanas,
+			            "@Valor",
+			                VAR _Semana = [@Semana]
+			                VAR _DeLaSemana =
+			                    SELECTCOLUMNS( FILTER( _Dias, [@Semana] = _Semana ), "@Fecha", Fecha[Fecha] )
+			                RETURN CALCULATE( [Cantidad Ventas], TREATAS( _DeLaSemana, Fecha[Fecha] ) )
+			        ),
+			        NOT ISBLANK( [@Valor] )
+			    )
+			VAR _Cuantas = COUNTROWS( _Serie )
+			VAR _Minimo = MINX( _Serie, [@Valor] )
+			VAR _Rango = MAXX( _Serie, [@Valor] ) - _Minimo
+			VAR _Ancho = 150
+			VAR _Alto = MIN( 40, 40 )
+			// El + 0 evita que el primer punto salga sin X: contar una tabla vacía devuelve BLANK.
+			VAR _Puntos =
+			    ADDCOLUMNS(
+			        _Serie,
+			        "@X",
+			            VAR _Semana = [@Semana]
+			            RETURN DIVIDE( COUNTROWS( FILTER( _Serie, [@Semana] < _Semana ) ) * _Ancho, _Cuantas - 1, 0 ) + 0,
+			        "@Y", _Alto - DIVIDE( [@Valor] - _Minimo, _Rango, 0.5 ) * _Alto
+			    )
+			VAR _Linea =
+			    CONCATENATEX(
+			        _Puntos,
+			        FORMAT( [@X], "0.0", "en-US" ) & "," & FORMAT( [@Y], "0.0", "en-US" ),
+			        " ",
+			        [@Semana], ASC
+			    )
+			VAR _Ultimo = TOPN( 1, _Puntos, [@Semana], DESC )
+			VAR _Chispa =
+			    IF(
+			        _Cuantas > 1,
+			        "<svg width='" & _Ancho & "' height='" & _Alto & "' viewBox='0 0 " & _Ancho & " " & _Alto
+			            & "' style='overflow:visible'><polyline fill='none' stroke='" & [CO Accion]
+			            & "' stroke-width='2.2' stroke-linejoin='round' points='" & _Linea & "'/><circle r='3.5' fill='"
+			            & [CO Accion] & "' cx='" & FORMAT( MAXX( _Ultimo, [@X] ), "0.0", "en-US" )
+			            & "' cy='" & FORMAT( MAXX( _Ultimo, [@Y] ), "0.0", "en-US" ) & "'/></svg>"
+			    )
+			VAR _Cifra =
+			    SWITCH(
+			        TRUE(),
+			        ABS( _Valor ) >= 1000000, FORMAT( _Valor / 1000000, "#,0.0", "en-US" ) & "M",
+			        ABS( _Valor ) >= 10000, FORMAT( _Valor / 1000, "#,0.0", "en-US" ) & "K",
+			        FORMAT( COALESCE( _Valor, 0 ), "#,0", "en-US" )
+			    )
+			VAR _Previo = CALCULATE( [Cantidad Ventas], SAMEPERIODLASTYEAR( Fecha[Fecha] ) )
+			VAR _Cambio = DIVIDE( _Valor - _Previo, _Previo )
+			// Sin el mismo período del año anterior no hay chip.
+			VAR _Chip =
+			    IF(
+			        NOT ISBLANK( _Previo ) && NOT ISBLANK( _Cambio ),
+			        "<span style='display:inline-block;margin-top:12px;padding:3px 10px;border-radius:999px;"
+			            & "font-size:12.5px;font-weight:600;background:" & IF( _Cambio >= 0, [CO Bien Suave], [CO Falla Suave] )
+			            & ";color:" & IF( _Cambio >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( _Cambio >= 0, "▲ ", "▼ " )
+			            & FORMAT( ABS( _Cambio ), "0.0 %", "en-US" ) & " contra el año pasado</span>"
+			    )
+			VAR _Html =
+			    "<div style=""font-family:'Segoe UI';color:" & [CO Tinta]
+			        & ";padding:16px 22px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-content:start"">"
+			        & "<div style='grid-column:1/-1;font-size:13px;color:" & [CO Tinta Suave] & "'>Ventas</div>"
+			        & "<div style='font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums'>"
+			        & _Cifra & "</div><div style='align-self:center'>" & _Chispa & "</div>"
+			        & "<div style='grid-column:1/-1'>" & _Chip & "</div>"
+			        & "<div style='grid-column:1/-1;margin-top:8px;font-size:13px;color:" & [CO Tinta Suave] & "'>cantidad de ventas elegidas</div>"
+			        & "</div>"
+			RETURN
+			    _Html
+		displayFolder: Componentes
+		lineageTag: 23cb7f3f-7325-54ea-9a8a-51377f01494e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : capa de cómo leer la página, con sus marcadores numerados.
+	measure 'HTML Ayuda' =
+			VAR _Entradas =
+			    {
+			        ( 1, "Tarjetas", "La cifra es de lo elegido y la línea la muestra semana a semana.", 260, 112 ),
+			        ( 2, "Filtros", "Año y mes filtran la página. Restablecer filtros vuelve a la vista inicial.", 220, 206 )
+			    }
+			VAR _Marcador =
+			    "display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;"
+			        & "font-weight:700;flex:none;background:" & [CO Accion] & ";color:" & [CO Sobre Accion]
+			VAR _Marcadores =
+			    CONCATENATEX(
+			        _Entradas,
+			        "<div style='position:absolute;left:" & [Value4] & "px;top:" & [Value5] & "px;box-shadow:0 0 0 3px "
+			            & [CO Lienzo] & ";" & _Marcador & "'>" & [Value1] & "</div>",
+			        "",
+			        [Value1], ASC
+			    )
+			VAR _Lista =
+			    CONCATENATEX(
+			        _Entradas,
+			        "<div style='display:flex;gap:14px;padding:14px 0;border-top:1px solid " & [CO Borde] & "'>"
+			            & "<div style='" & _Marcador & "'>" & [Value1] & "</div><div><div style='font-weight:600'>"
+			            & [Value2] & "</div><div style='font-size:13px;line-height:1.5;margin-top:4px;color:"
+			            & [CO Tinta Suave] & "'>" & [Value3] & "</div></div></div>",
+			        "",
+			        [Value1], ASC
+			    )
+			VAR _Html =
+			    "<div style=""position:relative;width:1920px;height:1080px;font-family:'Segoe UI';color:" & [CO Tinta]
+			        & """><div style='position:absolute;inset:0;background:" & [CO Tinta] & ";opacity:0.18'></div>"
+			        & _Marcadores
+			        & "<div style='position:absolute;top:0;right:0;width:440px;height:1080px;padding:28px;"
+			        & "box-sizing:border-box;background:" & [CO Panel] & "'>"
+			        & "<div style='font-size:20px;font-weight:600'>¿Cómo leer esta página?</div>"
+			        & "<div style='font-size:13px;margin:6px 0 16px;color:" & [CO Tinta Suave]
+			        & "'>Los números coinciden con los marcadores sobre la página.</div>"
+			        & _Lista & "</div></div>"
+			RETURN
+			    _Html
+		displayFolder: Componentes
+		lineageTag: b8fb1149-f1c7-5e65-b647-476db430960f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
 	column Columna1
 		dataType: string
 		isHidden

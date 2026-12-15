@@ -1,0 +1,81 @@
+// Propósito : tarjeta con la cifra de la selección, su minigráfica semanal y el cambio anual.
+// Entradas  : una medida de cifra (Medida), la tabla de fechas Fecha[Fecha] y las medidas CO.
+// Salidas   : el HTML de la tarjeta para un visual HTML Content; la superficie la pone el tema.
+// Uso       : se reemplazan Medida, Rotulo, Detalle y TamanoCifra (px del token kpi).
+//             La minigráfica tiene su propia escala y su alto nunca pasa el de la cifra.
+VAR _Valor = {{Medida}}
+// El lunes de cada semana la identifica sin repetirse entre años.
+VAR _Dias = ADDCOLUMNS( VALUES( Fecha[Fecha] ), "@Semana", Fecha[Fecha] - WEEKDAY( Fecha[Fecha], 3 ) )
+VAR _Semanas = DISTINCT( SELECTCOLUMNS( _Dias, "@Semana", [@Semana] ) )
+VAR _Serie =
+    FILTER(
+        ADDCOLUMNS(
+            _Semanas,
+            "@Valor",
+                VAR _Semana = [@Semana]
+                VAR _DeLaSemana =
+                    SELECTCOLUMNS( FILTER( _Dias, [@Semana] = _Semana ), "@Fecha", Fecha[Fecha] )
+                RETURN CALCULATE( {{Medida}}, TREATAS( _DeLaSemana, Fecha[Fecha] ) )
+        ),
+        NOT ISBLANK( [@Valor] )
+    )
+VAR _Cuantas = COUNTROWS( _Serie )
+VAR _Minimo = MINX( _Serie, [@Valor] )
+VAR _Rango = MAXX( _Serie, [@Valor] ) - _Minimo
+VAR _Ancho = 150
+VAR _Alto = MIN( 40, {{TamanoCifra}} )
+// El + 0 evita que el primer punto salga sin X: contar una tabla vacía devuelve BLANK.
+VAR _Puntos =
+    ADDCOLUMNS(
+        _Serie,
+        "@X",
+            VAR _Semana = [@Semana]
+            RETURN DIVIDE( COUNTROWS( FILTER( _Serie, [@Semana] < _Semana ) ) * _Ancho, _Cuantas - 1, 0 ) + 0,
+        "@Y", _Alto - DIVIDE( [@Valor] - _Minimo, _Rango, 0.5 ) * _Alto
+    )
+VAR _Linea =
+    CONCATENATEX(
+        _Puntos,
+        FORMAT( [@X], "0.0", "en-US" ) & "," & FORMAT( [@Y], "0.0", "en-US" ),
+        " ",
+        [@Semana], ASC
+    )
+VAR _Ultimo = TOPN( 1, _Puntos, [@Semana], DESC )
+VAR _Chispa =
+    IF(
+        _Cuantas > 1,
+        "<svg width='" & _Ancho & "' height='" & _Alto & "' viewBox='0 0 " & _Ancho & " " & _Alto
+            & "' style='overflow:visible'><polyline fill='none' stroke='" & [CO Accion]
+            & "' stroke-width='2.2' stroke-linejoin='round' points='" & _Linea & "'/><circle r='3.5' fill='"
+            & [CO Accion] & "' cx='" & FORMAT( MAXX( _Ultimo, [@X] ), "0.0", "en-US" )
+            & "' cy='" & FORMAT( MAXX( _Ultimo, [@Y] ), "0.0", "en-US" ) & "'/></svg>"
+    )
+VAR _Cifra =
+    SWITCH(
+        TRUE(),
+        ABS( _Valor ) >= 1000000, FORMAT( _Valor / 1000000, "#,0.0", "en-US" ) & "M",
+        ABS( _Valor ) >= 10000, FORMAT( _Valor / 1000, "#,0.0", "en-US" ) & "K",
+        FORMAT( COALESCE( _Valor, 0 ), "#,0", "en-US" )
+    )
+VAR _Previo = CALCULATE( {{Medida}}, SAMEPERIODLASTYEAR( Fecha[Fecha] ) )
+VAR _Cambio = DIVIDE( _Valor - _Previo, _Previo )
+// Sin el mismo período del año anterior no hay chip.
+VAR _Chip =
+    IF(
+        NOT ISBLANK( _Previo ) && NOT ISBLANK( _Cambio ),
+        "<span style='display:inline-block;margin-top:12px;padding:3px 10px;border-radius:999px;"
+            & "font-size:12.5px;font-weight:600;background:" & IF( _Cambio >= 0, [CO Bien Suave], [CO Falla Suave] )
+            & ";color:" & IF( _Cambio >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( _Cambio >= 0, "▲ ", "▼ " )
+            & FORMAT( ABS( _Cambio ), "0.0 %", "en-US" ) & " contra el año pasado</span>"
+    )
+VAR _Html =
+    "<div style=""font-family:'Segoe UI';color:" & [CO Tinta]
+        & ";padding:16px 22px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-content:start"">"
+        & "<div style='grid-column:1/-1;font-size:13px;color:" & [CO Tinta Suave] & "'>{{Rotulo}}</div>"
+        & "<div style='font-size:{{TamanoCifra}}px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums'>"
+        & _Cifra & "</div><div style='align-self:center'>" & _Chispa & "</div>"
+        & "<div style='grid-column:1/-1'>" & _Chip & "</div>"
+        & "<div style='grid-column:1/-1;margin-top:8px;font-size:13px;color:" & [CO Tinta Suave] & "'>{{Detalle}}</div>"
+        & "</div>"
+RETURN
+    _Html

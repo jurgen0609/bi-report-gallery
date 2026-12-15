@@ -9,6 +9,7 @@ Ejecución : ``.venv/Scripts/python -m herramientas.generar_tema_pbi --reporte <
 import argparse
 import json
 import logging
+import math
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -27,6 +28,9 @@ TRANSPARENCIA_TOTAL = 100
 LARGO_HEX_CON_ALFA = 9
 ALFA_TRANSPARENTE = "00"
 ALFA_OPACO = "FF"
+ALFA_MAXIMO = 255
+# Visuales que van sobre el riel o la cabecera: no son una superficie y no llevan sombra.
+VISUALES_SIN_SOMBRA = ("slicer", "actionButton")
 
 logger = logging.getLogger(__name__)
 
@@ -113,6 +117,35 @@ def resolver_color_borde(colores: dict) -> str:
     raise ValueError(f"Color de borde inválido para el tema: {borde}")
 
 
+def armar_sombra(tokens: dict) -> dict:
+    """Arma la sombra de los visuales desde la elevación de la superficie.
+
+    Args:
+        tokens: contenido del archivo de tokens.
+
+    Returns:
+        La propiedad ``dropShadow`` del tema; apagada si la superficie no tiene elevación.
+    """
+    elevacion = tokens.get("elevacion")
+    if elevacion is None:
+        return {"show": False}
+    color = elevacion["color"]["$value"]
+    alfa = int(color[7:9], 16) / ALFA_MAXIMO
+    derecha = leer_pixeles(tokens, "elevacion", "desplazamientoX")
+    abajo = leer_pixeles(tokens, "elevacion", "desplazamientoY")
+    return {
+        "show": True,
+        "position": "Outer",
+        "preset": "Custom",
+        "color": armar_color_solido(color[:7]),
+        "transparency": round((1 - alfa) * TRANSPARENCIA_TOTAL),
+        "angle": round(math.degrees(math.atan2(abajo, derecha))) % 360,
+        "shadowDistance": round(math.hypot(derecha, abajo)),
+        "shadowBlur": leer_pixeles(tokens, "elevacion", "desenfoque"),
+        "shadowSpread": leer_pixeles(tokens, "elevacion", "extension"),
+    }
+
+
 def armar_tema(tokens: dict, modo: str) -> dict:
     """Arma el tema de Power BI de un modo.
 
@@ -140,6 +173,14 @@ def armar_tema(tokens: dict, modo: str) -> dict:
         convertir_a_puntos(leer_pixeles(tokens, "tipo", "tamano", "kpi")), MAXIMO_PUNTOS_CALLOUT
     )
     radio = leer_pixeles(tokens, "dimension", "radio")
+    # Las superficies flotante y por luz no dibujan borde: lleva el color del panel, con su radio.
+    color_borde = colores["panel"] if "superficie" in extension else resolver_color_borde(colores)
+    sombra = armar_sombra(tokens)
+    estilos_sin_sombra = (
+        {visual: {"*": {"dropShadow": [{"show": False}]}} for visual in VISUALES_SIN_SOMBRA}
+        if sombra["show"]
+        else {}
+    )
     return {
         "$schema": ESQUEMA_TEMA,
         "name": f"{extension['nombreTema']} ({modo})",
@@ -189,11 +230,11 @@ def armar_tema(tokens: dict, modo: str) -> dict:
                     "border": [
                         {
                             "show": True,
-                            "color": armar_color_solido(resolver_color_borde(colores)),
+                            "color": armar_color_solido(color_borde),
                             "radius": radio,
                         }
                     ],
-                    "dropShadow": [{"show": False}],
+                    "dropShadow": [sombra],
                     "title": [
                         {
                             "fontFamily": familia_semibold,
@@ -209,6 +250,7 @@ def armar_tema(tokens: dict, modo: str) -> dict:
                     "outspace": [{"color": armar_color_solido(colores["lienzo"])}],
                 }
             },
+            **estilos_sin_sombra,
         },
     }
 

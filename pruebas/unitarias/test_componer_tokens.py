@@ -113,6 +113,55 @@ def test_una_empresa_no_redeclara_los_colores_de_estado(repo: Path):
         componer(repo, carpeta)
 
 
+def editar_plenabank(repo: Path, rol: str, valor: str) -> Path:
+    ruta = repo / "diseno" / "marcas" / "plenabank" / "marca.json"
+    marca = json.loads(ruta.read_text(encoding="utf-8"))
+    marca["color"]["claro"][rol] = {"$value": valor}
+    ruta.write_text(json.dumps(marca), encoding="utf-8")
+    return escribir_estilo(
+        repo / "reportes" / "x" / "diseno", "tactico", "plenabank", "claro", "flotante"
+    )
+
+
+def test_un_alias_de_color_sale_con_el_hex_del_rol(repo: Path):
+    carpeta = editar_plenabank(repo, "foco", "{color.claro.accion}")
+    colores = extraer_colores(componer(repo, carpeta))["claro"]
+    assert colores["foco"] == colores["accion"]
+    assert colores["principal"] == colores["accion"]
+    assert colores["serieSecundaria"] == colores["contexto"]
+
+
+@pytest.mark.parametrize(
+    ("valor", "mensaje"),
+    [
+        ("{color.claro.inexistente}", "no existe"),
+        ("{color.oscuro.accion}", "no existe"),
+        ("{color.claro.principal}", "otro alias"),
+    ],
+)
+def test_un_alias_de_color_invalido_se_rechaza(repo: Path, valor: str, mensaje: str):
+    carpeta = editar_plenabank(repo, "foco", valor)
+    with pytest.raises(ValueError, match=mensaje):
+        componer(repo, carpeta)
+
+
+def test_la_direccion_puede_cambiar_el_radio_del_nivel(repo: Path):
+    carpeta = escribir_estilo(
+        repo / "reportes" / "x" / "diseno", "operativo", "brezania", "oscuro", "luz"
+    )
+    assert componer(repo, carpeta)["dimension"]["radio"]["$value"]["value"] == 0
+    estilo = json.loads((carpeta / "estilo.json").read_text(encoding="utf-8"))
+    estilo["direccion"]["radio"] = "suave"
+    (carpeta / "estilo.json").write_text(json.dumps(estilo), encoding="utf-8")
+    tokens = componer(repo, carpeta)
+    assert tokens["dimension"]["radio"]["$value"]["value"] == 12
+    assert tokens["$extensions"]["galeria"]["superficie"] == "luz"
+    estilo["direccion"]["radio"] = "ovalado"
+    (carpeta / "estilo.json").write_text(json.dumps(estilo), encoding="utf-8")
+    with pytest.raises(ValueError, match="radio ovalado"):
+        componer(repo, carpeta)
+
+
 def test_dos_corridas_escriben_los_mismos_bytes(repo: Path, reporte: Path, monkeypatch):
     monkeypatch.setattr(componer_tokens, "RAIZ", repo)
     assert componer_tokens.main([]) == 0

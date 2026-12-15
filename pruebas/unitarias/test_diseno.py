@@ -170,6 +170,41 @@ def test_el_tema_sale_de_los_tokens():
     assert tema["visualStyles"]["*"]["*"]["border"][0]["color"]["solid"]["color"] == "#FFFFFF"
 
 
+def tema_con_superficie(tmp_path: Path, superficie: str, elevacion: dict | None) -> dict:
+    tokens = json.loads(TOKENS_PRUEBA.read_text(encoding="utf-8"))
+    tokens["$extensions"]["galeria"]["superficie"] = superficie
+    if elevacion:
+        tokens["elevacion"] = elevacion
+    ruta = tmp_path / "tokens.json"
+    ruta.write_text(json.dumps(tokens), encoding="utf-8")
+    return json.loads(armar_temas(ruta)["tema-claro.json"])
+
+
+def test_la_superficie_flotante_lleva_sombra_y_borde_invisible(tmp_path: Path):
+    def px(valor: int) -> dict:
+        return {"$value": {"value": valor, "unit": "px"}}
+
+    elevacion = {
+        "color": {"$value": "#00000012"},
+        "desplazamientoX": px(0),
+        "desplazamientoY": px(6),
+        "desenfoque": px(20),
+        "extension": px(0),
+    }
+    estilos = tema_con_superficie(tmp_path, "flotante", elevacion)["visualStyles"]
+    sombra = estilos["*"]["*"]["dropShadow"][0]
+    assert (sombra["transparency"], sombra["angle"], sombra["shadowDistance"]) == (93, 90, 6)
+    assert (sombra["shadowBlur"], sombra["color"]["solid"]["color"]) == (20, "#000000")
+    assert estilos["*"]["*"]["border"][0]["color"]["solid"]["color"] == "#FFFFFF"
+    assert estilos["slicer"]["*"]["dropShadow"] == [{"show": False}]
+
+
+def test_la_superficie_por_luz_no_lleva_sombra(tmp_path: Path):
+    estilos = tema_con_superficie(tmp_path, "luz", None)["visualStyles"]
+    assert estilos["*"]["*"]["dropShadow"] == [{"show": False}]
+    assert "slicer" not in estilos
+
+
 def test_la_capa_de_diseno_exige_evidencia_y_temas_al_dia(reporte: Path):
     assert len(revisar_diseno(reporte)) == 2
     (reporte / "qa").mkdir()

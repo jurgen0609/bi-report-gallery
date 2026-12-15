@@ -1,0 +1,26 @@
+// Propósito : lista de qué hacer: los elementos que más necesitan atención, en orden.
+// Entradas  : la columna que nombra cada elemento (Columna), la medida que los ordena
+//             (Medida) con su formato (Formato) y las medidas CO.
+// Salidas   : el HTML de la lista para un visual HTML Content; solo recibe filtros.
+// Uso       : Cuantos filas; Orden es ASC si lo urgente es lo más bajo y DESC si es lo más alto.
+VAR _Elementos =
+    TOPN(
+        {{Cuantos}},
+        FILTER( ADDCOLUMNS( VALUES( {{Columna}} ), "@Valor", {{Medida}} ), NOT ISBLANK( [@Valor] ) ),
+        [@Valor], {{Orden}}
+    )
+VAR _Filas =
+    CONCATENATEX(
+        _Elementos,
+        "<div style='display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid "
+            & [CO Borde] & "'><span>" & {{Columna}} & "</span><b style='font-variant-numeric:tabular-nums'>"
+            & FORMAT( [@Valor], "{{Formato}}", "en-US" ) & "</b></div>",
+        "",
+        [@Valor], {{Orden}}
+    )
+VAR _Html =
+    "<div style=""font-family:'Segoe UI';color:" & [CO Tinta] & ";padding:20px 22px"">"
+        & "<div style='font-size:16px;font-weight:600;margin-bottom:8px'>{{Titulo}}</div>"
+        & _Filas & "</div>"
+RETURN
+    _Html

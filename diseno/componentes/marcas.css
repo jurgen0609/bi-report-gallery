@@ -1,0 +1,97 @@
+/* Generado por herramientas/generar_derivados.py desde los tokens: no se edita. */
+
+[data-marca="plenabank"] {
+  --lienzo: #F1F7F9;
+  --borde: #D8E2E5;
+  --tinta: #112228;
+  --tintaSuave: #4C5E65;
+  --accion: #07657D;
+  --accionSuave: #D6F0FA;
+  --marcaTinta: #003948;
+  --contexto: #7697A2;
+  --panel: #FFFFFF;
+  --sobreAccion: #FFFFFF;
+  --principal: #07657D;
+  --serieSecundaria: #7697A2;
+  --bordePanel: #D8E2E5;
+  --foco: #07657D;
+  --bien: #1C7355;
+  --aviso: #946000;
+  --falla: #B83A28;
+  --bienSuave: #E0F7E9;
+  --fallaSuave: #FEEBE8;
+  --radio: 12px;
+  --sombra: 0px 6px 20px 0px #00000012;
+}
+
+[data-marca="p1"] {
+  --lienzo: #F4F6FB;
+  --borde: #DCE0E8;
+  --tinta: #1A1F2B;
+  --tintaSuave: #555B69;
+  --accion: #415796;
+  --accionSuave: #E3EBFF;
+  --marcaTinta: #223059;
+  --contexto: #8690AA;
+  --panel: #FFFFFF;
+  --sobreAccion: #FFFFFF;
+  --principal: #415796;
+  --serieSecundaria: #8690AA;
+  --bordePanel: #DCE0E8;
+  --foco: #415796;
+  --bien: #1C7355;
+  --aviso: #946000;
+  --falla: #B83A28;
+  --bienSuave: #E0F7E9;
+  --fallaSuave: #FEEBE8;
+  --radio: 12px;
+  --sombra: 0px 6px 20px 0px #00000012;
+}
+
+[data-marca="brezania"] {
+  --lienzo: #0D1416;
+  --panel: #141E20;
+  --borde: #233033;
+  --tinta: #E9F0F2;
+  --tintaSuave: #A7B4B7;
+  --accion: #61D0E5;
+  --accionSuave: #0E3C44;
+  --marcaTinta: #B0E9F5;
+  --contexto: #6D7679;
+  --sobreAccion: #0D1416;
+  --principal: #61D0E5;
+  --serieSecundaria: #6D7679;
+  --bordePanel: #233033;
+  --foco: #61D0E5;
+  --bien: #4FBF8A;
+  --aviso: #E2B04B;
+  --falla: #FF7B66;
+  --bienSuave: #143A2B;
+  --fallaSuave: #3E1E1A;
+  --radio: 12px;
+  --sombra: none;
+}
+
+[data-marca="cuprandes"] {
+  --lienzo: #17110E;
+  --panel: #221A16;
+  --borde: #362B26;
+  --tinta: #F3EDEA;
+  --tintaSuave: #B9AFA9;
+  --accion: #F5AA80;
+  --accionSuave: #4A2D1D;
+  --marcaTinta: #FFD4BC;
+  --contexto: #7B736E;
+  --sobreAccion: #17110E;
+  --principal: #F5AA80;
+  --serieSecundaria: #7B736E;
+  --bordePanel: #362B26;
+  --foco: #F5AA80;
+  --bien: #4FBF8A;
+  --aviso: #E2B04B;
+  --falla: #FF7B66;
+  --bienSuave: #143A2B;
+  --fallaSuave: #3E1E1A;
+  --radio: 12px;
+  --sombra: none;
+}

@@ -251,17 +251,21 @@ def normalizar_color(literal: str) -> str:
     return re.sub(r"\s+", "", literal).lower()
 
 
-def buscar_colores_sin_token(carpeta: Path, colores: dict[str, dict[str, str]]) -> Cobertura:
+def buscar_colores_sin_token(
+    carpeta: Path, colores: dict[str, dict[str, str]], sombras: Sequence[str] = ()
+) -> Cobertura:
     """Busca los colores literales del PBIP que no son token de ningún modo.
 
     Args:
         carpeta: carpeta del PBIP; se salta la caché ``.pbi/``.
         colores: por modo, el hex de cada rol, de ``leer_colores``.
+        sombras: color opaco de cada sombra que declaran los tokens: el tema la pinta sin alfa.
 
     Returns:
         La cobertura: cuántos colores hay, cuáles no tienen rol y cuáles no son token.
     """
     tokens = {normalizar_color(color) for roles in colores.values() for color in roles.values()}
+    tokens |= {normalizar_color(color) for color in sombras}
     archivos_por_color: dict[str, set[str]] = {}
     for ruta in sorted(carpeta.rglob("*")):
         if ruta.suffix not in EXTENSIONES_PBIP or CARPETA_CACHE_PBIP in ruta.parts:
@@ -417,7 +421,10 @@ def medir_reporte(carpeta: Path) -> tuple[str, list[str]]:
     ruta_tokens = carpeta / "diseno" / "tokens.json"
     colores = leer_colores(ruta_tokens)
     resultados = evaluar_pares(colores, leer_pares(ruta_tokens))
-    cobertura = buscar_colores_sin_token(carpeta / "pbip", colores)
+    tokens = json.loads(ruta_tokens.read_text(encoding="utf-8"))
+    elevacion = tokens.get("elevacion")
+    sombras = [elevacion["color"]["$value"][:LARGO_OPACO]] if elevacion else []
+    cobertura = buscar_colores_sin_token(carpeta / "pbip", colores, sombras)
     problemas = [
         f"{r.modo}: {r.rol_frente} sobre {r.rol_fondo} da {r.razon:.2f} y pide {r.minimo}"
         for r in resultados

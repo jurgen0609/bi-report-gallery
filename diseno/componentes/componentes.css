@@ -1,0 +1,60 @@
+/* Propósito : estilos de los componentes comunes de los reportes, en claro y en oscuro.
+   Entradas  : las variables de cada marca, en marcas.css (generado desde los tokens).
+   Salidas   : las reglas que usa catalogo.html.
+   El color sale siempre de una variable: ningún hex en este archivo. */
+* { box-sizing: border-box; margin: 0; }
+body { width: 1920px; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+[data-marca] { padding: 28px 32px 32px; background: var(--lienzo); color: var(--tinta); }
+.encabezado { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.encabezado h2 { font-size: 20px; font-weight: 700; }
+.encabezado span, .etq, .nota { font-size: 13px; color: var(--tintaSuave); }
+.fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Superficie: la sombra la declara la marca; en oscuro se separa por luz y no hay borde. */
+.superficie { background: var(--panel); border-radius: var(--radio); box-shadow: var(--sombra); }
+.dos-capas { box-shadow: 0 1px 2px rgba(17, 34, 40, 0.06), 0 6px 20px rgba(17, 34, 40, 0.07); }
+
+/* Tarjeta con minigráfica: la cifra manda y la línea nunca es más alta que ella. */
+.tarjeta { padding: 16px 22px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-content: start; }
+.tarjeta > .etq, .tarjeta > .chips { grid-column: 1 / -1; }
+.cifra { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.chispa { display: block; height: 40px; width: 150px; overflow: visible; }
+.chispa polyline { fill: none; stroke: var(--accion); stroke-width: 2.2; stroke-linejoin: round; }
+.chispa circle { fill: var(--accion); }
+.chips { display: flex; gap: 8px; margin-top: 12px; }
+.chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.chip.bien { background: var(--bienSuave); color: var(--bien); }
+.chip.falla { background: var(--fallaSuave); color: var(--falla); }
+
+/* Tarjeta de categoría: foto, nombre y casilla; un clic filtra y la elegida lleva el anillo de foco. */
+.categoria { overflow: hidden; }
+.categoria .foto { height: 112px; background: var(--accionSuave); color: var(--marcaTinta); display: grid; place-items: center; font-size: 12px; }
+.categoria .cuerpo { padding: 10px 14px 12px; }
+.categoria .nombre { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.categoria.elegida { outline: 2px solid var(--foco); outline-offset: -2px; }
+.casilla { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--contexto); }
+.elegida .casilla { border: 5px solid var(--foco); }
+.pista { height: 6px; border-radius: 3px; background: var(--accionSuave); margin-top: 8px; }
+.barra { height: 100%; border-radius: 3px; background: var(--contexto); }
+.elegida .barra { background: var(--principal); }
+
+/* Botones con ícono. */
+.botones { display: flex; gap: 12px; flex-wrap: wrap; grid-column: 1 / -1; }
+.boton { height: 44px; padding: 0 18px; border-radius: 22px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.boton.lleno { background: var(--accion); color: var(--sobreAccion); }
+.boton.contorno { border: 1.5px solid var(--borde); background: var(--panel); color: var(--tinta); }
+.boton.activo { outline: 2px solid var(--foco); outline-offset: 2px; }
+.boton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Ayuda numerada: los mismos números sobre la página y en el panel. */
+.marcador { width: 28px; height: 28px; border-radius: 50%; background: var(--accion); color: var(--sobreAccion); display: grid; place-items: center; font-weight: 700; flex: none; }
+.panel-ayuda { padding: 20px 22px; }
+.panel-ayuda h3, .lista h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.entrada { display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid var(--borde); }
+.entrada p { font-size: 13px; color: var(--tintaSuave); }
+
+/* Lista de acción: qué hacer, ordenado por urgencia. */
+.lista { padding: 20px 22px; }
+.lista li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--borde); list-style: none; }
+.lista ul { padding: 0; }
