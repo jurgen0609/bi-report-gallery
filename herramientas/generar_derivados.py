@@ -2,10 +2,11 @@
 
 Entradas  : ``reportes/<reporte>/diseno/tokens.json`` y ``estilo.json`` de cada reporte con una
             superficie del sistema nuevo; para el catálogo, las capas de ``diseno/``.
-Salidas   : por reporte, ``diseno/chrome/tema.json`` (riel ancho), ``diseno/vega-config.json``, el
-            bloque de medidas ``CO *`` de su ``Medidas.tmdl`` y el contenedor (fondo, borde y
-            sombra) de cada ``visual.json`` que es una superficie; del catálogo,
-            ``diseno/componentes/marcas.css``. Todo se genera y no se edita.
+Salidas   : por reporte, ``diseno/chrome/tema.json`` (riel de páginas),
+            ``diseno/vega-config.json``, el bloque de medidas ``CO *`` de su ``Medidas.tmdl`` y
+            el contenedor (fondo, borde y sombra) de cada ``visual.json`` que es una
+            superficie; del catálogo, ``diseno/componentes/marcas.css``. Todo se genera y no
+            se edita.
 Ejecución : ``.venv/Scripts/python -m herramientas.generar_derivados``; determinista y
             reejecutable. La capa ``diseno`` del gate exige estos derivados al día.
 """
@@ -15,9 +16,10 @@ import json
 import logging
 import re
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 
-from herramientas.componer_tokens import componer_estilo, leer_json, serializar
+from herramientas.componer_tokens import RIEL_COMPACTO, componer_estilo, leer_json, serializar
 from herramientas.generar_tema_pbi import armar_superficie, leer_pixeles
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -53,8 +55,22 @@ COLORES_RIEL = {
     "pieTexto": "tintaSuave",
     "titularTexto": "tinta",
 }
+# Con riel compacto, el color de la marca queda para los datos: la página activa va en tinta.
+COLORES_RIEL_COMPACTO = {
+    "riel": "lienzo",
+    "rielBorde": "borde",
+    "rielPaginaActiva": "tinta",
+    "rielPaginaActivaTexto": "lienzo",
+    "rielNumeroFondo": "lienzo",
+    "rielNumeroBorde": "contexto",
+    "rielNumeroTexto": "tintaSuave",
+    "monogramaFondo": "accion",
+    "monogramaTexto": "sobreAccion",
+}
 ALTO_CABECERA_PX = 92
 ANCHO_RIEL_PX = 248
+ANCHO_RIEL_COMPACTO_PX = 88
+Y_FILTROS_COMPACTO_PX = 72
 ICONO_AYUDA = (
     '<circle cx="12" cy="12" r="9"/>'
     '<path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/>'
@@ -107,7 +123,7 @@ def armar_icono(trazo: str, color: str) -> str:
 
 
 def armar_tema_chrome(tokens: dict, nivel: str, ruta_tokens: str) -> dict:
-    """Arma el tema del chrome con riel ancho: referencias a los tokens, sin un hex suelto.
+    """Arma el tema del chrome con riel de páginas: referencias a los tokens, sin un hex suelto.
 
     Args:
         tokens: tokens compuestos del reporte.
@@ -169,6 +185,9 @@ def armar_tema_chrome(tokens: dict, nivel: str, ruta_tokens: str) -> dict:
     }
     if nivel == "operativo":
         geometria["corte"] = {"w": 216, "h": 48, "margenDerecho": 24, "gapAntes": 16}
+    if tokens["$extensions"]["galeria"].get("riel") == RIEL_COMPACTO:
+        colores |= {ranura: color(rol) for ranura, rol in COLORES_RIEL_COMPACTO.items()}
+        aplicar_riel_compacto(geometria, color, roles)
     return {
         "$comment": AVISO_GENERADO,
         "plantilla": PLANTILLAS_CHROME[nivel],
@@ -181,6 +200,37 @@ def armar_tema_chrome(tokens: dict, nivel: str, ruta_tokens: str) -> dict:
         "colores": colores,
         "geometria": geometria,
     }
+
+
+def aplicar_riel_compacto(
+    geometria: dict, color: Callable[[str], str], roles: dict[str, str]
+) -> None:
+    """Pasa el chrome al riel compacto: filtros en fila y botones sin relleno.
+
+    Args:
+        geometria: la del tema con riel ancho; se modifica.
+        color: arma la referencia de un rol.
+        roles: hex de cada rol, para los íconos.
+    """
+    del geometria["rielAncho"]
+    radio = "{dimension.radio}"
+    geometria["rielCompacto"] = {
+        "w": ANCHO_RIEL_COMPACTO_PX,
+        "marca": {"rx": radio},
+        "pagina": {"numero": {"rx": radio}},
+        "filtros": {"y": Y_FILTROS_COMPACTO_PX},
+    }
+    geometria["titular"] |= {"y": 24, "h": 40}
+    geometria["botonRestablecer"].pop("estilo")
+    geometria["botonRestablecer"].pop("colorBorde")
+    for nombre, trazo in (("botonAyuda", ICONO_AYUDA), ("botonRestablecer", ICONO_RESTABLECER)):
+        geometria[nombre] |= {
+            "paddingX": 0,
+            "radio": radio,
+            "colorFondo": color("lienzo"),
+            "colorTexto": color("tinta"),
+            "icono": armar_icono(trazo, roles["tinta"]),
+        }
 
 
 def armar_config_vega(tokens: dict) -> dict:

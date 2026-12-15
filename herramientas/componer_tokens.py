@@ -27,6 +27,10 @@ CARPETA_BASE = "base"
 SECCIONES_COMUNES = ("dimension", "tipo")
 # Superficie de un reporte que todavía no se rediseña: no suma los tokens del sistema nuevo.
 SUPERFICIE_VIGENTE = "vigente"
+# Forma del riel de páginas en un reporte rediseñado; el ancho es el valor por defecto.
+RIEL_ANCHO = "ancho"
+RIEL_COMPACTO = "compacto"
+RIELES = (RIEL_ANCHO, RIEL_COMPACTO)
 # Valor de ``$extensions.marca.estados`` de una marca que toma los colores de estado de la base.
 ESTADOS_DE_LA_BASE = "base"
 PATRON_ALIAS = re.compile(r"^\{(?P<grupo>\w+)\.(?P<nombre>\w+)\}$")
@@ -177,8 +181,8 @@ def componer_estilo(raiz: Path, estilo: dict[str, Any]) -> dict[str, Any]:
 
     Raises:
         KeyError: si falta una clave en el estilo o en una capa.
-        ValueError: si falta un archivo, el modo, la superficie o el radio no existen o la marca
-            redeclara un estado.
+        ValueError: si falta un archivo, el modo, la superficie, el radio o el riel no existen o
+            la marca redeclara un estado.
     """
     base = leer_json(raiz / RUTA_BASE)
     nivel = leer_json(raiz / "diseno" / estilo["nivel"] / "capa.json")
@@ -202,6 +206,11 @@ def componer_estilo(raiz: Path, estilo: dict[str, Any]) -> dict[str, Any]:
     if superficie != SUPERFICIE_VIGENTE:
         # El generador del tema y el de componentes deciden el borde y la sombra por la superficie.
         galeria["superficie"] = superficie
+        riel = estilo["direccion"].get("riel", RIEL_ANCHO)
+        if riel not in RIELES:
+            raise ValueError(f"Estilo inválido: riel {riel} no es uno de {', '.join(RIELES)}")
+        if riel != RIEL_ANCHO:
+            galeria["riel"] = riel
     return {
         "$description": marca["$description"],
         "color": armar_color(marca, sistema["estados"], estilo["direccion"]["modo"]),

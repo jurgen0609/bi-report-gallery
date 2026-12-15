@@ -1,25 +1,21 @@
 <svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
 <rect width="1920" height="1080" fill="#0D1416"/>
-<text x="1084" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A7B4B7">Página 1 de 2</text>
-<text x="1872" y="1064" text-anchor="end" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A7B4B7">Fuente: UCI 697, CC BY 4.0</text>
-<rect width="248" height="1080" fill="#141E20"/>
-<rect x="24" y="24" width="40" height="40" rx="10" fill="#61D0E5"/>
+<text x="1004" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A7B4B7">Página 1 de 2</text>
+<text x="1872" y="1064" text-anchor="end" font-family="Segoe UI" font-size="13" font-weight="400" fill="#A7B4B7">Datos públicos anonimizados. Fuente: UCI 697, CC BY 4.0</text>
+<rect width="88" height="1080" fill="#0D1416"/>
+<rect x="87" width="1" height="1080" fill="#233033"/>
+<rect x="24" y="24" width="40" height="40" rx="0" fill="#61D0E5"/>
 <text x="44" y="51" text-anchor="middle" font-family="Segoe UI" font-size="20" font-weight="700" fill="#0D1416">B</text>
-<text x="76" y="41" text-anchor="start" font-family="Segoe UI" font-size="17" font-weight="700" fill="#E9F0F2">Brezania</text>
-<text x="76" y="59" text-anchor="start" font-family="Segoe UI" font-size="12.5" font-weight="400" fill="#A7B4B7">Alumnos en riesgo</text>
-<text x="24" y="106.2" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#A7B4B7">Páginas</text>
-<rect x="16" y="116" width="216" height="44" rx="10" fill="#61D0E5"/>
-<rect x="28" y="127" width="22" height="22" rx="6" fill="#0D1416" fill-opacity="0.22"/>
-<text x="39" y="142.2" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#0D1416">1</text>
-<text x="60" y="143.3" text-anchor="start" font-family="Segoe UI Semibold" font-size="15" font-weight="600" fill="#0D1416">Lista de acción</text>
-<rect x="28" y="175" width="22" height="22" rx="6" fill="#0E3C44"/>
-<text x="39" y="190.2" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#B0E9F5">2</text>
-<text x="60" y="191.3" text-anchor="start" font-family="Segoe UI" font-size="15" font-weight="400" fill="#E9F0F2">Cómo decide</text>
-<rect x="24" y="224" width="200" height="1" fill="#6D7679"/>
-<text x="24" y="258.2" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#A7B4B7">Filtros</text>
-<text x="24" y="280" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#A7B4B7">Carrera</text>
-<rect x="24" y="288" width="200" height="40" rx="8" fill="#141E20" stroke="#6D7679"/>
-<text x="24" y="352" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#A7B4B7">Turno</text>
-<rect x="24" y="360" width="200" height="40" rx="8" fill="#141E20" stroke="#6D7679"/>
-<text x="24" y="1056" text-anchor="start" font-family="Segoe UI" font-size="12.5" font-weight="400" fill="#A7B4B7">Datos públicos anonimizados</text>
+<text x="44" y="84" text-anchor="middle" font-family="Segoe UI Semibold" font-size="12" font-weight="600" fill="#E9F0F2">Brezania</text>
+<rect x="24" y="120" width="40" height="40" rx="0" fill="#E9F0F2" stroke="#E9F0F2"/>
+<text x="44" y="145.6" text-anchor="middle" font-family="Segoe UI Semibold" font-size="16" font-weight="600" fill="#0D1416">1</text>
+<text x="44" y="178.2" text-anchor="middle" font-family="Segoe UI Semibold" font-size="12" font-weight="600" fill="#E9F0F2">Lista de</text>
+<text x="44" y="194.2" text-anchor="middle" font-family="Segoe UI Semibold" font-size="12" font-weight="600" fill="#E9F0F2">acción</text>
+<rect x="24" y="218" width="40" height="40" rx="0" fill="#0D1416" stroke="#6D7679"/>
+<text x="44" y="243.6" text-anchor="middle" font-family="Segoe UI Semibold" font-size="16" font-weight="600" fill="#A7B4B7">2</text>
+<text x="44" y="276.2" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="400" fill="#A7B4B7">Cómo decide</text>
+<text x="136" y="92.9" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#A7B4B7">Carrera</text>
+<rect x="194.8" y="103" width="260" height="1" fill="#6D7679"/>
+<text x="486.8" y="92.9" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#A7B4B7">Turno</text>
+<rect x="536.8" y="103" width="120" height="1" fill="#6D7679"/>
 </svg>

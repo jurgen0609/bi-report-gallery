@@ -5,14 +5,12 @@
   "salidaDir": "reportes/desercion-educacion/diseno/chrome/salida",
   "riel": {
     "nombre": "Brezania",
-    "detalle": "Alumnos en riesgo",
-    "monograma": "B",
-    "pie": "Datos públicos anonimizados"
+    "monograma": "B"
   },
   "botonComoLeer": true,
   "botonRestablecer": true,
   "pie": {
-    "derecha": "Fuente: UCI 697, CC BY 4.0"
+    "derecha": "Datos públicos anonimizados. Fuente: UCI 697, CC BY 4.0"
   },
   "paginas": [
     {
@@ -23,11 +21,11 @@
       "filtros": [
         {
           "etiqueta": "Carrera",
-          "ancho": 216
+          "ancho": 260
         },
         {
           "etiqueta": "Turno",
-          "ancho": 216
+          "ancho": 120
         }
       ]
     },

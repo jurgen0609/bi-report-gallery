@@ -2,7 +2,7 @@
 //             dibuja la página pedida con lo elegido, aplica cada clic y abre los overlays.
 // Entradas  : prototipo/datos.json, tokens.json, fotos/ y chrome/salida/ del reporte.
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, y el estado inicial en la URL:
-//             ?carrera=<nombre>&via=foto|riel, ?turno=diurno|nocturno, ?razon=<variable>, ?menu=carrera|turno,
+//             ?carrera=<nombre>&via=foto|riel, ?turno=diurno|nocturno, ?tema=ambos|estudios|pagos, ?menu=carrera|turno,
 //             ?ayuda=leer|origen. ?captura=1 quita la escala, para el render, y ?revision=1 pinta los textos que no
 //             entran en su caja.
 
@@ -24,8 +24,8 @@ const PAGINAS = {
   p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarLista },
   p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarModelo },
 };
-const ZONA_ORIGEN = { x: 296, y: 1044, w: 400, h: 26 };
-const CORTE = "Cierre del 1er semestre";
+const ZONA_ORIGEN = { x: 136, y: 1046, w: 400, h: 26 };
+const CORTE = "Corte: cierre del 1er semestre";
 const TRAZOS = {
   restablecer: '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/><path d="M16 15l5 5M21 15l-5 5"/>',
   leer: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/>',
@@ -65,13 +65,10 @@ function armarChrome(zonas, titular, estado, datos) {
   );
   return (
     caja(zonas.titular, `<h1 class="vigilar" data-prosa>${escapar(titular)}</h1>`) +
-    caja(zonas.corte, `<p class="corte"><span>Corte</span>${CORTE}</p>`) +
+    caja(zonas.corte, `<p class="corte">${CORTE}</p>`) +
     paginas.join("") +
-    caja(
-      zonas.botonRestablecer,
-      pulsador(SIN_FILTROS, `${icono("restablecer")}Restablecer filtros`, "boton contorno"),
-    ) +
-    caja(zonas.botonComoLeer, pulsador({ ayuda: "leer" }, `${icono("leer")}¿Cómo leer?`, "boton lleno")) +
+    caja(zonas.botonRestablecer, pulsador(SIN_FILTROS, `${icono("restablecer")}Restablecer filtros`, "boton")) +
+    caja(zonas.botonComoLeer, pulsador({ ayuda: "leer" }, `${icono("leer")}¿Cómo leer?`, "boton")) +
     caja(ZONA_ORIGEN, pulsador({ ayuda: "origen" }, "Origen y cifras de control", "enlace")) +
     armarFiltros(zonas.filtros, estado, datos)
   );

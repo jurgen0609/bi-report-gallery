@@ -1,4 +1,4 @@
-// Propósito : pinta los filtros Carrera y Turno en el riel y, si se abrió uno, su lista de opciones. En Power BI son
+// Propósito : pinta los filtros Carrera y Turno en la fila bajo el titular y, si se abrió uno, su lista de opciones. En Power BI son
 //             dos segmentadores desplegables sobre la tabla Carrera.
 // Entradas  : las zonas de filtro de chrome/salida/zonas.json, el estado y datos.json.
 // Salidas   : el marcado de los filtros y del menú abierto, en coordenadas del lienzo de 1920x1080.
@@ -39,7 +39,7 @@ function opciones(clave, estado, datos) {
 }
 
 /**
- * Los filtros del riel y el menú abierto, con una capa transparente que lo cierra al hacer clic afuera.
+ * Los filtros y el menú abierto, con una capa transparente que lo cierra al hacer clic afuera.
  * @param {{etiqueta: string, x: number, y: number, w: number, h: number}[]} zonas - zonas.json[].filtros.
  * @param {object} estado - el estado.
  * @param {object} datos - datos.json.

@@ -1,5 +1,5 @@
-// Propósito : dibuja lo que comparten los gráficos de línea del prototipo: escalas, ejes y la curva de abandonos
-//             encontrados por cada método, que va corta en la página 1 y completa en la página 2.
+// Propósito : dibuja los gráficos del prototipo: los campos de puntos, un punto por alumno, y las escalas, los ejes y
+//             la curva de abandonos encontrados por cada método.
 // Entradas  : las filas de captura de datos.json y los colores de los tokens.
 // Salidas   : marcado SVG.
 
@@ -10,6 +10,29 @@ export const METODOS = [
   { clave: "modelo", nombre: "modelo", rol: "principal", raya: "", grosor: 3 },
 ];
 export const PERCENTIL_CAPACIDAD = 15;
+
+/**
+ * Un campo de puntos, un punto por fila, que se llena por columnas de arriba abajo.
+ * @param {object[]} filas - las filas, en su orden.
+ * @param {{porColumna: number, paso: number, radio: number}} forma - puntos por columna, distancia y radio.
+ * @param {function(object): {color: string, opacidad?: number, titulo?: string}} pintar - el aspecto de cada punto.
+ * @returns {{marcado: string, ancho: number, alto: number}} los círculos y el tamaño que ocupan.
+ */
+export function campoPuntos(filas, { porColumna, paso, radio }, pintar) {
+  const marcado = filas.map((fila, indice) => {
+    const { color, opacidad = 1, titulo } = pintar(fila, indice);
+    const x = (Math.floor(indice / porColumna) * paso + radio).toFixed(1);
+    const y = ((indice % porColumna) * paso + radio).toFixed(1);
+    const detalle = titulo ? `<title>${titulo}</title>` : "";
+    return `<circle cx="${x}" cy="${y}" r="${radio}" fill="${color}" opacity="${opacidad.toFixed(2)}">${detalle}</circle>`;
+  });
+  const columnas = Math.ceil(filas.length / porColumna);
+  return {
+    marcado: marcado.join(""),
+    ancho: (columnas - 1) * paso + 2 * radio,
+    alto: (porColumna - 1) * paso + 2 * radio,
+  };
+}
 
 /**
  * Las escalas lineales de un gráfico, desde 0.
@@ -80,7 +103,7 @@ export function curvas(datos, escala, limite, colores) {
       `<polyline points="${escala.x(0)},${escala.y(0)} ${puntos.join(" ")}" fill="none" stroke="${colores[metodo.rol]}" ` +
       `stroke-width="${metodo.grosor}" stroke-linejoin="round"${raya}/>` +
       `<circle cx="${xCapacidad}" cy="${escala.y(enCapacidad(datos, metodo.clave).Hallados)}" r="${metodo.grosor + 2}" ` +
-      `fill="${colores[metodo.rol]}" stroke="${colores.panel}" stroke-width="2"/>`
+      `fill="${colores[metodo.rol]}" stroke="${colores.lienzo}" stroke-width="2"/>`
     );
   });
   return linea + trazos.join("");

@@ -162,6 +162,21 @@ def test_la_direccion_puede_cambiar_el_radio_del_nivel(repo: Path):
         componer(repo, carpeta)
 
 
+def test_la_direccion_puede_elegir_el_riel(repo: Path):
+    carpeta = escribir_estilo(
+        repo / "reportes" / "x" / "diseno", "operativo", "brezania", "oscuro", "plana"
+    )
+    assert "riel" not in componer(repo, carpeta)["$extensions"]["galeria"]
+    estilo = json.loads((carpeta / "estilo.json").read_text(encoding="utf-8"))
+    estilo["direccion"]["riel"] = "compacto"
+    (carpeta / "estilo.json").write_text(json.dumps(estilo), encoding="utf-8")
+    assert componer(repo, carpeta)["$extensions"]["galeria"]["riel"] == "compacto"
+    estilo["direccion"]["riel"] = "doble"
+    (carpeta / "estilo.json").write_text(json.dumps(estilo), encoding="utf-8")
+    with pytest.raises(ValueError, match="riel doble"):
+        componer(repo, carpeta)
+
+
 def test_dos_corridas_escriben_los_mismos_bytes(repo: Path, reporte: Path, monkeypatch):
     monkeypatch.setattr(componer_tokens, "RAIZ", repo)
     assert componer_tokens.main([]) == 0

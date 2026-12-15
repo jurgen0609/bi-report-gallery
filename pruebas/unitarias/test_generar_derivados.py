@@ -41,6 +41,16 @@ TABLA = (
     "\n"
     "\tcolumn Columna1\n"
 )
+ESTILO_PLANO = {
+    "nivel": "operativo",
+    "marca": "brezania",
+    "direccion": {
+        "modo": "oscuro",
+        "superficie": "plana",
+        "radio": "recto",
+        "riel": "compacto",
+    },
+}
 APAGADO = {"expr": {"Literal": {"Value": "false"}}}
 REDISENADOS = [
     ruta.parents[1]
@@ -68,6 +78,15 @@ def test_el_tema_del_chrome_no_escribe_colores_fuera_de_los_iconos(tokens: dict)
     assert PATRON_COLOR_LITERAL.findall(str(tema["colores"])) == []
     assert tema["plantilla"] == "ejecutivo-84"
     assert "corte" not in tema["geometria"]
+
+
+def test_el_riel_compacto_reemplaza_al_ancho_y_deja_la_marca_para_los_datos():
+    tokens = componer_estilo(RAIZ, ESTILO_PLANO)
+    tema = armar_tema_chrome(tokens, "operativo", "reportes/x/diseno/tokens.json")
+    assert "rielAncho" not in tema["geometria"]
+    assert tema["geometria"]["rielCompacto"]["filtros"]["y"] > tema["geometria"]["titular"]["y"]
+    assert tema["colores"]["rielPaginaActiva"] == "{color.oscuro.tinta}"
+    assert PATRON_COLOR_LITERAL.findall(str(tema["colores"])) == []
 
 
 def test_la_config_de_vega_toma_el_foco_de_los_tokens(tokens: dict):
@@ -143,6 +162,15 @@ def test_el_contenedor_por_luz_apaga_la_sombra_y_conserva_el_radio():
     contenedor = armar_contenedor(componer_estilo(RAIZ, estilo))
     assert leer_literales(contenedor, "dropShadow") == {"show": "false"}
     assert leer_literales(contenedor, "border")["radius"] == "12D"
+
+
+def test_la_superficie_plana_apaga_la_caja_del_visual():
+    contenedor = armar_contenedor(componer_estilo(RAIZ, ESTILO_PLANO))
+    assert leer_literales(contenedor, "background")["show"] == "false"
+    assert leer_literales(contenedor, "border")["show"] == "false"
+    assert leer_literales(contenedor, "dropShadow") == {"show": "false"}
+    primera = aplicar_contenedor(armar_visual({}), contenedor)
+    assert aplicar_contenedor(primera, contenedor) == primera
 
 
 def test_un_visual_sin_superficie_no_se_toca(tokens: dict):

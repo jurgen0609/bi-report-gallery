@@ -1,27 +1,19 @@
-// Propósito : dibuja la página 2, «Cómo decide el modelo», sobre todos los alumnos: cuántos abandonos encuentra cada
-//             método según cuántos se llamen (P3), si se cumple lo que dice (P4), si encuentra igual a cada grupo (P5)
-//             y qué pesa más en el puntaje, con la prueba sin los 3 datos de fecha dudosa (P6).
+// Propósito : dibuja la página 2, «Cómo decide el modelo», sobre todos los alumnos: cuántos de los que abandonaron
+//             encuentra cada método con las mismas llamadas, un punto por alumno, y con más llamadas (P3); si se cumple
+//             lo que dice (P4), si encuentra igual a cada grupo (P5) y qué pesa más en el puntaje, con la prueba sin los
+//             3 datos de fecha dudosa (P6).
 // Entradas  : datos.json y los colores de los tokens. No se filtra por carrera ni por turno.
 // Salidas   : el titular y el marcado de la página, en coordenadas del lienzo de 1920x1080.
 
-import {
-  barra,
-  caja,
-  escapar,
-  formatear,
-  iniciarMayuscula,
-  leerVariable,
-  metrica,
-  porcentaje,
-  ventaja,
-} from "./comun.js";
-import { METODOS, curvas, ejes, enCapacidad, escalas } from "./graficos.js";
+import { caja, escapar, formatear, iniciarMayuscula, leerVariable, metrica, porcentaje, ventaja } from "./comun.js";
+import { METODOS, campoPuntos, curvas, ejes, enCapacidad, escalas } from "./graficos.js";
 
 const ZONAS = {
-  curva: { x: 296, y: 120, w: 1043, h: 500 },
-  cumple: { x: 1363, y: 120, w: 509, h: 500 },
-  grupos: { x: 296, y: 644, w: 776, h: 388 },
-  pesos: { x: 1096, y: 644, w: 776, h: 388 },
+  metodos: { x: 136, y: 128, w: 880, h: 328 },
+  curva: { x: 1080, y: 128, w: 792, h: 328 },
+  cumple: { x: 136, y: 496, w: 464, h: 536 },
+  grupos: { x: 664, y: 496, w: 560, h: 536 },
+  pesos: { x: 1288, y: 496, w: 584, h: 536 },
 };
 // Umbral que el modelo tenía que superar sobre la regla para usarse (D4), en puntos.
 const VENTAJA_PEDIDA = 5;
@@ -29,17 +21,51 @@ const VENTAJA_PEDIDA = 5;
 const RASGOS = ["Género", "Nacionalidad", "Estado civil", "Edad al ingresar", "Beca"];
 const FECHA_DUDOSA = ["pension_al_dia", "deudor", "becario"];
 const PESOS_VISIBLES = 12;
-const GRAFICO_CURVA = { ancho: 720, alto: 414, izquierda: 44, abajo: 44, arriba: 12, derecha: 20 };
-const GRAFICO_CUMPLE = { ancho: 465, alto: 418, izquierda: 46, abajo: 44, arriba: 12, derecha: 24 };
+// Los 284 abandonos caben en 5 filas al ancho de su columna.
+const CAMPO = { porColumna: 5, paso: 10.9, radio: 4 };
+const OPACIDAD_NO_HALLADO = 0.28;
+const GRAFICO_CURVA = { ancho: 792, alto: 296, izquierda: 44, abajo: 28, arriba: 10, derecha: 4 };
+const GRAFICO_CUMPLE = { ancho: 464, alto: 466, izquierda: 50, abajo: 46, arriba: 12, derecha: 14 };
 const MARCAS_LLAMADAS = [0, 200, 400, 600, 885];
 const MARCAS_ABANDONOS = [0, 100, 200, 284];
 const MARCAS_PORCENTAJE = [0, 0.25, 0.5, 0.75, 1];
 
 /**
+ * Los que abandonaron, un punto por cada uno, con los que encuentra cada método encendidos. El azar es un promedio y
+ * se dibuja redondeado.
+ * @param {object} datos - datos.json.
+ * @param {Record<string, string>} colores - colores de los tokens.
+ * @returns {string} el marcado.
+ */
+function dibujarMetodos(datos, colores) {
+  const resumen = datos.consultas.resumen[0];
+  const abandonos = Array.from({ length: resumen.Abandonos });
+  const filas = [...METODOS].reverse().map(({ clave, nombre, rol }) => {
+    const { Hallados, Recall } = enCapacidad(datos, clave);
+    const hallados = Math.round(Hallados);
+    const texto = formatear(Hallados, Number.isInteger(Hallados) ? 0 : 1);
+    const { marcado, ancho, alto } = campoPuntos(abandonos, CAMPO, (_, indice) =>
+      indice < hallados ? { color: colores[rol] } : { color: colores.contexto, opacidad: OPACIDAD_NO_HALLADO },
+    );
+    return (
+      `<div class="metodo ${clave}"><span>${iniciarMayuscula(nombre)}</span><b>${texto}</b>` +
+      `<svg width="${Math.ceil(ancho)}" height="${Math.ceil(alto)}" aria-hidden="true">${marcado}</svg>` +
+      `<span class="num suave">${porcentaje(Recall)}</span></div>`
+    );
+  });
+  return caja(
+    ZONAS.metodos,
+    `<h2>Con ${resumen.Capacidad} llamadas, ¿cuántos de los ${resumen.Abandonos} abandonos se encuentran?</h2>` +
+      `${filas.join("")}<p class="sub" data-prosa>Ventaja sobre la regla: <b>${ventaja(datos, "media de validación")} puntos</b> ` +
+      `al elegirlo, se pedían ${VENTAJA_PEDIDA}; <b>${ventaja(datos, "prueba")}</b> en la prueba final</p>`,
+  );
+}
+
+/**
  * La curva completa: abandonos encontrados por cada método, de ninguna llamada a llamar a todos.
  * @param {object} datos - datos.json.
  * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el marcado del panel.
+ * @returns {string} el marcado.
  */
 function dibujarCurva(datos, colores) {
   const resumen = datos.consultas.resumen[0];
@@ -49,43 +75,15 @@ function dibujarCurva(datos, colores) {
   const xCapacidad = escala.x(resumen.Capacidad);
   const rotulos =
     `<text x="${xCapacidad + 8}" y="${escala.y(0) - 10}" class="rotulo-fuerte">${resumen.Capacidad} llamadas</text>` +
-    `<text x="${escala.x(340)}" y="${escala.y(252)}" text-anchor="end" class="rotulo-modelo">modelo</text>` +
-    `<text x="${escala.x(345)}" y="${escala.y(205)}" class="rotulo-regla">regla simple</text>` +
-    `<text x="${escala.x(520)}" y="${escala.y(142)}" class="eje">al azar</text>` +
-    `<text x="${escala.x(limite.llamadas)}" y="${GRAFICO_CURVA.alto - 5}" text-anchor="end" class="eje">alumnos llamados</text>`;
+    `<text x="${escala.x(318)}" y="${escala.y(252)}" text-anchor="end" class="rotulo-modelo">modelo</text>` +
+    `<text x="${escala.x(345)}" y="${escala.y(192)}" class="rotulo-regla">regla simple</text>` +
+    `<text x="${escala.x(540)}" y="${escala.y(140)}" class="eje">al azar</text>` +
+    `<text x="${escala.x(limite.llamadas)}" y="${escala.y(0) - 10}" text-anchor="end" class="eje">alumnos llamados</text>`;
   return caja(
     ZONAS.curva,
-    `<h2>Si se llama a los de mayor riesgo, ¿cuántos abandonos se encuentran?</h2>` +
-      `<p class="sub" data-prosa>De ${resumen.Abandonos} abandonos en total</p>` +
-      `<div class="fila-panel"><svg width="${GRAFICO_CURVA.ancho}" height="${GRAFICO_CURVA.alto}" role="img" ` +
+    `<h2>¿Y si se llama a más?</h2><svg width="${GRAFICO_CURVA.ancho}" height="${GRAFICO_CURVA.alto}" role="img" ` +
       `aria-label="Abandonos encontrados según cuántos alumnos se llamen, con cada método">` +
-      `${ejes(escala, marcar(MARCAS_LLAMADAS), marcar(MARCAS_ABANDONOS), colores)}${curvas(datos, escala, limite, colores)}${rotulos}</svg>` +
-      `${dibujarComparacion(datos)}</div>`,
-    "panel",
-  );
-}
-
-/**
- * El costado de la curva: lo que encuentra cada método con las llamadas de la semana y la ventaja del modelo, al
- * elegirlo y en la prueba final.
- * @param {object} datos - datos.json.
- * @returns {string} el marcado.
- */
-function dibujarComparacion(datos) {
-  const resumen = datos.consultas.resumen[0];
-  const filas = [...METODOS].reverse().map(({ clave, nombre }) => {
-    const { Hallados, Recall } = enCapacidad(datos, clave);
-    const texto = formatear(Hallados, Number.isInteger(Hallados) ? 0 : 1);
-    return (
-      `<div class="metodo ${clave}"><span>${iniciarMayuscula(nombre)}</span><b>${texto}</b>` +
-      `<span class="num suave">${porcentaje(Recall)}</span></div>`
-    );
-  });
-  return (
-    `<div class="costado"><h3>Con ${resumen.Capacidad} llamadas encuentra</h3>${filas.join("")}` +
-    `<h3>Ventaja sobre la regla</h3>` +
-    `<p class="ventaja" data-prosa><b>${ventaja(datos, "media de validación")}</b> puntos al elegirlo; se pedían ${VENTAJA_PEDIDA}</p>` +
-    `<p class="ventaja" data-prosa><b>${ventaja(datos, "prueba")}</b> puntos en la prueba final</p></div>`
+      `${ejes(escala, marcar(MARCAS_LLAMADAS), marcar(MARCAS_ABANDONOS), colores)}${curvas(datos, escala, limite, colores)}${rotulos}</svg>`,
   );
 }
 
@@ -93,40 +91,50 @@ function dibujarComparacion(datos) {
  * Si se cumple lo que dice el modelo: el riesgo que dijo contra lo que pasó, en 10 grupos de alumnos.
  * @param {object} datos - datos.json.
  * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el marcado del panel.
+ * @returns {string} el marcado.
  */
 function dibujarCumple(datos, colores) {
-  const grupos = datos.consultas.calibracion;
   const escala = escalas(GRAFICO_CUMPLE, { x: 1, y: 1 });
   const marcas = MARCAS_PORCENTAJE.map((valor) => ({ valor, texto: `${100 * valor} %` }));
   const diagonal =
     `<line x1="${escala.x(0)}" y1="${escala.y(0)}" x2="${escala.x(1)}" y2="${escala.y(1)}" ` +
     `stroke="${colores.contexto}" stroke-width="2" stroke-dasharray="2 5"/>`;
-  const puntos = grupos
+  const puntos = datos.consultas.calibracion
     .map(
       (fila) =>
         `<circle cx="${escala.x(fila.ProbabilidadMedia)}" cy="${escala.y(fila.TasaReal)}" r="7" fill="${colores.principal}" ` +
-        `stroke="${colores.panel}" stroke-width="2"><title>Dice ${porcentaje(fila.ProbabilidadMedia)}, abandonan ` +
+        `stroke="${colores.lienzo}" stroke-width="2"><title>Dice ${porcentaje(fila.ProbabilidadMedia)}, abandonan ` +
         `${porcentaje(fila.TasaReal)}</title></circle>`,
     )
     .join("");
   const rotulos =
     `<text x="${escala.x(0.02)}" y="${escala.y(0.95)}" class="eje">abandonan</text>` +
-    `<text x="${escala.x(1)}" y="${GRAFICO_CUMPLE.alto - 5}" text-anchor="end" class="eje">riesgo que dijo el modelo</text>`;
+    `<text x="${escala.x(1)}" y="${GRAFICO_CUMPLE.alto - 4}" text-anchor="end" class="eje">riesgo que dijo el modelo</text>`;
   return caja(
     ZONAS.cumple,
-    `<h2>Cuando dice 40 %, ¿abandonan 4 de cada 10?</h2>` +
-      `<p class="sub" data-prosa>Sobre la línea, se cumple justo</p>` +
-      `<svg class="grafico" width="${GRAFICO_CUMPLE.ancho}" height="${GRAFICO_CUMPLE.alto}" role="img" ` +
+    `<h2>Cuando dice 40 %, ¿abandonan 4 de cada 10?</h2><p class="sub" data-prosa>Sobre la línea, se cumple justo</p>` +
+      `<svg width="${GRAFICO_CUMPLE.ancho}" height="${GRAFICO_CUMPLE.alto}" role="img" ` +
       `aria-label="Riesgo que dijo el modelo contra los que abandonaron">${ejes(escala, marcas, marcas, colores)}${diagonal}${puntos}${rotulos}</svg>`,
-    "panel",
   );
 }
 
 /**
- * Si encuentra igual a cada grupo de alumnos, con la marca de lo que encuentra en el total.
+ * Un punto sobre una línea, en la posición de su valor.
+ * @param {number} fraccion - de 0 a 1.
+ * @param {boolean} enFoco - si lleva el color de la marca; si no, el de lo que acompaña.
+ * @param {number} [referencia] - la posición de la raya de referencia, de 0 a 1.
+ * @returns {string} el marcado.
+ */
+function dibujarPosicion(fraccion, enFoco, referencia) {
+  const raya =
+    referencia === undefined ? "" : `<i class="referencia" style="left:${(100 * referencia).toFixed(2)}%"></i>`;
+  return `<span class="linea">${raya}<i class="punto${enFoco ? " foco" : ""}" style="left:${(100 * fraccion).toFixed(2)}%"></i></span>`;
+}
+
+/**
+ * Si encuentra igual a cada grupo de alumnos, con la raya de lo que encuentra en el total.
  * @param {object} datos - datos.json.
- * @returns {string} el marcado del panel.
+ * @returns {string} el marcado.
  */
 function dibujarGrupos(datos) {
   const total = metrica(datos, "logística", "K2", "prueba");
@@ -134,30 +142,26 @@ function dibujarGrupos(datos) {
     datos.consultas.grupos
       .filter((grupo) => grupo.Rasgo === rasgo)
       .map((grupo, indice) => {
-        const chico = grupo.GrupoChico ? " (muy pocos)" : "";
+        const chico = grupo.GrupoChico ? ", muy pocos" : "";
         return (
           `<div class="grupo${indice === 0 ? " primero" : ""}"><span class="suave">${indice === 0 ? escapar(rasgo) : ""}</span>` +
-          `<span>${escapar(grupo.Grupo)}${chico}</span><span class="num">${grupo.Alumnos}</span>` +
-          `<span class="num">${grupo.Hallados} de ${grupo.Abandonos}</span>` +
-          `<span class="con-marca" style="--total:${(100 * total).toFixed(2)}%">${barra(grupo.Recall, true)}</span>` +
-          `<span class="num">${porcentaje(grupo.Recall)}</span></div>`
+          `<span>${escapar(grupo.Grupo)}${chico}</span>${dibujarPosicion(grupo.Recall, true, total)}` +
+          `<span class="num">${porcentaje(grupo.Recall)}</span>` +
+          `<span class="num suave">${grupo.Hallados} de ${grupo.Abandonos}</span></div>`
         );
       }),
   );
   return caja(
     ZONAS.grupos,
     `<h2>¿Encuentra igual a cada grupo de alumnos?</h2>` +
-      `<p class="sub" data-prosa>La raya es el total, ${porcentaje(total)}</p>` +
-      `<div class="grupo encabezado"><span></span><span>Grupo</span><span class="num">Alumnos</span>` +
-      `<span class="num">Encuentra</span><span></span><span></span></div>${filas.join("")}`,
-    "panel panel-denso",
+      `<p class="sub" data-prosa>La raya es el total, ${porcentaje(total)}</p><div class="filas">${filas.join("")}</div>`,
   );
 }
 
 /**
  * Los datos que más pesan en el puntaje (D35) y lo que encuentra el modelo sin los 3 de fecha dudosa.
  * @param {object} datos - datos.json.
- * @returns {string} el marcado del panel.
+ * @returns {string} el marcado.
  */
 function dibujarPesos(datos) {
   const resumen = datos.consultas.resumen[0];
@@ -170,18 +174,16 @@ function dibujarPesos(datos) {
     const marca = FECHA_DUDOSA.includes(peso.Variable) ? " *" : "";
     return (
       `<div class="peso"><span class="vigilar">${escapar(variable.Etiqueta)}${marca}</span>` +
-      `${barra(peso.Peso / pesos[0].Peso, variable.Atendible)}<span class="num">${formatear(peso.Peso, 2)}</span></div>`
+      `${dibujarPosicion(peso.Peso / pesos[0].Peso, variable.Atendible)}<span class="num">${formatear(peso.Peso, 2)}</span></div>`
     );
   });
   const halladosSin = Math.round(metrica(datos, "sensibilidad", "K2", "prueba") * resumen.Abandonos);
   return caja(
     ZONAS.pesos,
     `<h2>¿Qué pesa más en el puntaje?</h2>` +
-      `<p class="leyenda"><span class="llave foco">Se puede conversar</span><span class="llave">Contexto</span></p>` +
-      `<p class="sub" data-prosa>Los ${PESOS_VISIBLES} mayores, de ${resumen.NumeroVariables}</p>` +
-      `<div class="pesos">${filas.join("")}</div>` +
+      `<p class="sub leyenda"><span class="llave foco">Se puede conversar</span><span class="llave">Contexto</span></p>` +
+      `<div class="filas">${filas.join("")}</div>` +
       `<p class="nota" data-prosa>* Sin pensión, deuda ni beca, encuentra ${halladosSin}</p>`,
-    "panel panel-denso",
   );
 }
 
@@ -212,6 +214,10 @@ export function dibujarModelo(datos, estado, { colores }) {
   return {
     titular: titular(datos),
     contenido:
-      dibujarCurva(datos, colores) + dibujarCumple(datos, colores) + dibujarGrupos(datos) + dibujarPesos(datos),
+      dibujarMetodos(datos, colores) +
+      dibujarCurva(datos, colores) +
+      dibujarCumple(datos, colores) +
+      dibujarGrupos(datos) +
+      dibujarPesos(datos),
   };
 }

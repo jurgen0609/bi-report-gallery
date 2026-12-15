@@ -31,6 +31,7 @@ ALFA_OPACO = "FF"
 ALFA_MAXIMO = 255
 # Visuales que van sobre el riel o la cabecera: no son una superficie y no llevan sombra.
 VISUALES_SIN_SOMBRA = ("slicer", "actionButton")
+SUPERFICIE_PLANA = "plana"
 
 logger = logging.getLogger(__name__)
 
@@ -169,14 +170,16 @@ def armar_superficie(tokens: dict, modo: str) -> dict:
     # Las superficies flotante y por luz no dibujan borde: lleva el color del panel, con su radio.
     es_rediseno = "superficie" in tokens["$extensions"]["galeria"]
     color_borde = colores["panel"] if es_rediseno else resolver_color_borde(colores)
+    # En la superficie plana los visuales van directo sobre el lienzo, sin caja.
+    lleva_caja = tokens["$extensions"]["galeria"].get("superficie") != SUPERFICIE_PLANA
     return {
         "background": {
-            "show": True,
+            "show": lleva_caja,
             "color": armar_color_solido(colores["panel"]),
             "transparency": 0,
         },
         "border": {
-            "show": True,
+            "show": lleva_caja,
             "color": armar_color_solido(color_borde),
             "radius": leer_pixeles(tokens, "dimension", "radio"),
         },

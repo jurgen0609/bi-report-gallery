@@ -1,11 +1,10 @@
-// Propósito : dibuja la página 1, «Lista de acción»: la fila de fotos que filtra por carrera, la lista en orden de
-//             riesgo, cuántos llamar, cuánto más encuentra el modelo que la regla y por qué está cada alumno en la
-//             lista. No muestra quién abandonó (D12).
-// Entradas  : datos.json, el estado (carrera, turno y razón elegidos), las fotos y los colores de los tokens.
+// Propósito : dibuja la página 1, «Lista de acción»: un punto por alumno en orden de riesgo, con los que hay que llamar
+//             encendidos; las carreras con su foto y los temas de la llamada, que filtran; y la lista de a quién llamar.
+//             No muestra quién abandonó (D12).
+// Entradas  : datos.json, el estado (carrera, turno y tema elegidos), las fotos y los colores de los tokens.
 // Salidas   : el titular y el marcado de la página, en coordenadas del lienzo de 1920x1080.
 
 import {
-  barra,
   caja,
   escapar,
   formatear,
@@ -14,28 +13,46 @@ import {
   pulsador,
   razonCorta,
   textoProbabilidad,
-  ventaja,
 } from "./comun.js";
-import { SIN_FILTROS, VIA_FOTO, VIA_RIEL, razonesFrecuentes, recortar, sumarCarreras, tieneRazon } from "./estado.js";
-import { curvas, ejes, enCapacidad, escalas } from "./graficos.js";
+import {
+  SIN_FILTROS,
+  TEMAS,
+  VIA_FOTO,
+  VIA_RIEL,
+  entraEnFiltro,
+  razonesFrecuentes,
+  recortar,
+  sumarCarreras,
+  temaDe,
+} from "./estado.js";
+import { campoPuntos } from "./graficos.js";
 
 const ZONAS = {
-  fotos: { x: 296, y: 120, w: 296, h: 200 },
-  cifra: { x: 296, y: 344, w: 376, h: 148 },
-  curva: { x: 296, y: 516, w: 376, h: 216 },
-  razones: { x: 296, y: 756, w: 376, h: 276 },
-  lista: { x: 696, y: 344, w: 1176, h: 688 },
+  puntos: { x: 136, y: 128, w: 1736, h: 196 },
+  carreras: { x: 136, y: 356, w: 344, h: 676 },
+  temas: { x: 536, y: 356, w: 304, h: 676 },
+  lista: { x: 896, y: 356, w: 976, h: 676 },
 };
-const PASO_FOTOS = 320;
-const CARRERAS_EN_FILA = 4;
+const CARRERAS_EN_LISTA = 4;
 const FOTO_TODAS = "Todas";
 const FOTO_OTRAS = "Otras carreras";
 const LARGO_TITULAR = 90;
-// Umbral que el modelo tenía que superar sobre la regla para usarse (D4), en puntos.
-const VENTAJA_PEDIDA = 5;
-const RAZONES_POR_GRUPO = { conversar: 5, contexto: 3 };
-const GRAFICO = { ancho: 340, alto: 130, izquierda: 0, abajo: 24, arriba: 8, derecha: 0 };
-const LIMITE_CURVA = { llamadas: 222, abandonos: 190 };
+// 8 por columna: los 885 ocupan todo el ancho del contenido.
+const CAMPO = { porColumna: 8, paso: 15.66, radio: 5.5 };
+const CAMPO_TEMA = { paso: 12.6, radio: 4.4, porFila: 24 };
+const Y_CAMPO = 34;
+const Y_MARCAS = 182;
+// Riesgos que se rotulan bajo los puntos, además del primero y el último a llamar.
+const MARCAS_RIESGO = [
+  { riesgo: 0.5, texto: "50 % de riesgo" },
+  { riesgo: 0.25, texto: "25 %" },
+  { riesgo: 0.1, texto: "10 %" },
+  { riesgo: 0.03, texto: "3 %" },
+];
+// Cuánto se ve un punto: el de fuera de lo elegido queda como fondo; el que espera, más claro a mayor riesgo.
+const OPACIDAD = { fuera: 0.13, esperaMinima: 0.3, esperaRango: 0.6 };
+// La lista es del cierre del 1er semestre y ya lo dice la fila de filtros.
+const PATRON_SEMESTRE = / (?:del|en el) 1er semestre/g;
 
 /**
  * El titular: cuántos llamar y la razón más común que se puede conversar en la llamada. Si no entra, queda el sujeto.
@@ -60,16 +77,78 @@ function titular(datos, estado, { aLlamar, alcance }) {
   return completo.length <= LARGO_TITULAR ? completo : sujeto;
 }
 
-// Fila de fotos
+// Un punto por alumno
 
 /**
- * Las tarjetas que muestra la fila: todas las carreras y las 4 con más alumnos a llamar. Con una carrera elegida en
- * el riel, todas y esa.
+ * El rótulo de los encendidos y el de los que esperan, según lo elegido.
+ * @param {object} estado - el estado.
+ * @param {object} recorte - el recorte de lo elegido.
+ * @returns {{llamar: string, esperar: string}} los dos textos.
+ */
+function rotularCampo(estado, { filas, aLlamar }) {
+  if (estado.tema) {
+    const conTema = aLlamar.filter((fila) => temaDe(fila) === estado.tema).length;
+    const { nombre } = TEMAS.find(({ clave }) => clave === estado.tema);
+    return { llamar: `${conTema} de los ${aLlamar.length} a llamar`, esperar: `Tema «${nombre}»` };
+  }
+  return {
+    llamar: `${aLlamar.length} a llamar esta semana`,
+    esperar: `${formatear(filas.length - aLlamar.length, 0)} quedan para después`,
+  };
+}
+
+/**
+ * Los 885 alumnos, un punto por cada uno, de mayor a menor riesgo. Una línea separa a los que hay que llamar. Lo que
+ * no entra en lo elegido se apaga sin moverse de su lugar.
  * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
- * @returns {{Carrera: string, Alumnos: number, ALlamar: number}[]} las tarjetas, con Carrera vacía en la de todas.
+ * @param {object} recorte - el recorte de lo elegido.
+ * @param {Record<string, string>} colores - colores de los tokens.
+ * @returns {string} el marcado.
  */
-export function tarjetasCarrera(datos, estado) {
+function dibujarCampo(datos, estado, recorte, colores) {
+  const alumnos = datos.consultas.lista;
+  const { Capacidad, Alumnos } = recorte.resumen;
+  const { marcado } = campoPuntos(alumnos, CAMPO, (fila) => {
+    const entra = entraEnFiltro(fila, estado) && (!estado.tema || temaDe(fila) === estado.tema);
+    const espera = OPACIDAD.esperaMinima + OPACIDAD.esperaRango * fila.Probabilidad;
+    return {
+      color: fila.EnCapacidad ? colores.principal : colores.tintaSuave,
+      opacidad: entra ? (fila.EnCapacidad ? 1 : espera) : OPACIDAD.fuera,
+      titulo: `Puesto ${fila.Puesto}, ${fila.IdAlumno}, ${escapar(fila.Carrera)}: ${textoProbabilidad(fila.Probabilidad)}`,
+    };
+  });
+  const xPuesto = (indice) => Math.floor(indice / CAMPO.porColumna) * CAMPO.paso;
+  const xCorte = Math.ceil(Capacidad / CAMPO.porColumna) * CAMPO.paso - (CAMPO.paso - 2 * CAMPO.radio) / 2;
+  const marcas = MARCAS_RIESGO.map(({ riesgo, texto }) => {
+    const x = xPuesto(alumnos.findIndex((fila) => fila.Probabilidad < riesgo));
+    return `<text x="${x.toFixed(1)}" y="${Y_MARCAS}" class="eje">${texto}</text>`;
+  });
+  const ultimo = alumnos[Capacidad - 1];
+  const { llamar, esperar } = rotularCampo(estado, recorte);
+  return caja(
+    ZONAS.puntos,
+    `<svg width="${ZONAS.puntos.w}" height="${ZONAS.puntos.h}" role="img" aria-label="${Alumnos} alumnos en orden de riesgo; ` +
+      `los ${Capacidad} primeros son los que hay que llamar"><text x="0" y="17" class="rotulo-llamar">${llamar}</text>` +
+      `<text x="${(xCorte + 14).toFixed(1)}" y="17" class="eje">${esperar}. Cada punto es un alumno, de mayor a menor riesgo</text>` +
+      `<g transform="translate(0 ${Y_CAMPO})">${marcado}</g>` +
+      `<line x1="${xCorte.toFixed(1)}" x2="${xCorte.toFixed(1)}" y1="0" y2="${Y_MARCAS}" stroke="${colores.tinta}" stroke-width="1.5"/>` +
+      `<text x="0" y="${Y_MARCAS}" class="eje">${textoProbabilidad(alumnos[0].Probabilidad)}</text>` +
+      `<text x="${(xCorte - 8).toFixed(1)}" y="${Y_MARCAS}" text-anchor="end" class="eje">${textoProbabilidad(ultimo.Probabilidad)}</text>` +
+      `${marcas.join("")}</svg>`,
+  );
+}
+
+// Carreras
+
+/**
+ * Las carreras que se muestran con foto: todas y las 4 con más alumnos a llamar. Con una elegida en el filtro, todas
+ * y esa.
+ * @param {object} datos - datos.json.
+ * @param {object} estado - el estado.
+ * @returns {{Carrera: string, Alumnos: number, ALlamar: number}[]} las filas, con Carrera vacía en la de todas.
+ */
+export function carrerasConFoto(datos, estado) {
   const carreras = sumarCarreras(datos, estado.turno);
   const todas = carreras.reduce(
     (suma, fila) => ({ ...suma, Alumnos: suma.Alumnos + fila.Alumnos, ALlamar: suma.ALlamar + fila.ALlamar }),
@@ -78,125 +157,83 @@ export function tarjetasCarrera(datos, estado) {
   const visibles =
     estado.via === VIA_RIEL
       ? carreras.filter((fila) => fila.Carrera === estado.carrera)
-      : carreras.slice(0, CARRERAS_EN_FILA);
+      : carreras.slice(0, CARRERAS_EN_LISTA);
   return [todas, ...visibles];
 }
 
 /**
- * La fila de tarjetas con foto. Un clic en una carrera filtra la página; en la elegida o en la de todas, la limpia.
+ * Lo que dicen las carreras que no tienen foto: cuántas son y cuántos alumnos a llamar suman.
+ * @param {object} datos - datos.json.
+ * @param {object} estado - el estado.
+ * @param {object[]} conFoto - las filas con foto.
+ * @returns {string} la nota, o una cadena vacía si la lista ya está en una sola carrera.
+ */
+function notaOtras(datos, estado, conFoto) {
+  if (estado.via === VIA_RIEL) {
+    return "";
+  }
+  const otras = sumarCarreras(datos, estado.turno).slice(CARRERAS_EN_LISTA);
+  const aLlamar = conFoto[0].ALlamar - conFoto.slice(1).reduce((suma, fila) => suma + fila.ALlamar, 0);
+  return otras.length
+    ? `<p class="nota" data-prosa>Las otras ${otras.length} suman ${aLlamar}: están en el filtro Carrera</p>`
+    : "";
+}
+
+/**
+ * Las carreras en una lista vertical, cada una con su foto y cuántos llamar. Un clic filtra la página; en la elegida o
+ * en la de todas, la limpia.
  * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
  * @param {Map<string, string>} fotos - la imagen de cada categoría.
- * @returns {string} el marcado de las tarjetas.
+ * @returns {string} el marcado.
  */
-function dibujarFotos(datos, estado, fotos) {
-  const tarjetas = tarjetasCarrera(datos, estado);
-  const tasas = tarjetas.slice(1).map((fila) => fila.ALlamar / fila.Alumnos);
-  const mayor = tasas.length > 1 ? Math.max(...tasas) : null;
-  return tarjetas
-    .map((fila, indice) => {
-      const tasa = fila.ALlamar / fila.Alumnos;
-      const esElegida = fila.Carrera === estado.carrera;
-      const esMayor = Boolean(fila.Carrera) && tasa === mayor;
-      const foto = fotos.get(fila.Carrera || FOTO_TODAS) ?? fotos.get(FOTO_OTRAS);
-      const nota = esMayor
-        ? `<b class="destaca">${porcentaje(tasa)}, la más alta de la fila</b>`
-        : `${porcentaje(tasa)} de sus alumnos`;
-      const contenido =
-        `<img src="${foto}" alt=""><span class="cuerpo-foto">` +
-        `<span class="nombre-foto"><span class="vigilar">${escapar(fila.Carrera || "Todas las carreras")}</span><i class="casilla"></i></span>` +
-        `<span class="valor-foto"><b>${fila.ALlamar}</b> a llamar de ${formatear(fila.Alumnos, 0)}</span>` +
-        `${barra(tasa, esMayor || esElegida)}<span class="nota-foto">${nota}</span></span>`;
-      const cambio = fila.Carrera && !esElegida ? { carrera: fila.Carrera, via: VIA_FOTO } : SIN_FILTROS;
-      const zona = { ...ZONAS.fotos, x: ZONAS.fotos.x + indice * PASO_FOTOS };
-      return caja(zona, pulsador(cambio, contenido, "foto", esElegida));
-    })
-    .join("");
+function dibujarCarreras(datos, estado, fotos) {
+  const carreras = carrerasConFoto(datos, estado);
+  const filas = carreras.map((fila) => {
+    const esElegida = fila.Carrera === estado.carrera;
+    const foto = fotos.get(fila.Carrera || FOTO_TODAS) ?? fotos.get(FOTO_OTRAS);
+    const contenido =
+      `<img src="${foto}" alt=""><span><span class="nombre-carrera">${escapar(fila.Carrera || "Todas las carreras")}</span>` +
+      `<span class="detalle">${porcentaje(fila.ALlamar / fila.Alumnos)} de ${formatear(fila.Alumnos, 0)} alumnos</span></span>` +
+      `<b class="cantidad">${fila.ALlamar}</b>`;
+    const cambio = fila.Carrera && !esElegida ? { carrera: fila.Carrera, via: VIA_FOTO } : SIN_FILTROS;
+    return pulsador(cambio, contenido, "carrera", esElegida);
+  });
+  return caja(ZONAS.carreras, `<h2>A llamar, por carrera</h2>${filas.join("")}${notaOtras(datos, estado, carreras)}`);
 }
 
-// Columna izquierda
+// Temas
 
 /**
- * Cuántos llamar esta semana y cuántos abandonos se esperan entre ellos.
- * @param {object} recorte - el recorte de lo elegido.
- * @returns {string} el marcado del panel.
- */
-function dibujarCifra({ filas, aLlamar, esperado, alcance }) {
-  const parte = alcance
-    ? `de sus ${formatear(filas.length, 0)} alumnos`
-    : `de ${formatear(filas.length, 0)} alumnos, el 15 % de mayor riesgo`;
-  return caja(
-    ZONAS.cifra,
-    `<h2>A llamar esta semana</h2><p class="linea-cifra"><b class="cifra">${aLlamar.length}</b> ${parte}</p>` +
-      `${barra(filas.length ? aLlamar.length / filas.length : 0, true)}` +
-      `<p class="pie-cifra">Abandonos esperados entre ellos: <b>${formatear(esperado, 1)}</b></p>`,
-    "panel",
-  );
-}
-
-/**
- * La curva corta: lo que encuentra cada método con las llamadas de la semana. Mide a todos los alumnos, así que lo
- * dice cuando hay algo elegido.
- * @param {object} datos - datos.json.
- * @param {object} recorte - el recorte de lo elegido.
- * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el marcado del panel.
- */
-function dibujarCurva(datos, { resumen, alcance }, colores) {
-  const escala = escalas(GRAFICO, { x: LIMITE_CURVA.llamadas, y: LIMITE_CURVA.abandonos });
-  const x = escala.x(resumen.Capacidad);
-  const y = (metodo) => escala.y(enCapacidad(datos, metodo).Hallados);
-  const rotulos =
-    `<text x="${x - 10}" y="${y("modelo") - 6}" text-anchor="end" class="rotulo-modelo">modelo ${resumen.HalladosModelo}</text>` +
-    `<text x="${x + 10}" y="${y("regla") + 16}" class="rotulo-regla">regla simple ${resumen.HalladosRegla}</text>` +
-    `<text x="${GRAFICO.ancho}" y="${escala.y(0) - 8}" text-anchor="end" class="eje">al azar</text>`;
-  const marcas = [
-    { valor: 0, texto: "" },
-    { valor: resumen.Capacidad, texto: `${resumen.Capacidad} llamadas` },
-    { valor: LIMITE_CURVA.llamadas, texto: "" },
-  ];
-  const nota = alcance
-    ? "Mide a todos los alumnos: no cambia con los filtros."
-    : `El modelo se eligió por ${ventaja(datos, "media de validación")} puntos de ventaja; se pedían ${VENTAJA_PEDIDA}.`;
-  return caja(
-    ZONAS.curva,
-    `<h2>Abandonos que encuentra cada método</h2><svg width="${GRAFICO.ancho}" height="${GRAFICO.alto}" role="img" ` +
-      `aria-label="Con ${resumen.Capacidad} llamadas, el modelo encuentra ${resumen.HalladosModelo} abandonos y la regla simple, ${resumen.HalladosRegla}">` +
-      `${ejes(escala, marcas, [{ valor: 0, texto: "" }], colores)}${curvas(datos, escala, LIMITE_CURVA, colores)}${rotulos}</svg>` +
-      `<p class="nota" data-prosa>${nota}</p>`,
-    "panel",
-  );
-}
-
-/**
- * Las razones más frecuentes entre los alumnos a llamar. Un clic en una razón filtra solo la lista.
- * @param {object} datos - datos.json.
+ * De qué trata la llamada: los que hay que llamar, partidos en 3 grupos sin cruce. Un clic en un tema filtra los
+ * puntos y la lista; otro clic lo limpia.
  * @param {object} estado - el estado.
  * @param {object} recorte - el recorte de lo elegido.
- * @returns {string} el marcado del panel.
+ * @param {Record<string, string>} colores - colores de los tokens.
+ * @returns {string} el marcado.
  */
-function dibujarRazones(datos, estado, { aLlamar }) {
-  const razones = razonesFrecuentes(datos, estado);
-  const grupo = (titulo, esAtendible, maximo) => {
-    const filas = razones
-      .filter((razon) => razon.Atendible === esAtendible)
-      .slice(0, maximo)
-      .map((razon) => {
-        const esElegida = razon.Variable === estado.razon;
-        const contenido =
-          `<span class="vigilar">${escapar(iniciarMayuscula(razonCorta(datos, razon.Variable)))}</span>` +
-          `${barra(razon.Alumnos / aLlamar.length, esAtendible)}<span class="num">${razon.Alumnos}</span>`;
-        return pulsador({ razon: esElegida ? "" : razon.Variable }, contenido, "razon", esElegida);
-      });
-    return filas.length ? `<h3>${titulo}</h3>${filas.join("")}` : "";
-  };
-  return caja(
-    ZONAS.razones,
-    `<h2>Por qué están en la lista</h2>` +
-      grupo("Se puede conversar", true, RAZONES_POR_GRUPO.conversar) +
-      grupo("Contexto, no se atiende", false, RAZONES_POR_GRUPO.contexto),
-    `panel panel-razones${estado.razon ? " con-elegida" : ""}`,
-  );
+function dibujarTemas(estado, { aLlamar, esperado, resumen }, colores) {
+  const temas = TEMAS.map(({ clave, nombre, detalle }) => {
+    const filas = aLlamar.filter((fila) => temaDe(fila) === clave);
+    const esElegido = clave === estado.tema;
+    const opacidad = estado.tema && !esElegido ? OPACIDAD.esperaMinima : 1;
+    const puntos = filas.map((_, indice) => {
+      const x = (indice % CAMPO_TEMA.porFila) * CAMPO_TEMA.paso + CAMPO_TEMA.radio;
+      const y = Math.floor(indice / CAMPO_TEMA.porFila) * CAMPO_TEMA.paso + CAMPO_TEMA.radio;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${CAMPO_TEMA.radio}"/>`;
+    });
+    const alto = Math.max(1, Math.ceil(filas.length / CAMPO_TEMA.porFila)) * CAMPO_TEMA.paso;
+    const contenido =
+      `<span class="nombre-tema"><span>${nombre}</span><b class="cantidad">${filas.length}</b></span>` +
+      `<span class="detalle">${detalle}</span><svg width="${ZONAS.temas.w}" height="${alto.toFixed(1)}" aria-hidden="true" ` +
+      `fill="${colores.principal}" opacity="${opacidad}">${puntos.join("")}</svg>`;
+    return pulsador({ tema: esElegido ? "" : clave }, contenido, "tema", esElegido);
+  });
+  const sirve =
+    `<p class="sirve" data-prosa>De los <b>${aLlamar.length}</b>, el modelo espera que abandonen <b>${formatear(esperado, 1)}</b></p>` +
+    `<p class="sirve" data-prosa>Con ${resumen.Capacidad} llamadas, la lista encuentra ${resumen.HalladosModelo} abandonos; ` +
+    `una regla simple, ${resumen.HalladosRegla}</p>`;
+  return caja(ZONAS.temas, `<h2>De qué trata la llamada</h2>${temas.join("")}<div class="cierre-temas">${sirve}</div>`);
 }
 
 // Lista
@@ -216,7 +253,7 @@ function separarRazones(fila) {
     iniciarMayuscula(
       razones
         .filter(([, atendible]) => atendible === esAtendible)
-        .map(([texto]) => texto)
+        .map(([texto]) => texto.replace(PATRON_SEMESTRE, ""))
         .join("; "),
     );
   return { conversar: unir(true), contexto: unir(false) };
@@ -232,57 +269,48 @@ function dibujarAlumno(fila) {
   const carrera = fila.Turno === "nocturno" ? `${fila.Carrera} (nocturno)` : fila.Carrera;
   return (
     `<div class="alumno${fila.EnCapacidad ? " a-llamar" : ""}"><span class="num puesto">${fila.Puesto}</span>` +
-    `<span>${fila.IdAlumno}</span><span>${escapar(carrera)}</span>` +
-    `<span class="riesgo"><b>${textoProbabilidad(fila.Probabilidad)}</b>${barra(fila.Probabilidad, fila.EnCapacidad)}</span>` +
-    `<span>${escapar(conversar)}</span>` +
-    `<span class="suave">${escapar(contexto)}</span></div>`
+    `<b>${fila.IdAlumno}</b><span>${escapar(carrera)}</span>` +
+    `<span class="num">${textoProbabilidad(fila.Probabilidad)}</span>` +
+    `<span>${escapar(conversar)}</span><span class="suave">${escapar(contexto)}</span></div>`
   );
 }
 
 /**
  * Lo que dice la lista bajo su título: qué alumnos trae según lo elegido.
- * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
  * @param {object} recorte - el recorte de lo elegido.
- * @param {object[]} filas - las filas de la lista, ya con la razón elegida.
+ * @param {object[]} filas - las filas de la lista, ya con el tema elegido.
  * @returns {string} la línea.
  */
-function alcanceLista(datos, estado, { aLlamar, filas: alumnos, resumen, alcance }, filas) {
-  if (estado.razon) {
-    const conRazon = filas.filter((fila) => fila.EnCapacidad).length;
-    return `Solo con esta razón: ${razonCorta(datos, estado.razon)}. ${conRazon} de los ${aLlamar.length} a llamar`;
+function alcanceLista(estado, { aLlamar, filas: alumnos, resumen, alcance }, filas) {
+  if (estado.tema) {
+    const { nombre } = TEMAS.find(({ clave }) => clave === estado.tema);
+    const conTema = filas.filter((fila) => fila.EnCapacidad).length;
+    return `Tema «${nombre}»: ${conTema} de los ${aLlamar.length} a llamar`;
   }
   if (alcance) {
     return `${aLlamar.length} a llamar de sus ${formatear(alumnos.length, 0)} alumnos`;
   }
-  const ultimo = aLlamar.at(-1);
-  return (
-    `Los ${resumen.Capacidad} primeros de ${formatear(resumen.Alumnos, 0)}; el último es ${ultimo.IdAlumno}, ` +
-    `de ${ultimo.Carrera}, con ${textoProbabilidad(ultimo.Probabilidad)}`
-  );
+  return `Los ${resumen.Capacidad} primeros de ${formatear(resumen.Alumnos, 0)}, en orden de riesgo`;
 }
 
 /**
  * La lista de alumnos en orden de riesgo, con la línea donde terminan las llamadas de la semana.
- * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
  * @param {object} recorte - el recorte de lo elegido.
- * @returns {string} el marcado del panel.
+ * @returns {string} el marcado.
  */
-function dibujarAlumnos(datos, estado, recorte) {
-  const filas = recorte.filas.filter((fila) => !estado.razon || tieneRazon(fila, estado.razon));
+function dibujarAlumnos(estado, recorte) {
+  const filas = recorte.filas.filter((fila) => !estado.tema || temaDe(fila) === estado.tema);
   const ultimoALlamar = filas.findLastIndex((fila) => fila.EnCapacidad);
-  const corte = `<p class="corte-lista">Hasta aquí, las llamadas de esta semana. Después, la semana siguiente</p>`;
+  const corte = `<p class="corte-lista">Hasta aquí, las llamadas de esta semana</p>`;
   const cuerpo = filas.map((fila, indice) => dibujarAlumno(fila) + (indice === ultimoALlamar ? corte : "")).join("");
   return caja(
     ZONAS.lista,
-    `<h2>A quién llamar, en orden de riesgo</h2>` +
-      `<p class="sub" data-prosa>${escapar(alcanceLista(datos, estado, recorte, filas))}</p>` +
-      `<p class="leyenda"><span class="llave foco">A llamar esta semana</span><span class="llave">La semana siguiente</span></p>` +
+    `<div class="cabeza-lista"><h2>A quién llamar</h2><p class="sub" data-prosa>${escapar(alcanceLista(estado, recorte, filas))}</p></div>` +
       `<div class="alumno encabezado"><span class="num">Puesto</span><span>Alumno</span><span>Carrera</span>` +
-      `<span>Riesgo de abandono</span><span>Qué conversar en la llamada</span><span>Contexto, no se atiende</span></div>` +
+      `<span class="num">Riesgo</span><span>Qué conversar</span><span>Contexto, no se atiende</span></div>` +
       `<div class="cuerpo-lista">${cuerpo}</div>`,
-    "panel panel-lista",
   );
 }
 
@@ -298,10 +326,9 @@ export function dibujarLista(datos, estado, { colores, fotos }) {
   return {
     titular: titular(datos, estado, recorte),
     contenido:
-      dibujarFotos(datos, estado, fotos) +
-      dibujarCifra(recorte) +
-      dibujarCurva(datos, recorte, colores) +
-      dibujarRazones(datos, estado, recorte) +
-      dibujarAlumnos(datos, estado, recorte),
+      dibujarCampo(datos, estado, recorte, colores) +
+      dibujarCarreras(datos, estado, fotos) +
+      dibujarTemas(estado, recorte, colores) +
+      dibujarAlumnos(estado, recorte),
   };
 }

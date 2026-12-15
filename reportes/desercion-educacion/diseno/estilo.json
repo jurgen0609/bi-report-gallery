@@ -3,7 +3,8 @@
   "marca": "brezania",
   "direccion": {
     "modo": "oscuro",
-    "superficie": "luz",
-    "radio": "suave"
+    "superficie": "plana",
+    "radio": "recto",
+    "riel": "compacto"
   }
 }

@@ -7,51 +7,45 @@
 import { caja, escapar, formatear, metrica, porcentaje, pulsador } from "./comun.js";
 
 const ZONA_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
-const ZONA_ORIGEN = { x: 272, y: 96, w: 1624, h: 700 };
+const ZONA_ORIGEN = { x: 136, y: 96, w: 1736, h: 720 };
 const LADO_MARCADOR = 28;
 const URL_MODELO = "https://github.com/jurgen0609/bi-report-gallery/blob/main/ml/desercion/model_card.md";
 const URL_DATOS = "https://doi.org/10.24432/C5MC89";
-// Cada entrada lleva la esquina de su panel; el marcador se dibuja sobre ella.
+// Cada entrada lleva el punto donde se dibuja su marcador, en el margen izquierdo de lo que explica.
 const AYUDA = {
   p1: {
     entradas: [
       {
-        x: 296,
-        y: 120,
+        x: 112,
+        y: 178,
+        titulo: "Un punto por alumno",
+        texto:
+          "Están los 885, del mayor riesgo a la izquierda al menor a la derecha. Los encendidos son el 15 % de mayor " +
+          "riesgo: las 133 llamadas que alcanzan en la semana. Al filtrar, los demás se apagan sin moverse.",
+      },
+      {
+        x: 112,
+        y: 420,
         titulo: "Carreras",
         texto:
-          "Cada foto es una carrera, con cuántos de sus alumnos hay que llamar. Un clic filtra la página; otro clic, " +
-          "o la foto de todas, la limpia. Las demás carreras están en el filtro Carrera.",
+          "Cuántos de sus alumnos hay que llamar. Un clic en la foto filtra la página; otro clic, o la foto de todas, " +
+          "la limpia. Filtrar no reparte las llamadas de nuevo: muestra cuántas de las 133 le tocan.",
       },
       {
-        x: 696,
-        y: 344,
+        x: 512,
+        y: 420,
+        titulo: "De qué trata la llamada",
+        texto:
+          "Cada alumno está en un solo tema, según lo que más sube su riesgo. Un clic en un tema deja encendidos sus " +
+          "puntos y solo sus alumnos en la lista.",
+      },
+      {
+        x: 872,
+        y: 420,
         titulo: "La lista",
         texto:
-          "Alumnos en orden de riesgo. Un 97 % quiere decir que, de cada 100 alumnos así, unos 97 abandonan. Primero " +
-          "va lo que se puede conversar; al final, lo que explica el riesgo y no se puede cambiar en una llamada.",
-      },
-      {
-        x: 296,
-        y: 344,
-        titulo: "A llamar esta semana",
-        texto:
-          "Se llama al 15 % de mayor riesgo: 133 de 885. Los abandonos esperados son la suma de sus riesgos. Filtrar " +
-          "por carrera no reparte las llamadas de nuevo: muestra cuántas de las 133 le tocan.",
-      },
-      {
-        x: 296,
-        y: 516,
-        titulo: "El modelo contra una regla",
-        texto:
-          "Cuántos abandonos encuentra cada método con las mismas llamadas. La regla simple marca a quien aprobó menos " +
-          "de la mitad de sus unidades o no tiene la pensión al día; la línea punteada es llamar al azar.",
-      },
-      {
-        x: 296,
-        y: 756,
-        titulo: "Razones",
-        texto: "Lo que más sube el riesgo de cada alumno, 3 por persona. Un clic en una razón filtra solo la lista.",
+          "Un riesgo de 97 % quiere decir que, de cada 100 alumnos así, unos 97 abandonan. Primero va lo que se puede " +
+          "conversar; al final, lo que explica el riesgo y no se puede cambiar en una llamada.",
       },
     ],
     cierre: {
@@ -64,36 +58,44 @@ const AYUDA = {
   p2: {
     entradas: [
       {
-        x: 296,
-        y: 120,
-        titulo: "Cuántos abandonos se encuentran",
+        x: 112,
+        y: 190,
+        titulo: "Los 284 que abandonaron",
         texto:
-          "Hacia la derecha se llama a más alumnos; hacia arriba se encuentran más abandonos. Cuanto antes sube la " +
-          "línea, mejor ordena el método. La raya vertical son las 133 llamadas de la semana.",
+          "Hay un punto por cada abandono. Los encendidos son cuántos encuentra cada método con 133 llamadas. La regla " +
+          "simple marca a quien aprobó menos de la mitad de sus unidades o no tiene la pensión al día.",
       },
       {
-        x: 1363,
-        y: 120,
+        x: 1056,
+        y: 190,
+        titulo: "Si se llama a más alumnos",
+        texto:
+          "Hacia la derecha se llama a más; hacia arriba se encuentran más abandonos. Cuanto antes sube la línea, " +
+          "mejor ordena el método. La raya vertical son las 133 llamadas de la semana.",
+      },
+      {
+        x: 112,
+        y: 560,
         titulo: "Si se cumple lo que dice",
         texto:
           "Los alumnos se juntan en 10 grupos por riesgo. Un punto sobre la línea: abandonó la parte que el modelo " +
           "dijo. Con unos 89 alumnos por grupo, un desvío de 10 puntos puede ser azar.",
       },
       {
-        x: 296,
-        y: 644,
+        x: 640,
+        y: 560,
         titulo: "Grupos de alumnos",
         texto:
           "De los abandonos de cada grupo, cuántos están entre los 133. Baja en los grupos que abandonan poco, como " +
           "los becarios, porque las llamadas van primero a los de mayor riesgo.",
       },
       {
-        x: 1096,
-        y: 644,
+        x: 1264,
+        y: 560,
         titulo: "Qué pesa más",
         texto:
-          "Cuánto mueve cada dato el puntaje de un alumno a otro. De la pensión, la deuda y la beca no se sabe " +
-          "cuándo se midieron; por eso se probó el modelo sin ellas: encuentra 120 abandonos en vez de 126.",
+          "Cuánto mueve cada dato el puntaje. De la pensión, la deuda y la beca no se sabe cuándo se midieron; por " +
+          "eso se probó el modelo sin ellas: encuentra 120 abandonos en vez de 126.",
       },
     ],
     cierre: {

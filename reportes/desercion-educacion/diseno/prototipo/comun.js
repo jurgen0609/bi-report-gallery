@@ -178,13 +178,3 @@ export function pulsador(cambio, contenido, clase = "", esElegido = false) {
     `data-cambio="${escapar(JSON.stringify(cambio))}">${contenido}</button>`
   );
 }
-
-/**
- * Una barra sobre su pista.
- * @param {number} fraccion - de 0 a 1.
- * @param {boolean} enFoco - si lleva el color de la marca; si no, el de lo que acompaña.
- * @returns {string} el marcado de la barra.
- */
-export function barra(fraccion, enFoco) {
-  return `<span class="pista"><span class="barra${enFoco ? " foco" : ""}" style="width:${(100 * fraccion).toFixed(2)}%"></span></span>`;
-}
