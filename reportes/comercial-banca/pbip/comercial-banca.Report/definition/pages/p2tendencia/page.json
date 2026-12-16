@@ -47,5 +47,237 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_grf_colocaciones",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_grf_ejecutivos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_grf_tendencia",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_seg_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_seg_anio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_seg_mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_seg_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_txt_como_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_txt_pie",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_txt_respuesta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_selector",
+      "target": "p2_txt_titular",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_grf_colocaciones",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_grf_ejecutivos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_grf_selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_seg_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_seg_anio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_seg_mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_seg_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_txt_como_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_txt_pie",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_txt_respuesta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_tendencia",
+      "target": "p2_txt_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_grf_ejecutivos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_grf_selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_grf_tendencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_seg_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_seg_anio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_seg_mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_seg_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_txt_como_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_txt_pie",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_txt_respuesta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_colocaciones",
+      "target": "p2_txt_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_grf_colocaciones",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_grf_selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_grf_tendencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_seg_agencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_seg_anio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_seg_mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_seg_zona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_txt_como_leer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_txt_pie",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_txt_respuesta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_grf_ejecutivos",
+      "target": "p2_txt_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_seg_agencia",
+      "target": "p2_grf_selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_seg_zona",
+      "target": "p2_grf_selector",
+      "type": "NoFilter"
+    }
+  ]
 }

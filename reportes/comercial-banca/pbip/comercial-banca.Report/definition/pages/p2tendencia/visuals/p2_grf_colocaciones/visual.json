@@ -3,10 +3,10 @@
   "name": "p2_grf_colocaciones",
   "position": {
     "x": 272,
-    "y": 550,
+    "y": 540,
     "z": 1030,
-    "height": 484,
-    "width": 1153,
+    "height": 492,
+    "width": 1215,
     "tabOrder": 1030
   },
   "visual": {
@@ -276,7 +276,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Colocaciones por zona contra su meta de saldo: el avance como punto sobre la franja de su agencia más baja a la más alta, con la línea de 100 % y la red como fila de referencia.\",\"padding\":0,\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila0\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 ? split(fila0.Paleta, \\u0027;\\u0027) : [\\u0027#112228\\u0027, \\u0027#4C5E65\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#D8E2E5\\u0027, \\u0027#F1F7F9\\u0027, \\u0027#07657D\\u0027, \\u0027#7697A2\\u0027, \\u0027#07657D\\u0027, \\u0027#1C7355\\u0027, \\u0027#B83A28\\u0027]\"},{\"name\":\"ctx\",\"update\":\"fila0 ? split(fila0.Contexto, \\u0027|\\u0027) : [\\u0027\\u0027, \\u0027\\u0027]\"},{\"name\":\"piso\",\"update\":\"length(data(\\u0027extremo\\u0027)) > 0 ? floor(data(\\u0027extremo\\u0027)[0].piso - 1) : 0\"},{\"name\":\"techoEje\",\"update\":\"length(data(\\u0027extremo\\u0027)) > 0 ? ceil(data(\\u0027extremo\\u0027)[0].techo + 1) : 1\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"cabeza\",\"source\":\"dataset\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"count\"],\"as\":[\"n\"]},{\"type\":\"filter\",\"expr\":\"datum.n > 0\"}]},{\"name\":\"cabeza_fila\",\"source\":\"dataset\",\"transform\":[{\"type\":\"window\",\"ops\":[\"row_number\"],\"as\":[\"j\"]},{\"type\":\"filter\",\"expr\":\"datum.j == 1\"}]},{\"name\":\"red\",\"source\":\"cabeza_fila\",\"transform\":[{\"type\":\"aggregate\",\"fields\":[\"RedSaldo\",\"RedMeta\",\"RedAvance\",\"RedMinimo\",\"RedMaximo\"],\"ops\":[\"min\",\"min\",\"min\",\"min\",\"min\"],\"as\":[\"Saldo\",\"Meta\",\"Avance\",\"Minimo\",\"Maximo\"]},{\"type\":\"filter\",\"expr\":\"length(data(\\u0027dataset\\u0027)) > 0\"},{\"type\":\"formula\",\"as\":\"referencia\",\"expr\":\"1\"},{\"type\":\"formula\",\"as\":\"Zona\",\"expr\":\"\\u0027Toda la red\\u0027\"},{\"type\":\"formula\",\"as\":\"Elegida\",\"expr\":\"0\"}]},{\"name\":\"zonas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"formula\",\"as\":\"referencia\",\"expr\":\"0\"}]},{\"name\":\"filas\",\"source\":[\"red\",\"zonas\"],\"transform\":[{\"type\":\"collect\",\"sort\":{\"field\":[\"referencia\",\"Zona\"],\"order\":[\"descending\",\"ascending\"]}},{\"type\":\"window\",\"ops\":[\"row_number\"],\"as\":[\"k\"]},{\"type\":\"formula\",\"as\":\"centro\",\"expr\":\"102 + 46 * (datum.k - 1) + 23.5\"}]},{\"name\":\"extremo\",\"source\":\"filas\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"min\",\"max\"],\"fields\":[\"Minimo\",\"Maximo\"],\"as\":[\"piso\",\"techo\"]}]},{\"name\":\"elegida\",\"source\":\"filas\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.Elegida == 1\"}]}],\"marks\":[{\"type\":\"rect\",\"name\":\"panel\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":0.5},\"y\":{\"value\":0.5},\"x2\":{\"signal\":\"width - 0.5\"},\"y2\":{\"signal\":\"height - 0.5\"},\"cornerRadius\":{\"value\":12},\"fill\":{\"signal\":\"pal[2]\"},\"stroke\":{\"signal\":\"pal[3]\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"name\":\"titulo\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"y\":{\"value\":30},\"text\":{\"signal\":\"ctx[0]\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":16},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"value\":600}}}},{\"type\":\"text\",\"name\":\"sub\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"y\":{\"value\":53},\"text\":{\"signal\":\"ctx[1]\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"h_franja\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":198},\"y\":{\"value\":89.0},\"text\":{\"signal\":\"\\u0027Eje de \\u0027 + piso + \\u0027 % a \\u0027 + techoEje + \\u0027 %; la línea es el 100 %\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"}}}},{\"type\":\"text\",\"name\":\"h_saldo\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":902},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Saldo\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"h_meta\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":1022},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Meta\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"h_avance\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":1132},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Avance\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"h_rango\",\"from\":{\"data\":\"cabeza\"},\"encode\":{\"update\":{\"x\":{\"value\":1328},\"y\":{\"value\":89.0},\"text\":{\"value\":\"Agencias\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rect\",\"name\":\"fondo_elegida\",\"from\":{\"data\":\"elegida\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"x2\":{\"value\":1376},\"y\":{\"signal\":\"datum.centro - 23.5\"},\"y2\":{\"signal\":\"datum.centro - 23.5 + 46\"},\"fill\":{\"signal\":\"pal[4]\"}}}},{\"type\":\"rect\",\"name\":\"borde_elegida\",\"from\":{\"data\":\"elegida\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"width\":{\"value\":3},\"y\":{\"signal\":\"datum.centro - 23.5\"},\"y2\":{\"signal\":\"datum.centro - 23.5 + 46\"},\"fill\":{\"signal\":\"pal[7]\"}}}},{\"type\":\"rule\",\"name\":\"separador\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":25},\"x2\":{\"value\":1376},\"y\":{\"signal\":\"datum.centro - 23.5 + 0.5\"},\"stroke\":{\"signal\":\"pal[3]\"}}}},{\"type\":\"text\",\"name\":\"zona\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":36},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"datum.Zona\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"signal\":\"datum.referencia ? 600 : 400\"}}}},{\"type\":\"rule\",\"name\":\"cien\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"198 + 8 + (100 - piso) * (600 - 16) / (techoEje - piso)\"},\"y\":{\"signal\":\"datum.centro - 16\"},\"y2\":{\"signal\":\"datum.centro + 16\"},\"stroke\":{\"signal\":\"pal[0]\"},\"strokeWidth\":{\"value\":1.5}}}},{\"type\":\"rule\",\"name\":\"rango\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"198 + 8 + (datum.Minimo - piso) * (600 - 16) / (techoEje - piso)\"},\"x2\":{\"signal\":\"198 + 8 + (datum.Maximo - piso) * (600 - 16) / (techoEje - piso)\"},\"y\":{\"signal\":\"datum.centro\"},\"stroke\":{\"signal\":\"pal[6]\"},\"strokeWidth\":{\"value\":6},\"strokeCap\":{\"value\":\"round\"}}}},{\"type\":\"symbol\",\"name\":\"punto\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"198 + 8 + (datum.Avance - piso) * (600 - 16) / (techoEje - piso)\"},\"y\":{\"signal\":\"datum.centro\"},\"shape\":{\"value\":\"circle\"},\"size\":{\"value\":153.938},\"fill\":{\"signal\":\"pal[5]\"},\"stroke\":{\"value\":\"#FFFFFF\"},\"strokeWidth\":{\"value\":2}}}},{\"type\":\"text\",\"name\":\"c_saldo\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":902},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"format(datum.Saldo, \\u0027,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"signal\":\"datum.referencia ? 600 : 400\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"c_meta\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":1022},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"format(datum.Meta, \\u0027,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"signal\":\"datum.referencia ? 600 : 400\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"c_avance\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":1132},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"format(datum.Avance, \\u0027,.1f\\u0027) + \\u0027 %\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[0]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"name\":\"c_rango\",\"from\":{\"data\":\"filas\"},\"encode\":{\"update\":{\"x\":{\"value\":1328},\"y\":{\"signal\":\"datum.centro\"},\"text\":{\"signal\":\"format(datum.Minimo, \\u0027,.1f\\u0027) + \\u0027 a \\u0027 + format(datum.Maximo, \\u0027,.1f\\u0027) + \\u0027 %\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"pal[1]\"},\"baseline\":{\"value\":\"middle\"},\"fontWeight\":{\"signal\":\"datum.referencia ? 600 : 400\"},\"align\":{\"value\":\"right\"}}}}]}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Colocaciones a fin de mes contra su meta de saldo, por zona: el avance como punto sobre la franja de su agencia más baja a la más alta, con la línea de 100 %.\",\"padding\":0,\"autosize\":{\"type\":\"none\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila0\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 && fila0.Paleta ? split(fila0.Paleta, \\u0027;\\u0027) : [\\u0027#112228\\u0027, \\u0027#4C5E65\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#D8E2E5\\u0027, \\u0027#F1F7F9\\u0027, \\u0027#07657D\\u0027, \\u0027#7697A2\\u0027, \\u0027#07657D\\u0027, \\u0027#1C7355\\u0027, \\u0027#B83A28\\u0027, \\u0027#7697A2\\u0027, \\u0027#D6F0FA\\u0027, \\u0027#003948\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#E0F7E9\\u0027, \\u0027#FEEBE8\\u0027, \\u0027#07657D\\u0027]\"},{\"name\":\"ctx\",\"update\":\"fila0 && fila0.Contexto ? split(fila0.Contexto, \\u0027|\\u0027) : [\\u0027\\u0027, \\u0027\\u0027]\"},{\"name\":\"piso\",\"update\":\"length(data(\\u0027datos_extremos\\u0027)) > 0 ? floor(data(\\u0027datos_extremos\\u0027)[0].menor - 1) : 0\"},{\"name\":\"techo\",\"update\":\"length(data(\\u0027datos_extremos\\u0027)) > 0 ? ceil(data(\\u0027datos_extremos\\u0027)[0].mayor + 1) : 1\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"datos_zonas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.Fila == 1\"},{\"type\":\"window\",\"sort\":{\"field\":\"Zona\"},\"ops\":[\"row_number\"],\"as\":[\"i\"]},{\"type\":\"formula\",\"as\":\"nombre\",\"expr\":\"datum.Zona\"}]},{\"name\":\"datos_referencia\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.Fila == 1\"},{\"type\":\"window\",\"ops\":[\"row_number\"],\"as\":[\"k\"]},{\"type\":\"filter\",\"expr\":\"datum.k == 1\"},{\"type\":\"formula\",\"as\":\"nombre\",\"expr\":\"\\u0027Toda la red\\u0027\"},{\"type\":\"formula\",\"as\":\"Saldo\",\"expr\":\"datum.RedSaldo\"},{\"type\":\"formula\",\"as\":\"Meta\",\"expr\":\"datum.RedMeta\"},{\"type\":\"formula\",\"as\":\"Avance\",\"expr\":\"datum.RedAvance\"},{\"type\":\"formula\",\"as\":\"Minimo\",\"expr\":\"datum.RedMinimo\"},{\"type\":\"formula\",\"as\":\"Maximo\",\"expr\":\"datum.RedMaximo\"},{\"type\":\"formula\",\"as\":\"Elegida\",\"expr\":\"0\"},{\"type\":\"formula\",\"as\":\"i\",\"expr\":\"0\"}]},{\"name\":\"datos_todas\",\"source\":[\"datos_referencia\",\"datos_zonas\"]},{\"name\":\"datos_extremos\",\"source\":\"datos_todas\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"min\",\"max\"],\"fields\":[\"Minimo\",\"Maximo\"],\"as\":[\"menor\",\"mayor\"]}]}],\"marks\":[{\"type\":\"text\",\"name\":\"titulo\",\"encode\":{\"update\":{\"x\":{\"signal\":\"24\"},\"y\":{\"signal\":\"31\"},\"text\":{\"signal\":\"ctx[0]\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":16},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[0]\"},\"fontWeight\":{\"value\":600}}}},{\"type\":\"text\",\"name\":\"sub\",\"encode\":{\"update\":{\"x\":{\"signal\":\"24\"},\"y\":{\"signal\":\"53\"},\"text\":{\"signal\":\"ctx[1]\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}}},{\"type\":\"text\",\"name\":\"encabezado_eje\",\"encode\":{\"update\":{\"x\":{\"signal\":\"168\"},\"y\":{\"signal\":\"90\"},\"text\":{\"signal\":\"\\u0027De \\u0027 + piso + \\u0027 % a \\u0027 + techo + \\u0027 %; la línea es la meta\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}},\"from\":{\"data\":\"datos_referencia\"}},{\"type\":\"text\",\"name\":\"encabezado_saldo\",\"encode\":{\"update\":{\"x\":{\"signal\":\"702\"},\"y\":{\"signal\":\"90\"},\"text\":{\"signal\":\"\\u0027Saldo\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}},\"from\":{\"data\":\"datos_referencia\"}},{\"type\":\"text\",\"name\":\"encabezado_meta\",\"encode\":{\"update\":{\"x\":{\"signal\":\"806\"},\"y\":{\"signal\":\"90\"},\"text\":{\"signal\":\"\\u0027Meta\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}},\"from\":{\"data\":\"datos_referencia\"}},{\"type\":\"text\",\"name\":\"encabezado_avance\",\"encode\":{\"update\":{\"x\":{\"signal\":\"910\"},\"y\":{\"signal\":\"90\"},\"text\":{\"signal\":\"\\u0027Avance\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}},\"from\":{\"data\":\"datos_referencia\"}},{\"type\":\"text\",\"name\":\"encabezado_agencias\",\"encode\":{\"update\":{\"x\":{\"signal\":\"1004\"},\"y\":{\"signal\":\"90\"},\"text\":{\"signal\":\"\\u0027Agencias\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}},\"from\":{\"data\":\"datos_referencia\"}},{\"type\":\"rect\",\"name\":\"separador\",\"encode\":{\"update\":{\"x\":{\"signal\":\"24\"},\"y\":{\"signal\":\"104 + 44 * datum.i\"},\"width\":{\"signal\":\"1167\"},\"height\":{\"signal\":\"1\"},\"fill\":{\"signal\":\"pal[3]\"}}},\"from\":{\"data\":\"datos_todas\"}},{\"type\":\"text\",\"name\":\"nombre\",\"encode\":{\"update\":{\"x\":{\"signal\":\"24\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"text\":{\"signal\":\"datum.nombre\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13.5},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"datum.Elegida == 1 ? pal[7] : pal[0]\"},\"fontWeight\":{\"signal\":\"(datum.i == 0 || datum.Elegida == 1) ? 600 : 400\"}}},\"from\":{\"data\":\"datos_todas\"}},{\"type\":\"rule\",\"name\":\"meta\",\"encode\":{\"update\":{\"x\":{\"signal\":\"176 + (100 - piso) * 504 / (techo - piso)\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 6.5\"},\"x2\":{\"signal\":\"176 + (100 - piso) * 504 / (techo - piso)\"},\"y2\":{\"signal\":\"104 + 44 * datum.i + 38.5\"},\"stroke\":{\"signal\":\"pal[0]\"},\"strokeWidth\":{\"value\":1.5},\"strokeDash\":{\"value\":[3,3]}}},\"from\":{\"data\":\"datos_todas\"}},{\"type\":\"rule\",\"name\":\"franja\",\"encode\":{\"update\":{\"x\":{\"signal\":\"176 + (datum.Minimo - piso) * 504 / (techo - piso)\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"x2\":{\"signal\":\"176 + (datum.Maximo - piso) * 504 / (techo - piso)\"},\"y2\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"stroke\":{\"signal\":\"pal[10]\"},\"strokeWidth\":{\"value\":6},\"strokeCap\":{\"value\":\"round\"}}},\"from\":{\"data\":\"datos_todas\"}},{\"type\":\"symbol\",\"name\":\"punto\",\"from\":{\"data\":\"datos_todas\"},\"encode\":{\"update\":{\"shape\":{\"value\":\"circle\"},\"size\":{\"value\":196},\"x\":{\"signal\":\"176 + (datum.Avance - piso) * 504 / (techo - piso)\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"fill\":{\"signal\":\"pal[5]\"},\"stroke\":{\"signal\":\"pal[2]\"},\"strokeWidth\":{\"value\":2}}}},{\"type\":\"text\",\"name\":\"saldo\",\"encode\":{\"update\":{\"x\":{\"signal\":\"702\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"text\":{\"signal\":\"format(datum.Saldo, \\u0027,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13.5},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"datum.Elegida == 1 ? pal[7] : pal[0]\"},\"fontWeight\":{\"signal\":\"(datum.i == 0 || datum.Elegida == 1) ? 600 : 400\"}}},\"from\":{\"data\":\"datos_todas\"}},{\"type\":\"text\",\"name\":\"meta_monto\",\"encode\":{\"update\":{\"x\":{\"signal\":\"806\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"text\":{\"signal\":\"format(datum.Meta, \\u0027,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13.5},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"datum.Elegida == 1 ? pal[7] : pal[0]\"},\"fontWeight\":{\"signal\":\"(datum.i == 0 || datum.Elegida == 1) ? 600 : 400\"}}},\"from\":{\"data\":\"datos_todas\"}},{\"type\":\"text\",\"name\":\"avance\",\"encode\":{\"update\":{\"x\":{\"signal\":\"910\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"text\":{\"signal\":\"format(datum.Avance, \\u0027,.1f\\u0027) + \\u0027 %\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13.5},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"datum.Elegida == 1 ? pal[7] : pal[0]\"},\"fontWeight\":{\"value\":600}}},\"from\":{\"data\":\"datos_todas\"}},{\"type\":\"text\",\"name\":\"rango\",\"encode\":{\"update\":{\"x\":{\"signal\":\"1004\"},\"y\":{\"signal\":\"104 + 44 * datum.i + 22.5\"},\"text\":{\"signal\":\"format(datum.Minimo, \\u0027,.1f\\u0027) + \\u0027 a \\u0027 + format(datum.Maximo, \\u0027,.1f\\u0027) + \\u0027 %\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13.5},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"},\"fontWeight\":{\"signal\":\"(datum.i == 0 || datum.Elegida == 1) ? 600 : 400\"}}},\"from\":{\"data\":\"datos_todas\"}}]}'"
                 }
               }
             },
@@ -352,14 +352,14 @@
             "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "484D"
+                  "Value": "492D"
                 }
               }
             },
             "viewportWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "1401D"
+                  "Value": "1215D"
                 }
               }
             },
@@ -395,45 +395,6 @@
       ]
     },
     "visualContainerObjects": {
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "visualHeader": [
         {
           "properties": {
@@ -508,6 +469,141 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "93D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
