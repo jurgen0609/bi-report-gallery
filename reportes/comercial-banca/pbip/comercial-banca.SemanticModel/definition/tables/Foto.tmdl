@@ -1,0 +1,57 @@
+/// Propósito : fotos de las tarjetas de producto, una fila por foto con la imagen como texto base64
+table Foto
+	lineageTag: fb00546d-1bd3-5870-b7cc-e20751e8ce18
+
+	column IdFoto
+		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
+		lineageTag: 6261dc7c-550f-5390-a011-d13e0774f857
+		summarizeBy: none
+		sourceColumn: IdFoto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE","UNNECESSARY_COLUMNS"]}
+
+	/// Producto al que pertenece la foto, igual a SelectorProducto[NombreProducto].
+	column Categoria
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c5bc43ca-0b2c-5008-9c0d-43433ddfbeeb
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Imagen JPEG como data URI base64, de 23 KB o menos.
+	column Foto
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 18daa182-e16f-5441-ad54-dd3d4f72aa0d
+		summarizeBy: none
+		sourceColumn: Foto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Foto = m
+		mode: import
+		source =
+				// Propósito : importa fotos.csv, que escribe herramientas/fotos.py, a la tabla Foto del modelo.
+				// Entradas  : fotos.csv, en la carpeta del parámetro CarpetaFotos.
+				// Salidas   : la tabla Foto del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Csv.Document(File.Contents(CarpetaFotos & "\fotos.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Fuente, [PromoteAllScalars = true]),
+				    ColumnasTipadas = Table.TransformColumnTypes(Encabezados, {{"IdFoto", type text}, {"Categoria", type text}, {"Foto", type text}}),
+				    ColumnasQuitadas = Table.RemoveColumns(ColumnasTipadas, {"Bytes"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

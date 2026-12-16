@@ -10,16 +10,79 @@ table Medidas
 		lineageTag: e7e2e02a-c8f2-5399-b392-39acfca2a219
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
-	/// Propósito : orden de la semana elegida (año ISO por 100 más semana); sin selección, la última semana cerrada al corte.
-	measure 'PA Semana Orden' =
+	/// Propósito : imagen de la tarjeta del producto de la fila.
+	measure 'Foto Producto' = LOOKUPVALUE( Foto[Foto], Foto[Categoria], SELECTEDVALUE( SelectorProducto[NombreProducto] ) )
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 6b555083-568b-5b9c-acce-e1b5c0edecd8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : orden de la tarjeta del producto de la fila.
+	measure 'Foto Orden' = SELECTEDVALUE( SelectorProducto[IdProducto] )
+		formatString: 0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: f76c962f-be61-590d-a21b-4d78cfcfb06a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : monto desembolsado en la semana por el producto de la fila, en millones de soles.
+	measure 'Foto Monto' = COALESCE( CONVERT( [Desembolsos Semana], DOUBLE ), 0 )
+		formatString: #,0.0
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 040eb8b3-485b-5f06-a4e9-fa7c60a1edc3
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : colores de las tarjetas de producto, desde los tokens.
+	measure 'Foto Paleta' = [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Panel] & ";" & [CO Accion]
+		isHidden
+		displayFolder: Metas de la semana
+		lineageTag: 14d38208-c866-5e40-a29d-c61fab40cebc
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : clave de la semana que se muestra: la de la fila, si el contexto deja una sola semana; si no, la última semana cerrada del mes que dejan Año y Mes.
+	measure 'Semana Clave Elegida' =
 			VAR _Corte =
 			    [PA Fecha Corte]
 			
 			VAR _UltimaCerrada =
 			    CALCULATE( MAXX( FILTER( Semana, Semana[Fin] <= _Corte ), Semana[Orden] ), ALL( Semana ) )
 			
+			VAR _CierreDelMes =
+			    MAXX( FILTER( Semana, Semana[EsCierreMes] ), Semana[Orden] )
+			
+			// Un mes sin semanas en el año elegido cae al último cierre de ese año.
+			VAR _CierreDelAnio =
+			    CALCULATE(
+			        MAXX( FILTER( Semana, Semana[EsCierreMes] ), Semana[Orden] )
+			        , REMOVEFILTERS( Semana[NombreMes], Semana[MesCierre] )
+			    )
+			
 			VAR _Orden =
-			    SELECTEDVALUE( Semana[Orden], _UltimaCerrada )
+			    IF(
+			        COUNTROWS( Semana ) = 1
+			        , MAX( Semana[Orden] )
+			        , COALESCE( _CierreDelMes, _CierreDelAnio, _UltimaCerrada )
+			    )
+			
+			VAR _Clave =
+			    LOOKUPVALUE( Semana[Clave], Semana[Orden], _Orden )
+			
+			RETURN _Clave
+		isHidden
+		displayFolder: Soporte
+		lineageTag: df51d69f-6498-5fe6-a792-eef74316035e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : orden de la semana elegida (año ISO por 100 más semana); sin selección, la última semana cerrada al corte.
+	measure 'PA Semana Orden' =
+			VAR _Orden =
+			    LOOKUPVALUE( Semana[Orden], Semana[Clave], [Semana Clave Elegida] )
 			
 			RETURN _Orden
 		formatString: #,0
@@ -1618,311 +1681,6 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : color del rol tinta del tema táctico, modo claro.
-	measure 'CO Tinta' = "#1C2128"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: a3fdd1af-970a-5d3d-affe-0d8c65b0c71c
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol tintaSuave del tema táctico, modo claro.
-	measure 'CO Tinta Suave' = "#59616E"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 48b1aa4a-a37f-50e9-a0c4-2204469b8de8
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol panel del tema táctico, modo claro.
-	measure 'CO Panel' = "#FFFFFF"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 49674d96-a473-58ca-8769-9df6ed53d423
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : color del rol borde del tema táctico, modo claro.
-	measure 'CO Borde' = "#D5D9E0"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 16bd72ee-3363-5121-8a2f-cad7d9e398d8
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol accion del tema táctico, modo claro.
-	measure 'CO Accion' = "#2952B8"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 767bae32-eb5c-5da4-8694-9602ef5c63c2
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : color del rol sobreAccion del tema táctico, modo claro.
-	measure 'CO Sobre Accion' = "#FFFFFF"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: f7d7f49f-d611-5354-a2ba-353673f6f0e9
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : color del rol lienzo del tema táctico, modo claro.
-	measure 'CO Lienzo' = "#F3F4F6"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 6c66a247-3356-5070-82a4-d1c4eb5abf3e
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol principal del tema táctico, modo claro.
-	measure 'CO Barra Real' = "#2952B8"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: ceb8955e-b123-5252-aca7-385df93e4bde
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : color del rol serieSecundaria del tema táctico, modo claro.
-	measure 'CO Barra Previa' = "#7088C8"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 0e43d8bd-2b39-58f6-a2bd-e1c5697c0d60
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol bien del tema táctico, modo claro.
-	measure 'CO Bien' = "#1C7355"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: a37aa429-eb9c-51cb-ad13-8b30705a0141
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol falla del tema táctico, modo claro.
-	measure 'CO Falla' = "#B83A28"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: d1a52a94-d807-5a15-879b-d8dc244279ab
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol aviso del tema táctico, modo claro.
-	measure 'CO Aviso' = "#946000"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 6bdc9311-4c6c-5479-8858-c27af35a8873
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : color del rol cabeceraTexto del tema táctico, modo claro.
-	measure 'CO Cabecera Texto' = "#FFFFFF"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 22c280eb-4a90-5f50-8091-014f1150b620
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : chip Semana: la semana elegida con su rango y el año si es de 2025, siempre marcada.
-	measure 'HTML Chip Semana' =
-				VAR _Semana =
-				    LOOKUPVALUE( Semana[EtiquetaLista], Semana[Orden], [PA Semana Orden] )
-				
-				VAR _Elegido =
-				    TRUE()
-				
-				VAR _Color =
-				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
-				
-				VAR _Peso =
-				    IF( _Elegido, "600", "400" )
-				
-				VAR _Html =
-				    "<div style='position:relative;width:212.8px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
-				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Semana & "</div>"
-				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: 85ab67cf-7f7b-5074-a1e1-497a3182d356
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : chip Zona: la zona elegida o «Toda la red».
-	measure 'HTML Chip Zona' =
-				VAR _Zona =
-				    COALESCE( [PA Zona Elegida], "Toda la red" )
-				
-				VAR _Elegido =
-				    NOT ISBLANK( [PA Zona Elegida] )
-				
-				VAR _Color =
-				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
-				
-				VAR _Peso =
-				    IF( _Elegido, "600", "400" )
-				
-				VAR _Html =
-				    "<div style='position:relative;width:168.4px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
-				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Zona & "</div>"
-				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: de51e6e8-9557-5515-8ae9-f9a833d583c9
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : chip Producto: el producto elegido o «Todos».
-	measure 'HTML Chip Producto' =
-				VAR _Producto =
-				    COALESCE( [PA Producto Elegido], "Todos" )
-				
-				VAR _Elegido =
-				    NOT ISBLANK( [PA Producto Elegido] )
-				
-				VAR _Color =
-				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
-				
-				VAR _Peso =
-				    IF( _Elegido, "600", "400" )
-				
-				VAR _Html =
-				    "<div style='position:relative;width:126.1px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
-				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Producto & "</div>"
-				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: b43ba242-ad9b-5d77-b1aa-2c01d30f4ee9
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : chip Agencia: el código elegido, con su zona si no es la zona elegida, o «Todas».
-	measure 'HTML Chip Agencia' =
-				VAR _Agencia =
-				    [PA Agencia Elegida]
-				
-				VAR _ZonaAgencia =
-				    LOOKUPVALUE( SelectorAgencia[Zona], SelectorAgencia[CodigoAgencia], _Agencia )
-				
-				VAR _Sufijo =
-				    IF( NOT ISBLANK( [PA Zona Elegida] ) && _ZonaAgencia <> [PA Zona Elegida], ", de " & _ZonaAgencia, "" )
-				
-				VAR _Valor =
-				    IF( ISBLANK( _Agencia ), "Todas", _Agencia & _Sufijo )
-				
-				VAR _Elegido =
-				    NOT ISBLANK( [PA Agencia Elegida] )
-				
-				VAR _Color =
-				    IF( _Elegido, [CO Tinta], [CO Tinta Suave] )
-				
-				VAR _Peso =
-				    IF( _Elegido, "600", "400" )
-				
-				VAR _Html =
-				    "<div style='position:relative;width:152.3px;height:40px;overflow:hidden;font-family:Segoe UI;font-size:14px;line-height:40px;color:" & _Color & "'>"
-				        & "<div style='position:absolute;left:0;top:0;right:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:" & _Peso & "'>" & _Valor & "</div>"
-				        & "<div style='position:absolute;right:0;top:0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & "'>&#9662;</div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: 32b3cace-42e5-5a67-8674-1a348208e0f5
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : panel del chip Semana; el segmentador en lista y los botones van encima.
-	measure 'HTML Panel Semana' =
-				VAR _Cerrar =
-				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
-				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;position:relative;width:300px;height:892px;border-radius:10px;"
-				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
-				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
-				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Semana</div>" & _Cerrar
-				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
-				        & [CO Tinta Suave] & "'>Un segundo clic en la marcada vuelve a la S39.</div>"
-				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: d75854a2-40eb-553d-a494-fea6be9cae97
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : panel del chip Zona; el segmentador en lista y los botones van encima.
-	measure 'HTML Panel Zona' =
-				VAR _Cerrar =
-				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
-				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;position:relative;width:300px;height:236px;border-radius:10px;"
-				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
-				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
-				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Zona</div>" & _Cerrar
-				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
-				        & [CO Tinta Suave] & "'>Un segundo clic en la marcada la quita.</div>"
-				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: d00d6948-d442-5286-901d-28f90d1583b8
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : panel del chip Producto; el segmentador en lista y los botones van encima.
-	measure 'HTML Panel Producto' =
-				VAR _Cerrar =
-				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
-				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;position:relative;width:300px;height:176px;border-radius:10px;"
-				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
-				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
-				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Producto</div>" & _Cerrar
-				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
-				        & [CO Tinta Suave] & "'>Un segundo clic en la marcada lo quita.</div>"
-				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: b4b81419-277a-57f0-8fe8-73ec96ae4f87
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : panel del chip Agencia; el segmentador en lista y los botones van encima.
-	measure 'HTML Panel Agencia' =
-				VAR _Cerrar =
-				    "<svg width='36' height='36' viewBox='0 0 36 36' style='position:absolute;right:8px;top:6px'>"
-				        & "<path d='M12 12l12 12M24 12L12 24' fill='none' stroke='" & [CO Tinta Suave] & "' stroke-width='1.8'/></svg>"
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;position:relative;width:300px;height:892px;border-radius:10px;"
-				        & "font-family:Segoe UI;border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & "'>"
-				        & "<div style='position:absolute;left:16px;top:8px;font-size:16px;font-weight:600;line-height:24px;"
-				        & "white-space:nowrap;color:" & [CO Tinta] & "'>Agencia</div>" & _Cerrar
-				        & "<div style='position:absolute;left:16px;right:16px;top:34px;font-size:12px;line-height:16px;white-space:nowrap;color:"
-				        & [CO Tinta Suave] & "'>Sigue a la zona. Un segundo clic la quita.</div>"
-				        & "<div style='position:absolute;left:0;right:0;top:55px;height:1px;background:" & [CO Borde] & "'></div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: 0a404e32-e946-5af7-8645-864a33267520
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
 	/// Propósito : 1 si no hay zona elegida o si la agencia de la fila es de esa zona; filtra la lista del panel de agencias.
 	measure 'FI Agencia En Zona' =
 				VAR _ZonaAgencia =
@@ -2198,7 +1956,7 @@ table Medidas
 				    IF( _ConPy, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>ΔPY</span> " & "<span style='font-weight:600;color:" & IF( _VariacionPct >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _VariacionPct, 1 ) = 0, FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ), IF( _VariacionPct > 0, "+", "−" ) & FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ) ) & " % contra " & FORMAT( _MontoPy, "#,0.0", [PA Locale] ) & "</span>", "<span style='color:" & [CO Tinta Suave] & "'>" & "Sin ΔPY: " & IF( _AnioIso = 2026, "la S01 de 2025 es parcial", "2024 no está en el reporte" ) & "</span>" )
 				
 				VAR _Barra =
-				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _Monto * 419 / ( 1.15 * MAX( _Monto, _Meta ) ), 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _Meta ), "<div style='position:absolute;left:" & FORMAT( MIN( _Meta * 419 / ( 1.15 * MAX( _Monto, _Meta ) ), 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _Monto * 419 / ( 1.15 * MAX( _Monto, _Meta ) ), 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( NOT ISBLANK( _Meta ), "<div style='position:absolute;left:" & FORMAT( MIN( _Meta * 419 / ( 1.15 * MAX( _Monto, _Meta ) ), 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
 				
 				VAR _Html =
 				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
@@ -2262,7 +2020,7 @@ table Medidas
 				    "<span style='color:" & [CO Tinta Suave] & "'>" & "Meta del mes repartida por días hábiles" & "</span>"
 				
 				VAR _Barra =
-				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _MontoMes * 419 / ( 1.15 * MAX( _MontoMes, _MetaMes ) ), 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _MetaMes ), "<div style='position:absolute;left:" & FORMAT( MIN( _MetaMes * 419 / ( 1.15 * MAX( _MontoMes, _MetaMes ) ), 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _MontoMes * 419 / ( 1.15 * MAX( _MontoMes, _MetaMes ) ), 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( NOT ISBLANK( _MetaMes ), "<div style='position:absolute;left:" & FORMAT( MIN( _MetaMes * 419 / ( 1.15 * MAX( _MontoMes, _MetaMes ) ), 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
 				
 				VAR _Html =
 				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
@@ -2323,7 +2081,7 @@ table Medidas
 				    IF( _ConPy, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>ΔPY</span> " & "<span style='font-weight:600;color:" & IF( _VariacionPct >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _VariacionPct, 1 ) = 0, FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ), IF( _VariacionPct > 0, "+", "−" ) & FORMAT( ABS( _VariacionPct ), "#,0.0", [PA Locale] ) ) & " % contra " & FORMAT( [Solicitudes Ingresadas Año Anterior], "#,0", [PA Locale] ) & "</span>", "<span style='color:" & [CO Tinta Suave] & "'>" & "Sin ΔPY: " & IF( _AnioIso = 2026, "la S01 de 2025 es parcial", "2024 no está en el reporte" ) & "</span>" )
 				
 				VAR _Barra =
-				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _DecididaPct * 419 / 100, 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _Umbral ), "<div style='position:absolute;left:" & FORMAT( MIN( _Umbral * 419 / 100, 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( _DecididaPct * 419 / 100, 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( NOT ISBLANK( _Umbral ), "<div style='position:absolute;left:" & FORMAT( MIN( _Umbral * 419 / 100, 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Tinta] & "'></div>" ) & "</div>" )
 				
 				VAR _Html =
 				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
@@ -2396,7 +2154,7 @@ table Medidas
 				    IF( _HayComparacion, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>ΔPY</span> " & "<span style='font-weight:600;color:" & IF( _DeltaPp >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _DeltaPp, 1 ) = 0, FORMAT( ABS( _DeltaPp ), "#,0.0", [PA Locale] ), IF( _DeltaPp > 0, "+", "−" ) & FORMAT( ABS( _DeltaPp ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>" )
 				
 				VAR _Barra =
-				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( ( COALESCE( _Tasa, 0 ) * 100 ) * 419 / 100, 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( NOT ISBLANK( _Referencia ), "<div style='position:absolute;left:" & FORMAT( MIN( _Referencia * 419 / 100, 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" )
+				    IF( _ConBarra, "<div style='position:absolute;left:20px;top:89px;width:419px;height:20px;" & IF( _Atenuada, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:5px;width:419px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:5px;width:" & FORMAT( MIN( ( COALESCE( _Tasa, 0 ) * 100 ) * 419 / 100, 419 ), "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( NOT ISBLANK( _Referencia ), "<div style='position:absolute;left:" & FORMAT( MIN( _Referencia * 419 / 100, 416 ), "0.00", "en-US" ) & "px;top:0;width:3px;height:20px;background:" & [CO Serie Secundaria] & "'></div>" ) & "</div>" )
 				
 				VAR _Html =
 				    "<div style='position:relative;box-sizing:border-box;width:459px;height:192px;overflow:hidden;border:1px solid " & [CO Borde]
@@ -2480,7 +2238,7 @@ table Medidas
 				VAR _Html =
 				    "<div style='display:table;width:918px;height:56px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
 				        & "<div style='font-size:20px;font-weight:600;line-height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:"
-				        & [CO Cabecera Texto] & "'>" & [TX Titular Metas] & "</div></div></div>"
+				        & [CO Tinta] & "'>" & [TX Titular Metas] & "</div></div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -2493,7 +2251,7 @@ table Medidas
 	measure 'CO Paleta Metas' =
 				VAR _Paleta =
 				    [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Panel] & ";" & [CO Borde] & ";" & [CO Lienzo]
-				        & ";" & [CO Barra Real] & ";" & [CO Barra Previa] & ";" & [CO Accion] & ";" & [CO Bien] & ";" & [CO Falla]
+				        & ";" & [CO Principal] & ";" & [CO Serie Secundaria] & ";" & [CO Accion] & ";" & [CO Bien] & ";" & [CO Falla]
 				
 				RETURN _Paleta
 		isHidden
@@ -2745,176 +2503,6 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : tasas de aprobación y de conversión de la cohorte (K4, K5) con su ΔPY, o el aviso de madurez (D24).
-	measure 'HTML Tasas Embudo' =
-				VAR _EsMadura =
-				    [Solicitudes Es Madura] = 1
-				
-				VAR _ConPy =
-				    [PA Semana Con Año Anterior] = 1
-				
-				VAR _HayComparacion =
-				    _EsMadura && _ConPy
-				
-				VAR _DecididaPct =
-				    COALESCE( [Solicitudes Decidida %], 0 ) * 100
-				
-				VAR _Umbral =
-				    [Umbral Madurez] * 100
-				
-				VAR _Tasa1 =
-				    [Solicitudes Aprobación]
-				
-				VAR _Previa1 =
-				    [Solicitudes Aprobación Año Anterior]
-				
-				VAR _Delta1 =
-				    ( _Tasa1 - _Previa1 ) * 100
-				
-				VAR _Tasa2 =
-				    [Solicitudes Conversión]
-				
-				VAR _Previa2 =
-				    [Solicitudes Conversión Año Anterior]
-				
-				VAR _Delta2 =
-				    ( _Tasa2 - _Previa2 ) * 100
-				
-				VAR _Madurez =
-				    IF(
-				        _EsMadura
-				        , "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % decidida"
-				            & IF( _ConPy, ": la cohorte ya se compara", "" ) & ".</div>"
-				        , "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta] & "'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>"
-				            & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Sin ΔPY hasta " & FORMAT( _Umbral, "#,0", [PA Locale] ) & " % decidida.</div>"
-				    )
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;width:284px;font-family:Segoe UI'>"
-				        & "<div style='margin-bottom:12px'>" & "<div style='font-size:13px;line-height:17px;color:" & [CO Tinta Suave] & "'>Aprobación: aprobadas sobre decididas</div>" & "<div style='font-size:30px;font-weight:600;line-height:36px;color:" & IF( _EsMadura, [CO Tinta], [CO Tinta Suave] ) & "'>" & IF( ISBLANK( _Tasa1 ), "Sin casos", FORMAT( _Tasa1 * 100, "#,0.0", [PA Locale] ) & " %" ) & "</div>" & IF( _HayComparacion && NOT ISBLANK( _Tasa1 ) && NOT ISBLANK( _Previa1 ), "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta] & "'>Año anterior " & FORMAT( _Previa1 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( _Delta1 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _Delta1, 1 ) = 0, FORMAT( ABS( _Delta1 ), "#,0.0", [PA Locale] ), IF( _Delta1 > 0, "+", "−" ) & FORMAT( ABS( _Delta1 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>" & "</div>" ) & "</div>"
-				        & "<div style='margin-bottom:12px'>" & "<div style='font-size:13px;line-height:17px;color:" & [CO Tinta Suave] & "'>Conversión: desembolsadas sobre aprobadas resueltas</div>" & "<div style='font-size:30px;font-weight:600;line-height:36px;color:" & IF( _EsMadura, [CO Tinta], [CO Tinta Suave] ) & "'>" & IF( ISBLANK( _Tasa2 ), "Sin casos", FORMAT( _Tasa2 * 100, "#,0.0", [PA Locale] ) & " %" ) & "</div>" & IF( _HayComparacion && NOT ISBLANK( _Tasa2 ) && NOT ISBLANK( _Previa2 ), "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta] & "'>Año anterior " & FORMAT( _Previa2 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( _Delta2 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( _Delta2, 1 ) = 0, FORMAT( ABS( _Delta2 ), "#,0.0", [PA Locale] ), IF( _Delta2 > 0, "+", "−" ) & FORMAT( ABS( _Delta2 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>" & "</div>" ) & "</div>"
-				        & _Madurez & "</div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: 3decf4dd-5151-59b7-bd08-befb928c77bb
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : 1 en cada producto de la lista del chip; el avance por producto muestra los cuatro aunque haya uno elegido.
-	measure 'DN Producto Fila' = IF( SELECTEDVALUE( Producto[NombreProducto] ) IN ALL( SelectorProducto[NombreProducto] ), 1 )
-		formatString: #,0
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: 098a44b5-6736-56ca-b275-ce2ff7e59bb2
-
-	/// Propósito : monto desembolsado del producto en la semana elegida, con 0 si no hubo.
-	measure 'DN Producto Real' =
-				VAR _Valor =
-				    CALCULATE( COALESCE( CONVERT( [Desembolsos Semana], DOUBLE ), 0 ), REMOVEFILTERS( SelectorProducto ) )
-				
-				RETURN IF( [DN Producto Fila] = 1, _Valor )
-		formatString: #,0.0
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: e5b3ef97-7c5a-5d0a-a941-e94b0db06548
-
-	/// Propósito : meta del producto en la semana elegida hasta el corte; vacía en una semana sin meta.
-	measure 'DN Producto Meta' =
-				VAR _Valor =
-				    CALCULATE( CONVERT( [Meta Semana a la Fecha], DOUBLE ), REMOVEFILTERS( SelectorProducto ) )
-				
-				RETURN IF( [DN Producto Fila] = 1, _Valor )
-		formatString: #,0.0
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: 6ca827b0-21c2-5260-8e48-b8aed8429527
-
-	/// Propósito : monto del producto en los mismos días del año anterior; vacío si no se compara.
-	measure 'DN Producto Previo' =
-				VAR _Valor =
-				    CALCULATE( CONVERT( [Desembolsos Semana Año Anterior], DOUBLE ), REMOVEFILTERS( SelectorProducto ) )
-				
-				RETURN IF( [DN Producto Fila] = 1, _Valor )
-		formatString: #,0.0
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: f8275934-36b5-5a17-995c-8cf10e76e0a4
-
-	/// Propósito : avance del producto contra su meta, de 0 a 100 o más; vacío en una semana sin meta.
-	measure 'DN Producto Avance' =
-				VAR _Valor =
-				    CALCULATE( IF( [PA Semana Con Meta] = 1, [Desembolsos Avance Semana] * 100 ), REMOVEFILTERS( SelectorProducto ) )
-				
-				RETURN IF( [DN Producto Fila] = 1, _Valor )
-		formatString: #,0.0
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: 9907d18d-556d-561b-a59d-f9f590186535
-
-	/// Propósito : variación del producto contra el año anterior, en porcentaje con signo; vacía si no se compara.
-	measure 'DN Producto Variacion' =
-				VAR _Valor =
-				    CALCULATE( [Desembolsos Variación Año Anterior] * 100, REMOVEFILTERS( SelectorProducto ) )
-				
-				RETURN IF( [DN Producto Fila] = 1, _Valor )
-		formatString: #,0.0
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: 2d4aa358-fd2e-5e41-92fd-fc6dea39e264
-
-	/// Propósito : colores del avance por producto solo en las filas de la lista del chip.
-	measure 'DN Producto Paleta' = IF( [DN Producto Fila] = 1, [CO Paleta Metas] )
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: ab930b9b-ce52-57bd-b691-4f4cca85e27e
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : 1 si el producto de la fila es el elegido en el chip Producto; 0 si hay otro elegido o ninguno.
-	measure 'DN Producto Elegido' =
-				VAR _Elegido =
-				    [PA Producto Elegido]
-				
-				RETURN IF( [DN Producto Fila] = 1, IF( _Elegido = SELECTEDVALUE( Producto[NombreProducto] ), 1, 0 ) )
-		formatString: #,0
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: 053ce721-2bc3-5193-9814-6f530c284deb
-
-	/// Propósito : marcas y textos del avance por producto separados por barras: con meta, con año anterior, en curso, título y subtítulo.
-	measure 'DN Producto Contexto' =
-				VAR _ConMeta =
-				    [PA Semana Con Meta] = 1
-				
-				VAR _Zona =
-				    [PA Zona Elegida]
-				
-				VAR _Meta =
-				    IF( [PA Semana En Curso] = 1, "meta a la fecha en contorno", "meta en contorno" )
-				
-				VAR _Titulo =
-				    "Avance de la semana por producto" & IF( ISBLANK( _Zona ), "", ", " & _Zona )
-				
-				VAR _Subtitulo =
-				    IF(
-				        _ConMeta
-				        , "Millones de soles. Real sólido, " & _Meta & "; la línea es el año anterior."
-				        , "Millones de soles. 2025 no tiene meta ni año anterior en el reporte."
-				    )
-				
-				VAR _Texto =
-				    IF( _ConMeta, 1, 0 ) & "|" & IF( [PA Semana Con Año Anterior] = 1, 1, 0 ) & "|"
-				        & IF( [PA Semana En Curso] = 1, 1, 0 ) & "|" & _Titulo & "|" & _Subtitulo
-				
-				RETURN IF( [DN Producto Fila] = 1, _Texto )
-		isHidden
-		displayFolder: Metas de la semana
-		lineageTag: ca6df1cb-8db2-57d6-9e9e-0701044bd473
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
 	/// Propósito : orden de la primera semana de la tendencia, la S28 de 2026 (año ISO por 100 más semana).
 	measure 'PA Tendencia Primera' = 202628
 		formatString: #,0
@@ -2987,7 +2575,7 @@ table Medidas
 				VAR _Html =
 				    "<div style='display:table;width:918px;height:56px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
 				        & "<div style='font-size:20px;font-weight:600;line-height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:"
-				        & [CO Cabecera Texto] & "'>" & [TX Titular Tendencia] & "</div></div></div>"
+				        & [CO Tinta] & "'>" & [TX Titular Tendencia] & "</div></div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -3514,10 +3102,10 @@ table Medidas
 				        & IF( ISBLANK( _Zona ), "", ", " & _Zona ) & "</div>"
 				        & "<div style='font-size:13px;line-height:18px;margin-top:3px;color:" & [CO Tinta Suave] & "'>Cohorte de la "
 				        & [LA Semana Nombre] & ": decididas dentro del estándar del producto; la raya es el año anterior.</div>"
-				        & "<div style='margin-top:10px'>" & "<div style='color:" & IF( _Atenuada1, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Empresas</span>" & "<span>" & IF( _Limite1 = 1, "estándar 1 día hábil", "estándar " & _Limite1 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada1 || _Madura1 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar1, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo1 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura1 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar1 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), "; año anterior " & FORMAT( _Previo1 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar1 - _Previo1 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar1 - _Previo1 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar1 - _Previo1 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar1 - _Previo1 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar1 - _Previo1 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar1 ), "Sin decididas", FORMAT( _Estandar1 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias1, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura1 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias1, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), " (año anterior " & FORMAT( _DiasPrevios1, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida1, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
-				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada2, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>MYPE</span>" & "<span>" & IF( _Limite2 = 1, "estándar 1 día hábil", "estándar " & _Limite2 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada2 || _Madura2 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar2, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo2 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura2 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar2 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), "; año anterior " & FORMAT( _Previo2 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar2 - _Previo2 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar2 - _Previo2 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar2 - _Previo2 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar2 - _Previo2 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar2 - _Previo2 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar2 ), "Sin decididas", FORMAT( _Estandar2 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias2, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura2 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias2, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), " (año anterior " & FORMAT( _DiasPrevios2, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida2, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
-				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada3, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Consumo</span>" & "<span>" & IF( _Limite3 = 1, "estándar 1 día hábil", "estándar " & _Limite3 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada3 || _Madura3 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar3, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo3 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura3 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar3 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), "; año anterior " & FORMAT( _Previo3 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar3 - _Previo3 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar3 - _Previo3 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar3 - _Previo3 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar3 - _Previo3 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar3 - _Previo3 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar3 ), "Sin decididas", FORMAT( _Estandar3 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias3, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura3 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias3, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), " (año anterior " & FORMAT( _DiasPrevios3, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida3, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
-				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada4, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Hipotecario</span>" & "<span>" & IF( _Limite4 = 1, "estándar 1 día hábil", "estándar " & _Limite4 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada4 || _Madura4 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar4, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Barra Real] & "'></div>" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo4 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Barra Previa] & "'></div>" ) & "</div>" & IF( _Madura4 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar4 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), "; año anterior " & FORMAT( _Previo4 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar4 - _Previo4 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar4 - _Previo4 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar4 - _Previo4 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar4 - _Previo4 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar4 - _Previo4 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar4 ), "Sin decididas", FORMAT( _Estandar4 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias4, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura4 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias4, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), " (año anterior " & FORMAT( _DiasPrevios4, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida4, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>" & "</div></div>"
+				        & "<div style='margin-top:10px'>" & "<div style='color:" & IF( _Atenuada1, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Empresas</span>" & "<span>" & IF( _Limite1 = 1, "estándar 1 día hábil", "estándar " & _Limite1 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada1 || _Madura1 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar1, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo1 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Serie Secundaria] & "'></div>" ) & "</div>" & IF( _Madura1 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar1 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), "; año anterior " & FORMAT( _Previo1 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar1 - _Previo1 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar1 - _Previo1 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar1 - _Previo1 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar1 - _Previo1 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar1 - _Previo1 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar1 ), "Sin decididas", FORMAT( _Estandar1 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias1, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura1 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias1, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura1 = 1 && _ConPy && NOT ISBLANK( _Previo1 ) ), " (año anterior " & FORMAT( _DiasPrevios1, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida1, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
+				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada2, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>MYPE</span>" & "<span>" & IF( _Limite2 = 1, "estándar 1 día hábil", "estándar " & _Limite2 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada2 || _Madura2 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar2, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo2 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Serie Secundaria] & "'></div>" ) & "</div>" & IF( _Madura2 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar2 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), "; año anterior " & FORMAT( _Previo2 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar2 - _Previo2 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar2 - _Previo2 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar2 - _Previo2 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar2 - _Previo2 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar2 - _Previo2 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar2 ), "Sin decididas", FORMAT( _Estandar2 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias2, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura2 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias2, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura2 = 1 && _ConPy && NOT ISBLANK( _Previo2 ) ), " (año anterior " & FORMAT( _DiasPrevios2, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida2, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
+				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada3, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Consumo</span>" & "<span>" & IF( _Limite3 = 1, "estándar 1 día hábil", "estándar " & _Limite3 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada3 || _Madura3 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar3, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo3 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Serie Secundaria] & "'></div>" ) & "</div>" & IF( _Madura3 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar3 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), "; año anterior " & FORMAT( _Previo3 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar3 - _Previo3 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar3 - _Previo3 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar3 - _Previo3 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar3 - _Previo3 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar3 - _Previo3 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar3 ), "Sin decididas", FORMAT( _Estandar3 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias3, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura3 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias3, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura3 = 1 && _ConPy && NOT ISBLANK( _Previo3 ) ), " (año anterior " & FORMAT( _DiasPrevios3, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida3, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>"
+				        & "<div style='height:8px'></div>" & "<div style='color:" & IF( _Atenuada4, [CO Tinta Suave], [CO Tinta] ) & "'>" & "<div style='display:flex;justify-content:space-between;font-size:14px;line-height:19px;margin-bottom:4px'><span style='font-weight:600'>Hipotecario</span>" & "<span>" & IF( _Limite4 = 1, "estándar 1 día hábil", "estándar " & _Limite4 & " días hábiles" ) & "</span></div>" & "<div style='position:relative;width:400px;height:22px;margin-bottom:2px;" & IF( _Atenuada4 || _Madura4 <> 1, "opacity:0.45;" ) & "'>" & "<div style='position:absolute;left:0;top:6px;width:400px;height:10px;background:" & [CO Lienzo] & "'></div>" & "<div style='position:absolute;left:0;top:6px;width:" & FORMAT( COALESCE( _Estandar4, 0 ) * 400, "0.00", "en-US" ) & "px;height:10px;background:" & [CO Principal] & "'></div>" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), "<div style='position:absolute;left:" & FORMAT( _Previo4 * 400 - 1.5, "0.00", "en-US" ) & "px;top:0;width:3px;height:22px;background:" & [CO Serie Secundaria] & "'></div>" ) & "</div>" & IF( _Madura4 = 1, "<div style='font-size:13px;line-height:19px'>" & "<span style='font-weight:600'>" & FORMAT( _Estandar4 * 100, "#,0.0", [PA Locale] ) & " %" & "</span>" & " en estándar" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), "; año anterior " & FORMAT( _Previo4 * 100, "#,0.0", [PA Locale] ) & " %" & ", " & "<span style='font-weight:600;color:" & IF( ( _Estandar4 - _Previo4 ) * 100 >= 0, [CO Bien], [CO Falla] ) & "'>" & IF( ROUND( ( _Estandar4 - _Previo4 ) * 100, 1 ) = 0, FORMAT( ABS( ( _Estandar4 - _Previo4 ) * 100 ), "#,0.0", [PA Locale] ), IF( ( _Estandar4 - _Previo4 ) * 100 > 0, "+", "−" ) & FORMAT( ABS( ( _Estandar4 - _Previo4 ) * 100 ), "#,0.0", [PA Locale] ) ) & " pp" & "</span>", "" ) & "</div>", "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Estandar4 ), "Sin decididas", FORMAT( _Estandar4 * 100, "#,0.0", [PA Locale] ) & " %" & " en estándar, promedio " & FORMAT( _Dias4, "#,0.0", [PA Locale] ) & " días" ) & "</div>" ) & IF( _Madura4 = 1, "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>" & "Promedio " & FORMAT( _Dias4, "#,0.0", [PA Locale] ) & " días" & IF( ( _Madura4 = 1 && _ConPy && NOT ISBLANK( _Previo4 ) ), " (año anterior " & FORMAT( _DiasPrevios4, "#,0.0", [PA Locale] ) & ")", "" ) & "</div>", "<div style='font-size:13px;line-height:19px'>" & "<span style='display:inline-block;padding:1px 8px;border-left:3px solid " & [CO Aviso] & ";background:" & [CO Lienzo] & ";color:" & [CO Tinta] & ";font-size:13px'>Cohorte en evaluación: " & FORMAT( _Decida4, "#,0", [PA Locale] ) & " % decidida</span>" & "</div>" ) & "</div>" & "</div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -3525,6 +3113,158 @@ table Medidas
 		lineageTag: 8ce6330d-7f82-5d37-85b8-6f3d9fc52f22
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : color del rol lienzo, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Lienzo' = "#F1F7F9"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 04d5d2c9-f8d9-51e1-8897-aa74e345c9ff
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol borde, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Borde' = "#D8E2E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f869f678-bb2c-5923-858a-27e0c87f6c0c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol tinta, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Tinta' = "#112228"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 72ad242f-7ea9-5ea8-a578-96af368669bd
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol tintaSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Tinta Suave' = "#4C5E65"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 4c83e513-fcae-5029-9af9-0c470a8abeac
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol accion, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Accion' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 30515d0f-3b41-5641-b563-ff55c7455a5e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol accionSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Accion Suave' = "#D6F0FA"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 7edd7515-a8dc-58e0-8e56-41b2b1de5d25
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol marcaTinta, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Marca Tinta' = "#003948"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: ad451c7f-11f9-5d7e-a8c9-24bae39c806c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol contexto, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Contexto' = "#7697A2"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 9b3775cb-4e8e-5aef-93bb-5524c2c865bf
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol panel, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Panel' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: c7eb6d47-0f79-5adf-8040-eb823d4bf86c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol sobreAccion, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Sobre Accion' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 98ffac9c-2366-5ab2-ac13-03701819ffd7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol principal, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Principal' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 36161006-76dc-523d-a5af-d7303f022b71
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol serieSecundaria, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Serie Secundaria' = "#7697A2"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 2273cba9-c90a-5a2b-89fd-752c862176d1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bordePanel, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Borde Panel' = "#D8E2E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 0429d02f-4b5b-5f26-bde4-292957733323
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol foco, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Foco' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 37814ecb-a051-591b-a9fb-fc03e9089cb8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bien, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Bien' = "#1C7355"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 3c4b739a-572d-51fb-8b03-e253525f8abb
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol aviso, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Aviso' = "#946000"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: c073e8d8-0f46-55d5-95ff-6139f3526bf5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol falla, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Falla' = "#B83A28"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 6b75f0b7-87ee-5e62-9797-1d48a873bca8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol bienSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Bien Suave' = "#E0F7E9"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 3b2382ca-6973-533a-825e-8867fe06d97a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol fallaSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Falla Suave' = "#FEEBE8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 6f242517-9333-5cc5-a882-4d8cf7f99af8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
 
 	column Columna1
 		dataType: string

@@ -117,7 +117,7 @@ def test_una_tabla_sin_la_columna_se_rechaza(tokens: dict):
 
 
 def test_un_reporte_con_superficie_vigente_no_tiene_derivados_nuevos():
-    assert derivados_reporte(RAIZ / "reportes" / "comercial-banca") == {}
+    assert derivados_reporte(RAIZ / "reportes" / "finanzas-banca") == {}
 
 
 def leer_literales(contenedor: dict, nombre: str) -> dict[str, str]:

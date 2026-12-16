@@ -24,6 +24,8 @@ SANGRIA_PROPIEDAD = "\t\t"
 SANGRIA_EXPRESION = "\t\t\t"
 PATRON_PARQUET = re.compile(r"[\w\-]+\.parquet")
 PATRON_NOMBRE_ENTRE_COMILLAS = re.compile(r"^(?P<nombre>'(?:[^']|'')*')(?P<cola>.*)$")
+# Las medidas de color salen de los tokens de la marca de cada reporte: no se comparan.
+PREFIJO_MEDIDA_COLOR = "CO "
 # Propiedades de una columna que el modelo derivado no puede cambiar.
 PROPIEDADES_COLUMNA = ("dataType", "formatString", "sortByColumn", "summarizeBy", "isHidden")
 
@@ -325,7 +327,7 @@ def reunir_medidas(modelo: Modelo) -> dict[str, Medida]:
 
 
 def comparar_medidas(base: Modelo, derivado: Modelo) -> tuple[list[str], int]:
-    """Compara las medidas que los dos modelos llaman igual.
+    """Compara las medidas que los dos modelos llaman igual, salvo las de color.
 
     Args:
         base: modelo del reporte base.
@@ -335,7 +337,11 @@ def comparar_medidas(base: Modelo, derivado: Modelo) -> tuple[list[str], int]:
         Las diferencias de expresión y de formato, y cuántas medidas se compararon.
     """
     medidas_base, medidas_derivado = reunir_medidas(base), reunir_medidas(derivado)
-    comunes = sorted(set(medidas_base) & set(medidas_derivado))
+    comunes = sorted(
+        nombre
+        for nombre in set(medidas_base) & set(medidas_derivado)
+        if not nombre.startswith(PREFIJO_MEDIDA_COLOR)
+    )
     diferencias = []
     for nombre in comunes:
         if medidas_base[nombre].expresion != medidas_derivado[nombre].expresion:

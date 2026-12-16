@@ -2,7 +2,7 @@
 //             riel con su lista, «Restablecer filtros», «¿Cómo leer?», el enlace al origen, la fecha de corte y un
 //             enlace sobre cada página del riel), dibuja la página pedida con los filtros de la URL y abre los
 //             overlays.
-// Entradas  : prototipo/datos.json, fotos/fotos.json, los tokens compuestos y el chrome de propuesta/ (zonas.json y
+// Entradas  : prototipo/datos.json, fotos/fotos.json, los tokens compuestos y el chrome de diseno/ (zonas.json y
 //             los SVG de cada página).
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, los filtros
 //             ?anio=&mes=&zona=&agencia=&producto=&tprod=, ?panel= con la lista de un filtro abierta, ?ayuda=leer u
@@ -14,17 +14,16 @@ import { dibujarMetas } from "./metas.js";
 import { dibujarComoLeer, dibujarOrigen } from "./overlays.js";
 import { dibujarTendenciaEquipo } from "./tendencia.js";
 
-// El diseño firmado vive en propuesta/ hasta la reconstrucción: el PBIP sigue con el chrome vigente.
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "propuesta/tokens.json",
-  zonas: "propuesta/chrome/salida/zonas.json",
+  tokens: "tokens.json",
+  zonas: "chrome/salida/zonas.json",
   fotos: "fotos/fotos.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
 const PAGINAS = {
-  p1: { indice: 0, svg: "propuesta/chrome/salida/svg/p1.svg", dibujar: dibujarMetas },
-  p2: { indice: 1, svg: "propuesta/chrome/salida/svg/p2.svg", dibujar: dibujarTendenciaEquipo },
+  p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarMetas },
+  p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarTendenciaEquipo },
 };
 const ZONA_ORIGEN = { x: 272, y: 1046, w: 260, h: 28 };
 const ZONA_CORTE = { x: 1636, y: 1046, w: 260, h: 28 };

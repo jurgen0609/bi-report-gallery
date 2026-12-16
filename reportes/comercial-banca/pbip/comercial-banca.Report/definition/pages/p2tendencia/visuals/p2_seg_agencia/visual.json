@@ -2,14 +2,13 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_seg_agencia",
   "position": {
-    "x": 816,
-    "y": 208,
-    "z": 45003,
-    "height": 828,
-    "width": 284,
-    "tabOrder": 45003
+    "x": 24,
+    "y": 504,
+    "z": 5003,
+    "height": 38,
+    "width": 200,
+    "tabOrder": 5003
   },
-  "parentGroupName": "p2_grp_agencia",
   "visual": {
     "visualType": "slicer",
     "query": {
@@ -33,24 +32,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "SelectorAgencia"
-                  }
-                },
-                "Property": "CodigoAgencia"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -60,7 +41,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -145,19 +126,6 @@
       "filterChanges": true
     },
     "visualContainerObjects": {
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "border": [
         {
           "properties": {
@@ -250,11 +218,36 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
   },
-  "isHidden": true,
   "filterConfig": {
     "filters": [
       {

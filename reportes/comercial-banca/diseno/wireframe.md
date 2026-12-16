@@ -7,18 +7,17 @@ tiene una casa. Las cifras de referencia son las del [prototipo](prototipo.html)
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con el manifiesto del generador (91 de 91 cifras de
 control). Las decisiones nuevas son D27 a D33 de la spec.
 
-El diseño nuevo vive en [propuesta/](propuesta/) (estilo, tokens, tema y chrome) para no mover el PBIP antes de la
-firma: el paso 1 de la reconstrucción lo pasa a `estilo.json` y `chrome/` y regenera los derivados.
+El diseño vive en `estilo.json` y [chrome/](chrome/); los tokens, el tema y `vega-config.json` son sus derivados.
 
 ## Dirección de arte
 
 | Capa | Valor | Archivo |
 |---|---|---|
-| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `propuesta/estilo.json` |
+| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `estilo.json` |
 | Modo | claro | ídem |
 | Superficie | flotante: tarjetas blancas con sombra de una capa sobre el lienzo | ídem |
 | Radio | suave, 12 px | ídem |
-| Riel | ancho, 248 px, con páginas y filtros | `propuesta/chrome/spec.json` |
+| Riel | ancho, 248 px, con páginas y filtros | `chrome/spec.json` |
 
 **Silueta, contra lo ya rediseñado.** V4 Deserción es oscuro y plano, con riel compacto de íconos, una franja de
 puntos a todo el ancho y las fotos en columna. V3 es claro y flotante, con riel ancho que lleva los filtros, una
@@ -29,7 +28,7 @@ abre con su puente, no con otra fila de tarjetas.
 ## Lienzo y chrome comunes
 
 Plantilla `ejecutivo-84` de layout-toolkit 1.9.0 con riel ancho, 1920x1080. El chrome sale de
-[propuesta/chrome/spec.json](propuesta/chrome/spec.json) y es igual en las 2 páginas salvo la página activa.
+[chrome/spec.json](chrome/spec.json) y es igual en las 2 páginas salvo la página activa.
 
 | Zona | Posición | Contenido | Estático en el SVG | Lo pinta Power BI |
 |---|---|---|---|---|
@@ -159,7 +158,7 @@ canastas, sin personas), Consumo (CC0, sin la marca de la tarjeta) e Hipotecario
 - Con filtros, `docs/rediseno-visual/verificar_v3.py` (cuartel): 190 estados (4 meses por zona y producto en la
   página 1, la tendencia por zona, producto y agencia en la página 2) contra un SQL propio sobre el gold, sin
   tolerancia; titular de 90 caracteres o menos y prosa de 60 palabras o menos en todos; jerga y lista negra en 0.
-- Contraste AA: los 14 pares de `propuesta/tokens.json` (el más justo, el chip desfavorable, 4.97).
+- Contraste AA: los 14 pares de `tokens.json` (el más justo, el chip desfavorable, 4.97).
 
 ## Reglas para la reconstrucción
 

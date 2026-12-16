@@ -12,6 +12,10 @@ import pytest
 from herramientas import gate_qa
 from herramientas.conformidad_modelos import (
     ConformidadInvalidaError,
+    Medida,
+    Modelo,
+    Tabla,
+    comparar_medidas,
     comprobar_conformidad,
     evaluar_reporte,
     leer_modelo,
@@ -183,6 +187,14 @@ def test_una_medida_solo_del_derivado_no_se_compara(tmp_path: Path):
         ("Meta Prorrateada", "1", "0"),
     )
     assert diferencias_de(tmp_path, archivos_base(Medidas=otra)) == []
+
+
+def test_una_medida_de_color_no_se_compara():
+    def modelo(color: str) -> Modelo:
+        tabla_medidas = Tabla((), {}, {"CO Accion": Medida(color, None)})
+        return Modelo({"Medidas": tabla_medidas}, frozenset())
+
+    assert comparar_medidas(modelo('"#07657D"'), modelo('"#2952B8"')) == ([], 0)
 
 
 def test_una_relacion_que_falta_en_el_derivado_falla(tmp_path: Path):

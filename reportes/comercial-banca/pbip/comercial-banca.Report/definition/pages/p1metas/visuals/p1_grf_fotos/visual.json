@@ -1,0 +1,352 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p1_grf_fotos",
+  "position": {
+    "x": 272,
+    "y": 306,
+    "z": 5020,
+    "height": 272,
+    "width": 1624,
+    "tabOrder": 5020
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SelectorProducto"
+                    }
+                  },
+                  "Property": "NombreProducto"
+                }
+              },
+              "queryRef": "SelectorProducto.NombreProducto",
+              "nativeQueryRef": "NombreProducto",
+              "displayName": "Producto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Foto Orden"
+                }
+              },
+              "queryRef": "Medidas.Foto Orden",
+              "nativeQueryRef": "Foto Orden",
+              "displayName": "Orden"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Foto Producto"
+                }
+              },
+              "queryRef": "Medidas.Foto Producto",
+              "nativeQueryRef": "Foto Producto",
+              "displayName": "Foto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Foto Monto"
+                }
+              },
+              "queryRef": "Medidas.Foto Monto",
+              "nativeQueryRef": "Foto Monto",
+              "displayName": "Monto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Foto Paleta"
+                }
+              },
+              "queryRef": "Medidas.Foto Paleta",
+              "nativeQueryRef": "Foto Paleta",
+              "displayName": "Paleta"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Los 4 productos con su foto y lo desembolsado en la semana. Un clic filtra la página; otro lo quita.\",\"padding\":0,\"autosize\":{\"type\":\"none\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila0\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 ? split(fila0.Paleta, \\u0027;\\u0027) : [\\u0027#112228\\u0027, \\u0027#4C5E65\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#07657D\\u0027]\"},{\"name\":\"anchoTarjeta\",\"value\":397},{\"name\":\"paso\",\"value\":409},{\"name\":\"yTarjeta\",\"value\":36}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"tarjetas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"formula\",\"as\":\"x0\",\"expr\":\"(datum.Orden - 1) * paso\"},{\"type\":\"formula\",\"as\":\"elegida\",\"expr\":\"datum.__selected__ == \\u0027on\\u0027\"}]}],\"marks\":[{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"value\":22},\"text\":{\"value\":\"Por producto\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":17},\"fontWeight\":{\"value\":600},\"fill\":{\"signal\":\"pal[0]\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"field\":\"x0\"},\"width\":{\"signal\":\"anchoTarjeta\"},\"y\":{\"signal\":\"yTarjeta\"},\"height\":{\"value\":234},\"cornerRadius\":{\"value\":12},\"fill\":{\"signal\":\"pal[2]\"},\"stroke\":{\"signal\":\"pal[3]\"},\"strokeWidth\":{\"signal\":\"datum.elegida ? 2 : 0\"}}}},{\"type\":\"image\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 2\"},\"y\":{\"signal\":\"yTarjeta + 2\"},\"width\":{\"signal\":\"anchoTarjeta - 4\"},\"height\":{\"value\":110},\"aspect\":{\"value\":false},\"url\":{\"field\":\"Foto\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 142\"},\"text\":{\"field\":\"Producto\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":15},\"fontWeight\":{\"signal\":\"datum.elegida ? 600 : 400\"},\"fill\":{\"signal\":\"pal[0]\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 178\"},\"text\":{\"signal\":\"format(datum.Monto, \\u0027,.1f\\u0027) + \\u0027 M\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":26},\"fontWeight\":{\"value\":\"bold\"},\"fill\":{\"signal\":\"pal[0]\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"field\":\"x0\"},\"width\":{\"signal\":\"anchoTarjeta\"},\"y\":{\"signal\":\"yTarjeta\"},\"height\":{\"value\":234},\"fill\":{\"signal\":\"pal[2]\"},\"fillOpacity\":{\"value\":0.001},\"cursor\":{\"value\":\"pointer\"},\"tooltip\":{\"signal\":\"{\\u0027Producto\\u0027: datum.Producto, \\u0027Desembolsado\\u0027: format(datum.Monto, \\u0027,.1f\\u0027) + \\u0027 M\\u0027}\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.2.0'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "272D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1624D"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.0.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GRF Fotos de producto'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

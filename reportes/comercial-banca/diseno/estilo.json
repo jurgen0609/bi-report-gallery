@@ -1,8 +1,9 @@
 {
   "nivel": "tactico",
-  "marca": "transicion-tactico",
+  "marca": "plenabank",
   "direccion": {
     "modo": "claro",
-    "superficie": "vigente"
+    "superficie": "flotante",
+    "radio": "suave"
   }
 }

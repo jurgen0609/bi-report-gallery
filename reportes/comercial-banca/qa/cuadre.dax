@@ -157,6 +157,8 @@ DEFINE
             , "Fin", FORMAT( [PA Semana Fin], "yyyy-MM-dd" )
             , "InicioMes", FORMAT( [PA Mes Inicio], "yyyy-MM-dd" )
             , "FinMes", FORMAT( [PA Mes Fin], "yyyy-MM-dd" )
+            , "Mes", Semana[AnioCierre] * 100 + Semana[MesCierre]
+            , "EsCierreMes", IF( Semana[EsCierreMes], 1, 0 )
         )
 
     VAR _CeldasSemanas =
@@ -170,6 +172,18 @@ DEFINE
             , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/Fin", "Obtenido", BLANK(), "Texto", [Fin] )
             , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/InicioMes", "Obtenido", BLANK(), "Texto", [InicioMes] )
             , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/FinMes", "Obtenido", BLANK(), "Texto", [FinMes] )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/Mes", "Obtenido", [Mes], "Texto", "" )
+            , SELECTCOLUMNS( _Calendario, "Codigo", "semanas/" & [@Codigo] & "/EsCierreMes", "Obtenido", [EsCierreMes], "Texto", "" )
+        )
+
+    // Lo que leen las páginas cuando los segmentadores Año y Mes filtran Semana (D27).
+    VAR _Eleccion =
+        UNION(
+            ROW( "Codigo", "eleccion/2025-09", "Obtenido", BLANK(), "Texto", CALCULATE( [Semana Clave Elegida], Semana[AnioCierre] = 2025, Semana[NombreMes] = "Setiembre" ) )
+            , ROW( "Codigo", "eleccion/2026-07", "Obtenido", BLANK(), "Texto", CALCULATE( [Semana Clave Elegida], Semana[AnioCierre] = 2026, Semana[NombreMes] = "Julio" ) )
+            , ROW( "Codigo", "eleccion/2026-08", "Obtenido", BLANK(), "Texto", CALCULATE( [Semana Clave Elegida], Semana[AnioCierre] = 2026, Semana[NombreMes] = "Agosto" ) )
+            , ROW( "Codigo", "eleccion/2026-09", "Obtenido", BLANK(), "Texto", CALCULATE( [Semana Clave Elegida], Semana[AnioCierre] = 2026, Semana[NombreMes] = "Setiembre" ) )
+            , ROW( "Codigo", "eleccion/sin-filtro", "Obtenido", BLANK(), "Texto", [Semana Clave Elegida] )
         )
 
     VAR _CifrasPorZona =
@@ -237,4 +251,4 @@ DEFINE
         )
 
 EVALUATE
-    UNION( _Cifras, _CeldasAvance, _CeldasAgencias, _CeldasProrrateo, _CeldasSemanas )
+    UNION( _Cifras, _CeldasAvance, _CeldasAgencias, _CeldasProrrateo, _CeldasSemanas, _Eleccion )

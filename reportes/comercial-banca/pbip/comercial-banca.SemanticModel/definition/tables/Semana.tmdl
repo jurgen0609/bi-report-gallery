@@ -159,6 +159,48 @@ table Semana
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Año del último día hábil de la semana, para el segmentador Año.
+	column AnioCierre
+		dataType: int64
+		formatString: 0
+		lineageTag: 67879a9f-8cfe-5ffb-a4f5-b31c03e6388d
+		summarizeBy: none
+		sourceColumn: [AnioCierre]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mes del último día hábil de la semana, del 1 al 12; ordena NombreMes.
+	column MesCierre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 624c0796-7546-50b7-aaad-62e6a9149dab
+		summarizeBy: none
+		sourceColumn: [MesCierre]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mes del último día hábil de la semana, para el segmentador Mes.
+	column NombreMes
+		dataType: string
+		sortByColumn: MesCierre
+		lineageTag: 64608cf9-0932-56e7-a3b3-a03ccaa1153a
+		summarizeBy: none
+		sourceColumn: [NombreMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Verdadero en la última semana cerrada de cada mes: la que eligen Año y Mes.
+	column EsCierreMes
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: a35837af-0ebc-584c-8e1d-1dc215162d42
+		summarizeBy: none
+		sourceColumn: [EsCierreMes]
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Semana = calculated
 		mode: import
 		source =
@@ -181,9 +223,21 @@ table Semana
 				        "Habiles", CALCULATE( COUNTROWS( Fecha ), Fecha[EsDiaHabil] = TRUE() ),
 				        "UltimoHabil", CALCULATE( MAXX( FILTER( Fecha, Fecha[EsDiaHabil] && Fecha[Fecha] <= _Corte ), Fecha[Fecha] ) )
 				    )
+				VAR _ConCierre =
+				    ADDCOLUMNS(
+				        _Datos,
+				        "EsCierre",
+				            VAR _Habil = [UltimoHabil]
+				            VAR _UltimoDelMes =
+				                MAXX(
+				                    FILTER( _Datos, [Fin] <= _Corte && YEAR( [UltimoHabil] ) = YEAR( _Habil ) && MONTH( [UltimoHabil] ) = MONTH( _Habil ) ),
+				                    [UltimoHabil]
+				                )
+				            RETURN [Fin] <= _Corte && _Habil = _UltimoDelMes
+				    )
 				RETURN
 				    SELECTCOLUMNS(
-				        _Datos,
+				        _ConCierre,
 				        "AnioIso", Fecha[AnioIso],
 				        "SemanaIso", Fecha[SemanaIso],
 				        "Clave", Fecha[ClaveSemana],
@@ -212,7 +266,17 @@ table Semana
 				        "EsParcial", Fecha[AnioIso] = 2025 && Fecha[SemanaIso] = 1,
 				        "InicioMes", DATE( YEAR( [UltimoHabil] ), MONTH( [UltimoHabil] ), 1 ),
 				        "FinMes", [UltimoHabil],
-				        "Orden", Fecha[AnioIso] * 100 + Fecha[SemanaIso]
+				        "Orden", Fecha[AnioIso] * 100 + Fecha[SemanaIso],
+				        "AnioCierre", YEAR( [UltimoHabil] ),
+				        "MesCierre", MONTH( [UltimoHabil] ),
+				        "NombreMes",
+				            SWITCH(
+				                MONTH( [UltimoHabil] ),
+				                1, "Enero", 2, "Febrero", 3, "Marzo", 4, "Abril",
+				                5, "Mayo", 6, "Junio", 7, "Julio", 8, "Agosto",
+				                9, "Setiembre", 10, "Octubre", 11, "Noviembre", 12, "Diciembre"
+				            ),
+				        "EsCierreMes", [EsCierre]
 				    )
 
 	annotation PBI_Id = 86637f9baa774ea69887a5ea53839a16

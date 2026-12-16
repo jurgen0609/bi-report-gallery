@@ -76,13 +76,14 @@
     "medida PA Semana Hábiles": "ff7bfec588515e1e17450c6e50a59aaa4d59133175c869939a036a781dc7542d",
     "medida PA Semana Inicio": "cde562af46bc8dc490a42166975c45502b40cd077e5ce94f21182ee78e6c5d55",
     "medida PA Semana Inicio Año Anterior": "3d21df9644694c5cea0d5a43148036a8a85d4c44849d64ae392f950e4352ef60",
-    "medida PA Semana Orden": "da66a826d3a098575e0aabb0acd8fd65a852255390bbcd3e45761250e94c767a",
+    "medida PA Semana Orden": "fbad498a8b732dc3c891aef19cd7f61a94592896e9d6f4428ef78fd4e5406094",
     "medida PA Ventana Equipo Fin": "236d9731c0c8370adcfe66ad0b90f1afa96fae0555c72638de2ab1735a065389",
     "medida PA Ventana Equipo Inicio": "c7cfa522756b78fe7efec97b66bd8ef32a2f8a16eb61e0f400431bf343c6f272",
     "medida Pares Ejecutivos": "72a6e1b9883b7c75dfdf0025f83628726b837a228afe1071c487cdeeec21a909",
     "medida Pares Mediana Monto": "f37f81ae72018a90280bbec612559f413a91f7d7e74495ce49a9ce475fa3d6e2",
     "medida Pares Mediana Operaciones": "7a9bb4725217c9bdf8564631c70d198b9f9a6420a13ed8a80b005eb68e083a0a",
     "medida Saldo Cartera": "71e49222aebb45dba36de775612779e655335a9df0b42d0a70bf8cb2ecd2082c",
+    "medida Semana Clave Elegida": "472e7f9e06edee2bf9d67a476fdc97e09788d704fd10e3792cf55c737863b65a",
     "medida Solicitudes Aprobación": "b7d1cb3954be935f014268812ee11f97461bc677967b829465c73feb977ac7b9",
     "medida Solicitudes Aprobación Año Anterior": "296ba0a3868f3b80e4a5286d3ece5b26ef0f09484e05ce645a12819bc1033592",
     "medida Solicitudes Aprobación Var Año Anterior (pp)": "523bf9e1c4c90eff8685d713f9a81a728efa10673a6d1a8e33748eaabfff3cff",
@@ -113,6 +114,6 @@
     "tabla SelectorAgencia": "37c7c659f73b90c0da21734d716fc8e3764938859b8433b44cf44ecfb183247d",
     "tabla SelectorProducto": "d45655698ec8793ce694f7529a50e5bb07ffd25b70a3a83b55078e2f8156c639",
     "tabla SelectorZona": "398b924ea3c5295c0b98580ce21cacd3c32a42410101fe431c1268d5abb86d94",
-    "tabla Semana": "9552fead562643209ea73ff0fd97a613d24da60a1173690bab4341fca8c837f7"
+    "tabla Semana": "eae1987c7a160d75cc27913a4de83ac79bff9b341a4bdd788a5431b5f53a27d3"
   }
 }

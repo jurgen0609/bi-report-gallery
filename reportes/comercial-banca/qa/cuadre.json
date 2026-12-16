@@ -141,12 +141,15 @@
       "Zona",
       "CodigoAgencia",
       "Cartera",
-      "Producto",
-      "Mes",
-      "EsCierreMes"
+      "Producto"
     ]
   },
   "referencias": [
+    { "codigo": "eleccion/2025-09", "valor": "2025-S39", "decimales": 0 },
+    { "codigo": "eleccion/2026-07", "valor": "2026-S31", "decimales": 0 },
+    { "codigo": "eleccion/2026-08", "valor": "2026-S35", "decimales": 0 },
+    { "codigo": "eleccion/2026-09", "valor": "2026-S39", "decimales": 0 },
+    { "codigo": "eleccion/sin-filtro", "valor": "2026-S39", "decimales": 0 },
     {"codigo": "referencias/decidida_pct/2026-S39", "valor": 89.804961, "decimales": 6},
     {"codigo": "referencias/decidida_pct/2026-S40", "valor": 61.499584, "decimales": 6},
     {"codigo": "referencias/aprobacion_var_pp/2026-S39", "valor": -6.662, "decimales": 4},
