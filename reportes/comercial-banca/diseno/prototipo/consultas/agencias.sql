@@ -1,9 +1,11 @@
 -- Propósito : calcula el avance de cada agencia en la semana y en el mes a la fecha, para el ranking de
 --             agencias de la zona elegida.
 -- Entradas  : las vistas de banca de galeria.duckdb (fechas, agencias, rubros, plan y desembolsos).
--- Salidas   : una fila por semana de 2026 del chip Semana y agencia, sin la sede central. El ranking ordena
---             por el mes a la fecha y marca la semana (decisión del pitch de R3). Avances en puntos
---             porcentuales. El mes a la fecha es el del último día hábil de la semana, hasta ese día.
+-- Salidas   : una fila por semana de cierre de julio, agosto y setiembre de 2026 y de setiembre de 2025,
+--             y agencia, sin la sede central. El ranking ordena por el mes a la fecha y marca la semana
+--             (decisión del pitch de R3); 2025 no tiene meta y ordena por el monto, con los avances en
+--             NULL. Avances en puntos porcentuales. El mes a la fecha es el del último día hábil de la
+--             semana, hasta ese día.
 WITH Dia AS (
     SELECT
         Fecha
@@ -16,14 +18,16 @@ WITH Dia AS (
 , Semana AS (
     SELECT
         ISOYEAR(Fecha) || '-S' || LPAD(CAST(WEEKOFYEAR(Fecha) AS VARCHAR), 2, '0') AS Clave
+        , ISOYEAR(Fecha) = 2026 AS ConMeta
         , MIN(Fecha) AS Inicio
         , LEAST(MAX(Fecha), DATE '2026-09-30') AS Corte
         , DATE_TRUNC('month', MAX(Fecha) FILTER (WHERE EsDiaHabil AND Fecha <= DATE '2026-09-30')) AS InicioMes
         , MAX(Fecha) FILTER (WHERE EsDiaHabil AND Fecha <= DATE '2026-09-30') AS FinMes
     FROM banca_dim_fecha
-    WHERE ISOYEAR(Fecha) = 2026
     GROUP BY ISOYEAR(Fecha), WEEKOFYEAR(Fecha)
-    HAVING WEEKOFYEAR(Fecha) = 1 OR WEEKOFYEAR(Fecha) BETWEEN 28 AND 40
+    HAVING
+        (ISOYEAR(Fecha) = 2026 AND WEEKOFYEAR(Fecha) IN (31, 35, 39))
+        OR (ISOYEAR(Fecha) = 2025 AND WEEKOFYEAR(Fecha) = 39)
 )
 
 , MetaDia AS (
@@ -94,10 +98,12 @@ SELECT
     , age.NombreAgencia
     , age.Zona
     , agr.Monto
-    , 100 * agr.Monto / agr.Meta AS AvanceSemanaPct
-    , 100 * agr.MontoMes / agr.MetaMes AS AvanceMesPct
+    , IF(sem.ConMeta, 100 * agr.Monto / NULLIF(agr.Meta, 0), NULL) AS AvanceSemanaPct
+    , IF(sem.ConMeta, 100 * agr.MontoMes / NULLIF(agr.MetaMes, 0), NULL) AS AvanceMesPct
 FROM Agregado AS agr
 INNER JOIN banca_dim_agencia AS age
     ON agr.IdAgencia = age.IdAgencia
+INNER JOIN Semana AS sem
+    ON agr.Clave = sem.Clave
 WHERE NOT age.EsSede
 ORDER BY agr.Clave, age.CodigoAgencia

@@ -223,6 +223,10 @@ Además, una prueba de rangos: los días de respuesta y de aprobación a desembo
 
 ## 10. Páginas
 
+**Rediseño visual (R3b, firmado el 2026-12-15).** El [wireframe](diseno/wireframe.md) describe el diseño nuevo: riel ancho con
+Año, Mes, Zona y Agencia (D27, D29), fotos de producto que filtran (D28), selector de producto en la página 2 (D30) y
+lenguaje llano (D33). Lo que sigue describe el reporte construido en R4 y R5, vigente hasta la reconstrucción.
+
 Plantilla de chrome `ejecutivo-84` en claro, lienzo de 1920 × 1080 en la grilla de 12 px. Cabecera con el monograma
 «P», el título «Seguimiento comercial», el subtítulo común y 2 pestañas propias; la navegación de Power BI va apagada
 (ADR 0016). Fila de chips: Semana, Zona, Producto y Agencia, cada uno con su panel por bookmark. Cifras con coma de
@@ -289,7 +293,8 @@ del embudo, C10 a C13 con su estado, la cita de HMDA y el corte).
 ## 12. Decisiones
 
 D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec, D18 a
-D20 de su enmienda de R2, D21 a D24 de su enmienda de R3 y D25 y D26 de su enmienda de R5.
+D20 de su enmienda de R2, D21 a D24 de su enmienda de R3, D25 y D26 de su enmienda de R5 y D27 a D33 del rediseño
+visual (R3b, firmadas el 2026-12-15 con el [wireframe](diseno/wireframe.md)).
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -319,6 +324,13 @@ D20 de su enmienda de R2, D21 a D24 de su enmienda de R3 y D25 y D26 de su enmie
 | D24 | Con menos de 80 % de la cohorte decidida, la tasa va atenuada, con el aviso «Cohorte en evaluación: N % decidida» y sin ΔPY (tarjetas de solicitudes y aprobación, embudo y K6). K4 a K6 no cambian de definición | Comparar a la misma edad de la cohorte | En la S39 están decididas el 40 % de Empresas y el 8 % de Hipotecario: su aprobación sale cerca de 100 % contra un año anterior ya maduro. Comparar a la misma edad pide fechas por solicitud en el modelo, contra D2 |
 | D25 | La agencia se elige en un chip sincronizado en las 2 páginas; en la página 1 solo marca su fila del ranking y «Ver sus ejecutivos ▸» navega a la página 2 | Drill-through nativo desde el ranking (D10) | En Deneb el drill-through pide clic derecho, y junto a un segmentador sobre la misma columna se intersectan en la página 2 ([ADR 0021](../../docs/adr/0021-chips-en-panel-con-la-agencia-sincronizada.md)) |
 | D26 | La zona se elige solo en el chip Zona; con ella, el ranking baja a sus agencias | Clic en la zona del ranking | Un visual no se filtra a sí mismo: el chip no se enteraría y habría dos estados de zona |
+| D27 | Año y Mes, en el riel, eligen la semana: la última cerrada cuyo último día hábil cae en el mes. Reemplaza al chip Semana | Chip Semana con las 92 semanas | El marco común del rediseño lleva Año y Mes en toda vitrina con fecha; la reunión del lunes sigue mirando la última semana cerrada (D5) |
+| D28 | El producto se elige con las 4 fotos de la página 1; otro clic lo quita. Reemplaza al chip Producto | Chip Producto | Decisión firmada del rediseño (fotos de categoría que filtran); la foto muestra además el avance de cada producto |
+| D29 | La zona se elige en la lista del riel (D26 sigue): las barras del ranking y los pasos de solicitudes no filtran. Ajusta la regla 7 del rediseño para V3 | Clic en la barra de la zona o en un paso | Con zona elegida el ranking muestra sus agencias: la barra de la zona desaparece al filtrar. Un paso es un estado de las mismas solicitudes: filtrarlo deja las tarjetas sin sentido |
+| D30 | En la página 2, un selector compacto (Todos y los 4 productos, sin foto) filtra solo la tendencia | Repetir las fotos en la página 2 | Las fotos son el esqueleto de la página 1; ejecutivos y tiempo de respuesta ya se leen por producto o no lo necesitan |
+| D31 | La semana en curso aparece solo en la tendencia, rayada y contra su meta al corte | Abrir la página 1 en la semana en curso | La página 1 muestra la última semana cerrada (D5); 3 días de 5 no ordenan un ranking |
+| D32 | El ranking de agencias muestra las 12 más atrasadas en el mes y resume el resto («y N agencias más, todas sobre X %»); la agencia elegida reemplaza a la 12.ª si estaba fuera | Todas las agencias de la zona | Lima Centro tiene 26 agencias: en 330 px quedan filas de 12 px que no se leen |
+| D33 | Texto visible en lenguaje llano: semana por fechas, «contra el año pasado», «puntos», «monto promedio», «solicitudes que entraron», «con respuesta» y «Datos de ejemplo» | Número ISO de la semana, ΔPY, pp, cohorte, ticket y «datos sintéticos» | Decisión firmada del rediseño: el lector es de negocio y de otra área. Las definiciones de K1 a K7 no cambian |
 
 ## 13. Fuentes consultadas el 2026-12-11
 

@@ -1,0 +1,29 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<rect width="1920" height="1080" fill="#F1F7F9"/>
+<text x="1084" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="400" fill="#4C5E65">Página 1 de 2</text>
+<rect width="248" height="1080" fill="#FFFFFF"/>
+<rect x="247" width="1" height="1080" fill="#D8E2E5"/>
+<rect x="24" y="24" width="40" height="40" rx="10" fill="#07657D"/>
+<text x="44" y="51" text-anchor="middle" font-family="Segoe UI" font-size="20" font-weight="700" fill="#FFFFFF">P</text>
+<text x="76" y="41" text-anchor="start" font-family="Segoe UI" font-size="17" font-weight="700" fill="#112228">Plenabank</text>
+<text x="76" y="59" text-anchor="start" font-family="Segoe UI" font-size="12.5" font-weight="400" fill="#4C5E65">Seguimiento comercial</text>
+<text x="24" y="106.2" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#4C5E65">Páginas</text>
+<rect x="16" y="116" width="216" height="44" rx="10" fill="#07657D"/>
+<rect x="28" y="127" width="22" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.22"/>
+<text x="39" y="142.2" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+<text x="60" y="143.3" text-anchor="start" font-family="Segoe UI Semibold" font-size="15" font-weight="600" fill="#FFFFFF">Metas de la semana</text>
+<rect x="28" y="175" width="22" height="22" rx="6" fill="#D6F0FA"/>
+<text x="39" y="190.2" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#003948">2</text>
+<text x="60" y="191.3" text-anchor="start" font-family="Segoe UI" font-size="15" font-weight="400" fill="#112228">Tendencia y equipo</text>
+<rect x="24" y="224" width="200" height="1" fill="#D8E2E5"/>
+<text x="24" y="258.2" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#4C5E65">Filtros</text>
+<text x="24" y="280" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#4C5E65">Año</text>
+<rect x="24" y="288" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#7697A2"/>
+<text x="24" y="352" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#4C5E65">Mes</text>
+<rect x="24" y="360" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#7697A2"/>
+<text x="24" y="424" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#4C5E65">Zona</text>
+<rect x="24" y="432" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#7697A2"/>
+<text x="24" y="496" text-anchor="start" font-family="Segoe UI" font-size="12" font-weight="400" fill="#4C5E65">Agencia</text>
+<rect x="24" y="504" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#7697A2"/>
+<text x="24" y="1056" text-anchor="start" font-family="Segoe UI" font-size="12.5" font-weight="400" fill="#4C5E65">Datos de ejemplo</text>
+</svg>

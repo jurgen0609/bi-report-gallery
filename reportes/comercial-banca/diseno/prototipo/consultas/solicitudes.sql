@@ -1,4 +1,4 @@
--- Propósito : resume el embudo de la cohorte de ingreso de cada semana del chip Semana (K3 a K6), para la
+-- Propósito : resume el embudo de la cohorte de ingreso de cada semana del prototipo (K3 a K6), para la
 --             red, cada zona, cada producto y cada zona por producto.
 -- Entradas  : las vistas de banca de galeria.duckdb (fechas, agencias, productos y el agregado diario de
 --             solicitudes).
@@ -30,8 +30,8 @@ WITH Calendario AS (
             act.AnioIso - 1 = ant.AnioIso
             AND act.SemanaIso = ant.SemanaIso
     WHERE
-        (act.AnioIso = 2026 AND (act.SemanaIso = 1 OR act.SemanaIso BETWEEN 28 AND 40))
-        OR (act.AnioIso = 2025 AND act.SemanaIso = 39)
+        (act.AnioIso = 2026 AND act.SemanaIso BETWEEN 20 AND 40)
+        OR (act.AnioIso = 2025 AND act.SemanaIso BETWEEN 28 AND 39)
 )
 
 -- Cada semana con su ventana del año anterior, marcada para separarlas al final.

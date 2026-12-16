@@ -5,8 +5,8 @@ DEFINE
     VAR _Semanas =
         FILTER(
             Semana
-            , ( Semana[AnioIso] = 2026 && ( Semana[SemanaIso] = 1 || Semana[SemanaIso] >= 28 ) )
-                || ( Semana[AnioIso] = 2025 && Semana[SemanaIso] = 39 )
+            , ( Semana[AnioIso] = 2026 && ( Semana[SemanaIso] = 1 || Semana[SemanaIso] >= 20 ) )
+                || ( Semana[AnioIso] = 2025 && Semana[SemanaIso] >= 28 && Semana[SemanaIso] <= 39 )
         )
 
     VAR _NivelRed =

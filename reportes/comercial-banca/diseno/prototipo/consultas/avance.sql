@@ -1,4 +1,4 @@
--- Propósito : calcula el avance de desembolsos contra la meta de cada semana del chip Semana, para la red,
+-- Propósito : calcula el avance de desembolsos contra la meta de cada semana del prototipo, para la red,
 --             cada zona, cada producto y cada zona por producto.
 -- Entradas  : las vistas de banca de galeria.duckdb (fechas, agencias, productos, rubros, plan y
 --             desembolsos).
@@ -46,8 +46,8 @@ WITH Dia AS (
             act.AnioIso - 1 = ant.AnioIso
             AND act.SemanaIso = ant.SemanaIso
     WHERE
-        (act.AnioIso = 2026 AND (act.SemanaIso = 1 OR act.SemanaIso BETWEEN 28 AND 40))
-        OR (act.AnioIso = 2025 AND act.SemanaIso = 39)
+        (act.AnioIso = 2026 AND act.SemanaIso BETWEEN 20 AND 40)
+        OR (act.AnioIso = 2025 AND act.SemanaIso BETWEEN 28 AND 39)
 )
 
 , MetaDia AS (

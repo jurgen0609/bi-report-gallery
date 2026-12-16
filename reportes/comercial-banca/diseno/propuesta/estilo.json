@@ -1,0 +1,9 @@
+{
+  "nivel": "tactico",
+  "marca": "plenabank",
+  "direccion": {
+    "modo": "claro",
+    "superficie": "flotante",
+    "radio": "suave"
+  }
+}

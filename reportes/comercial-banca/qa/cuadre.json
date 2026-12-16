@@ -141,7 +141,9 @@
       "Zona",
       "CodigoAgencia",
       "Cartera",
-      "Producto"
+      "Producto",
+      "Mes",
+      "EsCierreMes"
     ]
   },
   "referencias": [
