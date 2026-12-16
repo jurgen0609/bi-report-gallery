@@ -7,8 +7,8 @@
         "NombreAgencia": "Agencia CEN-01",
         "Zona": "Centro",
         "Monto": 0.8215,
-        "AvanceSemanaPct": 41.661576,
-        "AvanceMesPct": 97.942739
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -16,8 +16,8 @@
         "NombreAgencia": "Agencia CEN-02",
         "Zona": "Centro",
         "Monto": 2.8232,
-        "AvanceSemanaPct": 168.291222,
-        "AvanceMesPct": 100.468346
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -25,8 +25,8 @@
         "NombreAgencia": "Agencia CEN-03",
         "Zona": "Centro",
         "Monto": 0.4394,
-        "AvanceSemanaPct": 54.651741,
-        "AvanceMesPct": 87.888682
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -34,8 +34,8 @@
         "NombreAgencia": "Agencia CEN-04",
         "Zona": "Centro",
         "Monto": 3.9088,
-        "AvanceSemanaPct": 63.084011,
-        "AvanceMesPct": 92.931424
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -43,8 +43,8 @@
         "NombreAgencia": "Agencia CEN-05",
         "Zona": "Centro",
         "Monto": 1.3824,
-        "AvanceSemanaPct": 75.35755,
-        "AvanceMesPct": 94.46541
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -52,8 +52,8 @@
         "NombreAgencia": "Agencia CEN-06",
         "Zona": "Centro",
         "Monto": 0.9215,
-        "AvanceSemanaPct": 36.315271,
-        "AvanceMesPct": 84.57734
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -61,8 +61,8 @@
         "NombreAgencia": "Agencia CEN-07",
         "Zona": "Centro",
         "Monto": 2.3927,
-        "AvanceSemanaPct": 42.77105,
-        "AvanceMesPct": 91.117959
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -70,8 +70,8 @@
         "NombreAgencia": "Agencia CEN-08",
         "Zona": "Centro",
         "Monto": 1.3178,
-        "AvanceSemanaPct": 42.689637,
-        "AvanceMesPct": 77.503331
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -79,8 +79,8 @@
         "NombreAgencia": "Agencia CEN-09",
         "Zona": "Centro",
         "Monto": 1.0403,
-        "AvanceSemanaPct": 103.697696,
-        "AvanceMesPct": 98.354818
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -88,8 +88,8 @@
         "NombreAgencia": "Agencia CEN-10",
         "Zona": "Centro",
         "Monto": 5.0083,
-        "AvanceSemanaPct": 158.515588,
-        "AvanceMesPct": 99.78082
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -97,8 +97,8 @@
         "NombreAgencia": "Agencia CEN-11",
         "Zona": "Centro",
         "Monto": 3.8104,
-        "AvanceSemanaPct": 118.516089,
-        "AvanceMesPct": 98.663618
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -106,8 +106,8 @@
         "NombreAgencia": "Agencia CEN-12",
         "Zona": "Centro",
         "Monto": 5.2528,
-        "AvanceSemanaPct": 68.958036,
-        "AvanceMesPct": 98.17475
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -115,8 +115,8 @@
         "NombreAgencia": "Agencia LC-01",
         "Zona": "Lima Centro",
         "Monto": 5.9363,
-        "AvanceSemanaPct": 147.594055,
-        "AvanceMesPct": 98.311917
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -124,8 +124,8 @@
         "NombreAgencia": "Agencia LC-02",
         "Zona": "Lima Centro",
         "Monto": 1.4525,
-        "AvanceSemanaPct": 55.138558,
-        "AvanceMesPct": 88.345067
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -133,8 +133,8 @@
         "NombreAgencia": "Agencia LC-03",
         "Zona": "Lima Centro",
         "Monto": 1.7827,
-        "AvanceSemanaPct": 77.510227,
-        "AvanceMesPct": 96.395383
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -142,8 +142,8 @@
         "NombreAgencia": "Agencia LC-04",
         "Zona": "Lima Centro",
         "Monto": 3.2859,
-        "AvanceSemanaPct": 183.856963,
-        "AvanceMesPct": 100.419395
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -151,8 +151,8 @@
         "NombreAgencia": "Agencia LC-05",
         "Zona": "Lima Centro",
         "Monto": 3.2651,
-        "AvanceSemanaPct": 179.715286,
-        "AvanceMesPct": 98.911934
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -160,8 +160,8 @@
         "NombreAgencia": "Agencia LC-06",
         "Zona": "Lima Centro",
         "Monto": 1.5934,
-        "AvanceSemanaPct": 116.950691,
-        "AvanceMesPct": 96.55735
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -169,8 +169,8 @@
         "NombreAgencia": "Agencia LC-07",
         "Zona": "Lima Centro",
         "Monto": 8.3505,
-        "AvanceSemanaPct": 88.397394,
-        "AvanceMesPct": 92.878132
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -178,8 +178,8 @@
         "NombreAgencia": "Agencia LC-08",
         "Zona": "Lima Centro",
         "Monto": 2.766,
-        "AvanceSemanaPct": 83.733986,
-        "AvanceMesPct": 93.709562
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -187,8 +187,8 @@
         "NombreAgencia": "Agencia LC-09",
         "Zona": "Lima Centro",
         "Monto": 2.4229,
-        "AvanceSemanaPct": 66.697281,
-        "AvanceMesPct": 95.856179
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -196,8 +196,8 @@
         "NombreAgencia": "Agencia LC-10",
         "Zona": "Lima Centro",
         "Monto": 3.0617,
-        "AvanceSemanaPct": 66.979968,
-        "AvanceMesPct": 98.192038
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -205,8 +205,8 @@
         "NombreAgencia": "Agencia LC-11",
         "Zona": "Lima Centro",
         "Monto": 2.2069,
-        "AvanceSemanaPct": 71.432271,
-        "AvanceMesPct": 92.873442
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -214,8 +214,8 @@
         "NombreAgencia": "Agencia LC-12",
         "Zona": "Lima Centro",
         "Monto": 3.212,
-        "AvanceSemanaPct": 88.907342,
-        "AvanceMesPct": 88.258944
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -223,8 +223,8 @@
         "NombreAgencia": "Agencia LC-13",
         "Zona": "Lima Centro",
         "Monto": 3.0898,
-        "AvanceSemanaPct": 77.636713,
-        "AvanceMesPct": 97.017623
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -232,8 +232,8 @@
         "NombreAgencia": "Agencia LC-14",
         "Zona": "Lima Centro",
         "Monto": 1.792,
-        "AvanceSemanaPct": 131.127039,
-        "AvanceMesPct": 90.559612
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -241,8 +241,8 @@
         "NombreAgencia": "Agencia LC-15",
         "Zona": "Lima Centro",
         "Monto": 13.6655,
-        "AvanceSemanaPct": 100.736489,
-        "AvanceMesPct": 92.510161
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -250,8 +250,8 @@
         "NombreAgencia": "Agencia LC-16",
         "Zona": "Lima Centro",
         "Monto": 2.8939,
-        "AvanceSemanaPct": 66.261598,
-        "AvanceMesPct": 97.168527
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -259,8 +259,8 @@
         "NombreAgencia": "Agencia LC-17",
         "Zona": "Lima Centro",
         "Monto": 4.7591,
-        "AvanceSemanaPct": 112.191207,
-        "AvanceMesPct": 99.978676
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -268,8 +268,8 @@
         "NombreAgencia": "Agencia LC-18",
         "Zona": "Lima Centro",
         "Monto": 2.4651,
-        "AvanceSemanaPct": 93.507824,
-        "AvanceMesPct": 100.668563
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -277,8 +277,8 @@
         "NombreAgencia": "Agencia LC-19",
         "Zona": "Lima Centro",
         "Monto": 5.4997,
-        "AvanceSemanaPct": 75.082626,
-        "AvanceMesPct": 98.288519
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -286,8 +286,8 @@
         "NombreAgencia": "Agencia LC-20",
         "Zona": "Lima Centro",
         "Monto": 5.6985,
-        "AvanceSemanaPct": 112.618071,
-        "AvanceMesPct": 95.723878
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -295,8 +295,8 @@
         "NombreAgencia": "Agencia LC-21",
         "Zona": "Lima Centro",
         "Monto": 1.4105,
-        "AvanceSemanaPct": 110.521067,
-        "AvanceMesPct": 90.320903
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -304,8 +304,8 @@
         "NombreAgencia": "Agencia LC-22",
         "Zona": "Lima Centro",
         "Monto": 5.4208,
-        "AvanceSemanaPct": 74.17786,
-        "AvanceMesPct": 85.422289
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -313,8 +313,8 @@
         "NombreAgencia": "Agencia LC-23",
         "Zona": "Lima Centro",
         "Monto": 6.1235,
-        "AvanceSemanaPct": 127.110096,
-        "AvanceMesPct": 101.204421
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -322,8 +322,8 @@
         "NombreAgencia": "Agencia LC-24",
         "Zona": "Lima Centro",
         "Monto": 6.5517,
-        "AvanceSemanaPct": 89.358995,
-        "AvanceMesPct": 87.296088
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -331,8 +331,8 @@
         "NombreAgencia": "Agencia LC-25",
         "Zona": "Lima Centro",
         "Monto": 8.2996,
-        "AvanceSemanaPct": 133.642595,
-        "AvanceMesPct": 99.345112
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -340,8 +340,8 @@
         "NombreAgencia": "Agencia LC-26",
         "Zona": "Lima Centro",
         "Monto": 3.0131,
-        "AvanceSemanaPct": 92.702342,
-        "AvanceMesPct": 94.229895
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -349,8 +349,8 @@
         "NombreAgencia": "Agencia LN-01",
         "Zona": "Lima Norte",
         "Monto": 1.3306,
-        "AvanceSemanaPct": 111.351516,
-        "AvanceMesPct": 98.495378
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -358,8 +358,8 @@
         "NombreAgencia": "Agencia LN-02",
         "Zona": "Lima Norte",
         "Monto": 1.9801,
-        "AvanceSemanaPct": 97.334823,
-        "AvanceMesPct": 94.267456
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -367,8 +367,8 @@
         "NombreAgencia": "Agencia LN-03",
         "Zona": "Lima Norte",
         "Monto": 1.2108,
-        "AvanceSemanaPct": 49.71139,
-        "AvanceMesPct": 94.964029
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -376,8 +376,8 @@
         "NombreAgencia": "Agencia LN-04",
         "Zona": "Lima Norte",
         "Monto": 4.8097,
-        "AvanceSemanaPct": 58.31112,
-        "AvanceMesPct": 97.144081
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -385,8 +385,8 @@
         "NombreAgencia": "Agencia LN-05",
         "Zona": "Lima Norte",
         "Monto": 4.984,
-        "AvanceSemanaPct": 128.177312,
-        "AvanceMesPct": 92.568503
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -394,8 +394,8 @@
         "NombreAgencia": "Agencia LN-06",
         "Zona": "Lima Norte",
         "Monto": 1.6509,
-        "AvanceSemanaPct": 80.496011,
-        "AvanceMesPct": 77.380319
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -403,8 +403,8 @@
         "NombreAgencia": "Agencia LN-07",
         "Zona": "Lima Norte",
         "Monto": 3.1716,
-        "AvanceSemanaPct": 53.027116,
-        "AvanceMesPct": 99.451339
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -412,8 +412,8 @@
         "NombreAgencia": "Agencia LN-08",
         "Zona": "Lima Norte",
         "Monto": 1.5453,
-        "AvanceSemanaPct": 110.323052,
-        "AvanceMesPct": 95.453749
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -421,8 +421,8 @@
         "NombreAgencia": "Agencia LN-09",
         "Zona": "Lima Norte",
         "Monto": 1.9876,
-        "AvanceSemanaPct": 91.864831,
-        "AvanceMesPct": 94.6657
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -430,8 +430,8 @@
         "NombreAgencia": "Agencia LN-10",
         "Zona": "Lima Norte",
         "Monto": 0.8317,
-        "AvanceSemanaPct": 63.468729,
-        "AvanceMesPct": 100.287384
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -439,8 +439,8 @@
         "NombreAgencia": "Agencia LN-11",
         "Zona": "Lima Norte",
         "Monto": 0.8024,
-        "AvanceSemanaPct": 52.399299,
-        "AvanceMesPct": 98.829885
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -448,8 +448,8 @@
         "NombreAgencia": "Agencia LN-12",
         "Zona": "Lima Norte",
         "Monto": 1.5088,
-        "AvanceSemanaPct": 77.58505,
-        "AvanceMesPct": 99.700235
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -457,8 +457,8 @@
         "NombreAgencia": "Agencia LN-13",
         "Zona": "Lima Norte",
         "Monto": 1.8048,
-        "AvanceSemanaPct": 181.902144,
-        "AvanceMesPct": 98.497572
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -466,8 +466,8 @@
         "NombreAgencia": "Agencia LN-14",
         "Zona": "Lima Norte",
         "Monto": 0.899,
-        "AvanceSemanaPct": 90.797659,
-        "AvanceMesPct": 91.716745
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -475,8 +475,8 @@
         "NombreAgencia": "Agencia LN-15",
         "Zona": "Lima Norte",
         "Monto": 1.452,
-        "AvanceSemanaPct": 45.153402,
-        "AvanceMesPct": 89.038031
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -484,8 +484,8 @@
         "NombreAgencia": "Agencia LN-16",
         "Zona": "Lima Norte",
         "Monto": 1.1324,
-        "AvanceSemanaPct": 53.166021,
-        "AvanceMesPct": 97.639276
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -493,8 +493,8 @@
         "NombreAgencia": "Agencia LN-17",
         "Zona": "Lima Norte",
         "Monto": 8.471,
-        "AvanceSemanaPct": 224.829142,
-        "AvanceMesPct": 99.958861
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -502,8 +502,8 @@
         "NombreAgencia": "Agencia LN-18",
         "Zona": "Lima Norte",
         "Monto": 2.9918,
-        "AvanceSemanaPct": 109.67557,
-        "AvanceMesPct": 89.3868
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -511,8 +511,8 @@
         "NombreAgencia": "Agencia LN-19",
         "Zona": "Lima Norte",
         "Monto": 0.8136,
-        "AvanceSemanaPct": 64.82399,
-        "AvanceMesPct": 100.652072
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -520,8 +520,8 @@
         "NombreAgencia": "Agencia LN-20",
         "Zona": "Lima Norte",
         "Monto": 4.3924,
-        "AvanceSemanaPct": 136.326225,
-        "AvanceMesPct": 96.876847
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -529,8 +529,8 @@
         "NombreAgencia": "Agencia LN-21",
         "Zona": "Lima Norte",
         "Monto": 1.7074,
-        "AvanceSemanaPct": 74.496108,
-        "AvanceMesPct": 99.45322
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -538,8 +538,8 @@
         "NombreAgencia": "Agencia LN-22",
         "Zona": "Lima Norte",
         "Monto": 1.2394,
-        "AvanceSemanaPct": 99.896684,
-        "AvanceMesPct": 98.343103
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -547,8 +547,8 @@
         "NombreAgencia": "Agencia LSE-01",
         "Zona": "Lima Sur y Este",
         "Monto": 3.5197,
-        "AvanceSemanaPct": 110.700587,
-        "AvanceMesPct": 88.240134
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -556,8 +556,8 @@
         "NombreAgencia": "Agencia LSE-02",
         "Zona": "Lima Sur y Este",
         "Monto": 2.822,
-        "AvanceSemanaPct": 135.397902,
-        "AvanceMesPct": 97.447386
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -565,8 +565,8 @@
         "NombreAgencia": "Agencia LSE-03",
         "Zona": "Lima Sur y Este",
         "Monto": 4.5161,
-        "AvanceSemanaPct": 117.776158,
-        "AvanceMesPct": 99.517476
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -574,8 +574,8 @@
         "NombreAgencia": "Agencia LSE-04",
         "Zona": "Lima Sur y Este",
         "Monto": 1.0916,
-        "AvanceSemanaPct": 69.042923,
-        "AvanceMesPct": 98.732139
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -583,8 +583,8 @@
         "NombreAgencia": "Agencia LSE-05",
         "Zona": "Lima Sur y Este",
         "Monto": 5.7918,
-        "AvanceSemanaPct": 131.543488,
-        "AvanceMesPct": 98.837041
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -592,8 +592,8 @@
         "NombreAgencia": "Agencia LSE-06",
         "Zona": "Lima Sur y Este",
         "Monto": 1.1469,
-        "AvanceSemanaPct": 52.190587,
-        "AvanceMesPct": 94.346009
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -601,8 +601,8 @@
         "NombreAgencia": "Agencia LSE-07",
         "Zona": "Lima Sur y Este",
         "Monto": 4.3307,
-        "AvanceSemanaPct": 169.09441,
-        "AvanceMesPct": 101.732112
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -610,8 +610,8 @@
         "NombreAgencia": "Agencia LSE-08",
         "Zona": "Lima Sur y Este",
         "Monto": 4.0641,
-        "AvanceSemanaPct": 68.717874,
-        "AvanceMesPct": 80.662045
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -619,8 +619,8 @@
         "NombreAgencia": "Agencia LSE-09",
         "Zona": "Lima Sur y Este",
         "Monto": 4.1529,
-        "AvanceSemanaPct": 124.710009,
-        "AvanceMesPct": 97.442364
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -628,8 +628,8 @@
         "NombreAgencia": "Agencia LSE-10",
         "Zona": "Lima Sur y Este",
         "Monto": 1.1988,
-        "AvanceSemanaPct": 83.638093,
-        "AvanceMesPct": 93.26087
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -637,8 +637,8 @@
         "NombreAgencia": "Agencia LSE-11",
         "Zona": "Lima Sur y Este",
         "Monto": 1.7941,
-        "AvanceSemanaPct": 50.594064,
-        "AvanceMesPct": 100.256815
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -646,8 +646,8 @@
         "NombreAgencia": "Agencia LSE-12",
         "Zona": "Lima Sur y Este",
         "Monto": 1.2908,
-        "AvanceSemanaPct": 64.523136,
-        "AvanceMesPct": 98.011883
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -655,8 +655,8 @@
         "NombreAgencia": "Agencia LSE-13",
         "Zona": "Lima Sur y Este",
         "Monto": 5.5993,
-        "AvanceSemanaPct": 115.460847,
-        "AvanceMesPct": 101.548137
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -664,8 +664,8 @@
         "NombreAgencia": "Agencia LSE-14",
         "Zona": "Lima Sur y Este",
         "Monto": 1.3321,
-        "AvanceSemanaPct": 89.728422,
-        "AvanceMesPct": 98.774685
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -673,8 +673,8 @@
         "NombreAgencia": "Agencia LSE-15",
         "Zona": "Lima Sur y Este",
         "Monto": 0.9203,
-        "AvanceSemanaPct": 59.197123,
-        "AvanceMesPct": 92.380124
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -682,8 +682,8 @@
         "NombreAgencia": "Agencia LSE-16",
         "Zona": "Lima Sur y Este",
         "Monto": 0.5948,
-        "AvanceSemanaPct": 88.33564,
-        "AvanceMesPct": 96.626388
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -691,8 +691,8 @@
         "NombreAgencia": "Agencia LSE-17",
         "Zona": "Lima Sur y Este",
         "Monto": 4.8657,
-        "AvanceSemanaPct": 177.16442,
-        "AvanceMesPct": 100.718867
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -700,8 +700,8 @@
         "NombreAgencia": "Agencia LSE-18",
         "Zona": "Lima Sur y Este",
         "Monto": 0.9131,
-        "AvanceSemanaPct": 55.933397,
-        "AvanceMesPct": 70.360857
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -709,8 +709,8 @@
         "NombreAgencia": "Agencia LSE-19",
         "Zona": "Lima Sur y Este",
         "Monto": 3.0049,
-        "AvanceSemanaPct": 107.271709,
-        "AvanceMesPct": 91.217009
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -718,8 +718,8 @@
         "NombreAgencia": "Agencia LSE-20",
         "Zona": "Lima Sur y Este",
         "Monto": 1.0243,
-        "AvanceSemanaPct": 70.144431,
-        "AvanceMesPct": 95.14661
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -727,8 +727,8 @@
         "NombreAgencia": "Agencia LSE-21",
         "Zona": "Lima Sur y Este",
         "Monto": 4.958,
-        "AvanceSemanaPct": 126.890101,
-        "AvanceMesPct": 99.441607
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -736,8 +736,8 @@
         "NombreAgencia": "Agencia LSE-22",
         "Zona": "Lima Sur y Este",
         "Monto": 3.7371,
-        "AvanceSemanaPct": 120.521571,
-        "AvanceMesPct": 94.829588
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -745,8 +745,8 @@
         "NombreAgencia": "Agencia LSE-23",
         "Zona": "Lima Sur y Este",
         "Monto": 2.6931,
-        "AvanceSemanaPct": 114.437309,
-        "AvanceMesPct": 89.138169
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -754,8 +754,8 @@
         "NombreAgencia": "Agencia LSE-24",
         "Zona": "Lima Sur y Este",
         "Monto": 1.8727,
-        "AvanceSemanaPct": 60.465533,
-        "AvanceMesPct": 96.893538
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -763,8 +763,8 @@
         "NombreAgencia": "Agencia NOR-01",
         "Zona": "Norte",
         "Monto": 1.0859,
-        "AvanceSemanaPct": 124.832397,
-        "AvanceMesPct": 97.25983
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -772,8 +772,8 @@
         "NombreAgencia": "Agencia NOR-02",
         "Zona": "Norte",
         "Monto": 1.7472,
-        "AvanceSemanaPct": 66.376101,
-        "AvanceMesPct": 101.12269
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -781,8 +781,8 @@
         "NombreAgencia": "Agencia NOR-03",
         "Zona": "Norte",
         "Monto": 3.642,
-        "AvanceSemanaPct": 174.351275,
-        "AvanceMesPct": 97.141474
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -790,8 +790,8 @@
         "NombreAgencia": "Agencia NOR-04",
         "Zona": "Norte",
         "Monto": 2.0625,
-        "AvanceSemanaPct": 56.296177,
-        "AvanceMesPct": 90.206947
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -799,8 +799,8 @@
         "NombreAgencia": "Agencia NOR-05",
         "Zona": "Norte",
         "Monto": 2.2308,
-        "AvanceSemanaPct": 45.891148,
-        "AvanceMesPct": 100.82609
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -808,8 +808,8 @@
         "NombreAgencia": "Agencia NOR-06",
         "Zona": "Norte",
         "Monto": 1.1899,
-        "AvanceSemanaPct": 84.74111,
-        "AvanceMesPct": 95.014162
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -817,8 +817,8 @@
         "NombreAgencia": "Agencia NOR-07",
         "Zona": "Norte",
         "Monto": 1.3995,
-        "AvanceSemanaPct": 86.556465,
-        "AvanceMesPct": 98.949285
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -826,8 +826,8 @@
         "NombreAgencia": "Agencia NOR-08",
         "Zona": "Norte",
         "Monto": 2.3003,
-        "AvanceSemanaPct": 67.824991,
-        "AvanceMesPct": 78.312169
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -835,8 +835,8 @@
         "NombreAgencia": "Agencia NOR-09",
         "Zona": "Norte",
         "Monto": 4.0265,
-        "AvanceSemanaPct": 154.627496,
-        "AvanceMesPct": 90.302419
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -844,8 +844,8 @@
         "NombreAgencia": "Agencia NOR-10",
         "Zona": "Norte",
         "Monto": 0.9807,
-        "AvanceSemanaPct": 27.913421,
-        "AvanceMesPct": 85.689251
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -853,8 +853,8 @@
         "NombreAgencia": "Agencia NOR-11",
         "Zona": "Norte",
         "Monto": 0.752,
-        "AvanceSemanaPct": 100.602007,
-        "AvanceMesPct": 98.849498
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -862,8 +862,8 @@
         "NombreAgencia": "Agencia NOR-12",
         "Zona": "Norte",
         "Monto": 2.6016,
-        "AvanceSemanaPct": 136.638655,
-        "AvanceMesPct": 90.527836
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -871,8 +871,8 @@
         "NombreAgencia": "Agencia NOR-13",
         "Zona": "Norte",
         "Monto": 11.4366,
-        "AvanceSemanaPct": 112.062604,
-        "AvanceMesPct": 96.995061
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -880,8 +880,8 @@
         "NombreAgencia": "Agencia NOR-14",
         "Zona": "Norte",
         "Monto": 8.1901,
-        "AvanceSemanaPct": 194.351388,
-        "AvanceMesPct": 100.851477
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -889,8 +889,8 @@
         "NombreAgencia": "Agencia NOR-15",
         "Zona": "Norte",
         "Monto": 5.1545,
-        "AvanceSemanaPct": 165.843778,
-        "AvanceMesPct": 91.164207
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -898,8 +898,8 @@
         "NombreAgencia": "Agencia NOR-16",
         "Zona": "Norte",
         "Monto": 3.7243,
-        "AvanceSemanaPct": 94.242696,
-        "AvanceMesPct": 97.481712
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -907,8 +907,8 @@
         "NombreAgencia": "Agencia NOR-17",
         "Zona": "Norte",
         "Monto": 1.158,
-        "AvanceSemanaPct": 53.473826,
-        "AvanceMesPct": 94.405776
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -916,8 +916,8 @@
         "NombreAgencia": "Agencia NOR-18",
         "Zona": "Norte",
         "Monto": 4.6299,
-        "AvanceSemanaPct": 69.069247,
-        "AvanceMesPct": 88.939765
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -925,8 +925,8 @@
         "NombreAgencia": "Agencia NOR-19",
         "Zona": "Norte",
         "Monto": 1.9749,
-        "AvanceSemanaPct": 140.212993,
-        "AvanceMesPct": 99.376997
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -934,8 +934,8 @@
         "NombreAgencia": "Agencia NOR-20",
         "Zona": "Norte",
         "Monto": 3.0243,
-        "AvanceSemanaPct": 53.313194,
-        "AvanceMesPct": 87.620904
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -943,8 +943,8 @@
         "NombreAgencia": "Agencia SUR-01",
         "Zona": "Sur",
         "Monto": 2.856,
-        "AvanceSemanaPct": 84.119769,
-        "AvanceMesPct": 95.580941
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -952,8 +952,8 @@
         "NombreAgencia": "Agencia SUR-02",
         "Zona": "Sur",
         "Monto": 2.6638,
-        "AvanceSemanaPct": 106.163057,
-        "AvanceMesPct": 98.145431
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -961,8 +961,8 @@
         "NombreAgencia": "Agencia SUR-03",
         "Zona": "Sur",
         "Monto": 4.6581,
-        "AvanceSemanaPct": 178.390488,
-        "AvanceMesPct": 97.491296
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -970,8 +970,8 @@
         "NombreAgencia": "Agencia SUR-04",
         "Zona": "Sur",
         "Monto": 2.6449,
-        "AvanceSemanaPct": 154.01747,
-        "AvanceMesPct": 100.956591
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -979,8 +979,8 @@
         "NombreAgencia": "Agencia SUR-05",
         "Zona": "Sur",
         "Monto": 5.7305,
-        "AvanceSemanaPct": 69.146684,
-        "AvanceMesPct": 91.287077
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -988,8 +988,8 @@
         "NombreAgencia": "Agencia SUR-06",
         "Zona": "Sur",
         "Monto": 6.9121,
-        "AvanceSemanaPct": 186.05239,
-        "AvanceMesPct": 97.76559
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -997,8 +997,8 @@
         "NombreAgencia": "Agencia SUR-07",
         "Zona": "Sur",
         "Monto": 2.1407,
-        "AvanceSemanaPct": 99.490668,
-        "AvanceMesPct": 94.557266
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1006,8 +1006,8 @@
         "NombreAgencia": "Agencia SUR-08",
         "Zona": "Sur",
         "Monto": 6.4676,
-        "AvanceSemanaPct": 78.866832,
-        "AvanceMesPct": 94.567094
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1015,8 +1015,8 @@
         "NombreAgencia": "Agencia SUR-09",
         "Zona": "Sur",
         "Monto": 4.0802,
-        "AvanceSemanaPct": 124.217314,
-        "AvanceMesPct": 93.787086
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1024,8 +1024,8 @@
         "NombreAgencia": "Agencia SUR-10",
         "Zona": "Sur",
         "Monto": 4.0259,
-        "AvanceSemanaPct": 116.849785,
-        "AvanceMesPct": 99.025106
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1033,8 +1033,8 @@
         "NombreAgencia": "Agencia SUR-11",
         "Zona": "Sur",
         "Monto": 0.6722,
-        "AvanceSemanaPct": 21.641825,
-        "AvanceMesPct": 97.253796
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1042,8 +1042,8 @@
         "NombreAgencia": "Agencia SUR-12",
         "Zona": "Sur",
         "Monto": 3.2315,
-        "AvanceSemanaPct": 96.499348,
-        "AvanceMesPct": 94.13651
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1051,8 +1051,8 @@
         "NombreAgencia": "Agencia SUR-13",
         "Zona": "Sur",
         "Monto": 2.3479,
-        "AvanceSemanaPct": 149.701633,
-        "AvanceMesPct": 93.036705
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1060,8 +1060,8 @@
         "NombreAgencia": "Agencia SUR-14",
         "Zona": "Sur",
         "Monto": 0.6511,
-        "AvanceSemanaPct": 55.915683,
-        "AvanceMesPct": 64.415536
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1069,8 +1069,8 @@
         "NombreAgencia": "Agencia SUR-15",
         "Zona": "Sur",
         "Monto": 3.6801,
-        "AvanceSemanaPct": 106.039476,
-        "AvanceMesPct": 101.16842
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2025-S39",
@@ -1078,8 +1078,8 @@
         "NombreAgencia": "Agencia SUR-16",
         "Zona": "Sur",
         "Monto": 2.9138,
-        "AvanceSemanaPct": 73.881439,
-        "AvanceMesPct": 95.358985
+        "AvanceSemanaPct": null,
+        "AvanceMesPct": null
       },
       {
         "Clave": "2026-S31",

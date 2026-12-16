@@ -18,6 +18,7 @@ WITH Dia AS (
 , Semana AS (
     SELECT
         ISOYEAR(Fecha) || '-S' || LPAD(CAST(WEEKOFYEAR(Fecha) AS VARCHAR), 2, '0') AS Clave
+        , ISOYEAR(Fecha) = 2026 AS ConMeta
         , MIN(Fecha) AS Inicio
         , LEAST(MAX(Fecha), DATE '2026-09-30') AS Corte
         , DATE_TRUNC('month', MAX(Fecha) FILTER (WHERE EsDiaHabil AND Fecha <= DATE '2026-09-30')) AS InicioMes
@@ -97,10 +98,12 @@ SELECT
     , age.NombreAgencia
     , age.Zona
     , agr.Monto
-    , 100 * agr.Monto / NULLIF(agr.Meta, 0) AS AvanceSemanaPct
-    , 100 * agr.MontoMes / NULLIF(agr.MetaMes, 0) AS AvanceMesPct
+    , IF(sem.ConMeta, 100 * agr.Monto / NULLIF(agr.Meta, 0), NULL) AS AvanceSemanaPct
+    , IF(sem.ConMeta, 100 * agr.MontoMes / NULLIF(agr.MetaMes, 0), NULL) AS AvanceMesPct
 FROM Agregado AS agr
 INNER JOIN banca_dim_agencia AS age
     ON agr.IdAgencia = age.IdAgencia
+INNER JOIN Semana AS sem
+    ON agr.Clave = sem.Clave
 WHERE NOT age.EsSede
 ORDER BY agr.Clave, age.CodigoAgencia
