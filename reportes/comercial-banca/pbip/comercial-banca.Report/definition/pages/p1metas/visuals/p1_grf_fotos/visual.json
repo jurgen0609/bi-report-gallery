@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_grf_fotos",
   "position": {
-    "x": 272,
+    "x": 260,
     "y": 306,
     "z": 5020,
-    "height": 272,
-    "width": 1624,
+    "height": 286,
+    "width": 1648,
     "tabOrder": 5020
   },
   "visual": {
@@ -83,11 +83,56 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Foto Paleta"
+                  "Property": "Foto Avance"
                 }
               },
-              "queryRef": "Medidas.Foto Paleta",
-              "nativeQueryRef": "Foto Paleta",
+              "queryRef": "Medidas.Foto Avance",
+              "nativeQueryRef": "Foto Avance",
+              "displayName": "Avance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Foto Variacion"
+                }
+              },
+              "queryRef": "Medidas.Foto Variacion",
+              "nativeQueryRef": "Foto Variacion",
+              "displayName": "Variacion"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Foto Contexto"
+                }
+              },
+              "queryRef": "Medidas.Foto Contexto",
+              "nativeQueryRef": "Foto Contexto",
+              "displayName": "Contexto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "CO Paleta Metas"
+                }
+              },
+              "queryRef": "Medidas.CO Paleta Metas",
+              "nativeQueryRef": "CO Paleta Metas",
               "displayName": "Paleta"
             }
           ]
@@ -108,7 +153,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Los 4 productos con su foto y lo desembolsado en la semana. Un clic filtra la página; otro lo quita.\",\"padding\":0,\"autosize\":{\"type\":\"none\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila0\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 ? split(fila0.Paleta, \\u0027;\\u0027) : [\\u0027#112228\\u0027, \\u0027#4C5E65\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#07657D\\u0027]\"},{\"name\":\"anchoTarjeta\",\"value\":397},{\"name\":\"paso\",\"value\":409},{\"name\":\"yTarjeta\",\"value\":36}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"tarjetas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"formula\",\"as\":\"x0\",\"expr\":\"(datum.Orden - 1) * paso\"},{\"type\":\"formula\",\"as\":\"elegida\",\"expr\":\"datum.__selected__ == \\u0027on\\u0027\"}]}],\"marks\":[{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"value\":22},\"text\":{\"value\":\"Por producto\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":17},\"fontWeight\":{\"value\":600},\"fill\":{\"signal\":\"pal[0]\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"field\":\"x0\"},\"width\":{\"signal\":\"anchoTarjeta\"},\"y\":{\"signal\":\"yTarjeta\"},\"height\":{\"value\":234},\"cornerRadius\":{\"value\":12},\"fill\":{\"signal\":\"pal[2]\"},\"stroke\":{\"signal\":\"pal[3]\"},\"strokeWidth\":{\"signal\":\"datum.elegida ? 2 : 0\"}}}},{\"type\":\"image\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 2\"},\"y\":{\"signal\":\"yTarjeta + 2\"},\"width\":{\"signal\":\"anchoTarjeta - 4\"},\"height\":{\"value\":110},\"aspect\":{\"value\":false},\"url\":{\"field\":\"Foto\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 142\"},\"text\":{\"field\":\"Producto\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":15},\"fontWeight\":{\"signal\":\"datum.elegida ? 600 : 400\"},\"fill\":{\"signal\":\"pal[0]\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 178\"},\"text\":{\"signal\":\"format(datum.Monto, \\u0027,.1f\\u0027) + \\u0027 M\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":26},\"fontWeight\":{\"value\":\"bold\"},\"fill\":{\"signal\":\"pal[0]\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"tarjetas\"},\"encode\":{\"update\":{\"x\":{\"field\":\"x0\"},\"width\":{\"signal\":\"anchoTarjeta\"},\"y\":{\"signal\":\"yTarjeta\"},\"height\":{\"value\":234},\"fill\":{\"signal\":\"pal[2]\"},\"fillOpacity\":{\"value\":0.001},\"cursor\":{\"value\":\"pointer\"},\"tooltip\":{\"signal\":\"{\\u0027Producto\\u0027: datum.Producto, \\u0027Desembolsado\\u0027: format(datum.Monto, \\u0027,.1f\\u0027) + \\u0027 M\\u0027}\"}}}}]}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Los 4 productos con su foto, lo desembolsado en la semana, su avance y la variación contra el año pasado. Un clic filtra la página; otro lo quita.\",\"padding\":0,\"autosize\":{\"type\":\"none\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila0\",\"update\":\"length(data(\\u0027dataset\\u0027)) > 0 ? data(\\u0027dataset\\u0027)[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 && fila0.Paleta ? split(fila0.Paleta, \\u0027;\\u0027) : [\\u0027#112228\\u0027, \\u0027#4C5E65\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#D8E2E5\\u0027, \\u0027#F1F7F9\\u0027, \\u0027#07657D\\u0027, \\u0027#7697A2\\u0027, \\u0027#07657D\\u0027, \\u0027#1C7355\\u0027, \\u0027#B83A28\\u0027, \\u0027#7697A2\\u0027, \\u0027#D6F0FA\\u0027, \\u0027#003948\\u0027, \\u0027#FFFFFF\\u0027, \\u0027#E0F7E9\\u0027, \\u0027#FEEBE8\\u0027, \\u0027#07657D\\u0027]\"},{\"name\":\"ctx\",\"update\":\"fila0 ? split(fila0.Contexto, \\u0027|\\u0027) : [\\u00271\\u0027, \\u00271\\u0027, \\u0027Por producto\\u0027]\"},{\"name\":\"conMeta\",\"update\":\"ctx[0] == \\u00271\\u0027\"},{\"name\":\"conPy\",\"update\":\"ctx[1] == \\u00271\\u0027\"},{\"name\":\"yTarjeta\",\"value\":36}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"datos_tarjetas\",\"source\":\"dataset\",\"transform\":[{\"type\":\"formula\",\"as\":\"x0\",\"expr\":\"12 + (datum.Orden - 1) * 409\"},{\"type\":\"formula\",\"as\":\"elegida\",\"expr\":\"datum.__selected__ == \\u0027on\\u0027\"},{\"type\":\"formula\",\"as\":\"atenuada\",\"expr\":\"datum.__selected__ == \\u0027off\\u0027\"},{\"type\":\"formula\",\"as\":\"largo\",\"expr\":\"conMeta ? datum.Avance : datum.Monto\"},{\"type\":\"joinaggregate\",\"ops\":[\"max\"],\"fields\":[\"largo\"],\"as\":[\"mayor\"]},{\"type\":\"formula\",\"as\":\"techo\",\"expr\":\"conMeta ? max(110, datum.mayor + 4) : max(datum.mayor * 1.05, 0.001)\"}]}],\"marks\":[{\"type\":\"text\",\"name\":\"encabezado\",\"encode\":{\"update\":{\"x\":{\"signal\":\"12\"},\"y\":{\"signal\":\"14\"},\"text\":{\"signal\":\"ctx[2]\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":16},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[0]\"},\"fontWeight\":{\"value\":600}}}},{\"type\":\"text\",\"name\":\"pista_uso\",\"encode\":{\"update\":{\"x\":{\"signal\":\"1636\"},\"y\":{\"signal\":\"16\"},\"text\":{\"signal\":\"\\u0027Un clic en la foto filtra la página; otro lo quita\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rect\",\"name\":\"sombra1\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 - 1\"},\"y\":{\"signal\":\"yTarjeta + 6 - 1\"},\"width\":{\"signal\":\"397 + 2\"},\"height\":{\"signal\":\"234 + 2\"},\"fill\":{\"signal\":\"pal[0]\"},\"cornerRadius\":{\"value\":13},\"fillOpacity\":{\"value\":0.011}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"sombra3\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 - 3\"},\"y\":{\"signal\":\"yTarjeta + 6 - 3\"},\"width\":{\"signal\":\"397 + 6\"},\"height\":{\"signal\":\"234 + 6\"},\"fill\":{\"signal\":\"pal[0]\"},\"cornerRadius\":{\"value\":15},\"fillOpacity\":{\"value\":0.011}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"sombra5\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 - 5\"},\"y\":{\"signal\":\"yTarjeta + 6 - 5\"},\"width\":{\"signal\":\"397 + 10\"},\"height\":{\"signal\":\"234 + 10\"},\"fill\":{\"signal\":\"pal[0]\"},\"cornerRadius\":{\"value\":17},\"fillOpacity\":{\"value\":0.011}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"sombra7\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 - 7\"},\"y\":{\"signal\":\"yTarjeta + 6 - 7\"},\"width\":{\"signal\":\"397 + 14\"},\"height\":{\"signal\":\"234 + 14\"},\"fill\":{\"signal\":\"pal[0]\"},\"cornerRadius\":{\"value\":19},\"fillOpacity\":{\"value\":0.011}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"sombra9\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 - 9\"},\"y\":{\"signal\":\"yTarjeta + 6 - 9\"},\"width\":{\"signal\":\"397 + 18\"},\"height\":{\"signal\":\"234 + 18\"},\"fill\":{\"signal\":\"pal[0]\"},\"cornerRadius\":{\"value\":21},\"fillOpacity\":{\"value\":0.011}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"tarjeta\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0\"},\"y\":{\"signal\":\"yTarjeta\"},\"width\":{\"signal\":\"397\"},\"height\":{\"signal\":\"234\"},\"fill\":{\"signal\":\"pal[2]\"},\"cornerRadius\":{\"value\":12}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"group\",\"name\":\"marco_foto\",\"from\":{\"data\":\"datos_tarjetas\"},\"encode\":{\"update\":{\"x\":{\"field\":\"x0\"},\"y\":{\"signal\":\"yTarjeta\"},\"width\":{\"value\":397},\"height\":{\"value\":234},\"cornerRadius\":{\"value\":12},\"clip\":{\"value\":true}}},\"marks\":[{\"type\":\"image\",\"name\":\"foto\",\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"value\":0},\"width\":{\"value\":397},\"height\":{\"value\":112},\"aspect\":{\"value\":false},\"url\":{\"signal\":\"parent.Foto\"},\"opacity\":{\"signal\":\"parent.atenuada ? 0.45 : 1\"}}}}]},{\"type\":\"text\",\"name\":\"nombre\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 133\"},\"text\":{\"signal\":\"datum.Producto\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":15},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"datum.atenuada ? pal[1] : pal[0]\"},\"fontWeight\":{\"value\":600}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"symbol\",\"name\":\"casilla\",\"from\":{\"data\":\"datos_tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 370\"},\"y\":{\"signal\":\"yTarjeta + 133\"},\"shape\":{\"value\":\"circle\"},\"size\":{\"signal\":\"datum.elegida ? 169 : 272\"},\"fill\":{\"signal\":\"pal[2]\"},\"stroke\":{\"signal\":\"datum.elegida ? pal[16] : pal[10]\"},\"strokeWidth\":{\"signal\":\"datum.elegida ? 5 : 1.5\"}}}},{\"type\":\"text\",\"name\":\"monto\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 163\"},\"text\":{\"signal\":\"format(datum.Monto, \\u0027,.1f\\u0027)\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":22},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"datum.atenuada ? pal[1] : pal[0]\"},\"fontWeight\":{\"value\":\"bold\"}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"text\",\"name\":\"unidad\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18 + (length(format(datum.Monto, \\u0027,.1f\\u0027)) * 11.9 - 6.5) + 3\"},\"y\":{\"signal\":\"yTarjeta + 167\"},\"text\":{\"signal\":\"\\u0027M\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"},\"fontWeight\":{\"value\":600}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"text\",\"name\":\"avance\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18 + (length(format(datum.Monto, \\u0027,.1f\\u0027)) * 11.9 - 6.5) + 24\"},\"y\":{\"signal\":\"yTarjeta + 166\"},\"text\":{\"signal\":\"conMeta ? format(datum.Avance, \\u0027,.1f\\u0027) + \\u0027 % de su meta\\u0027 : \\u00272025 no tiene meta\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"pista\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 182\"},\"width\":{\"signal\":\"361\"},\"height\":{\"signal\":\"8\"},\"fill\":{\"signal\":\"pal[11]\"},\"cornerRadius\":{\"value\":4},\"fillOpacity\":{\"signal\":\"datum.atenuada ? 0.45 : 1\"}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"barra\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 182\"},\"width\":{\"signal\":\"361 * min(1, datum.largo / datum.techo)\"},\"height\":{\"signal\":\"8\"},\"fill\":{\"signal\":\"datum.elegida ? pal[5] : pal[10]\"},\"cornerRadius\":{\"value\":4},\"fillOpacity\":{\"signal\":\"datum.atenuada ? 0.45 : 1\"}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rule\",\"name\":\"meta\",\"from\":{\"data\":\"datos_tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18 + 361 * 100 / datum.techo\"},\"y\":{\"signal\":\"yTarjeta + 177\"},\"y2\":{\"signal\":\"yTarjeta + 195\"},\"stroke\":{\"signal\":\"pal[0]\"},\"strokeWidth\":{\"value\":1.5},\"strokeDash\":{\"value\":[3,2]},\"opacity\":{\"signal\":\"conMeta ? (datum.atenuada ? 0.45 : 1) : 0\"}}}},{\"type\":\"text\",\"name\":\"pie\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 18\"},\"y\":{\"signal\":\"yTarjeta + 212\"},\"text\":{\"signal\":\"\\u0027contra el año pasado\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"pal[1]\"}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"chip\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 379 - ((abs((datum.Variacion == null ? 0 : datum.Variacion)) < 0.05 ? 0 : 15) + length(format(abs((datum.Variacion == null ? 0 : datum.Variacion)), \\u0027,.1f\\u0027)) * 6.3 + 34)\"},\"y\":{\"signal\":\"yTarjeta + 200\"},\"width\":{\"signal\":\"((abs((datum.Variacion == null ? 0 : datum.Variacion)) < 0.05 ? 0 : 15) + length(format(abs((datum.Variacion == null ? 0 : datum.Variacion)), \\u0027,.1f\\u0027)) * 6.3 + 34)\"},\"height\":{\"signal\":\"24\"},\"fill\":{\"signal\":\"abs((datum.Variacion == null ? 0 : datum.Variacion)) < 0.05 ? pal[4] : ((datum.Variacion == null ? 0 : datum.Variacion) > 0 ? pal[14] : pal[15])\"},\"cornerRadius\":{\"value\":12},\"opacity\":{\"signal\":\"conPy ? 1 : 0\"}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"text\",\"name\":\"chip_texto\",\"encode\":{\"update\":{\"x\":{\"signal\":\"conPy ? datum.x0 + 379 - ((abs((datum.Variacion == null ? 0 : datum.Variacion)) < 0.05 ? 0 : 15) + length(format(abs((datum.Variacion == null ? 0 : datum.Variacion)), \\u0027,.1f\\u0027)) * 6.3 + 34) / 2 : datum.x0 + 379\"},\"y\":{\"signal\":\"yTarjeta + 212\"},\"text\":{\"signal\":\"conPy ? (abs((datum.Variacion == null ? 0 : datum.Variacion)) < 0.05 ? \\u0027\\u0027 : ((datum.Variacion == null ? 0 : datum.Variacion) > 0 ? \\u0027▲ \\u0027 : \\u0027▼ \\u0027)) + format(abs((datum.Variacion == null ? 0 : datum.Variacion)), \\u0027,.1f\\u0027) + \\u0027 %\\u0027 : \\u0027sin comparación\\u0027\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"signal\":\"conPy ? 12.5 : 13\"},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"!conPy ? pal[1] : (abs((datum.Variacion == null ? 0 : datum.Variacion)) < 0.05 ? pal[1] : ((datum.Variacion == null ? 0 : datum.Variacion) > 0 ? pal[8] : pal[9]))\"},\"fontWeight\":{\"signal\":\"conPy ? 600 : 400\"},\"align\":{\"signal\":\"conPy ? \\u0027center\\u0027 : \\u0027right\\u0027\"}}},\"from\":{\"data\":\"datos_tarjetas\"}},{\"type\":\"rect\",\"name\":\"borde_elegida\",\"from\":{\"data\":\"datos_tarjetas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0 + 1\"},\"y\":{\"signal\":\"yTarjeta + 1\"},\"width\":{\"value\":395},\"height\":{\"value\":232},\"cornerRadius\":{\"value\":11},\"stroke\":{\"signal\":\"pal[16]\"},\"strokeWidth\":{\"signal\":\"datum.elegida ? 2 : 0\"}}}},{\"type\":\"rect\",\"name\":\"zona_clic\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x0\"},\"y\":{\"signal\":\"yTarjeta\"},\"width\":{\"signal\":\"397\"},\"height\":{\"signal\":\"234\"},\"fill\":{\"signal\":\"pal[2]\"},\"fillOpacity\":{\"value\":0.001},\"cursor\":{\"value\":\"pointer\"},\"tooltip\":{\"signal\":\"{\\u0027Producto\\u0027: datum.Producto, \\u0027Desembolsado\\u0027: format(datum.Monto, \\u0027,.1f\\u0027) + \\u0027 M\\u0027}\"}}},\"from\":{\"data\":\"datos_tarjetas\"}}]}'"
                 }
               }
             },
@@ -184,14 +229,14 @@
             "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "272D"
+                  "Value": "286D"
                 }
               }
             },
             "viewportWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "1624D"
+                  "Value": "1648D"
                 }
               }
             },

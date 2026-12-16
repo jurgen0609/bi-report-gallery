@@ -237,6 +237,31 @@
       "source": "p1_grf_embudo",
       "target": "p1_txt_titular",
       "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_grf_fotos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_txt_tasas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_fotos",
+      "target": "p1_txt_tasas",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_txt_tasas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_txt_tasas",
+      "type": "NoFilter"
     }
   ]
 }
