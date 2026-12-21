@@ -29,14 +29,13 @@
   "prototipo": {
     "datos": "reportes/finanzas-banca/diseno/prototipo/datos.json",
     "claves": {
-      "cierre": "Concepto",
-      "contexto_puente": "Concepto",
-      "desembolsos_mensual": "Mes",
-      "indicadores": "Indicador",
-      "mora_producto": "Producto",
-      "puente": "Paso",
-      "resultado": "Rubro",
-      "utilidad_mensual": "Mes"
+      "cartera_producto": ["Mes", "Producto"],
+      "cierre": "Mes",
+      "contexto_puente": ["Mes", "Concepto"],
+      "indicadores": ["Mes", "Indicador"],
+      "puente": ["Mes", "Paso"],
+      "resultado": ["Mes", "Producto", "Rubro"],
+      "utilidad_mensual": ["Producto", "Mes"]
     },
     "omitir": ["cifras", "Orden", "EsTotal", "Signo"]
   }

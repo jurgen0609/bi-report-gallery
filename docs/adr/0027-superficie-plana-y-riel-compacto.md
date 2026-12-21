@@ -16,7 +16,10 @@ que Comercial en otro color: riel de 248 px, fila de tarjetas con foto y paneles
   - `superficie: "plana"`: los visuales van sobre el lienzo, sin fondo, borde ni sombra. Separan el aire y una línea.
   - `riel: "compacto"`: marca y páginas numeradas en 88 px, y los filtros en una fila bajo el titular. Sin la clave, el
     riel es el ancho.
-- Con el riel compacto, la página activa y los botones van en `tinta`: el color de la marca queda para los datos.
+  - `riel: "iconos"` (2026-12-21): el compacto con un ícono y su nombre por página, y la cabecera con el nombre de la
+    página, el del reporte debajo, un filete y el titular.
+- Con el riel compacto, la página activa y los botones van en `tinta`: el color de la marca queda para los datos. Con
+  íconos, la página activa va en `accion`, con una barra de `tinta` contra el borde: se reconoce de un vistazo.
 - El contenedor explícito del ADR 0026 se sigue generando; en la superficie plana sale con `show` en `false`. Un overlay
   pinta su propio fondo dentro del visual.
 - Se conserva el marco común: marca, páginas numeradas con la activa llena, «Restablecer filtros» y «¿Cómo leer?» arriba
@@ -26,7 +29,7 @@ que Comercial en otro color: riel de 248 px, fila de tarjetas con foto y paneles
 
 - Cambiar solo la paleta: el esqueleto seguía siendo el mismo.
 - Dibujar el marco de Deserción a mano: se pierde la fuente única y la medición del texto.
-- Un riel de íconos: no muestra el número ni el nombre de la página.
+- Un riel de íconos sin texto: no muestra el nombre de la página.
 
 ## Consecuencias
 

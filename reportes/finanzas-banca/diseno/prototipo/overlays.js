@@ -1,144 +1,146 @@
-// Propósito : dibuja los dos overlays del reporte: «¿Cómo leer?» (notación y lecturas que confunden) y
-//             «Origen y cifras de control» (semilla, series del BCRP y C1 a C12 en cada cálculo).
-// Entradas  : datos.json (cifras, cuadre y origen) y los colores de los tokens.
-// Salidas   : el marcado de cada overlay, en coordenadas del lienzo de 1920x1080.
+// Propósito : dibuja «¿Cómo leer?», con marcadores numerados sobre la página y un panel a la derecha con la misma
+//             numeración; en la página de las fotos, el panel cierra con sus autores.
+// Entradas  : la página activa y fotos/fotos.json.
+// Salidas   : el marcado del overlay, en coordenadas del lienzo de 1920x1080.
 
-import { FECHA_CORTE, caja, escapar, formatear } from "./comun.js";
+import { ANIO, caja, escapar } from "./comun.js";
 
-const ZONA_LEER = { x: 1320, y: 72, w: 600, h: 1008 };
-const ZONA_ORIGEN = { x: 260, y: 110, w: 1400, h: 880 };
-const SECCIONES_LEER = [
-  {
-    titulo: "Notación",
-    texto:
-      "AC es el real, en sólido. PL es el plan aprobado, en contorno. PY es el año anterior, en gris. FC es el forecast " +
-      "de cierre, rayado o punteado. La notación está inspirada en IBCS; no está certificada.",
-  },
-  {
-    titulo: "Verde y rojo",
-    texto:
-      "El color dice si la cifra mejora o empeora, no su signo: en la morosidad y la eficiencia, bajar es mejorar. " +
-      "El signo y el lado de la barra dicen lo mismo, así que la página se lee también sin color.",
-  },
-  {
-    titulo: "El puente",
-    texto:
-      "Arranca en la utilidad del plan, suma cada palanca y termina en el real. El eje empieza en 1,100, con la marca " +
-      "de corte a la izquierda: desde cero, palancas de pocos millones sobre una utilidad de más de mil no se verían.",
-  },
-  {
-    titulo: "Una barra roja junto a una tarjeta en verde",
-    texto:
-      "Gastos resta porque el gasto operativo va sobre el plan; la eficiencia mejora porque los ingresos " +
-      "crecieron más que el gasto. Volumen resta porque mide el saldo promedio del año, y la tarjeta de colocaciones " +
-      "mira solo el saldo del mes de cierre: un saldo que empezó bajo el plan y lo pasó después da las dos lecturas.",
-  },
-  {
-    titulo: "El forecast y el T4",
-    texto:
-      "De enero a setiembre, el forecast es el real. De octubre a diciembre, es el plan de cada línea por la razón entre " +
-      "real y plan acumulada del año. Finanzas lo publica al cierre de setiembre: con un mes de cierre anterior, el " +
-      "cierre muestra el real al mes y el plan del resto. El plan del T4 lleva otros ingresos que el año no ha tenido: " +
-      "el panel de cierre muestra cuánto pesan.",
-  },
-  {
-    titulo: "Hasta dónde baja el plan",
-    texto:
-      "El plan es mensual, por agencia y producto. No baja a segmento ni a ejecutivo: a ese nivel el reporte muestra " +
-      "el real y dice que no hay plan, nunca lo reparte en silencio.",
-  },
-];
-const DESCRIPCIONES_CIFRA = {
-  c01_utilidad_ac_ene_set_2026: "C1 Utilidad AC, ene. a set. 2026",
-  c02_utilidad_ac_ene_set_2025: "C2 Utilidad AC, ene. a set. 2025",
-  c03_utilidad_ac_2025: "C3 Utilidad AC de 2025",
-  c04_colocaciones_set_2026: "C4 Colocaciones AC, set. 2026",
-  c05_cartera_atrasada_set_2026: "C5 Cartera atrasada AC, set. 2026",
-  c06_eficiencia_ac_pct: "C6 Eficiencia AC (%)",
-  c07_colocaciones_pl_set_2026: "C7 Colocaciones PL, set. 2026",
-  c07_eficiencia_pl_pct: "C7 Eficiencia PL (%)",
-  c07_morosidad_pl_pct: "C7 Morosidad PL (%)",
-  c07_utilidad_pl_2025: "C7 Utilidad PL de 2025",
-  c07_utilidad_pl_2026: "C7 Utilidad PL de 2026",
-  c07_utilidad_pl_ene_set_2026: "C7 Utilidad PL, ene. a set. 2026",
-  c08_patrimonio_ac_set_2026: "C8 Patrimonio AC, set. 2026",
-  c09_plan_prorrateado_ene_set_2026: "C9 Plan prorrateado por día",
-  c10_brecha_utilidad: "C10 Brecha de utilidad",
-  c10_gastos: "C10 Palanca gastos",
-  c10_mix: "C10 Palanca mix",
-  c10_otros: "C10 Palanca otros",
-  c10_riesgo: "C10 Palanca riesgo de crédito",
-  c10_tasa: "C10 Palanca tasa",
-  c10_volumen: "C10 Palanca volumen",
-  c11_desembolsos_filas_ene_set_2026: "C11 Desembolsos, filas",
-  c11_desembolsos_monto_ene_set_2026: "C11 Desembolsos, monto",
-  c12_utilidad_fc_ene_set_2026: "C12 Utilidad FC, ene. a set. 2026",
+const ZONA_PANEL_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
+const LICENCIA_CON_AUTOR = "by 2.0";
+const PAGINA_CON_FOTOS = "p2";
+const LADO_MARCADOR = 28;
+const TEXTO_GUIA = "Los números coinciden con los marcadores sobre la página.";
+const ENTRADA_FILTROS = {
+  bloque: { x: 112, y: 96 },
+  titulo: "Filtros y período",
+  texto:
+    "El mes cambia las 2 páginas: los flujos se suman desde enero y los saldos son los del cierre. La línea junto a " +
+    "los filtros dice qué período se muestra. «Restablecer filtros» vuelve a setiembre y quita el producto.",
 };
-const SERIES_BCRP = [
-  ["PN07782EM", "Utilidad acumulada"],
-  ["PN00552MM, PN00573MM", "Crédito al sector privado, MN y ME"],
-  ["PN01210PM", "Tipo de cambio bancario"],
-  ["PN07746EM", "Cartera atrasada sobre colocaciones"],
-  ["PN07764EM", "Gastos operativos sobre margen e ingresos por servicios"],
-  ["PN07728EM", "Crecimiento mensual de colocaciones"],
-  ["PN07807NM, PN07816NM", "TAMN y TIPMN"],
-  ["PN07841NM a PN07848NM", "Tasas por tipo de crédito"],
-  ["PN00533MM, PN00534MM", "Saldos de consumo e hipotecario"],
-  ["PM06279MA, PM06276MA", "ROE y cobertura, anuales"],
-];
+// Cada entrada lleva la esquina superior izquierda de su bloque: ahí va su marcador. Los textos no citan cifras que
+// cambien con el filtro.
+export const AYUDA = {
+  p1: {
+    entradas: [
+      {
+        bloque: { x: 136, y: 128 },
+        titulo: "Variación de utilidad neta vs plan",
+        texto:
+          "Empieza en la utilidad del plan, suma o resta cada palanca y termina en la real. Lo verde suma y lo rojo " +
+          "resta. El eje no parte de cero porque las palancas no se verían, y la marca de corte lo recuerda.",
+      },
+      {
+        bloque: { x: 136, y: 812 },
+        titulo: "Lecturas A, B y C",
+        texto:
+          "Cada letra lleva a la explicación de su barra. La frase nombra al producto o rubro que más pesa en " +
+          "millones de soles. Al pasar el mouse se ve el desglose, y el enlace abre su detalle en la otra página.",
+      },
+      {
+        bloque: { x: 1309, y: 128 },
+        titulo: "Indicadores clave",
+        texto:
+          "El visto verde dice que la cifra mejora y el signo rojo, que empeora. En la morosidad y en el gasto sobre " +
+          "ingresos, bajar es mejorar. Bajo cada porcentaje están sus 2 partes, para ver cuál lo movió.",
+      },
+      {
+        bloque: { x: 1309, y: 640 },
+        titulo: `Proyección de cierre ${ANIO}`,
+        texto:
+          "El banco publica su proyección al cierre de setiembre. En los meses anteriores, el cierre suma el real y " +
+          "el plan de los meses que faltan. Debajo se compara la utilidad por mes: la reciente, la requerida " +
+          "para cumplir el plan del año y la prevista.",
+      },
+      ENTRADA_FILTROS,
+    ],
+    cierre: {
+      titulo: "Diferencias entre cifras",
+      texto:
+        "Los gastos pueden restar mientras el gasto sobre ingresos mejora, porque los ingresos crecieron más. El " +
+        "volumen usa el saldo promedio del año y las colocaciones, el saldo de fin de mes.",
+    },
+  },
+  p2: {
+    entradas: [
+      {
+        bloque: { x: 136, y: 128 },
+        titulo: "Estado de resultados",
+        texto:
+          "Los gastos van en negativo. Una barra a la derecha suma a la utilidad y una a la izquierda le resta. Las " +
+          "2 columnas de barras usan la misma escala.",
+      },
+      {
+        bloque: { x: 136, y: 708 },
+        titulo: "Utilidad neta mensual",
+        texto:
+          "Bajo cada mes está su diferencia con el plan. La ventaja acumulada suma esas diferencias desde enero: si " +
+          "baja de un mes a otro, se perdió parte de lo ganado. En gris, la proyección.",
+      },
+      {
+        bloque: { x: 1309, y: 128 },
+        titulo: "Colocaciones por producto",
+        texto:
+          "Un clic en una foto filtra el estado de resultados y los meses, y resalta el producto en la cartera. Otro " +
+          "clic lo quita. La página Resultados siempre es del banco.",
+      },
+      {
+        bloque: { x: 1309, y: 462 },
+        titulo: "Morosidad, desembolsos y cobertura",
+        texto:
+          "La frase bajo cada título nombra al producto que más pesa en millones de soles, aunque otro tenga peor " +
+          "porcentaje. En la morosidad conviene no pasar el contorno. En los desembolsos, llegar a él.",
+      },
+      ENTRADA_FILTROS,
+    ],
+    cierre: {
+      titulo: "Contribución y utilidad",
+      texto:
+        "Los gastos centrales, los otros ingresos y el impuesto son de todo el banco, así que no se reparten. Las 3 " +
+        "últimas líneas de la tabla muestran cómo se llega de la contribución a la utilidad.",
+    },
+  },
+};
 
 /**
- * Dibuja el overlay «¿Cómo leer?» como un panel lateral.
- * @returns {string} el marcado del overlay.
+ * Los autores de las fotos cuya licencia pide nombrarlos; el detalle está en fotos/CREDITOS.md.
+ * @param {object} fotos - fotos/fotos.json.
+ * @returns {string} el texto.
  */
-export function dibujarComoLeer() {
-  const secciones = SECCIONES_LEER.map(
-    (seccion) => `<h3>${escapar(seccion.titulo)}</h3><p>${escapar(seccion.texto)}</p>`,
-  ).join("");
-  const contenido =
-    `<div class="cabeza-overlay"><p class="titulo-overlay">Cómo leer este reporte</p>` +
-    `<a class="cerrar" href="#" data-cerrar>Cerrar</a></div>${secciones}`;
-  return caja(ZONA_LEER, contenido, "overlay lateral");
+function nombrarAutores(fotos) {
+  const autores = fotos.fotos
+    .filter((foto) => foto.licencia === LICENCIA_CON_AUTOR)
+    .map((foto) => foto.credito.split(", de ").pop());
+  return `Fotos: ${autores.slice(0, -1).join(", ")} y ${autores[autores.length - 1]} (CC ${LICENCIA_CON_AUTOR.toUpperCase()}).`;
 }
 
 /**
- * Dibuja el overlay «Origen y cifras de control» con los tres cálculos de cada cifra.
- * @param {object} datos - datos.json.
- * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el marcado del overlay.
+ * Dibuja «¿Cómo leer?»: los marcadores sobre cada bloque y el panel con la misma numeración.
+ * @param {string} pagina - p1 o p2.
+ * @param {object} fotos - fotos/fotos.json.
+ * @returns {string} el marcado del overlay, sin el velo.
  */
-export function dibujarOrigen(datos, colores) {
-  const deDbt = Object.fromEntries(datos.consultas.cifras.map((cifra) => [cifra.Codigo, cifra.Valor]));
-  const delPrototipo = Object.fromEntries(datos.cuadre.map((entrada) => [entrada.cifra, entrada]));
-  const filas = Object.entries(datos.origen.totales)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([cifra, valor]) => {
-      // Cada cálculo se muestra con los decimales que fija el manifiesto para esa cifra.
-      const decimales = valor.includes(".") ? valor.split(".")[1].length : 0;
-      const sql = Number(deDbt[cifra]);
-      const prototipo = delPrototipo[cifra];
-      const cuadra = sql === Number(valor) && (prototipo === undefined || prototipo.cuadra);
-      const delReporte = prototipo ? formatear(Number(prototipo.obtenido), decimales) : "no se muestra";
-      return (
-        `<tr><td>${escapar(DESCRIPCIONES_CIFRA[cifra] ?? cifra)}</td><td class="num">${formatear(Number(valor), decimales)}</td>` +
-        `<td class="num">${formatear(sql, decimales)}</td><td class="num">${delReporte}</td>` +
-        `<td class="num suave">en R4</td>` +
-        `<td class="fuerte" style="color:${cuadra ? colores.bien : colores.falla}">${cuadra ? "Cuadra" : "No cuadra"}</td></tr>`
-      );
-    })
+export function dibujarComoLeer(pagina, fotos) {
+  const { entradas, cierre } = AYUDA[pagina];
+  const marcadores = entradas
+    .map(({ bloque }, indice) =>
+      caja(
+        { x: bloque.x - LADO_MARCADOR / 2, y: bloque.y - LADO_MARCADOR / 2, w: LADO_MARCADOR, h: LADO_MARCADOR },
+        String(indice + 1),
+        "marcador sobre",
+      ),
+    )
     .join("");
-  const series = SERIES_BCRP.map(([codigo, nombre]) => `<li><b>${codigo}</b> ${escapar(nombre)}</li>`).join("");
+  const lista = entradas
+    .map(
+      (entrada, indice) =>
+        `<div class="entrada"><span class="marcador">${indice + 1}</span><div><b>${escapar(entrada.titulo)}</b>` +
+        `<p>${escapar(entrada.texto)}</p></div></div>`,
+    )
+    .join("");
   const contenido =
-    `<div class="cabeza-overlay"><p class="titulo-overlay">Origen y cifras de control</p>` +
-    `<a class="cerrar" href="#" data-cerrar>Cerrar</a></div>` +
-    `<div class="origen"><div class="origen-texto">` +
-    `<h3>De dónde sale cada cifra</h3><p>Plenabank es un banco ficticio. Sus datos salen de un generador sintético con ` +
-    `semilla ${datos.origen.semilla}: dos corridas dan los mismos bytes. Las magnitudes se calibran con el agregado ` +
-    `«Empresas Bancarias» de BCRPData (Fuente: BCRP), escaladas al 10 %. Ninguna cifra es de un banco real.</p>` +
-    `<h3>Series del BCRP</h3><ul>${series}</ul>` +
-    `<h3>Corte</h3><p>Real de enero de 2025 a setiembre de 2026, con corte al ${FECHA_CORTE}.</p></div>` +
-    `<div class="origen-tabla"><h3>Cifras de control: tres cálculos que tienen que coincidir</h3>` +
-    `<table><thead><tr><th>Cifra</th><th>Python</th><th>SQL (dbt)</th><th>Este reporte</th><th>DAX</th><th>Estado</th></tr></thead>` +
-    `<tbody>${filas}</tbody></table></div></div>`;
-  return caja(ZONA_ORIGEN, contenido, "overlay modal");
+    `<div class="cabeza-overlay"><h2>¿Cómo leer esta página?</h2><a class="cerrar" href="#" data-cerrar>Cerrar</a></div>` +
+    `<p class="guia">${TEXTO_GUIA}</p>${lista}` +
+    `<div class="entrada cierre"><div><b>${escapar(cierre.titulo)}</b><p>${escapar(cierre.texto)}</p></div></div>` +
+    (pagina === PAGINA_CON_FOTOS ? `<p class="autores">${escapar(nombrarAutores(fotos))}</p>` : "");
+  return marcadores + caja(ZONA_PANEL_AYUDA, contenido, "overlay lateral");
 }

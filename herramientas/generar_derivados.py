@@ -19,7 +19,13 @@ import uuid
 from collections.abc import Callable
 from pathlib import Path
 
-from herramientas.componer_tokens import RIEL_COMPACTO, componer_estilo, leer_json, serializar
+from herramientas.componer_tokens import (
+    RIEL_COMPACTO,
+    RIEL_ICONOS,
+    componer_estilo,
+    leer_json,
+    serializar,
+)
 from herramientas.generar_tema_pbi import armar_superficie, leer_pixeles
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -67,6 +73,14 @@ COLORES_RIEL_COMPACTO = {
     "monogramaFondo": "accion",
     "monogramaTexto": "sobreAccion",
 }
+# Con íconos, la página activa va en el color de la marca, con una barra de tinta contra el borde.
+COLORES_RIEL_ICONOS = COLORES_RIEL_COMPACTO | {
+    "rielPaginaActiva": "accion",
+    "rielPaginaActivaTexto": "sobreAccion",
+    "rielAcento": "tinta",
+    "cabeceraFilete": "contexto",
+}
+COLORES_POR_RIEL = {RIEL_COMPACTO: COLORES_RIEL_COMPACTO, RIEL_ICONOS: COLORES_RIEL_ICONOS}
 ALTO_CABECERA_PX = 92
 ANCHO_RIEL_PX = 248
 ANCHO_RIEL_COMPACTO_PX = 88
@@ -185,9 +199,12 @@ def armar_tema_chrome(tokens: dict, nivel: str, ruta_tokens: str) -> dict:
     }
     if nivel == "operativo":
         geometria["corte"] = {"w": 216, "h": 48, "margenDerecho": 24, "gapAntes": 16}
-    if tokens["$extensions"]["galeria"].get("riel") == RIEL_COMPACTO:
-        colores |= {ranura: color(rol) for ranura, rol in COLORES_RIEL_COMPACTO.items()}
+    riel = tokens["$extensions"]["galeria"].get("riel")
+    if riel in COLORES_POR_RIEL:
+        colores |= {ranura: color(rol) for ranura, rol in COLORES_POR_RIEL[riel].items()}
         aplicar_riel_compacto(geometria, color, roles)
+    if riel == RIEL_ICONOS:
+        aplicar_iconos_y_cabecera(geometria)
     return {
         "$comment": AVISO_GENERADO,
         "plantilla": PLANTILLAS_CHROME[nivel],
@@ -231,6 +248,38 @@ def aplicar_riel_compacto(
             "colorTexto": color("tinta"),
             "icono": armar_icono(trazo, roles["tinta"]),
         }
+
+
+def aplicar_iconos_y_cabecera(geometria: dict) -> None:
+    """Suma al riel compacto un ícono por página y la cabecera con sus dos nombres.
+
+    La cabecera lleva el nombre de la página, el del reporte debajo, un filete y el titular.
+
+    Args:
+        geometria: la del tema con riel compacto; se modifica.
+    """
+    geometria["rielCompacto"] |= {
+        "pagina": {
+            "y": 128,
+            "fontWeightActiva": 700,
+            "icono": {
+                "lado": 26,
+                "y": 9,
+                "base": 52,
+                "paso": 78,
+                "bloque": {"x": 8, "w": 72, "h": 62, "rx": "{dimension.radio}"},
+                "acento": {"w": 4},
+            },
+        },
+        "cabecera": {
+            "titulo": {"y": 40, "fontSize": 24, "fontWeight": 600},
+            "subtitulo": {"y": 61, "fontSize": 13, "fontWeight": 400},
+            "filete": {"y": 18, "h": 46},
+            "gap": 24,
+        },
+        "filtros": {"y": 80, "margenInferior": 16},
+    }
+    geometria["titular"]["y"] = 21
 
 
 def armar_config_vega(tokens: dict) -> dict:

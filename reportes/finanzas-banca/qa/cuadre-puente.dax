@@ -1,0 +1,89 @@
+// Propósito : devuelve las palancas del puente y su contexto de cada mes de cierre que calcula el modelo.
+// Entradas  : las medidas del modelo, con el mes de cierre elegido en MesCierre.
+// Salidas   : una fila por cifra, con Codigo y Obtenido, en millones de soles.
+DEFINE
+    VAR _Meses =
+        SELECTCOLUMNS( MesCierre, "@Mes", MesCierre[PrimerDiaMes] )
+
+    VAR _Puente =
+        GENERATE(
+            _Meses
+            , VAR _Mes = [@Mes]
+            VAR _Codigo = "puente/" & MONTH( _Mes ) & "|"
+            VAR _Cifras =
+                CALCULATETABLE(
+                    UNION(
+                        ROW( "Codigo", _Codigo & "plan/Valor", "Obtenido", [Utilidad Neta Plan] )
+                        , ROW( "Codigo", _Codigo & "volumen/Valor", "Obtenido", [Puente Volumen] )
+                        , ROW( "Codigo", _Codigo & "mix/Valor", "Obtenido", [Puente Mix] )
+                        , ROW( "Codigo", _Codigo & "tasa/Valor", "Obtenido", [Puente Tasa] )
+                        , ROW( "Codigo", _Codigo & "riesgo/Valor", "Obtenido", [Puente Riesgo de Crédito] )
+                        , ROW( "Codigo", _Codigo & "gastos/Valor", "Obtenido", [Puente Gastos] )
+                        , ROW( "Codigo", _Codigo & "otros/Valor", "Obtenido", [Puente Otros] )
+                        , ROW( "Codigo", _Codigo & "real/Valor", "Obtenido", [Utilidad Neta Real] )
+                    )
+                    , MesCierre[PrimerDiaMes] = _Mes
+                )
+            RETURN _Cifras
+        )
+
+    VAR _Contexto =
+        GENERATE(
+            _Meses
+            , VAR _Mes = [@Mes]
+            VAR _Codigo = "contexto_puente/" & MONTH( _Mes ) & "|"
+            VAR _Cifras =
+                CALCULATETABLE(
+                    UNION(
+                        ROW( "Codigo", _Codigo & "gasto_operativo/Ejecutado", "Obtenido", [Gasto Operativo Real] )
+                        , ROW( "Codigo", _Codigo & "gasto_operativo/Plan", "Obtenido", [Gasto Operativo Plan] )
+                        , ROW( "Codigo", _Codigo & "ingreso_operativo/Ejecutado", "Obtenido", [Ingreso Operativo Real] )
+                        , ROW( "Codigo", _Codigo & "ingreso_operativo/Plan", "Obtenido", [Ingreso Operativo Plan] )
+                        // El gasto por provisiones va en positivo: el estado de resultados lo lleva en negativo.
+                        , ROW(
+                            "Codigo", _Codigo & "provisiones/Ejecutado"
+                            , "Obtenido", - CALCULATE( [Utilidad Neta Real], Rubro[CodigoRubro] = "provisiones" )
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "provisiones/Plan"
+                            , "Obtenido", - CALCULATE( [Utilidad Neta Plan], Rubro[CodigoRubro] = "provisiones" )
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "servicios/Ejecutado"
+                            , "Obtenido", CALCULATE( [Utilidad Neta Real], Rubro[CodigoRubro] = "ingresos_servicios" )
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "servicios/Plan"
+                            , "Obtenido", CALCULATE( [Utilidad Neta Plan], Rubro[CodigoRubro] = "ingresos_servicios" )
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "otros_ingresos_gastos/Ejecutado"
+                            , "Obtenido", CALCULATE( [Utilidad Neta Real], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "otros_ingresos_gastos/Plan"
+                            , "Obtenido", CALCULATE( [Utilidad Neta Plan], Rubro[CodigoRubro] = "otros_ingresos_gastos" )
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "impuesto/Ejecutado"
+                            , "Obtenido", CALCULATE( [Utilidad Neta Real], Rubro[CodigoRubro] = "impuesto_renta" )
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "impuesto/Plan"
+                            , "Obtenido", CALCULATE( [Utilidad Neta Plan], Rubro[CodigoRubro] = "impuesto_renta" )
+                        )
+                        , ROW( "Codigo", _Codigo & "saldo_promedio/Ejecutado", "Obtenido", [Saldo Promedio Real] )
+                        , ROW( "Codigo", _Codigo & "saldo_promedio/Plan", "Obtenido", [Saldo Promedio Plan] )
+                        , ROW( "Codigo", _Codigo & "saldo_cierre/Ejecutado", "Obtenido", [Colocaciones Real] )
+                        , ROW( "Codigo", _Codigo & "saldo_cierre/Plan", "Obtenido", [Colocaciones Plan] )
+                    )
+                    , MesCierre[PrimerDiaMes] = _Mes
+                )
+            RETURN _Cifras
+        )
+
+EVALUATE
+    UNION(
+        SELECTCOLUMNS( _Puente, "Codigo", [Codigo], "Obtenido", [Obtenido] )
+        , SELECTCOLUMNS( _Contexto, "Codigo", [Codigo], "Obtenido", [Obtenido] )
+    )

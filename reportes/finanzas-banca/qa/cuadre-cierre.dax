@@ -1,0 +1,38 @@
+// Propósito : devuelve la proyección de cierre del año de cada mes de cierre que calcula el modelo.
+// Entradas  : las medidas del modelo, con el mes de cierre elegido en MesCierre.
+// Salidas   : una fila por cifra, con Codigo y Obtenido, en millones de soles.
+DEFINE
+    VAR _Meses =
+        SELECTCOLUMNS( MesCierre, "@Mes", MesCierre[PrimerDiaMes] )
+
+    VAR _Cierre =
+        GENERATE(
+            _Meses
+            , VAR _Mes = [@Mes]
+            VAR _Codigo = "cierre/" & MONTH( _Mes ) & "/"
+            VAR _Cifras =
+                CALCULATETABLE(
+                    UNION(
+                        ROW( "Codigo", _Codigo & "HayForecast", "Obtenido", [PA Hay Forecast] )
+                        , ROW( "Codigo", _Codigo & "PlanAnual", "Obtenido", [Utilidad Plan Anual] )
+                        , ROW( "Codigo", _Codigo & "AnioAnterior", "Obtenido", [Utilidad Real Año Anterior Completo] )
+                        , ROW( "Codigo", _Codigo & "CierreProyectado", "Obtenido", [Cierre Proyectado] )
+                        , ROW(
+                            "Codigo", _Codigo & "OtrosRestoProyectado"
+                            , "Obtenido", [Otros Resto del Año Proyectado]
+                        )
+                        , ROW( "Codigo", _Codigo & "OtrosRestoPlan", "Obtenido", [Otros Resto del Año Plan] )
+                        , ROW( "Codigo", _Codigo & "OtrosAcumuladoReal", "Obtenido", [Otros Acumulado Real] )
+                        , ROW( "Codigo", _Codigo & "RealMasPlanResto", "Obtenido", [Cierre Real más Plan del Resto] )
+                        , ROW(
+                            "Codigo", _Codigo & "CierreSinOtrosResto"
+                            , "Obtenido", [Cierre Proyectado sin Otros del Resto]
+                        )
+                    )
+                    , MesCierre[PrimerDiaMes] = _Mes
+                )
+            RETURN _Cifras
+        )
+
+EVALUATE
+    SELECTCOLUMNS( _Cierre, "Codigo", [Codigo], "Obtenido", [Obtenido] )

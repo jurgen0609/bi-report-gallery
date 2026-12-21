@@ -1,31 +1,32 @@
-// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, mes de cierre,
-//             leyenda, «¿Cómo leer?», origen, fecha de corte y los botones sobre las pestañas), dibuja la página
-//             pedida y abre los overlays.
-// Entradas  : prototipo/datos.json, los tokens del nivel estratégico, chrome/salida/zonas.json y los SVG de
-//             chrome/salida/svg/.
-// Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?ayuda=leer u
-//             ?ayuda=origen, y ?captura=1 para el render sin escala ni barra de navegación. Sin barra
-//             también dentro de un marco del mismo origen.
+// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, los filtros Año y Mes
+//             con su lista, «Restablecer filtros», «¿Cómo leer?» y un enlace sobre cada página del
+//             riel) y dibuja la página pedida con el estado de la URL y su overlay.
+// Entradas  : prototipo/datos.json, fotos/fotos.json, los tokens de propuesta/ y su chrome (zonas.json y el SVG
+//             de cada página).
+// Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?mes=&producto=, ?panel=
+//             con la lista de un filtro abierta, ?ayuda=leer y ?captura=1 para el render sin escala.
 
-import { FECHA_CORTE, MESES_CORTOS, MES_CIERRE, caja, escapar, leerColores } from "./comun.js";
-import { dibujarComoLeer, dibujarOrigen } from "./overlays.js";
-import { dibujarTablero } from "./tablero.js";
-import { dibujarVarianzas } from "./varianzas.js";
+import { caja, enlace, escapar, leerColores, leerEstado } from "./comun.js";
+import { dibujarEstadoYCartera } from "./estado-y-cartera.js";
+import { armarFiltros } from "./filtros.js";
+import { dibujarFrenteAlPlan } from "./frente-al-plan.js";
+import { dibujarComoLeer } from "./overlays.js";
 
-// Los tokens viven en el nivel, no en el reporte: la ruta sube desde reportes/<reporte>/diseno.
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "../../../diseno/estrategico/tokens.json",
-  zonas: "chrome/salida/zonas.json",
+  tokens: "propuesta/tokens.json",
+  zonas: "propuesta/chrome/salida/zonas.json",
+  fotos: "fotos/fotos.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
 const PAGINAS = {
-  p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarTablero },
-  p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarVarianzas },
+  p1: { indice: 0, svg: "propuesta/chrome/salida/svg/p1.svg", dibujar: dibujarFrenteAlPlan },
+  p2: { indice: 1, svg: "propuesta/chrome/salida/svg/p2.svg", dibujar: dibujarEstadoYCartera },
 };
-const ZONA_PIE_DERECHO = { x: 1372, y: 1046, w: 500, h: 26 };
 const ICONO_AYUDA =
-  '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><path d="M8 7v5M8 4v1.5" stroke="#FFFFFF" stroke-width="1.8"/></svg>';
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/></svg>';
+const ICONO_RESTABLECER =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
 const parametros = new URLSearchParams(location.search);
 
 /**
@@ -43,68 +44,45 @@ async function leerJson(ruta) {
 }
 
 /**
- * La leyenda de la notación en la cabecera oscura: los mismos rellenos, en claro.
- * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el marcado de la leyenda.
+ * Un enlace transparente sobre cada página del riel: en Power BI, el botón que navega con la nativa apagada.
+ * Conserva los filtros.
+ * @param {object[]} paginas - zonas.json[].navegacion de la página.
+ * @param {object} estado - estado de la URL.
+ * @returns {string} un enlace por página.
  */
-function armarLeyenda(colores) {
-  const muestra = (relleno, borde) =>
-    `<svg width="14" height="14" aria-hidden="true"><rect x="0.75" y="0.75" width="12.5" height="12.5" fill="${relleno}" stroke="${borde}" stroke-width="1.5"/></svg>`;
-  const rayado =
-    `<svg width="14" height="14" aria-hidden="true"><defs><pattern id="rayaLeyenda" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-    `<rect width="1.6" height="4" fill="${colores.cabeceraTexto}"/></pattern></defs>` +
-    `<rect x="0.75" y="0.75" width="12.5" height="12.5" fill="url(#rayaLeyenda)" stroke="${colores.cabeceraTexto}" stroke-width="1.5"/></svg>`;
-  const elementos = [
-    [muestra(colores.cabeceraTexto, colores.cabeceraTexto), "AC"],
-    [muestra("none", colores.cabeceraTexto), "PL"],
-    [muestra(colores.serieSecundaria, colores.serieSecundaria), "PY"],
-    [rayado, "FC"],
-  ];
-  return `<div class="leyenda">${elementos.map(([icono, texto]) => `<span>${icono}${texto}</span>`).join("")}</div>`;
-}
-
-/**
- * Los botones de navegación sobre las pestañas del SVG: transparentes, porque la pestaña ya está dibujada. Son los
- * que en Power BI llevan la acción de navegar a la página, con la navegación nativa apagada.
- * @param {object[]} pestanas - zonas.json[].navegacion de la página.
- * @returns {string} un enlace por pestaña.
- */
-function armarPestanas(pestanas) {
-  return pestanas
-    .map((pestana) => {
-      const actual = pestana.activa ? ' aria-current="page"' : "";
-      return caja(pestana, `<a class="pestana" href="#${pestana.pagina}"${actual}>${escapar(pestana.texto)}</a>`);
+function armarNavegacion(paginas, estado) {
+  return paginas
+    .map((pagina) => {
+      const actual = pagina.activa ? ' aria-current="page"' : "";
+      return caja(
+        pagina,
+        `<a class="pagina" href="${enlace(estado, {}, pagina.pagina)}"${actual} aria-label="${escapar(pagina.texto)}"></a>`,
+      );
     })
     .join("");
 }
 
 /**
- * El chrome que pinta el BI encima del SVG: titular, hueco de cabecera, pestañas, botón de ayuda y pie derecho.
+ * El chrome que pinta el BI encima del SVG.
  * @param {object} zonas - la página de zonas.json.
- * @param {string} titular - el titular de hallazgo.
- * @param {Record<string, string>} colores - colores de los tokens.
+ * @param {{titular: string, estado: object, datos: object, clave: string}} contexto - lo que necesita el chrome.
  * @returns {string} el marcado del chrome.
  */
-function armarChrome(zonas, titular, colores) {
-  const selector =
-    `<label class="selector-mes"><span>Mes de cierre</span>` +
-    `<span class="valor-selector">${MESES_CORTOS[MES_CIERRE - 1]} 2026 <span aria-hidden="true">&#9662;</span></span></label>`;
-  const hueco = caja(zonas.huecoCabecera, `<div class="hueco">${selector}${armarLeyenda(colores)}</div>`);
-  const boton = caja(
-    zonas.botonComoLeer,
-    `<a class="boton-ayuda" href="?ayuda=leer${location.hash}">${ICONO_AYUDA}<span>¿Cómo leer?</span></a>`,
+function armarChrome(zonas, { titular, estado, datos, clave }) {
+  const restablecer = caja(
+    zonas.botonRestablecer,
+    `<a class="boton contorno" href="?#${clave}">${ICONO_RESTABLECER}Restablecer filtros</a>`,
   );
-  const pie = caja(
-    ZONA_PIE_DERECHO,
-    `<a class="enlace-pie" href="?ayuda=origen${location.hash}">Origen y cifras de control</a><span>Corte al ${FECHA_CORTE}</span>`,
-    "pie-derecho",
+  const ayuda = caja(
+    zonas.botonComoLeer,
+    `<a class="boton lleno${estado.ayuda === "leer" ? " activo" : ""}" href="${enlace(estado, { ayuda: "leer" }, clave)}">${ICONO_AYUDA}¿Cómo leer?</a>`,
   );
   return (
-    caja(zonas.titular, `<p>${escapar(titular)}</p>`, "titular") +
-    hueco +
-    armarPestanas(zonas.navegacion ?? []) +
-    boton +
-    pie
+    caja(zonas.titular, `<h1 class="titular" data-prosa>${escapar(titular)}</h1>`, "", 'data-bloque="titular"') +
+    restablecer +
+    ayuda +
+    armarNavegacion(zonas.navegacion ?? [], estado) +
+    armarFiltros(zonas.filtros, estado, datos, clave)
   );
 }
 
@@ -121,27 +99,37 @@ function escalar(lienzo) {
 }
 
 /**
+ * «¿Cómo leer?», si se pidió con ?ayuda=, sobre un velo que lo cierra al hacer clic fuera.
+ * @param {string} clave - p1 o p2.
+ * @param {object} estado - estado de la URL.
+ * @param {object} fotos - fotos/fotos.json.
+ * @returns {string} el marcado, o vacío si no se pidió.
+ */
+function armarOverlay(clave, estado, fotos) {
+  return estado.ayuda
+    ? `<a class="velo" href="${enlace(estado, {}, clave)}" aria-label="Cerrar"></a>${dibujarComoLeer(clave, fotos)}`
+    : "";
+}
+
+/**
  * Dibuja la página del hash actual con su chrome y, si se pidió, su overlay.
- * @param {{datos: object, colores: Record<string, string>, zonas: object}} recursos - lo leído al arrancar.
+ * @param {{datos: object, colores: Record<string, string>, zonas: object, fotos: object}} recursos - lo leído al
+ *   arrancar.
  */
 function dibujar(recursos) {
   const clave = location.hash.slice(1) in PAGINAS ? location.hash.slice(1) : "p1";
   const pagina = PAGINAS[clave];
-  const { titular, contenido } = pagina.dibujar(recursos.datos, recursos.colores);
-  const ayuda = parametros.get("ayuda");
-  const overlay =
-    ayuda === "leer" ? dibujarComoLeer() : ayuda === "origen" ? dibujarOrigen(recursos.datos, recursos.colores) : "";
+  const estado = leerEstado(parametros, recursos.datos);
+  const { titular, contenido } = pagina.dibujar(recursos.datos, estado, recursos.colores, recursos.fotos);
   const lienzo = document.getElementById("lienzo");
+  const contexto = { titular, estado, datos: recursos.datos, clave };
   lienzo.innerHTML =
     `<img class="fondo" src="${pagina.svg}" alt="">` +
     contenido +
-    armarChrome(recursos.zonas.paginas[pagina.indice], titular, recursos.colores) +
-    (overlay ? `<div class="velo"></div>${overlay}` : "");
-  for (const enlace of lienzo.querySelectorAll("[data-cerrar]")) {
-    enlace.setAttribute("href", `?${location.hash}`);
-  }
-  for (const enlace of document.querySelectorAll(".navegacion a[data-pagina]")) {
-    enlace.classList.toggle("activa", enlace.dataset.pagina === clave);
+    armarChrome(recursos.zonas.paginas[pagina.indice], contexto) +
+    armarOverlay(clave, estado, recursos.fotos);
+  for (const cerrar of lienzo.querySelectorAll("[data-cerrar]")) {
+    cerrar.href = enlace(estado, {}, clave);
   }
   escalar(lienzo);
 }
@@ -150,17 +138,16 @@ function dibujar(recursos) {
  * Punto de entrada: lee los archivos, dibuja y vuelve a dibujar al cambiar de página o de tamaño.
  */
 async function iniciar() {
-  document.body.classList.toggle("captura", parametros.get("captura") === "1");
-  // Dentro de una página del mismo origen que lo enmarca, la navegación la da esa página y la barra
-  // propia taparía el pie. Con un marco de otro origen, frameElement es null y la barra se queda.
-  document.body.classList.toggle("enmarcado", window.frameElement !== null);
   try {
-    const [datos, tokens, zonas] = await Promise.all(Object.values(ARCHIVOS).map(leerJson));
-    const recursos = { datos, colores: leerColores(tokens), zonas };
-    // La hoja de estilos toma los colores de los tokens: ningún color se repite en el HTML.
+    const [datos, tokens, zonas, fotos] = await Promise.all(Object.values(ARCHIVOS).map(leerJson));
+    const recursos = { datos, colores: leerColores(tokens), zonas, fotos };
+    // La hoja de estilos toma los colores y el radio de los tokens: ningún color se repite en el HTML.
+    const raiz = document.documentElement.style;
     for (const [rol, color] of Object.entries(recursos.colores)) {
-      document.documentElement.style.setProperty(`--${rol}`, color);
+      raiz.setProperty(`--${rol}`, color);
     }
+    const radio = tokens.dimension.radio.$value;
+    raiz.setProperty("--radio", `${radio.value}${radio.unit}`);
     dibujar(recursos);
     window.addEventListener("hashchange", () => dibujar(recursos));
     window.addEventListener("resize", () => escalar(document.getElementById("lienzo")));

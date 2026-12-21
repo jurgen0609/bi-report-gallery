@@ -6,6 +6,7 @@
       "cifra": "c01_utilidad_ac_ene_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "utilidad"
       },
       "columna": "Ejecutado"
@@ -14,6 +15,7 @@
       "cifra": "c02_utilidad_ac_ene_set_2025",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "utilidad"
       },
       "columna": "AnioAnterior"
@@ -22,14 +24,15 @@
       "cifra": "c03_utilidad_ac_2025",
       "consulta": "cierre",
       "donde": {
-        "Concepto": "anio_anterior"
+        "Mes": 9
       },
-      "columna": "Valor"
+      "columna": "AnioAnterior"
     },
     {
       "cifra": "c04_colocaciones_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "colocaciones"
       },
       "columna": "Ejecutado"
@@ -38,6 +41,7 @@
       "cifra": "c05_cartera_atrasada_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "cartera_atrasada"
       },
       "columna": "Ejecutado"
@@ -46,6 +50,7 @@
       "cifra": "c06_eficiencia_ac_pct",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "eficiencia"
       },
       "columna": "Ejecutado"
@@ -54,6 +59,7 @@
       "cifra": "c07_utilidad_pl_ene_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "utilidad"
       },
       "columna": "Plan"
@@ -62,6 +68,7 @@
       "cifra": "c07_colocaciones_pl_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "colocaciones"
       },
       "columna": "Plan"
@@ -70,6 +77,7 @@
       "cifra": "c07_morosidad_pl_pct",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "morosidad"
       },
       "columna": "Plan"
@@ -78,6 +86,7 @@
       "cifra": "c07_eficiencia_pl_pct",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "eficiencia"
       },
       "columna": "Plan"
@@ -86,14 +95,15 @@
       "cifra": "c07_utilidad_pl_2026",
       "consulta": "cierre",
       "donde": {
-        "Concepto": "plan_anual"
+        "Mes": 9
       },
-      "columna": "Valor"
+      "columna": "PlanAnual"
     },
     {
       "cifra": "c08_patrimonio_ac_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "patrimonio"
       },
       "columna": "Ejecutado"
@@ -102,6 +112,7 @@
       "cifra": "c10_volumen",
       "consulta": "puente",
       "donde": {
+        "Mes": 9,
         "Paso": "volumen"
       },
       "columna": "Valor"
@@ -110,6 +121,7 @@
       "cifra": "c10_mix",
       "consulta": "puente",
       "donde": {
+        "Mes": 9,
         "Paso": "mix"
       },
       "columna": "Valor"
@@ -118,6 +130,7 @@
       "cifra": "c10_tasa",
       "consulta": "puente",
       "donde": {
+        "Mes": 9,
         "Paso": "tasa"
       },
       "columna": "Valor"
@@ -126,6 +139,7 @@
       "cifra": "c10_riesgo",
       "consulta": "puente",
       "donde": {
+        "Mes": 9,
         "Paso": "riesgo"
       },
       "columna": "Valor"
@@ -134,6 +148,7 @@
       "cifra": "c10_gastos",
       "consulta": "puente",
       "donde": {
+        "Mes": 9,
         "Paso": "gastos"
       },
       "columna": "Valor"
@@ -142,6 +157,7 @@
       "cifra": "c10_otros",
       "consulta": "puente",
       "donde": {
+        "Mes": 9,
         "Paso": "otros"
       },
       "columna": "Valor"
@@ -150,6 +166,7 @@
       "cifra": "c11_desembolsos_monto_ene_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "desembolsos_monto"
       },
       "columna": "Ejecutado"
@@ -158,6 +175,7 @@
       "cifra": "c11_desembolsos_filas_ene_set_2026",
       "consulta": "indicadores",
       "donde": {
+        "Mes": 9,
         "Indicador": "desembolsos_filas"
       },
       "columna": "Ejecutado"
@@ -166,6 +184,7 @@
       "cifra": "c12_utilidad_fc_ene_set_2026",
       "consulta": "utilidad_mensual",
       "donde": {
+        "Producto": null,
         "Mes": 9
       },
       "columna": "ForecastAcumulado"

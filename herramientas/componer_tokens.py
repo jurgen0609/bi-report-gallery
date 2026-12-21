@@ -30,7 +30,9 @@ SUPERFICIE_VIGENTE = "vigente"
 # Forma del riel de páginas en un reporte rediseñado; el ancho es el valor por defecto.
 RIEL_ANCHO = "ancho"
 RIEL_COMPACTO = "compacto"
-RIELES = (RIEL_ANCHO, RIEL_COMPACTO)
+# Compacto con un ícono por página y la cabecera con el nombre de la página y el del reporte.
+RIEL_ICONOS = "iconos"
+RIELES = (RIEL_ANCHO, RIEL_COMPACTO, RIEL_ICONOS)
 # Valor de ``$extensions.marca.estados`` de una marca que toma los colores de estado de la base.
 ESTADOS_DE_LA_BASE = "base"
 PATRON_ALIAS = re.compile(r"^\{(?P<grupo>\w+)\.(?P<nombre>\w+)\}$")

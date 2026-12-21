@@ -1,0 +1,10 @@
+{
+  "nivel": "estrategico",
+  "marca": "plenabank",
+  "direccion": {
+    "modo": "claro",
+    "superficie": "plana",
+    "radio": "recto",
+    "riel": "iconos"
+  }
+}

@@ -1,0 +1,65 @@
+// Propósito : devuelve los indicadores de cada mes de cierre que calcula el modelo.
+// Entradas  : las medidas del modelo, con el mes de cierre elegido en MesCierre.
+// Salidas   : una fila por cifra, con Codigo y Obtenido; los porcentajes van en escala 0 a 100.
+DEFINE
+    VAR _Meses =
+        SELECTCOLUMNS( MesCierre, "@Mes", MesCierre[PrimerDiaMes] )
+
+    VAR _Indicadores =
+        GENERATE(
+            _Meses
+            , VAR _Mes = [@Mes]
+            VAR _Codigo = "indicadores/" & MONTH( _Mes ) & "|"
+            VAR _Cifras =
+                CALCULATETABLE(
+                    UNION(
+                        ROW( "Codigo", _Codigo & "utilidad/Ejecutado", "Obtenido", [Utilidad Neta Real] )
+                        , ROW( "Codigo", _Codigo & "utilidad/Plan", "Obtenido", [Utilidad Neta Plan] )
+                        , ROW( "Codigo", _Codigo & "utilidad/AnioAnterior", "Obtenido", [Utilidad Neta Año Anterior] )
+                        , ROW( "Codigo", _Codigo & "roe/Ejecutado", "Obtenido", [ROE Real] * 100 )
+                        , ROW( "Codigo", _Codigo & "roe/Plan", "Obtenido", [ROE Plan] * 100 )
+                        , ROW( "Codigo", _Codigo & "roe/AnioAnterior", "Obtenido", [ROE Año Anterior] * 100 )
+                        , ROW( "Codigo", _Codigo & "colocaciones/Ejecutado", "Obtenido", [Colocaciones Real] )
+                        , ROW( "Codigo", _Codigo & "colocaciones/Plan", "Obtenido", [Colocaciones Plan] )
+                        , ROW( "Codigo", _Codigo & "colocaciones/AnioAnterior", "Obtenido", [Colocaciones Año Anterior] )
+                        , ROW( "Codigo", _Codigo & "morosidad/Ejecutado", "Obtenido", [Morosidad Real] * 100 )
+                        , ROW( "Codigo", _Codigo & "morosidad/Plan", "Obtenido", [Morosidad Plan] * 100 )
+                        , ROW( "Codigo", _Codigo & "morosidad/AnioAnterior", "Obtenido", [Morosidad Año Anterior] * 100 )
+                        , ROW( "Codigo", _Codigo & "eficiencia/Ejecutado", "Obtenido", [Eficiencia Real] * 100 )
+                        , ROW( "Codigo", _Codigo & "eficiencia/Plan", "Obtenido", [Eficiencia Plan] * 100 )
+                        , ROW( "Codigo", _Codigo & "eficiencia/AnioAnterior", "Obtenido", [Eficiencia Año Anterior] * 100 )
+                        , ROW( "Codigo", _Codigo & "cartera_atrasada/Ejecutado", "Obtenido", [Cartera Atrasada Real] )
+                        , ROW( "Codigo", _Codigo & "cartera_atrasada/Plan", "Obtenido", [Cartera Atrasada Plan] )
+                        , ROW(
+                            "Codigo", _Codigo & "cartera_atrasada/AnioAnterior"
+                            , "Obtenido", [Cartera Atrasada Año Anterior]
+                        )
+                        , ROW( "Codigo", _Codigo & "cobertura/Ejecutado", "Obtenido", [Cobertura Real] * 100 )
+                        , ROW( "Codigo", _Codigo & "cobertura/Plan", "Obtenido", BLANK() )
+                        , ROW( "Codigo", _Codigo & "cobertura/AnioAnterior", "Obtenido", [Cobertura Año Anterior] * 100 )
+                        , ROW( "Codigo", _Codigo & "patrimonio/Ejecutado", "Obtenido", [Patrimonio Real] )
+                        , ROW( "Codigo", _Codigo & "patrimonio/Plan", "Obtenido", [Patrimonio Plan] )
+                        , ROW( "Codigo", _Codigo & "patrimonio/AnioAnterior", "Obtenido", [Patrimonio Año Anterior] )
+                        , ROW( "Codigo", _Codigo & "desembolsos_monto/Ejecutado", "Obtenido", [Desembolsos Real] )
+                        , ROW( "Codigo", _Codigo & "desembolsos_monto/Plan", "Obtenido", [Desembolsos Plan] )
+                        , ROW(
+                            "Codigo", _Codigo & "desembolsos_monto/AnioAnterior"
+                            , "Obtenido", [Desembolsos Año Anterior]
+                        )
+                        , ROW(
+                            "Codigo", _Codigo & "desembolsos_filas/Ejecutado"
+                            , "Obtenido", [Desembolsos Operaciones Real]
+                        )
+                        , ROW( "Codigo", _Codigo & "desembolsos_filas/Plan", "Obtenido", BLANK() )
+                        , ROW(
+                            "Codigo", _Codigo & "desembolsos_filas/AnioAnterior"
+                            , "Obtenido", [Desembolsos Operaciones Año Anterior]
+                        )
+                    )
+                    , MesCierre[PrimerDiaMes] = _Mes
+                )
+            RETURN _Cifras
+        )
+
+EVALUATE
+    SELECTCOLUMNS( _Indicadores, "Codigo", [Codigo], "Obtenido", [Obtenido] )
