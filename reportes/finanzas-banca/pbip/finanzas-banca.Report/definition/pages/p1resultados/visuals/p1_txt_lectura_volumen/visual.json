@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_pnl_puente",
+  "name": "p1_txt_lectura_volumen",
   "position": {
-    "x": 136,
-    "y": 352,
-    "z": 1020,
-    "height": 668,
-    "width": 1149.4,
-    "tabOrder": 1020
+    "x": 128.0,
+    "y": 827,
+    "z": 1030,
+    "height": 160,
+    "width": 377.8,
+    "tabOrder": 1030
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Panel Puente"
+                  "Property": "HTML Lectura Volumen"
                 }
               },
-              "queryRef": "Medidas.HTML Panel Puente",
-              "nativeQueryRef": "HTML Panel Puente"
+              "queryRef": "Medidas.HTML Lectura Volumen",
+              "nativeQueryRef": "HTML Lectura Volumen"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PNL Puente'"
+                  "Value": "'LECTURA VOLUMEN'"
                 }
               }
             }

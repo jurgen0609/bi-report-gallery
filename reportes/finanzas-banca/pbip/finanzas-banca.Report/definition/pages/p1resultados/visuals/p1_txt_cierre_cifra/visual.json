@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_kpi_morosidad",
+  "name": "p1_txt_cierre_cifra",
   "position": {
-    "x": 1192,
-    "y": 128,
-    "z": 1013,
-    "height": 200,
-    "width": 328,
-    "tabOrder": 1013
+    "x": 1309.3,
+    "y": 708,
+    "z": 1007,
+    "height": 52,
+    "width": 562.7,
+    "tabOrder": 1007
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta Morosidad"
+                  "Property": "HTML Cierre Cifra"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta Morosidad",
-              "nativeQueryRef": "HTML Tarjeta Morosidad"
+              "queryRef": "Medidas.HTML Cierre Cifra",
+              "nativeQueryRef": "HTML Cierre Cifra"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Morosidad'"
+                  "Value": "'CIERRE CIFRA'"
                 }
               }
             }

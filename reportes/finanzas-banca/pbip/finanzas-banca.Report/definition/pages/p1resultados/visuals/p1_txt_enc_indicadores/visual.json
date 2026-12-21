@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_kpi_roe",
+  "name": "p1_txt_enc_indicadores",
   "position": {
-    "x": 488,
+    "x": 1309.3,
     "y": 128,
-    "z": 1011,
-    "height": 200,
-    "width": 328,
-    "tabOrder": 1011
+    "z": 1004,
+    "height": 56,
+    "width": 562.7,
+    "tabOrder": 1004
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta ROE"
+                  "Property": "HTML Enc Indicadores"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta ROE",
-              "nativeQueryRef": "HTML Tarjeta ROE"
+              "queryRef": "Medidas.HTML Enc Indicadores",
+              "nativeQueryRef": "HTML Enc Indicadores"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI ROE'"
+                  "Value": "'ENC INDICADORES'"
                 }
               }
             }

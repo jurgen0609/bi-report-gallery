@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_kpi_colocaciones",
+  "name": "p1_txt_lectura_riesgo",
   "position": {
-    "x": 840,
-    "y": 128,
-    "z": 1012,
-    "height": 200,
-    "width": 328,
-    "tabOrder": 1012
+    "x": 521.8,
+    "y": 827,
+    "z": 1031,
+    "height": 160,
+    "width": 377.8,
+    "tabOrder": 1031
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta Colocaciones"
+                  "Property": "HTML Lectura Riesgo"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta Colocaciones",
-              "nativeQueryRef": "HTML Tarjeta Colocaciones"
+              "queryRef": "Medidas.HTML Lectura Riesgo",
+              "nativeQueryRef": "HTML Lectura Riesgo"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Colocaciones'"
+                  "Value": "'LECTURA RIESGO'"
                 }
               }
             }

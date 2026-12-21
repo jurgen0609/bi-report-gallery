@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_kpi_eficiencia",
+  "name": "p1_txt_lectura_gastos",
   "position": {
-    "x": 1544,
-    "y": 128,
-    "z": 1014,
-    "height": 200,
-    "width": 328,
-    "tabOrder": 1014
+    "x": 915.6,
+    "y": 827,
+    "z": 1032,
+    "height": 160,
+    "width": 377.8,
+    "tabOrder": 1032
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta Eficiencia"
+                  "Property": "HTML Lectura Gastos"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta Eficiencia",
-              "nativeQueryRef": "HTML Tarjeta Eficiencia"
+              "queryRef": "Medidas.HTML Lectura Gastos",
+              "nativeQueryRef": "HTML Lectura Gastos"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Eficiencia'"
+                  "Value": "'LECTURA GASTOS'"
                 }
               }
             }

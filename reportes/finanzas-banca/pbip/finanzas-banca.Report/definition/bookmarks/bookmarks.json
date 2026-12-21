@@ -18,6 +18,21 @@
     },
     {
       "name": "ComoLeerCerrarP2"
+    },
+    {
+      "name": "EnlaceEmpresas"
+    },
+    {
+      "name": "EnlaceMYPE"
+    },
+    {
+      "name": "EnlaceConsumo"
+    },
+    {
+      "name": "EnlaceHipotecario"
+    },
+    {
+      "name": "EnlaceBanco"
     }
   ]
 }

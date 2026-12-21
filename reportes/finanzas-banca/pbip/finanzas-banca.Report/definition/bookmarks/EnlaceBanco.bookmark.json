@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "EnlaceBanco",
+  "name": "EnlaceBanco",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p2_seg_producto"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p2estado",
+    "sections": {
+      "p2estado": {
+        "visualContainers": {
+          "p2_seg_producto": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

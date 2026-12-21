@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_kpi_utilidad",
+  "name": "p1_txt_contexto",
   "position": {
-    "x": 136,
-    "y": 128,
-    "z": 1010,
-    "height": 200,
-    "width": 328,
-    "tabOrder": 1010
+    "x": 566,
+    "y": 80,
+    "z": 1001,
+    "height": 32,
+    "width": 990,
+    "tabOrder": 1001
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta Utilidad"
+                  "Property": "HTML Contexto"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta Utilidad",
-              "nativeQueryRef": "HTML Tarjeta Utilidad"
+              "queryRef": "Medidas.HTML Contexto",
+              "nativeQueryRef": "HTML Contexto"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Utilidad'"
+                  "Value": "'CONTEXTO'"
                 }
               }
             }

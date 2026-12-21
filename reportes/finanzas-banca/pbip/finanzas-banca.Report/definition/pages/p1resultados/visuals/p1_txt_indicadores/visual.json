@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_pnl_cierre",
+  "name": "p1_txt_indicadores",
   "position": {
     "x": 1309.3,
-    "y": 352,
-    "z": 1030,
-    "height": 668,
+    "y": 196,
+    "z": 1005,
+    "height": 420,
     "width": 562.7,
-    "tabOrder": 1030
+    "tabOrder": 1005
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Panel Cierre"
+                  "Property": "HTML Indicadores"
                 }
               },
-              "queryRef": "Medidas.HTML Panel Cierre",
-              "nativeQueryRef": "HTML Panel Cierre"
+              "queryRef": "Medidas.HTML Indicadores",
+              "nativeQueryRef": "HTML Indicadores"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PNL Cierre'"
+                  "Value": "'INDICADORES'"
                 }
               }
             }
