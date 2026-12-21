@@ -23,6 +23,34 @@
               }
             }
           },
+          "p2_btn_marca_1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_btn_marca_2": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_btn_marca_3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_btn_marca_4": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
           "p2_btn_velo_leer": {
             "singleVisual": {
               "display": {

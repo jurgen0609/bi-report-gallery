@@ -1706,151 +1706,195 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : lado derecho del pie: enlace al overlay de origen y fecha de corte.
+	/// Propósito : pie de la página: el enlace al overlay de origen a la izquierda y la fecha de los datos a la derecha.
 	measure 'HTML Pie Comercial' =
-				VAR _Corte =
-				    FORMAT( [PA Fecha Corte], "dd/mm/yyyy", [PA Locale] )
-				
-				VAR _Html =
-				    "<div style='position:relative;width:524px;height:26px;font-family:Segoe UI;font-size:12px;line-height:26px;text-align:right;white-space:nowrap;color:"
-				        & [CO Tinta Suave] & "'>"
-				        & "<span style='font-weight:600;color:" & [CO Accion] & "'>Origen y cifras de control</span>"
-				        & "<span style='margin-left:24px'>Corte al " & _Corte & "</span></div>"
-				
-				RETURN _Html
+			VAR _Corte =
+			    FORMAT( [PA Fecha Corte], "dd/mm/yyyy", [PA Locale] )
+			
+			VAR _Html =
+			    "<div style='display:flex;justify-content:space-between;width:1624px;height:28px;font-family:Segoe UI;font-size:12px;line-height:28px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
+			        & "<span style='font-weight:600;color:" & [CO Accion] & "'>Origen y cifras de control</span>"
+			        & "<span>Datos al " & _Corte & "</span></div>"
+			
+			RETURN _Html
 		isHidden
 		displayFolder: Pie
 		lineageTag: 6eebfcb3-ceb4-5370-9712-41c96fe90a15
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : contenido del overlay «¿Cómo leer?»: notación, semana ISO, metas, cohortes, madurez y estados, sin cifras que dependan de la selección.
-	measure 'HTML Ayuda Comercial' =
-				VAR _Html =
-				    "<div style='box-sizing:border-box;position:relative;width:744px;height:984px;padding:24px 36px;overflow:hidden;"
-				        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:1px solid " & [CO Borde] & ";color:" & [CO Tinta] & "'>"
-				        & "<div style='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px'><div style='font-size:22px;line-height:30px;font-weight:600'>Cómo leer este reporte</div><div style='font-size:14px;line-height:30px;font-weight:600;color:" & [CO Accion] & "'>Cerrar</div></div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Notación</div><div style='font-size:14px;line-height:20px'>Real en sólido, meta en contorno y año anterior en raya azul clara. La semana en curso va rayada. Verde y rojo solo en las varianzas, que llevan además su signo: la página se lee también sin color.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Semana ISO</div><div style='font-size:14px;line-height:20px'>De lunes a domingo; la S01 es la que contiene el primer jueves del año. La S40 de 2026 va del 28/09 al 04/10. La S01 de 2025 es parcial: los desembolsos empiezan el 02/01/2025, así que la S01 de 2026 va sin ΔPY. 2025 no tiene meta.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Meta de la semana y meta a la fecha</div><div style='font-size:14px;line-height:20px'>El plan es mensual. La meta de una semana es la de cada mes que toca repartida por sus días hábiles: S40 = 1,748.57 × 3/22 + 1,794.93 × 2/21 = 409.4. La semana en curso se mide contra su meta a la fecha (238.4 al 30/09/2026) y contra los mismos días de su semana del año anterior.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Mes a la fecha</div><div style='font-size:14px;line-height:20px'>Es el mes del último día hábil de la semana, hasta ese día: la S39 mide setiembre al 25/09; la S31, que termina el domingo 02/08, mide julio completo.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Cohorte de ingreso contra fecha de desembolso</div><div style='font-size:14px;line-height:20px'>Las solicitudes se cuentan por la semana en que ingresaron, con su estado al corte. Los desembolsos, por la fecha en que se pagaron. Por eso las desembolsadas del embudo no son las operaciones de la tarjeta de la semana.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Cohortes sin madurar: menos de 80 % decidida</div><div style='font-size:14px;line-height:20px'>Una cohorte reciente tiene muchas solicitudes en evaluación, y las que ya se decidieron son las rápidas: su aprobación y su tiempo de respuesta salen mejores de lo que serán. Con menos de 80 % decidida, la tasa va atenuada, con el porcentaje decidido y sin ΔPY.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Los seis estados de una solicitud al corte</div><div style='font-size:14px;line-height:20px'>Desembolsada, aprobada sin desembolso, aprobada por desembolsar al corte, rechazada, desistida en evaluación y en evaluación al corte. Decididas son las aprobadas más las rechazadas. La aprobación es aprobadas sobre decididas; la conversión, desembolsadas sobre desembolsadas más aprobadas sin desembolso.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Ranking de agencias por el mes a la fecha</div><div style='font-size:14px;line-height:20px'>Una sola operación de Empresas de cerca de 1 M mueve la semana de una agencia: en la S39 van de 14.9 % a 544.1 %. Las agencias se ordenan por el mes a la fecha, con la semana como punto; las zonas, por la semana.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Ejecutivos sin meta propia</div><div style='font-size:14px;line-height:20px'>El plan no baja a ejecutivo. Cada ejecutivo se compara con la mediana de los de su misma cartera (Empresa, Pyme o Personas) en su zona, en las 4 semanas cerradas de S36 a S39. Nunca contra una meta repartida.</div>"
-				        & "</div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Ayuda
-		lineageTag: 4187d72f-1829-583c-8dc5-cc85329761d4
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : contenido del overlay «Origen y cifras de control»: semilla, parámetros del embudo, corte y las cifras C10 a C13 en Python, SQL y DAX en vivo.
+	/// Propósito : overlay «Origen y cifras de control»: de dónde salen los datos, los parámetros de las solicitudes, el corte, los créditos de las fotos y las cifras de control con su estado.
 	measure 'HTML Origen Comercial' =
-				VAR _Loc =
-				    [PA Locale]
-				
-				VAR _Borde =
-				    [CO Borde]
-				
-				// Python y SQL son los valores del manifiesto y de dbt; el DAX se mide en vivo sin la selección de los chips.
-				// Como el cuadre del modelo, las columnas se comparan a los decimales del manifiesto: dbt entrega la tasa sin redondear.
-				VAR _Cifras =
-				    {
-				        ( 1, "C10 Desembolsadas filas", 1191776, 1191776, CALCULATE( [Control Solicitudes Desembolsadas], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 2, "C10 Desembolsadas monto", 35055.5543, 35055.5543, CALCULATE( [Control Monto Desembolsado], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 4 )
-				        , ( 3, "C11 Aprobadas por desembolsar", 4368, 4368, CALCULATE( [Control Solicitudes Por Desembolsar], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 4, "C11 Aprobadas sin desembolso", 154459, 154459, CALCULATE( [Control Solicitudes Sin Desembolso], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 5, "C11 Decididas", 2096694, 2096694, CALCULATE( [Control Solicitudes Decididas], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 6, "C11 Desembolsadas", 1191776, 1191776, CALCULATE( [Control Solicitudes Desembolsadas], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 7, "C11 Desistidas", 193451, 193451, CALCULATE( [Control Solicitudes Desistidas], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 8, "C11 En evaluación", 5822, 5822, CALCULATE( [Control Solicitudes En Evaluación], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 9, "C11 Ingresadas", 2295967, 2295967, CALCULATE( [Control Solicitudes Ingresadas], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 10, "C11 Ingresadas diciembre 2024", 9998, 9998, CALCULATE( CALCULATE( [Control Solicitudes Ingresadas], Solicitud[IdFecha] <= 20241231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 11, "C11 Rechazadas", 746091, 746091, CALCULATE( [Control Solicitudes Rechazadas], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 12, "C12 Decididas en estándar", 1791701, 1791701, CALCULATE( [Control Decididas en Estándar], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 13, "C12 Días de respuesta", 2238000, 2238000, CALCULATE( [Control Días de Respuesta], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 0 )
-				        , ( 14, "C12 Monto solicitado", 60910.7012, 60910.7012, CALCULATE( [Control Monto Solicitado], REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 4 )
-				        , ( 15, "C13 Consumo 2025 aprobación %", 66.00, 65.999953, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 16, "C13 Consumo 2025 conversión %", 88.00, 87.999917, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 17, "C13 Consumo 2025 desistimiento %", 9.00, 9.000086, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 18, "C13 Consumo 2025 en estándar %", 88.01, 88.013026, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 19, "C13 Consumo 2026 aprobación %", 59.00, 59.000046, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 20, "C13 Consumo 2026 conversión %", 88.00, 87.999733, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 21, "C13 Consumo 2026 desistimiento %", 9.00, 8.999922, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 22, "C13 Consumo 2026 en estándar %", 82.06, 82.064523, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "Consumo", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 23, "C13 Empresas 2025 aprobación %", 82.01, 82.012485, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 24, "C13 Empresas 2025 conversión %", 93.02, 93.020255, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 25, "C13 Empresas 2025 desistimiento %", 4.00, 4.002031, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 26, "C13 Empresas 2025 en estándar %", 88.03, 88.033012, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 27, "C13 Empresas 2026 aprobación %", 82.00, 82.002268, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 28, "C13 Empresas 2026 conversión %", 93.01, 93.006717, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 29, "C13 Empresas 2026 desistimiento %", 4.00, 3.99689, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 30, "C13 Empresas 2026 en estándar %", 88.09, 88.09331, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "Empresas", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 31, "C13 Hipotecario 2025 aprobación %", 74.00, 73.998733, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 32, "C13 Hipotecario 2025 conversión %", 80.01, 80.005707, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 33, "C13 Hipotecario 2025 desistimiento %", 12.00, 12.003716, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 34, "C13 Hipotecario 2025 en estándar %", 88.10, 88.104456, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 35, "C13 Hipotecario 2026 aprobación %", 74.00, 73.998915, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 36, "C13 Hipotecario 2026 conversión %", 79.88, 79.878827, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 37, "C13 Hipotecario 2026 desistimiento %", 12.00, 11.995034, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 38, "C13 Hipotecario 2026 en estándar %", 88.01, 88.008681, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "Hipotecario", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 39, "C13 MYPE 2025 aprobación %", 70.00, 70, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 40, "C13 MYPE 2025 conversión %", 90.00, 90.000176, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 41, "C13 MYPE 2025 desistimiento %", 7.00, 7.000175, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 42, "C13 MYPE 2025 en estándar %", 87.99, 87.994583, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20250101, Solicitud[IdFecha] <= 20251231 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 43, "C13 MYPE 2026 aprobación %", 64.00, 64.000275, CALCULATE( CALCULATE( [Control Aprobación %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 44, "C13 MYPE 2026 conversión %", 90.00, 90.000672, CALCULATE( CALCULATE( [Control Conversión %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 45, "C13 MYPE 2026 desistimiento %", 7.00, 7.00018, CALCULATE( CALCULATE( [Control Desistimiento %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				        , ( 46, "C13 MYPE 2026 en estándar %", 82.12, 82.115469, CALCULATE( CALCULATE( [Control En Estándar %], Producto[NombreProducto] = "MYPE", Solicitud[IdFecha] >= 20260101, Solicitud[IdFecha] <= 20260831 ), REMOVEFILTERS( Semana ), REMOVEFILTERS( SelectorZona ), REMOVEFILTERS( SelectorProducto ), REMOVEFILTERS( SelectorAgencia ) ), 2 )
-				    }
-				
-				VAR _Tablas =
-				    ADDCOLUMNS(
-				        _Cifras
-				        , "@Fila"
-				        , VAR _Decimales = [Value6]
-				            VAR _Base = "#,0" & IF( _Decimales > 0, "." & REPT( "0", _Decimales ) )
-				            VAR _Patron = _Base & ";−" & _Base
-				            VAR _Cuadra = ROUND( [Value5], _Decimales ) = [Value3] && ROUND( [Value4], _Decimales ) = [Value3]
-				            RETURN
-				                "<tr><td style='padding:2px 6px;white-space:nowrap;border-bottom:1px solid " & _Borde & "'>" & [Value2] & "</td>"
-				                    & "<td style='padding:2px 6px;white-space:nowrap;text-align:right;border-bottom:1px solid " & _Borde & "'>" & FORMAT( [Value3], _Patron, _Loc ) & "</td>"
-				                    & "<td style='padding:2px 6px;white-space:nowrap;text-align:right;border-bottom:1px solid " & _Borde & "'>" & FORMAT( [Value4], _Patron, _Loc ) & "</td>"
-				                    & "<td style='padding:2px 6px;white-space:nowrap;text-align:right;border-bottom:1px solid " & _Borde & "'>" & FORMAT( ROUND( [Value5], _Decimales ), _Patron, _Loc ) & "</td>"
-				                    & "<td style='padding:2px 6px;white-space:nowrap;font-weight:600;border-bottom:1px solid " & _Borde
-				                    & ";color:" & IF( _Cuadra, [CO Bien] & "'>Cuadra", [CO Falla] & "'>No cuadra" ) & "</td></tr>"
-				    )
-				
-				VAR _Izquierda =
-				    CONCATENATEX( FILTER( _Tablas, [Value1] <= 23 ), [@Fila], "", [Value1], ASC )
-				
-				VAR _Derecha =
-				    CONCATENATEX( FILTER( _Tablas, [Value1] > 23 ), [@Fila], "", [Value1], ASC )
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;position:relative;width:1520px;height:900px;padding:28px 36px;overflow:hidden;"
-				        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:1px solid " & _Borde & ";color:" & [CO Tinta] & ";border-radius:12px'>"
-				        & "<div style='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px'><div style='font-size:22px;line-height:30px;font-weight:600'>Origen y cifras de control</div><div style='font-size:14px;line-height:30px;font-weight:600;color:" & [CO Accion] & "'>Cerrar</div></div>"
-				        & "<div style='display:flex;gap:32px'><div style='width:360px;flex-shrink:0'>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>De dónde sale cada cifra</div><div style='font-size:13px;line-height:19px'>Plenabank es un banco ficticio. Sus datos salen de un generador sintético con "
-				        & "semilla 20260930: dos corridas dan los mismos bytes. Los desembolsos y el plan se calibran con el agregado "
-				        & "«Empresas Bancarias» de BCRPData (Fuente: BCRP). Ninguna cifra es de un banco real.</div>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Parámetros del embudo</div><div style='font-size:13px;line-height:19px'>No hay serie pública del embudo de la banca peruana: son supuestos escritos. "
-				        & "Los estados siguen las categorías de «action taken» de HMDA (CFPB y FFIEC; Regulation C, 12 CFR 1003.4).</div>"
-				        & "<table style='border-collapse:collapse;width:100%;font-size:12px;line-height:16px'><thead><tr><th style='text-align:left;font-weight:600;padding:3px 6px;white-space:normal;vertical-align:bottom;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Producto</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:normal;vertical-align:bottom;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Aprobación 25 / 26 %</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:normal;vertical-align:bottom;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Desisten %</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:normal;vertical-align:bottom;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Conversión %</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:normal;vertical-align:bottom;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Estándar, días</th></tr></thead><tbody><tr><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & "'>Empresas</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>82 / 82</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>4</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>93</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>8</td></tr><tr><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & "'>MYPE</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>70 / 64</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>7</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>90</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>2</td></tr><tr><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & "'>Consumo</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>66 / 59</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>9</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>88</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>1</td></tr><tr><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & "'>Hipotecario</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>74 / 74</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>12</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>80</td><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right'>15</td></tr></tbody></table>"
-				        & "<div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Corte</div><div style='font-size:13px;line-height:19px'>Desembolsos desde el 02/01/2025 y solicitudes desde el 02/12/2024, con corte al 30/09/2026. Cada solicitud lleva su estado a esa fecha.</div></div>"
-				        & "<div style='flex:1;min-width:0'><div style='font-size:15px;line-height:20px;font-weight:600;margin:12px 0 3px'>Cifras de control: Python, SQL y DAX tienen que coincidir, sin tolerancia</div>"
-				        & "<div style='font-size:13px;line-height:19px'>Las C10 a C13 las calcula el modelo desde las solicitudes y el agregado diario. Las C1 a C8, las 45 cifras de las páginas, "
-				        & "se cuadran contra el manifiesto en el cuadre del modelo. La C9 y la C14 son pruebas de dbt, y la C15 es el gate de datos.</div>"
-				        & "<div style='display:flex;gap:20px;margin-top:10px'>"
-				        & "<div style='flex:1;min-width:0'><table style='border-collapse:collapse;width:100%;font-size:12px;line-height:16px'><thead><tr><th style='text-align:left;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Cifra</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Python</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>SQL (dbt)</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>DAX</th><th style='text-align:left;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Estado</th></tr></thead><tbody>" & _Izquierda & "</tbody></table></div>"
-				        & "<div style='flex:1;min-width:0'><table style='border-collapse:collapse;width:100%;font-size:12px;line-height:16px'><thead><tr><th style='text-align:left;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Cifra</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Python</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>SQL (dbt)</th><th style='text-align:right;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>DAX</th><th style='text-align:left;font-weight:600;padding:3px 6px;white-space:nowrap;border-bottom:1px solid " & [CO Tinta] & ";color:" & [CO Tinta Suave] & "'>Estado</th></tr></thead><tbody>" & _Derecha & "</tbody></table></div></div></div></div></div>"
-				
-				RETURN _Html
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:1624px;height:872px;padding:24px 28px;overflow:hidden;font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>Origen y cifras de control</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
+			        & "<div style='display:flex;gap:40px;margin-top:8px'><div style='width:700px;flex:none'>"
+			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>De dónde salen los datos</div>"
+			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Plenabank es un banco ficticio y todas sus cifras son datos de ejemplo. Un programa las arma siempre igual, a la escala del agregado «Empresas Bancarias» del BCRP (Fuente: BCRP). Ninguna cifra es de un banco real.</div>"
+			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Cómo avanzan las solicitudes</div>"
+			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>No hay una serie pública para la banca peruana: las tasas son supuestos escritos. Los estados siguen las categorías públicas de préstamos de Estados Unidos (HMDA).</div>"
+			        & "<table style='width:100%;border-collapse:collapse;margin-top:6px'><thead><tr>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:left'>Producto</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Aprobadas 2025 / 2026, %</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Se retiran, %</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Se desembolsan, %</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Plazo, días</th>"
+			        & "</tr></thead><tbody>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Empresas</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>82 / 82</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>93</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>8</td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>MYPE</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>70 / 64</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>7</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>90</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2</td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Consumo</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>66 / 59</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>9</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>88</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1</td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Hipotecario</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>74 / 74</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>12</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>80</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>15</td>"
+			        & "</tr>"
+			        & "</tbody></table>"
+			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Corte</div>"
+			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Desembolsos desde el 02/01/2025 y solicitudes desde el 02/12/2024, con corte al 30/09/2026.</div>"
+			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Fotos</div>"
+			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>Empresas</b>: «Office Buildings», de oatsy40, licencia CC BY 2.0. https://www.flickr.com/photos/68089229@N06/9569863543</div>"
+			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>MYPE</b>: «Taj food store, Brighton», de Denna Jones, licencia CC BY 2.0. https://www.flickr.com/photos/95267793@N00/250742877</div>"
+			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>Consumo</b>: «Credit card payment, shopping», de rawpixel, dominio público, licencia CC CC0 1.0. https://www.rawpixel.com/image/8809237/credit-card-payment-shopping</div>"
+			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>Hipotecario</b>: «Snout House Street Clackamas 5 PDX», de Brett VA, licencia CC BY 2.0. https://www.flickr.com/photos/23351990@N03/3881765344</div>"
+			        & "</div><div style='flex:1;min-width:0'>"
+			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Cifras de control</div>"
+			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>El programa de origen, la base de datos y el reporte tienen que dar lo mismo, sin tolerancia. Este prototipo lee 91 cifras y cuadra 91.</div>"
+			        & "<table style='width:100%;border-collapse:collapse;margin-top:6px'><thead><tr>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:left'>Cifra</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Valor</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>En el origen</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>En el prototipo</th>"
+			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:left'>Estado</th>"
+			        & "</tr></thead><tbody>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Meta de la semana del 28/09 al 04/10</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>409.4: 238.44 + 170.95</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3 de 3</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 21 al 27/09 contra su meta</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>347.6 de 397.4: 87.5 %</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6 de 6</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 28/09, hasta el corte</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>227.2 de 238.4: 95.3 %</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4 de 4</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Setiembre de 2026</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1,660.1 de 1,748.6: 94.9 %</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4 de 4</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 21 al 27/09, por zona</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>De 61.0 % a 104.5 %</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6 de 6</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 21 al 27/09, por producto</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>De 76.0 % a 97.8 %</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4 de 4</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Trece semanas, del 06/07 al 30/09</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>De 81.8 % a 107.1 %</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>13</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>13 de 13</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Colocaciones a setiembre</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>39,716.97 de 39,200.00: 101.3 %</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>5</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>5 de 5</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Reparto de la meta por semana</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>Las partes de cada mes suman su meta</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>sin cifra</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'><span style='color:" & [CO Tinta Suave] & "'>Prueba en la base</span></td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Solicitudes desembolsadas</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1,191,776 operaciones</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2 de 2</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Cuentas de las solicitudes</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2,295,967 solicitudes</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>9</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>9 de 9</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Resumen por día</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2,238,000 días de respuesta</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3 de 3</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Tasas por producto y año</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>32 tasas dentro de su rango</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>32</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>32 de 32</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Fechas en orden</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>0 fechas fuera de orden</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'><span style='color:" & [CO Tinta Suave] & "'>Prueba en la base</span></td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'></td>"
+			        & "</tr>"
+			        & "<tr>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Finanzas sin cambios</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>12 archivos iguales</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>sin cifra</td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'><span style='color:" & [CO Tinta Suave] & "'>Prueba de datos</span></td>"
+			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'></td>"
+			        & "</tr>"
+			        & "</tbody></table>"
+			        & "</div></div></div>"
+			
+			RETURN _Html
 		isHidden
 		displayFolder: Origen
 		lineageTag: e44546a1-f0b1-5d99-a7c2-68dcbb0ce01f
@@ -2477,6 +2521,47 @@ table Medidas
 		isHidden
 		displayFolder: Metas de la semana
 		lineageTag: 870fd539-c47b-5a19-915a-db80ba72eed5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel «¿Cómo leer?» de la página 1: sus marcadores numerados y la entrada de cierre, sin cifras que dependan de la selección.
+	measure 'HTML Ayuda Metas' =
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:400px;height:1080px;padding:28px 26px;overflow:hidden;font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer esta página?</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
+			        & "<div style='margin:8px 0 6px;font-size:12px;line-height:18px;color:" & [CO Tinta Suave] & "'>Los números coinciden con los marcadores sobre la página.</div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>1</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Tarjetas</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>La cifra es de la semana elegida. La línea muestra las 12 semanas hasta ella y la punteada, la meta. El chip compara con la misma semana del año pasado: verde si mejora, rojo si empeora.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>2</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Productos</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Cada foto es un producto. Un clic filtra la página por ese producto y otro clic lo quita. La barra es su avance contra la meta; la marca, el 100 %.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>3</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Avance por zona</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Lo desembolsado en la semana contra la meta de cada zona, de menor a mayor; en color, la más lejos. Al elegir una zona en el filtro, muestra sus agencias por el mes hasta la fecha.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>4</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Solicitudes</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Las solicitudes que entraron en la semana y dónde estaban al 30/09/2026. Si menos del 80 % tiene respuesta, las tasas van en gris y no se comparan: todavía pueden cambiar.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>5</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Filtros</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Año y Mes eligen la semana: la última semana cerrada de ese mes. Zona y Agencia valen en las 2 páginas. Restablecer filtros vuelve a la vista inicial.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div><div style='font-size:14px;line-height:20px;font-weight:600'>Por qué no coinciden las desembolsadas</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Las tarjetas cuentan lo desembolsado en la semana. Las solicitudes cuentan las que entraron en la semana, se desembolsen cuando se desembolsen.</div></div></div>"
+			        & "</div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Ayuda
+		lineageTag: 4cf9cf4c-0528-516b-9a99-67ab24209428
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : panel «¿Cómo leer?» de la página 2: sus marcadores numerados y la entrada de cierre, sin cifras que dependan de la selección.
+	measure 'HTML Ayuda Tendencia' =
+			VAR _Html =
+			    "<div style='box-sizing:border-box;width:400px;height:1080px;padding:28px 26px;overflow:hidden;font-family:Segoe UI;color:" & [CO Tinta] & "'>"
+			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer esta página?</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
+			        & "<div style='margin:8px 0 6px;font-size:12px;line-height:18px;color:" & [CO Tinta Suave] & "'>Los números coinciden con los marcadores sobre la página.</div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>1</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Semanas</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Cada columna es una semana: la barra es lo desembolsado, el contorno la meta y la raya el año pasado. La semana en curso va rayada, contra su meta hasta el corte. El selector de producto cambia solo este gráfico. La semana elegida va sobre fondo gris.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>2</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Equipo</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Sin agencia, las colocaciones de cada zona a fin de setiembre contra su meta. Con una agencia, sus ejecutivos contra la mediana de los de su cartera y zona, del 31/08 al 27/09.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>3</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Tiempo de respuesta</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Qué parte de las solicitudes de la semana se respondió en el plazo de su producto. En gris, los productos con menos del 80 % de respuestas. Es de toda la red: la zona no lo cambia.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>4</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Filtros</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Año y Mes eligen la semana: la última semana cerrada de ese mes. Zona y Agencia valen en las 2 páginas. Restablecer filtros vuelve a la vista inicial.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div><div style='font-size:14px;line-height:20px;font-weight:600'>Por qué no hay meta por ejecutivo</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>El plan llega hasta la agencia y el producto. Repartirlo entre ejecutivos inventaría un dato: por eso cada uno se compara con sus pares.</div></div></div>"
+			        & "</div>"
+			
+			RETURN _Html
+		isHidden
+		displayFolder: Ayuda
+		lineageTag: d824df70-85a6-58ab-85c1-311da1767a9a
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 

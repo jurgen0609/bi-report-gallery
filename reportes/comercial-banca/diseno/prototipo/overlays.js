@@ -6,14 +6,15 @@
 
 import { FECHA_CORTE, caja, escapar, formatear } from "./comun.js";
 
-const ZONA_PANEL_AYUDA = { x: 1520, y: 0, w: 400, h: 1080 };
-const ZONA_ORIGEN = { x: 272, y: 96, w: 1624, h: 872 };
-const LADO_MARCADOR = 28;
+export const ZONA_PANEL_AYUDA = { x: 1520, y: 0, w: 400, h: 1080 };
+export const ZONA_ORIGEN = { x: 272, y: 96, w: 1624, h: 872 };
+export const LADO_MARCADOR = 28;
+export const TEXTO_GUIA = "Los números coinciden con los marcadores sobre la página.";
 const TEXTO_FILTROS =
   "Año y Mes eligen la semana: la última semana cerrada de ese mes. Zona y Agencia valen en las 2 páginas. " +
   "Restablecer filtros vuelve a la vista inicial.";
 // Cada entrada lleva el bloque sobre el que va su marcador: su esquina superior izquierda.
-const AYUDA = {
+export const AYUDA = {
   p1: {
     titulo: "¿Cómo leer esta página?",
     entradas: [
@@ -90,7 +91,7 @@ const AYUDA = {
   },
 };
 // Parámetros de las solicitudes (spec, sección 8): supuestos escritos, no hay serie pública para la banca peruana.
-const PARAMETROS_SOLICITUDES = [
+export const PARAMETROS_SOLICITUDES = [
   ["Empresas", "82 / 82", "4", "93", "8"],
   ["MYPE", "70 / 64", "7", "90", "2"],
   ["Consumo", "66 / 59", "9", "88", "1"],
@@ -174,7 +175,7 @@ export function dibujarComoLeer(pagina) {
     .join("");
   const contenido =
     `<div class="cabeza-overlay"><h2>${escapar(ayuda.titulo)}</h2><a class="cerrar" href="#" data-cerrar>Cerrar</a></div>` +
-    '<p class="etq guia">Los números coinciden con los marcadores sobre la página.</p>' +
+    `<p class="etq guia">${TEXTO_GUIA}</p>` +
     `${entradas}<div class="entrada cierre"><div><b>${escapar(ayuda.cierre.titulo)}</b><p>${escapar(ayuda.cierre.texto)}</p></div></div>`;
   return marcadores + caja(ZONA_PANEL_AYUDA, contenido, "overlay lateral");
 }
@@ -190,12 +191,12 @@ function cifraManifiesto(texto) {
 }
 
 /**
- * Una fila de la tabla de cifras de control: su valor, cuántas cifras tiene el origen y cuántas cuadra el prototipo.
+ * Los datos de una fila de la tabla de cifras de control.
  * @param {object} cifra - definición de la cifra.
  * @param {object} datos - datos.json.
- * @returns {string} la fila.
+ * @returns {object} nombre, valor, cuántas cifras tiene el origen, la lectura del prototipo y su estado.
  */
-function filaControl(cifra, datos) {
+function datosFila(cifra, datos) {
   const totales = datos.origen.totales;
   const v = (codigo) => cifraManifiesto(totales[codigo]);
   const rango = (prefijo) => {
@@ -207,17 +208,71 @@ function filaControl(cifra, datos) {
   const enOrigen = Object.keys(totales).filter((codigo) => codigo.startsWith(`${cifra.codigo}_`)).length;
   const enPrototipo = datos.cuadre.filter((entrada) => entrada.cifra.startsWith(`${cifra.codigo}_`));
   const cuadradas = enPrototipo.filter((entrada) => entrada.cuadra).length;
-  let lectura = `<span class="etq">${cifra.fuera ?? "no se muestra"}</span>`;
-  let estado = "";
-  if (enPrototipo.length) {
-    const cuadra = cuadradas === enPrototipo.length;
-    lectura = `${cuadradas} de ${enPrototipo.length}`;
-    estado = `<span class="chip ${cuadra ? "bien" : "falla"}">${cuadra ? "Cuadra" : "No cuadra"}</span>`;
-  }
+  return {
+    nombre: cifra.nombre,
+    valor: cifra.valor(v, rango),
+    enOrigen: enOrigen || "sin cifra",
+    lectura: enPrototipo.length ? `${cuadradas} de ${enPrototipo.length}` : null,
+    fuera: cifra.fuera ?? "no se muestra",
+    cuadra: enPrototipo.length ? cuadradas === enPrototipo.length : null,
+  };
+}
+
+/**
+ * Una fila de la tabla de cifras de control: su valor, cuántas cifras tiene el origen y cuántas cuadra el prototipo.
+ * @param {object} fila - los datos de la fila.
+ * @returns {string} la fila.
+ */
+function filaControl(fila) {
+  const lectura = fila.lectura ?? `<span class="etq">${fila.fuera}</span>`;
+  const estado =
+    fila.cuadra === null
+      ? ""
+      : `<span class="chip ${fila.cuadra ? "bien" : "falla"}">${fila.cuadra ? "Cuadra" : "No cuadra"}</span>`;
   return (
-    `<tr><td>${escapar(cifra.nombre)}</td><td class="num">${cifra.valor(v, rango)}</td>` +
-    `<td class="num">${enOrigen || "sin cifra"}</td><td class="num">${lectura}</td><td>${estado}</td></tr>`
+    `<tr><td>${escapar(fila.nombre)}</td><td class="num">${fila.valor}</td>` +
+    `<td class="num">${fila.enOrigen}</td><td class="num">${lectura}</td><td>${estado}</td></tr>`
   );
+}
+
+// Los párrafos del overlay de origen; el corte se suma al dibujar.
+export const TEXTOS_ORIGEN = {
+  origenTitulo: "De dónde salen los datos",
+  origen:
+    "Plenabank es un banco ficticio y todas sus cifras son datos de ejemplo. Un programa las arma siempre igual, " +
+    "a la escala del agregado «Empresas Bancarias» del BCRP (Fuente: BCRP). Ninguna cifra es de un banco real.",
+  solicitudesTitulo: "Cómo avanzan las solicitudes",
+  solicitudes:
+    "No hay una serie pública para la banca peruana: las tasas son supuestos escritos. Los estados siguen las " +
+    "categorías públicas de préstamos de Estados Unidos (HMDA).",
+  encabezadoParametros: ["Producto", "Aprobadas 2025 / 2026, %", "Se retiran, %", "Se desembolsan, %", "Plazo, días"],
+  corteTitulo: "Corte",
+  fotosTitulo: "Fotos",
+  controlTitulo: "Cifras de control",
+  encabezadoControl: ["Cifra", "Valor", "En el origen", "En el prototipo", "Estado"],
+};
+
+/**
+ * Los datos del overlay «Origen y cifras de control»: lo que dibuja `dibujarOrigen` y lee el generador del PBIP.
+ * @param {object} datos - datos.json.
+ * @param {object} fotos - fotos/fotos.json.
+ * @returns {object} parámetros de las solicitudes, créditos de las fotos, filas de control y su recuento.
+ */
+export function contenidoOrigen(datos, fotos) {
+  return {
+    textos: TEXTOS_ORIGEN,
+    parametros: PARAMETROS_SOLICITUDES,
+    corte: FECHA_CORTE,
+    creditos: fotos.fotos.map((foto) => ({
+      categoria: foto.categoria,
+      credito: foto.credito,
+      licencia: foto.licencia.toUpperCase(),
+      origen: foto.origen,
+    })),
+    filas: CIFRAS_CONTROL.map((cifra) => datosFila(cifra, datos)),
+    leidas: datos.cuadre.length,
+    cuadradas: datos.cuadre.filter((entrada) => entrada.cuadra).length,
+  };
 }
 
 /**
@@ -227,33 +282,35 @@ function filaControl(cifra, datos) {
  * @returns {string} el marcado del overlay, sin el velo.
  */
 export function dibujarOrigen(datos, fotos) {
-  const filas = CIFRAS_CONTROL.map((cifra) => filaControl(cifra, datos)).join("");
-  const parametros = PARAMETROS_SOLICITUDES.map(
-    (fila) => `<tr>${fila.map((valor, indice) => `<td${indice ? ' class="num"' : ""}>${valor}</td>`).join("")}</tr>`,
-  ).join("");
-  const creditos = fotos.fotos
+  const origen = contenidoOrigen(datos, fotos);
+  const t = origen.textos;
+  const filas = origen.filas.map(filaControl).join("");
+  const parametros = origen.parametros
     .map(
-      (foto) =>
-        `<li><b>${escapar(foto.categoria)}</b>: ${escapar(foto.credito)}, licencia CC ${escapar(foto.licencia.toUpperCase())}. ${escapar(foto.origen)}</li>`,
+      (fila) => `<tr>${fila.map((valor, indice) => `<td${indice ? ' class="num"' : ""}>${valor}</td>`).join("")}</tr>`,
     )
     .join("");
-  const cuadradas = datos.cuadre.filter((entrada) => entrada.cuadra).length;
+  const creditos = origen.creditos
+    .map(
+      (foto) =>
+        `<li><b>${escapar(foto.categoria)}</b>: ${escapar(foto.credito)}, licencia CC ${escapar(foto.licencia)}. ${escapar(foto.origen)}</li>`,
+    )
+    .join("");
+  const [producto, ...tasas] = t.encabezadoParametros;
+  const [cifra, valor, enOrigen, enPrototipo, estado] = t.encabezadoControl;
   const contenido =
     '<div class="cabeza-overlay"><h2>Origen y cifras de control</h2><a class="cerrar" href="#" data-cerrar>Cerrar</a></div>' +
     '<div class="origen"><div>' +
-    "<h3>De dónde salen los datos</h3><p>Plenabank es un banco ficticio y todas sus cifras son datos de ejemplo. Un " +
-    "programa las arma siempre igual, a la escala del agregado «Empresas Bancarias» del BCRP (Fuente: BCRP). Ninguna " +
-    "cifra es de un banco real.</p>" +
-    "<h3>Cómo avanzan las solicitudes</h3><p>No hay una serie pública para la banca peruana: las tasas son supuestos " +
-    "escritos. Los estados siguen las categorías públicas de préstamos de Estados Unidos (HMDA).</p>" +
-    '<table><thead><tr><th>Producto</th><th class="num">Aprobadas 2025 / 2026, %</th><th class="num">Se retiran, %</th>' +
-    `<th class="num">Se desembolsan, %</th><th class="num">Plazo, días</th></tr></thead><tbody>${parametros}</tbody></table>` +
-    `<h3>Corte</h3><p>Desembolsos desde el 02/01/2025 y solicitudes desde el 02/12/2024, con corte al ${FECHA_CORTE}.</p>` +
-    `<h3>Fotos</h3><ul class="creditos">${creditos}</ul></div>` +
-    "<div><h3>Cifras de control</h3>" +
+    `<h3>${t.origenTitulo}</h3><p>${t.origen}</p>` +
+    `<h3>${t.solicitudesTitulo}</h3><p>${t.solicitudes}</p>` +
+    `<table><thead><tr><th>${producto}</th>${tasas.map((tasa) => `<th class="num">${tasa}</th>`).join("")}</tr></thead>` +
+    `<tbody>${parametros}</tbody></table>` +
+    `<h3>${t.corteTitulo}</h3><p>Desembolsos desde el 02/01/2025 y solicitudes desde el 02/12/2024, con corte al ${origen.corte}.</p>` +
+    `<h3>${t.fotosTitulo}</h3><ul class="creditos">${creditos}</ul></div>` +
+    `<div><h3>${t.controlTitulo}</h3>` +
     `<p>El programa de origen, la base de datos y el reporte tienen que dar lo mismo, sin tolerancia. Este prototipo ` +
-    `lee ${datos.cuadre.length} cifras y cuadra ${cuadradas}.</p>` +
-    '<table><thead><tr><th>Cifra</th><th class="num">Valor</th><th class="num">En el origen</th>' +
-    `<th class="num">En el prototipo</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+    `lee ${origen.leidas} cifras y cuadra ${origen.cuadradas}.</p>` +
+    `<table><thead><tr><th>${cifra}</th><th class="num">${valor}</th><th class="num">${enOrigen}</th>` +
+    `<th class="num">${enPrototipo}</th><th>${estado}</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
   return caja(ZONA_ORIGEN, contenido, "overlay modal superficie");
 }
