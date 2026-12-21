@@ -57,9 +57,11 @@ class Reporte:
 REPORTES = [
     Reporte(
         "finanzas-banca",
-        graficos_deneb=4,
+        graficos_deneb=5,
         unidades="M|K|%|pp",
-        sin_tooltip=frozenset({"p1_grf_puente", "p1_grf_cierre"}),
+        sin_tooltip=frozenset(
+            {"p1_grf_puente", "p1_grf_cierre", "p2_grf_meses", "p2_grf_mora", "p2_grf_desembolsos"}
+        ),
     ),
     Reporte("operaciones-mineria", graficos_deneb=1, unidades="t"),
     Reporte(

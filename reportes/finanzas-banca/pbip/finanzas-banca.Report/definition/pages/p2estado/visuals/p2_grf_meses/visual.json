@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_grf_meses",
   "position": {
-    "x": 1333.3,
-    "y": 224,
-    "z": 1021,
-    "height": 306,
-    "width": 514.7,
-    "tabOrder": 1021
+    "x": 136,
+    "y": 768,
+    "z": 1020,
+    "height": 252,
+    "width": 1149.4,
+    "tabOrder": 1020
   },
   "visual": {
     "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
@@ -43,22 +43,7 @@
               },
               "queryRef": "Fecha.NumeroMes",
               "nativeQueryRef": "NumeroMes",
-              "displayName": "NumeroMes"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fecha"
-                    }
-                  },
-                  "Property": "NombreMes"
-                }
-              },
-              "queryRef": "Fecha.NombreMes",
-              "nativeQueryRef": "NombreMes",
-              "displayName": "NombreMes"
+              "displayName": "Mes"
             },
             {
               "field": {
@@ -68,26 +53,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Utilidad Mes Real"
+                  "Property": "DN Mes Plan"
                 }
               },
-              "queryRef": "Medidas.Utilidad Mes Real",
-              "nativeQueryRef": "Utilidad Mes Real",
-              "displayName": "Real"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Resultado Plan"
-                }
-              },
-              "queryRef": "Medidas.Resultado Plan",
-              "nativeQueryRef": "Resultado Plan",
+              "queryRef": "Medidas.DN Mes Plan",
+              "nativeQueryRef": "DN Mes Plan",
               "displayName": "Plan"
             },
             {
@@ -98,12 +68,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Utilidad Mes Forecast"
+                  "Property": "DN Mes Valor"
                 }
               },
-              "queryRef": "Medidas.Utilidad Mes Forecast",
-              "nativeQueryRef": "Utilidad Mes Forecast",
-              "displayName": "Forecast"
+              "queryRef": "Medidas.DN Mes Valor",
+              "nativeQueryRef": "DN Mes Valor",
+              "displayName": "Valor"
             },
             {
               "field": {
@@ -113,12 +83,72 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "PA Anio Cierre"
+                  "Property": "DN Mes Delta"
                 }
               },
-              "queryRef": "Medidas.PA Anio Cierre",
-              "nativeQueryRef": "PA Anio Cierre",
-              "displayName": "AnioCierre"
+              "queryRef": "Medidas.DN Mes Delta",
+              "nativeQueryRef": "DN Mes Delta",
+              "displayName": "Delta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DN Mes Ventaja"
+                }
+              },
+              "queryRef": "Medidas.DN Mes Ventaja",
+              "nativeQueryRef": "DN Mes Ventaja",
+              "displayName": "Ventaja"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Mes Cifra"
+                }
+              },
+              "queryRef": "Medidas.LA Mes Cifra",
+              "nativeQueryRef": "LA Mes Cifra",
+              "displayName": "Cifra"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Mes Delta"
+                }
+              },
+              "queryRef": "Medidas.LA Mes Delta",
+              "nativeQueryRef": "LA Mes Delta",
+              "displayName": "DeltaTxt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Mes Ventaja"
+                }
+              },
+              "queryRef": "Medidas.LA Mes Ventaja",
+              "nativeQueryRef": "LA Mes Ventaja",
+              "displayName": "VentTxt"
             },
             {
               "field": {
@@ -148,28 +178,10 @@
               },
               "queryRef": "Medidas.CO Paleta Deneb",
               "nativeQueryRef": "CO Paleta Deneb",
-              "displayName": "Colores"
+              "displayName": "Paleta"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Fecha"
-                  }
-                },
-                "Property": "NumeroMes"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -186,7 +198,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Utilidad neta por mes: AC sólido hasta el cierre, FC rayado después y PL en contorno detrás; la cifra va en rojo si el mes cerró bajo el plan.\",\"padding\":0,\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila\",\"update\":\"length(data(\\u0027meses\\u0027)) > 0 ? data(\\u0027meses\\u0027)[0] : null\"},{\"name\":\"colores\",\"update\":\"fila ? split(fila.Colores, \\u0027;\\u0027) : [\\u0027#112228\\u0027, \\u0027#4C5E65\\u0027, \\u0027#1C7355\\u0027, \\u0027#B83A28\\u0027, \\u0027#07657D\\u0027, \\u0027#7697A2\\u0027, \\u0027#7697A2\\u0027, \\u0027#F1F7F9\\u0027, \\u0027#D8E2E5\\u0027]\"},{\"name\":\"mesCierre\",\"update\":\"fila ? fila.MesCierre : 12\"},{\"name\":\"base\",\"update\":\"height - 24\"},{\"name\":\"paso\",\"update\":\"width / 12\"},{\"name\":\"barra\",\"value\":22},{\"name\":\"maximo\",\"update\":\"length(data(\\u0027extremo\\u0027)) > 0 ? data(\\u0027extremo\\u0027)[0].maximo : 1\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"meses\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.Anio == datum.AnioCierre\"},{\"type\":\"formula\",\"as\":\"esReal\",\"expr\":\"datum.NumeroMes <= datum.MesCierre\"},{\"type\":\"formula\",\"as\":\"valor\",\"expr\":\"datum.esReal ? datum.Real : datum.Forecast\"},{\"type\":\"formula\",\"as\":\"inicio\",\"expr\":\"(datum.NumeroMes - 1) * paso + (paso - barra - 7) / 2\"},{\"type\":\"formula\",\"as\":\"corto\",\"expr\":\"substring(datum.NombreMes, 0, 3)\"},{\"type\":\"formula\",\"as\":\"alto\",\"expr\":\"max(isValid(datum.valor) ? datum.valor : 0, isValid(datum.Plan) ? datum.Plan : 0)\"},{\"type\":\"formula\",\"as\":\"bajoPlan\",\"expr\":\"datum.esReal && isValid(datum.valor) && isValid(datum.Plan) && datum.valor < datum.Plan\"},{\"type\":\"collect\",\"sort\":{\"field\":\"NumeroMes\"}}]},{\"name\":\"extremo\",\"source\":\"meses\",\"transform\":[{\"type\":\"aggregate\",\"ops\":[\"max\"],\"fields\":[\"alto\"],\"as\":[\"maximo\"]}]},{\"name\":\"plan\",\"source\":\"meses\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.Plan)\"}]},{\"name\":\"ejecutado\",\"source\":\"meses\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.esReal && isValid(datum.valor)\"}]},{\"name\":\"proyectado\",\"source\":\"meses\",\"transform\":[{\"type\":\"filter\",\"expr\":\"!datum.esReal && isValid(datum.valor)\"}]},{\"name\":\"conValor\",\"source\":\"meses\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.valor)\"}]},{\"name\":\"rayas\",\"transform\":[{\"type\":\"sequence\",\"start\":0,\"stop\":46}]}],\"scales\":[{\"name\":\"y\",\"type\":\"linear\",\"domain\":[0,{\"signal\":\"maximo * 1.1\"}],\"range\":[{\"signal\":\"base\"},18],\"nice\":false,\"clamp\":true}],\"marks\":[{\"type\":\"rect\",\"from\":{\"data\":\"plan\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.inicio + 7.6\"},\"width\":{\"signal\":\"barra - 1.2\"},\"y\":{\"scale\":\"y\",\"field\":\"Plan\"},\"y2\":{\"scale\":\"y\",\"value\":0},\"fill\":{\"value\":\"#FFFFFF\"},\"stroke\":{\"signal\":\"colores[4]\"},\"strokeWidth\":{\"value\":1.2}}}},{\"type\":\"rect\",\"from\":{\"data\":\"ejecutado\"},\"encode\":{\"update\":{\"x\":{\"field\":\"inicio\"},\"width\":{\"signal\":\"barra\"},\"y\":{\"scale\":\"y\",\"field\":\"valor\"},\"y2\":{\"scale\":\"y\",\"value\":0},\"fill\":{\"signal\":\"colores[4]\"},\"tooltip\":{\"signal\":\"{\\u0027Mes\\u0027: datum.NombreMes, \\u0027AC\\u0027: format(datum.valor, \\u0027,.1f\\u0027) + \\u0027 M\\u0027, \\u0027PL\\u0027: format(datum.Plan, \\u0027,.1f\\u0027) + \\u0027 M\\u0027, \\u0027Frente al plan\\u0027: format(datum.valor - datum.Plan, \\u0027+,.1f\\u0027) + \\u0027 M\\u0027}\"}}}},{\"type\":\"rect\",\"from\":{\"data\":\"proyectado\"},\"encode\":{\"update\":{\"x\":{\"field\":\"inicio\"},\"width\":{\"signal\":\"barra\"},\"y\":{\"scale\":\"y\",\"field\":\"valor\"},\"y2\":{\"scale\":\"y\",\"value\":0},\"fill\":{\"value\":\"#FFFFFF\"}}}},{\"type\":\"group\",\"from\":{\"facet\":{\"name\":\"rayada\",\"data\":\"proyectado\",\"groupby\":[\"NumeroMes\",\"inicio\",\"valor\"]}},\"encode\":{\"update\":{\"x\":{\"field\":\"inicio\"},\"width\":{\"signal\":\"barra\"},\"y\":{\"scale\":\"y\",\"field\":\"valor\"},\"y2\":{\"scale\":\"y\",\"value\":0},\"clip\":{\"value\":true},\"strokeWidth\":{\"value\":0}}},\"marks\":[{\"type\":\"rule\",\"from\":{\"data\":\"rayas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.data * 8.5 - 400\"},\"x2\":{\"signal\":\"datum.data * 8.5\"},\"y\":{\"value\":400},\"y2\":{\"value\":0},\"stroke\":{\"signal\":\"colores[4]\"},\"strokeWidth\":{\"value\":2.5}}}}]},{\"type\":\"rect\",\"from\":{\"data\":\"proyectado\"},\"encode\":{\"update\":{\"x\":{\"field\":\"inicio\"},\"width\":{\"signal\":\"barra\"},\"y\":{\"scale\":\"y\",\"field\":\"valor\"},\"y2\":{\"scale\":\"y\",\"value\":0},\"fill\":{\"value\":\"transparent\"},\"stroke\":{\"signal\":\"colores[4]\"},\"strokeWidth\":{\"value\":1},\"tooltip\":{\"signal\":\"{\\u0027Mes\\u0027: datum.NombreMes, \\u0027FC\\u0027: format(datum.valor, \\u0027,.1f\\u0027) + \\u0027 M\\u0027, \\u0027PL\\u0027: format(datum.Plan, \\u0027,.1f\\u0027) + \\u0027 M\\u0027}\"}}}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"value\":0},\"x2\":{\"signal\":\"width\"},\"y\":{\"signal\":\"base\"},\"stroke\":{\"signal\":\"colores[0]\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"conValor\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.inicio + 14\"},\"y\":{\"scale\":\"y\",\"field\":\"alto\",\"offset\":-6},\"text\":{\"signal\":\"format(datum.valor, \\u0027,.0f\\u0027)\"},\"align\":{\"value\":\"center\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"datum.bajoPlan ? colores[3] : colores[0]\"},\"fontWeight\":{\"signal\":\"datum.bajoPlan ? 600 : 400\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"meses\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.inicio + 14\"},\"y\":{\"signal\":\"base + 18\"},\"text\":{\"field\":\"corto\"},\"align\":{\"value\":\"center\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12},\"fill\":{\"signal\":\"colores[1]\"}}}}]}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Utilidad de cada mes vs su plan, con su diferencia y la ventaja acumulada sobre el plan.\",\"padding\":0,\"autosize\":{\"type\":\"none\"},\"config\":{\"locale\":{\"number\":{\"decimal\":\".\",\"thousands\":\",\",\"grouping\":[3],\"currency\":[\"\",\"\"]}}},\"signals\":[{\"name\":\"fila0\",\"update\":\"length(data(''dataset'')) > 0 ? data(''dataset'')[0] : null\"},{\"name\":\"pal\",\"update\":\"fila0 && fila0.Paleta ? split(fila0.Paleta, '';'') : [''#112228'', ''#4C5E65'', ''#1C7355'', ''#B83A28'', ''#07657D'', ''#7697A2'', ''#7697A2'', ''#F1F7F9'', ''#D8E2E5'', ''#FFFFFF'', ''#003948'']\"},{\"name\":\"rot\",\"update\":\"fila0 && fila0.Rotulos ? split(fila0.Rotulos, ''|'') : ['''', '''', '''', '''', '''', '''', '''', '''']\"},{\"name\":\"ancho\",\"value\":1149.4},{\"name\":\"ranura\",\"update\":\"(ancho - 116) / 12\"},{\"name\":\"minimo\",\"update\":\"length(data(''extremos'')) > 0 ? min(0, data(''extremos'')[0].minPlan, data(''extremos'')[0].minTope) : 0\"},{\"name\":\"maximo\",\"update\":\"length(data(''extremos'')) > 0 ? max(0.0001, data(''extremos'')[0].maxPlan, data(''extremos'')[0].maxTope) : 1\"},{\"name\":\"base\",\"update\":\"minimo < 0 ? 162 : 178\"},{\"name\":\"cero\",\"update\":\"(base - ((0) - minimo) / (maximo - minimo) * (base - 22))\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"crudo\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.Plan)\"},{\"type\":\"collect\",\"sort\":{\"field\":\"Mes\"}},{\"type\":\"formula\",\"as\":\"tieneValor\",\"expr\":\"isValid(datum.Valor)\"},{\"type\":\"formula\",\"as\":\"tope\",\"expr\":\"isValid(datum.Valor) ? datum.Valor : datum.Plan\"},{\"type\":\"formula\",\"as\":\"esReal\",\"expr\":\"datum.Mes <= datum.MesCierre\"},{\"type\":\"formula\",\"as\":\"centro\",\"expr\":\"116 + ranura * (datum.Mes - 0.5)\"}]},{\"name\":\"extremos\",\"source\":\"crudo\",\"transform\":[{\"type\":\"aggregate\",\"fields\":[\"Plan\",\"tope\",\"Plan\",\"tope\"],\"ops\":[\"min\",\"min\",\"max\",\"max\"],\"as\":[\"minPlan\",\"minTope\",\"maxPlan\",\"maxTope\"]}]},{\"name\":\"meses\",\"source\":\"crudo\",\"transform\":[{\"type\":\"formula\",\"as\":\"yPlan\",\"expr\":\"(base - ((datum.Plan) - minimo) / (maximo - minimo) * (base - 22))\"},{\"type\":\"formula\",\"as\":\"topPlan\",\"expr\":\"min(datum.yPlan, cero)\"},{\"type\":\"formula\",\"as\":\"altoPlan\",\"expr\":\"max(abs(datum.yPlan - cero), 1.5)\"},{\"type\":\"formula\",\"as\":\"yValor\",\"expr\":\"datum.tieneValor ? (base - ((datum.Valor) - minimo) / (maximo - minimo) * (base - 22)) : null\"},{\"type\":\"formula\",\"as\":\"topValor\",\"expr\":\"datum.tieneValor ? min(datum.yValor, cero) : null\"},{\"type\":\"formula\",\"as\":\"altoValor\",\"expr\":\"datum.tieneValor ? max(abs(datum.yValor - cero), 1.5) : null\"},{\"type\":\"formula\",\"as\":\"xPlan\",\"expr\":\"datum.centro - 20.0 - (datum.tieneValor ? 6 : 0)\"},{\"type\":\"formula\",\"as\":\"xValor\",\"expr\":\"datum.centro - 20.0 + 6\"},{\"type\":\"formula\",\"as\":\"yRotulo\",\"expr\":\"datum.tope < 0 ? (base - ((min(datum.tope, datum.Plan)) - minimo) / (maximo - minimo) * (base - 22)) + 16 : (base - ((max(datum.tope, datum.Plan)) - minimo) / (maximo - minimo) * (base - 22)) - 8\"},{\"type\":\"formula\",\"as\":\"nombre\",\"expr\":\"[''Ene.'', ''Feb.'', ''Mar.'', ''Abr.'', ''May.'', ''Jun.'', ''Jul.'', ''Ago.'', ''Set.'', ''Oct.'', ''Nov.'', ''Dic.''][datum.Mes - 1]\"}]},{\"name\":\"con_valor\",\"source\":\"meses\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.tieneValor\"}]},{\"name\":\"reales\",\"source\":\"con_valor\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.esReal\"}]},{\"name\":\"proyectados\",\"source\":\"con_valor\",\"transform\":[{\"type\":\"filter\",\"expr\":\"!datum.esReal\"}]},{\"name\":\"rayas\",\"transform\":[{\"type\":\"sequence\",\"start\":-200,\"stop\":42,\"step\":8.5,\"as\":\"data\"}]}],\"scales\":[],\"marks\":[{\"type\":\"rule\",\"name\":\"regla_ventaja\",\"encode\":{\"update\":{\"x\":{\"value\":0},\"x2\":{\"signal\":\"ancho\"},\"y\":{\"value\":228},\"stroke\":{\"signal\":\"pal[8]\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"name\":\"etiqueta_delta\",\"encode\":{\"update\":{\"x\":{\"signal\":\"0\"},\"y\":{\"signal\":\"220\"},\"text\":{\"signal\":\"''Mes vs plan''\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":12.5},\"fill\":{\"signal\":\"pal[1]\"}}}},{\"type\":\"text\",\"name\":\"etiqueta_ventaja\",\"encode\":{\"update\":{\"x\":{\"signal\":\"0\"},\"y\":{\"signal\":\"246\"},\"text\":{\"signal\":\"''Ventaja acumulada''\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fill\":{\"signal\":\"pal[0]\"}}}},{\"type\":\"rect\",\"name\":\"barra_plan\",\"from\":{\"data\":\"meses\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.xPlan\"},\"width\":{\"value\":40},\"y\":{\"signal\":\"datum.topPlan\"},\"height\":{\"signal\":\"datum.altoPlan\"},\"fill\":{\"signal\":\"pal[9]\"},\"stroke\":{\"signal\":\"pal[0]\"},\"strokeWidth\":{\"value\":1.5}}}},{\"type\":\"rect\",\"name\":\"barra_real\",\"from\":{\"data\":\"reales\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.xValor\"},\"width\":{\"value\":40},\"y\":{\"signal\":\"datum.topValor\"},\"height\":{\"signal\":\"datum.altoValor\"},\"fill\":{\"signal\":\"pal[10]\"}}}},{\"type\":\"group\",\"name\":\"barra_proyeccion\",\"from\":{\"data\":\"proyectados\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.xValor\"},\"y\":{\"signal\":\"datum.topValor\"},\"width\":{\"value\":40},\"height\":{\"signal\":\"datum.altoValor\"},\"clip\":{\"value\":true},\"fill\":{\"signal\":\"pal[7]\"},\"stroke\":{\"signal\":\"pal[10]\"},\"strokeWidth\":{\"value\":1}}},\"marks\":[{\"type\":\"rule\",\"from\":{\"data\":\"rayas\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.data\"},\"y\":{\"signal\":\"parent.altoValor\"},\"x2\":{\"signal\":\"datum.data + parent.altoValor\"},\"y2\":{\"value\":0},\"stroke\":{\"signal\":\"pal[10]\"},\"strokeWidth\":{\"value\":2.5}}}}]},{\"type\":\"rule\",\"name\":\"base\",\"encode\":{\"update\":{\"x\":{\"value\":116},\"x2\":{\"signal\":\"ancho\"},\"y\":{\"signal\":\"cero\"},\"stroke\":{\"signal\":\"pal[0]\"},\"strokeWidth\":{\"value\":1.5}}}},{\"type\":\"text\",\"name\":\"cifra_mes\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.centro\"},\"y\":{\"signal\":\"datum.yRotulo\"},\"text\":{\"signal\":\"datum.Cifra\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"datum.tieneValor ? pal[0] : pal[1]\"},\"fontWeight\":{\"signal\":\"datum.tieneValor ? 600 : 400\"},\"align\":{\"value\":\"center\"}}},\"from\":{\"data\":\"meses\"}},{\"type\":\"text\",\"name\":\"nombre_mes\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.centro\"},\"y\":{\"signal\":\"200\"},\"text\":{\"signal\":\"datum.nombre\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fill\":{\"signal\":\"pal[0]\"},\"align\":{\"value\":\"center\"}}},\"from\":{\"data\":\"meses\"}},{\"type\":\"text\",\"name\":\"delta_mes\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.centro\"},\"y\":{\"signal\":\"220\"},\"text\":{\"signal\":\"datum.DeltaTxt\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":13},\"fill\":{\"signal\":\"datum.Delta >= 0 ? pal[2] : pal[3]\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"center\"}}},\"from\":{\"data\":\"con_valor\"}},{\"type\":\"text\",\"name\":\"ventaja_mes\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.centro\"},\"y\":{\"signal\":\"246\"},\"text\":{\"signal\":\"datum.VentTxt\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":14},\"fill\":{\"signal\":\"datum.esReal ? (datum.Ventaja >= 0 ? pal[2] : pal[3]) : pal[1]\"},\"fontWeight\":{\"signal\":\"datum.esReal ? 700 : 400\"},\"align\":{\"value\":\"center\"}}},\"from\":{\"data\":\"con_valor\"}}]}'"
                 }
               }
             },
@@ -262,14 +274,14 @@
             "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "306D"
+                  "Value": "252D"
                 }
               }
             },
             "viewportWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "544D"
+                  "Value": "1149.4D"
                 }
               }
             },
@@ -404,7 +416,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'GRF Meses'"
+                  "Value": "'MESES'"
                 }
               }
             }

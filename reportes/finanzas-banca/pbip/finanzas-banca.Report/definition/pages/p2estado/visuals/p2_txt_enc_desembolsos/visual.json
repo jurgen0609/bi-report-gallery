@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p2_pnl_cartera",
+  "name": "p2_txt_enc_desembolsos",
   "position": {
     "x": 1309.3,
-    "y": 588,
-    "z": 1030,
-    "height": 432,
+    "y": 708,
+    "z": 1008,
+    "height": 56,
     "width": 562.7,
-    "tabOrder": 1030
+    "tabOrder": 1008
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Panel Cartera"
+                  "Property": "HTML Enc Desembolsos"
                 }
               },
-              "queryRef": "Medidas.HTML Panel Cartera",
-              "nativeQueryRef": "HTML Panel Cartera"
+              "queryRef": "Medidas.HTML Enc Desembolsos",
+              "nativeQueryRef": "HTML Enc Desembolsos"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PNL Cartera'"
+                  "Value": "'ENC DESEMBOLSOS'"
                 }
               }
             }

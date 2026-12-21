@@ -1,37 +1,69 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p2_pnl_meses",
+  "name": "p2_btn_foto_empresas",
   "position": {
     "x": 1309.3,
-    "y": 128,
-    "z": 1020,
-    "height": 436,
-    "width": 562.7,
-    "tabOrder": 1020
+    "y": 192,
+    "z": 1060,
+    "height": 122,
+    "width": 269.3,
+    "tabOrder": 1060
   },
   "visual": {
-    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
-    "query": {
-      "queryState": {
-        "content": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "HTML Panel Meses"
+    "visualType": "actionButton",
+    "objects": {
+      "icon": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
-              },
-              "queryRef": "Medidas.HTML Panel Meses",
-              "nativeQueryRef": "HTML Panel Meses"
+              }
             }
-          ]
+          }
         }
-      }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "fill": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "text": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "background": [
@@ -133,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PNL Meses'"
+                  "Value": "'BTN Foto producto'"
                 }
               }
             }
@@ -147,6 +179,45 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualLink": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bookmark'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Empresas: un clic filtra la página y otro quita el filtro'"
+                }
+              }
+            },
+            "bookmark": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "LA Foto Marcador Empresas"
                 }
               }
             }

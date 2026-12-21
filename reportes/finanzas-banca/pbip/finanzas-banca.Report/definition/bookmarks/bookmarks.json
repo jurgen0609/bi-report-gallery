@@ -33,6 +33,21 @@
     },
     {
       "name": "EnlaceBanco"
+    },
+    {
+      "name": "FotoEmpresas"
+    },
+    {
+      "name": "FotoMYPE"
+    },
+    {
+      "name": "FotoConsumo"
+    },
+    {
+      "name": "FotoHipotecario"
+    },
+    {
+      "name": "FotoQuitar"
     }
   ]
 }

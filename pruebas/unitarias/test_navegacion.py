@@ -195,6 +195,26 @@ def test_los_marcadores_de_enlace_llevan_a_una_pagina_del_reporte():
         assert contenido["explorationState"]["activeSection"] == orden[1]
 
 
+def test_los_marcadores_de_las_fotos_quedan_en_la_pagina_2():
+    """Cada marcador de foto filtra el producto o lo quita, y no sale de la página 2."""
+    carpeta = RAIZ / "reportes" / "finanzas-banca"
+    orden = leer_orden(carpeta)
+    marcadores = sorted(
+        (carpeta_paginas(carpeta).parent / "bookmarks").glob("Foto*.bookmark.json")
+    )
+    assert [ruta.name.removesuffix(".bookmark.json") for ruta in marcadores] == [
+        "FotoConsumo",
+        "FotoEmpresas",
+        "FotoHipotecario",
+        "FotoMYPE",
+        "FotoQuitar",
+    ]
+    for ruta in marcadores:
+        contenido = leer_json(ruta)
+        assert contenido["explorationState"]["activeSection"] == orden[1]
+        assert contenido["options"]["targetVisualNames"] == ["p2_seg_producto"]
+
+
 @pytest.fixture
 def copia(tmp_path: Path) -> Path:
     origen = RAIZ / "reportes" / "finanzas-banca"

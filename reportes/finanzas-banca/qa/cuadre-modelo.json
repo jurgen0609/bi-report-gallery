@@ -1,7 +1,7 @@
 {
-  "medido": "2026-12-21 12:51",
+  "medido": "2026-12-21 15:01",
   "desktop": "2.161.732.0 (26.12)+191cfb06113e7c7e8df0e6c58ef52ae737838462",
-  "huella": "8e74e9565cc03cac9558718540d924b41759783fc7e28dabb53eb68d291738e7",
+  "huella": "4345b3738d4556eb186f0b1b8b65bfd7db30db4ca5471444c8ab7143a41373c7",
   "cifras": [
     {"codigo": "c01_utilidad_ac_ene_set_2026", "esperado": "1237.61", "obtenido": 1237.61, "cuadra": true},
     {"codigo": "c02_utilidad_ac_ene_set_2025", "esperado": "1067.41", "obtenido": 1067.41, "cuadra": true},

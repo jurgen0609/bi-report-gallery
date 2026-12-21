@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p2_tbl_estado",
+  "name": "p2_txt_cobertura",
   "position": {
-    "x": 136,
-    "y": 128,
-    "z": 1010,
-    "height": 892,
-    "width": 1149.4,
-    "tabOrder": 1010
+    "x": 1309.3,
+    "y": 952,
+    "z": 1009,
+    "height": 68,
+    "width": 562.7,
+    "tabOrder": 1009
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tabla Estado de Resultados"
+                  "Property": "HTML Cobertura"
                 }
               },
-              "queryRef": "Medidas.HTML Tabla Estado de Resultados",
-              "nativeQueryRef": "HTML Tabla Estado de Resultados"
+              "queryRef": "Medidas.HTML Cobertura",
+              "nativeQueryRef": "HTML Cobertura"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TBL Estado resultados'"
+                  "Value": "'COBERTURA'"
                 }
               }
             }
