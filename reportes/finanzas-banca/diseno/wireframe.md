@@ -7,18 +7,18 @@ la sección 5 tiene una casa. Las cifras de referencia son las del [prototipo](p
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con el manifiesto del generador (21 de 21 cifras de
 control). Las decisiones nuevas son D10 a D28 de la spec.
 
-El diseño vive en [propuesta/](propuesta/) hasta la reconstrucción: `estilo.json`, `tokens.json`, `vega-config.json` y
-`chrome/`. Los archivos vigentes del PBIP no se tocan.
+El diseño vigente vive en `estilo.json`, `tokens.json`, `vega-config.json` y `chrome/` de esta carpeta, y el PBIP lo
+recoge con sus derivados (tema, medidas `CO *` y chrome).
 
 ## Dirección de arte
 
 | Capa | Valor | Archivo |
 |---|---|---|
-| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `propuesta/estilo.json` |
+| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `estilo.json` |
 | Modo | claro | ídem |
 | Superficie | plana: cada bloque abre con un filete de tinta de 2 px, sin caja ni sombra | ídem |
 | Radio | recto, 0 px | ídem |
-| Riel | compacto, 88 px, con las 2 páginas, cada una con ícono y nombre (D20); Año y Mes van en la fila bajo el titular | `propuesta/chrome/spec.json` |
+| Riel | compacto, 88 px, con las 2 páginas, cada una con ícono y nombre (D20); Año y Mes van en la fila bajo el titular | `chrome/spec.json` |
 
 **Silueta, contra lo ya rediseñado.** V3 Comercial, de la misma marca, es flotante, con riel ancho que lleva 4 filtros,
 una fila de 4 tarjetas y una franja horizontal de fotos. V4 Deserción es oscuro, con 885 puntos a todo el ancho y las

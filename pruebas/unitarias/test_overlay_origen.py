@@ -1,8 +1,9 @@
 """Pruebas de los literales del overlay «Origen y cifras de control» de cada reporte.
 
 Entradas  : la medida del overlay de origen del PBIP, ``generadores/<sector>/manifiesto.json`` y
-            la consulta de cifras de ``diseno/prototipo/datos.json``, de ``finanzas-banca`` y de
-            ``operaciones-mineria``. De ``desercion-educacion``: la medida del origen,
+            la consulta de cifras de ``diseno/prototipo/datos.json``, de ``operaciones-mineria``
+            (``finanzas-banca`` no lleva el overlay desde R8: D28). De ``desercion-educacion``:
+            la medida del origen,
             ``qa/cuadre.json`` y los manifiestos de ``generadores/educacion`` y de
             ``ml/desercion``.
             De ``comercial-banca``: la medida del origen, ``diseno/prototipo/datos.json``
@@ -61,7 +62,6 @@ class Reporte:
 
 
 REPORTES = [
-    Reporte("finanzas-banca", "banca", ("MesCierre",), consulta_cifras="cifras"),
     Reporte("operaciones-mineria", "mineria", ("Corte",), consulta_cifras="control"),
 ]
 

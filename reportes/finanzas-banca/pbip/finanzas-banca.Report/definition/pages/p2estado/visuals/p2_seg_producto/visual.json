@@ -1,37 +1,131 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p2_txt_etiqueta_mes",
+  "name": "p2_seg_producto",
   "position": {
-    "x": 1245.3,
-    "y": 18,
-    "z": 1101,
-    "height": 36,
-    "width": 104,
-    "tabOrder": 1101
+    "x": 136,
+    "y": 1100,
+    "z": 5030,
+    "height": 160,
+    "width": 200,
+    "tabOrder": 5030
   },
   "visual": {
-    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "visualType": "slicer",
     "query": {
       "queryState": {
-        "content": {
+        "Values": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas"
+                      "Entity": "Producto"
                     }
                   },
-                  "Property": "HTML Etiqueta Mes"
+                  "Property": "NombreProducto"
                 }
               },
-              "queryRef": "Medidas.HTML Etiqueta Mes",
-              "nativeQueryRef": "HTML Etiqueta Mes"
+              "queryRef": "Producto.NombreProducto",
+              "nativeQueryRef": "NombreProducto",
+              "active": true
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "CO Tinta"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "CO Lienzo"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "background": [
@@ -133,7 +227,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TXT Etiqueta mes'"
+                  "Value": "'SEG Producto'"
                 }
               }
             }

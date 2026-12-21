@@ -1,8 +1,10 @@
 {
   "nivel": "estrategico",
-  "marca": "transicion-estrategico",
+  "marca": "plenabank",
   "direccion": {
     "modo": "claro",
-    "superficie": "vigente"
+    "superficie": "plana",
+    "radio": "recto",
+    "riel": "iconos"
   }
 }

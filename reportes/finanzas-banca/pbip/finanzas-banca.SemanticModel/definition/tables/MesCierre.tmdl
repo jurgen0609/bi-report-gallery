@@ -33,6 +33,16 @@ table MesCierre
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Año del mes de cierre, para el segmentador Año: hoy solo 2026, el año con plan.
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 93df2bcb-95f7-5b09-bf79-169784393a68
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
 	partition MesCierre = m
 		mode: import
 		source =
@@ -51,7 +61,7 @@ table MesCierre
 				        , each [IdFecha] <= UltimoIdFecha
 				            and [IdFecha] = AnioCorte * 10000 + [NumeroMes] * 100 + 1
 				    ),
-				    ColumnasElegidas = Table.SelectColumns(MesesConReal, {"PrimerDiaMes", "NombreMes", "NumeroMes"})
+				    ColumnasElegidas = Table.SelectColumns(MesesConReal, {"PrimerDiaMes", "Anio", "NombreMes", "NumeroMes"})
 				in
 				    ColumnasElegidas
 

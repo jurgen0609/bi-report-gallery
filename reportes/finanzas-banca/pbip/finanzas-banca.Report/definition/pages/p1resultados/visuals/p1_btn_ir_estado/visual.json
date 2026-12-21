@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_btn_ir_estado",
   "position": {
-    "x": 996.3,
-    "y": 16,
-    "z": 38030,
-    "height": 40,
-    "width": 148.6,
-    "tabOrder": 38030
+    "x": 8,
+    "y": 206,
+    "z": 5010,
+    "height": 62,
+    "width": 72,
+    "tabOrder": 5010
   },
   "visual": {
     "visualType": "actionButton",
@@ -165,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'BTN Ir estado'"
+                  "Value": "'BTN Ir a la pagina'"
                 }
               }
             }
@@ -212,7 +212,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estado de resultados y cartera'"
+                  "Value": "'Detalle'"
                 }
               }
             }

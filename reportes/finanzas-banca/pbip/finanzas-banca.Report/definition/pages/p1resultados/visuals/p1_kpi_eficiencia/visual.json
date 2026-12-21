@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_kpi_eficiencia",
   "position": {
-    "x": 1526.4,
-    "y": 152,
+    "x": 1544,
+    "y": 128,
     "z": 1014,
-    "height": 216,
-    "width": 345.6,
+    "height": 200,
+    "width": 328,
     "tabOrder": 1014
   },
   "visual": {

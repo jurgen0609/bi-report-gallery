@@ -25,6 +25,11 @@
 .PARAMETER EsperaPuertoSegundos
     Segundos que se espera a que el motor de Desktop publique su puerto.
 
+.PARAMETER Refrescar
+    Refresca el modelo completo antes de medir, con refrescar-modelo.ps1 (junto a pbip-estado.ps1). Hace falta
+    cuando el TMDL cambió una tabla o una columna: la caché local deja de servir y Desktop abre sin datos.
+    Solo aplica si el script abrió Desktop.
+
 .EXAMPLE
     .\herramientas\cuadrar_modelo.ps1 -Reporte finanzas -RutaPbipEstado C:\ruta\pbip-estado.ps1
 #>
@@ -39,7 +44,9 @@ param(
 
     [int] $EsperaPuertoSegundos = 120,
 
-    [int] $IntentosPorConsulta = 2
+    [int] $IntentosPorConsulta = 2,
+
+    [switch] $Refrescar
 )
 
 Set-StrictMode -Version Latest
@@ -190,6 +197,16 @@ $huellaAntes = if ($estado.lanzado) { Get-HuellaPbip -Carpeta $CarpetaPbip } els
 $rutaMedicion = Join-Path -Path $env:TEMP -ChildPath "cuadre-medicion-$([guid]::NewGuid()).json"
 
 try {
+    if ($Refrescar) {
+        if (-not $estado.lanzado) {
+            throw 'Refrescar solo aplica a un Desktop que abrió el script: con uno abierto por la persona no se toca'
+        }
+        $rutaRefresco = Join-Path -Path (Split-Path -Path $RutaPbipEstado -Parent) -ChildPath 'refrescar-modelo.ps1'
+        $resultadoRefresco = ((& $rutaRefresco -Path $CarpetaPbip) -join "`n") | ConvertFrom-Json
+        if (-not $resultadoRefresco.ok) {
+            throw "El refresco del modelo falló: $($resultadoRefresco.mensajes -join '; ')"
+        }
+    }
     $puerto = Get-PuertoMotor -IdDesktop $idDesktop -EsperaSegundos $EsperaPuertoSegundos
     # Un modelo grande no cabe en una sola consulta (el motor de Desktop topa con 4 GB): se parte en archivos.
     $archivosConsulta = @(Get-ChildItem -LiteralPath $CarpetaQa -Filter 'cuadre*.dax' | Sort-Object -Property Name)

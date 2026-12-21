@@ -5,7 +5,7 @@
     "w": 1920,
     "h": 1080
   },
-  "tokens": "reportes/finanzas-banca/diseno/propuesta/tokens.json",
+  "tokens": "reportes/finanzas-banca/diseno/tokens.json",
   "fuente": "{tipo.familia}",
   "familiaSemibold": "{tipo.familiaSemibold}",
   "fuenteRespaldoCss": "system-ui, sans-serif",

@@ -1581,123 +1581,11 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
-	/// Propósito : color del rol tinta del tema estratégico, modo claro.
-	measure 'CO Tinta' = "#1C2128"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 242d7d91-e3fb-5a7d-ab8d-eb3d94f5dd58
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol tintaSuave del tema estratégico, modo claro.
-	measure 'CO Tinta Suave' = "#59616E"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 1f831318-ca45-5a25-8650-21ccdf1ea389
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol bien del tema estratégico, modo claro.
-	measure 'CO Bien' = "#1C7355"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 4e0bc883-f95b-598f-a5fd-4becc3d1ea13
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol falla del tema estratégico, modo claro.
-	measure 'CO Falla' = "#B83A28"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 824d826e-aba3-5f03-bf7d-f5d3de8c39fe
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol borde del tema estratégico, modo claro.
-	measure 'CO Borde' = "#D5D9E0"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 03b3eea1-06a5-567b-86eb-cda33c04f4ca
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol panel del tema estratégico, modo claro.
-	measure 'CO Panel' = "#FFFFFF"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 237616f7-b2f5-52c7-bf74-4418548a4d42
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : color del rol lienzo del tema estratégico, modo claro.
-	measure 'CO Lienzo' = "#F3F4F6"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 36c7b62a-74b4-5b4b-89eb-1b2d383734e9
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol principal del tema estratégico, modo claro.
-	measure 'CO Principal' = "#33373E"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: dcf77a5b-c7a9-5838-a07e-04522232b398
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol serieSecundaria del tema estratégico, modo claro.
-	measure 'CO Serie Secundaria' = "#8A929E"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: fe99e8a1-b156-59ca-bbc9-863bb0b3c600
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol conector del tema estratégico, modo claro.
-	measure 'CO Conector' = "#848D9A"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 0effab6c-fb2f-58f4-a928-3c4550f63b63
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol accion del tema estratégico, modo claro.
-	measure 'CO Accion' = "#2952B8"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: ba69862b-cb0a-57b2-8bf1-c2ff897ba97b
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : color del rol sobreAccion del tema estratégico, modo claro.
-	measure 'CO Sobre Accion' = "#FFFFFF"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 1525aad5-ab49-566c-882a-6da96803a5ff
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : color del rol cabeceraTexto del tema estratégico, modo claro.
-	measure 'CO Cabecera Texto' = "#FFFFFF"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 66c630ae-36a9-5ca4-9f4d-ab9b5766f12a
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","AVOID_DUPLICATE_MEASURES"]}
-
-	/// Propósito : color del rol cabeceraSuave del tema estratégico, modo claro.
-	measure 'CO Cabecera Suave' = "#A9BCEB"
-		isHidden
-		displayFolder: Diseño
-		lineageTag: 06e74e45-4ae2-5194-800a-e378b3340619
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
 	/// Propósito : colores de los gráficos Deneb en un texto separado por punto y coma, en el orden que leen los specs.
 	measure 'CO Paleta Deneb' =
 			VAR _Paleta =
 			    [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Bien] & ";" & [CO Falla] & ";" & [CO Principal]
-			        & ";" & [CO Serie Secundaria] & ";" & [CO Conector] & ";" & [CO Lienzo] & ";" & [CO Borde]
+			        & ";" & [CO Serie Secundaria] & ";" & [CO Contexto] & ";" & [CO Lienzo] & ";" & [CO Borde]
 			
 			RETURN _Paleta
 		isHidden
@@ -1777,18 +1665,6 @@ table Medidas
 		isHidden
 		displayFolder: Soporte
 		lineageTag: a712b22b-abd5-5bf3-a804-887357a4f4b6
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : último día con real, que el pie muestra como fecha de corte.
-	measure 'LA Fecha Corte' =
-			VAR _Ultimo =
-			    CALCULATE( MAX( MesCierre[PrimerDiaMes] ), ALL( MesCierre ) )
-			
-			RETURN FORMAT( EOMONTH( _Ultimo, 0 ), "dd/MM/yyyy" )
-		isHidden
-		displayFolder: Soporte
-		lineageTag: 9f7060e1-bf03-52e4-a6db-dc2806792851
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
@@ -1986,86 +1862,23 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
-	/// Propósito : rótulo del selector del mes de cierre en la cabecera.
-	measure 'HTML Etiqueta Mes' =
-			VAR _Html =
-			    "<div style='font-family:Segoe UI;font-size:13px;line-height:36px;height:36px;white-space:nowrap;color:"
-			        & [CO Cabecera Suave] & "'>Mes de cierre</div>"
-			
-			RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: 701e5494-905a-5eae-801f-900bc566069b
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : leyenda fija de la notación: AC sólido, PL en contorno, PY en gris y FC rayado.
-	measure 'HTML Leyenda' =
-			VAR _Claro =
-			    [CO Cabecera Texto]
-			
-			VAR _Gris =
-			    [CO Serie Secundaria]
-			
-			VAR _Muestra =
-			    "<svg width='14' height='14' style='vertical-align:-2px;margin-right:6px'><rect x='0.75' y='0.75' width='12.5' height='12.5' "
-			
-			VAR _Rayado =
-			    "<svg width='14' height='14' style='vertical-align:-2px;margin-right:6px'><defs><pattern id='rayaLeyenda' width='4' height='4' "
-			        & "patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='1.6' height='4' fill='" & _Claro
-			        & "'/></pattern></defs><rect x='0.75' y='0.75' width='12.5' height='12.5' fill='url(#rayaLeyenda)' stroke='"
-			        & _Claro & "' stroke-width='1.5'/></svg>"
-			
-			VAR _Elemento =
-			    "<span style='margin-right:14px;white-space:nowrap'>"
-			
-			VAR _Html =
-			    "<div style='font-family:Segoe UI;font-size:13px;line-height:36px;height:36px;white-space:nowrap;color:"
-			        & [CO Cabecera Suave] & "'>"
-			        & _Elemento & _Muestra & "fill='" & _Claro & "' stroke='" & _Claro & "' stroke-width='1.5'/></svg>AC</span>"
-			        & _Elemento & _Muestra & "fill='none' stroke='" & _Claro & "' stroke-width='1.5'/></svg>PL</span>"
-			        & _Elemento & _Muestra & "fill='" & _Gris & "' stroke='" & _Gris & "' stroke-width='1.5'/></svg>PY</span>"
-			        & "<span style='white-space:nowrap'>" & _Rayado & "FC</span></div>"
-			
-			RETURN _Html
-		isHidden
-		displayFolder: Cabecera
-		lineageTag: 5c1fac8e-e5b4-5a46-8245-cff104306a78
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
 	/// Propósito : botón «¿Cómo leer?» de la cabecera; el clic lo recibe un botón transparente encima.
 	measure 'HTML Boton Como Leer' =
 			VAR _Icono =
-			    "<svg width='16' height='16' viewBox='0 0 16 16' style='vertical-align:-3px;margin-right:8px'>"
-			        & "<circle cx='8' cy='8' r='7' fill='none' stroke='" & [CO Sobre Accion] & "' stroke-width='1.5'/>"
-			        & "<path d='M8 7v5M8 4v1.5' stroke='" & [CO Sobre Accion] & "' stroke-width='1.8'/></svg>"
+			    "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='" & [CO Sobre Accion]
+			        & "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-3px;margin-right:6px'>"
+			        & "<circle cx='12' cy='12' r='9'/><path d='M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6'/>"
+			        & "<path d='M12 17h.01'/></svg>"
 			
 			VAR _Html =
-			    "<div style='box-sizing:border-box;width:134px;height:36px;border-radius:18px;text-align:center;"
-			        & "font-family:Segoe UI;font-size:13px;font-weight:600;line-height:36px;white-space:nowrap;background:"
+			    "<div style='box-sizing:border-box;width:110.8px;height:44px;text-align:center;"
+			        & "font-family:Segoe UI;font-size:13px;font-weight:600;line-height:44px;white-space:nowrap;background:"
 			        & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>" & _Icono & "¿Cómo leer?</div>"
 			
 			RETURN _Html
 		isHidden
 		displayFolder: Cabecera
 		lineageTag: cf37fea2-9597-5c84-8271-a0e5a68f737f
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
-
-	/// Propósito : lado derecho del pie: enlace al overlay de origen y fecha de corte.
-	measure 'HTML Pie' =
-			VAR _Html =
-			    "<div style='position:relative;width:500px;height:26px;font-family:Segoe UI;font-size:12px;line-height:26px;color:"
-			        & [CO Tinta Suave] & "'>"
-			        & "<span style='position:absolute;left:180px;top:0;font-weight:600;white-space:nowrap;color:" & [CO Accion]
-			        & "'>Origen y cifras de control</span>"
-			        & "<span style='position:absolute;right:0;top:0;white-space:nowrap'>Corte al " & [LA Fecha Corte] & "</span></div>"
-			
-			RETURN _Html
-		isHidden
-		displayFolder: Pie
-		lineageTag: 8f357559-c3a7-51a8-b98d-ff73dbfa5283
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
@@ -2899,92 +2712,157 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
 
-	/// Propósito : contenido del overlay «Origen y cifras de control»: semilla, series del BCRP y C1 a C12 en Python, SQL y DAX.
-	measure 'HTML Origen' =
-			VAR _Loc =
-			    [PA Locale]
-			
-			VAR _Tinta =
-			    [CO Tinta]
-			
-			VAR _Suave =
-			    [CO Tinta Suave]
-			
-			VAR _Borde =
-			    [CO Borde]
-			
-			// Python y SQL son los valores del manifiesto y de dbt al corte; DAX se calcula en vivo al último mes de cierre.
-			VAR _Cifras =
-			    {
-			        ( 1, "C1 Utilidad AC, ene. a set. 2026", 1237.61, 1237.61, CALCULATE( [Utilidad Neta Real], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 2, "C2 Utilidad AC, ene. a set. 2025", 1067.41, 1067.41, CALCULATE( [Utilidad Neta Año Anterior], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 3, "C3 Utilidad AC de 2025", 1414.71, 1414.71, CALCULATE( [Utilidad Real Año Anterior Completo], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 4, "C4 Colocaciones AC, set. 2026", 39716.97, 39716.97, CALCULATE( [Colocaciones Real], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 5, "C5 Cartera atrasada AC, set. 2026", 1096.19, 1096.19, CALCULATE( [Cartera Atrasada Real], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 6, "C6 Eficiencia AC (%)", 41.27, 41.27, CALCULATE( [Eficiencia Real] * 100, REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 7, "C7 Colocaciones PL, set. 2026", 39200.00, 39200.0, CALCULATE( [Colocaciones Plan], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 8, "C7 Eficiencia PL (%)", 42.00, 42.0, CALCULATE( [Eficiencia Plan] * 100, REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 9, "C7 Morosidad PL (%)", 2.50, 2.5, CALCULATE( [Morosidad Plan] * 100, REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 10, "C7 Utilidad PL de 2025", 1380.00, 1380.0, CALCULATE( [Utilidad Plan Anual Año Anterior], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 11, "C7 Utilidad PL de 2026", 1620.00, 1620.0, CALCULATE( [Utilidad Plan Anual], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 12, "C7 Utilidad PL, ene. a set. 2026", 1190.00, 1190.0, CALCULATE( [Utilidad Neta Plan], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 13, "C8 Patrimonio AC, set. 2026", 9230.25, 9230.25, CALCULATE( [Patrimonio Real], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 14, "C9 Plan prorrateado por día", 1190.00, 1190.0, CALCULATE( CALCULATE( [Utilidad Plan Prorrateada], DATESBETWEEN( Fecha[Fecha], DATE( 2026, 1, 1 ), DATE( 2026, 9, 30 ) ) ), REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 15, "C10 Brecha de utilidad", 47.61, 47.61, CALCULATE( [Utilidad Neta Var Plan], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 16, "C10 Palanca gastos", -42.27, -42.27, CALCULATE( [Puente Gastos], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 17, "C10 Palanca mix", 4.42, 4.42, CALCULATE( [Puente Mix], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 18, "C10 Palanca otros", 33.16, 33.16, CALCULATE( [Puente Otros], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 19, "C10 Palanca riesgo de crédito", -60.05, -60.05, CALCULATE( [Puente Riesgo de Crédito], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 20, "C10 Palanca tasa", 126.86, 126.86, CALCULATE( [Puente Tasa], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 21, "C10 Palanca volumen", -14.50, -14.5, CALCULATE( [Puente Volumen], REMOVEFILTERS( MesCierre ) ), 2 )
-			        , ( 22, "C11 Desembolsos, filas", 502712, 502712.0, CALCULATE( [Desembolsos Operaciones Real], REMOVEFILTERS( MesCierre ) ), 0 )
-			        , ( 23, "C11 Desembolsos, monto", 14755.3222, 14755.3222, CALCULATE( [Desembolsos Real], REMOVEFILTERS( MesCierre ) ), 4 )
-			        , ( 24, "C12 Utilidad FC, ene. a set. 2026", 1237.61, 1237.61, CALCULATE( [Utilidad Neta Forecast], REMOVEFILTERS( MesCierre ) ), 2 )
-			    }
-			
-			VAR _Filas =
-			    CONCATENATEX(
-			        _Cifras
-			        , VAR _Decimales = [Value6]
-			        VAR _Base = "#,0" & IF( _Decimales > 0, "." & REPT( "0", _Decimales ) )
-			        VAR _Patron = _Base & ";−" & _Base
-			        VAR _Cuadra = ROUND( [Value5], _Decimales ) = [Value3] && [Value4] = [Value3]
-			        RETURN
-			            "<tr><td style='padding:3px 6px;border-bottom:1px solid " & _Borde & "'>" & [Value2] & "</td>"
-			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right;white-space:nowrap'>" & FORMAT( [Value3], _Patron, _Loc ) & "</td>"
-			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right;white-space:nowrap'>" & FORMAT( [Value4], _Patron, _Loc ) & "</td>"
-			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";text-align:right;white-space:nowrap'>" & FORMAT( ROUND( [Value5], _Decimales ), _Patron, _Loc ) & "</td>"
-			                & "<td style='padding:3px 6px;border-bottom:1px solid " & _Borde & ";font-weight:600;color:"
-			                & IF( _Cuadra, [CO Bien] & "'>Cuadra", [CO Falla] & "'>No cuadra" ) & "</td></tr>"
-			        , ""
-			        , [Value1], ASC
-			    )
-			
-			VAR _Html =
-			    "<div style='box-sizing:border-box;position:relative;width:1400px;height:880px;padding:28px 36px;border-radius:12px;overflow:hidden;"
-			        & "font-family:Segoe UI;background:" & [CO Panel] & ";border:1px solid " & _Borde & ";color:" & _Tinta & "'>"
-			        & "<div style='position:relative;height:30px;margin-bottom:8px'><div style='font-size:22px;font-weight:600;line-height:30px'>Origen y cifras de control</div><div style='position:absolute;right:0;top:4px;font-size:14px;font-weight:600;line-height:22px;color:" & [CO Accion] & "'>Cerrar</div></div>"
-			        & "<div style='position:absolute;left:36px;top:76px;width:440px'>"
-			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>De dónde sale cada cifra</div><div style='font-size:14px;line-height:21px'>Plenabank es un banco ficticio. "
-			        & "Sus datos salen de un generador sintético con semilla 20260930: dos corridas dan los mismos bytes. Las "
-			        & "magnitudes se calibran con el agregado «Empresas Bancarias» de BCRPData (Fuente: BCRP), escaladas al 10 %. "
-			        & "Ninguna cifra es de un banco real.</div>"
-			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Series del BCRP</div><div style='font-size:14px;line-height:21px'><b>PN07782EM</b> Utilidad acumulada</div><div style='font-size:14px;line-height:21px'><b>PN00552MM, PN00573MM</b> Crédito al sector privado, MN y ME</div><div style='font-size:14px;line-height:21px'><b>PN01210PM</b> Tipo de cambio bancario</div><div style='font-size:14px;line-height:21px'><b>PN07746EM</b> Cartera atrasada sobre colocaciones</div><div style='font-size:14px;line-height:21px'><b>PN07764EM</b> Gastos operativos sobre margen e ingresos por servicios</div><div style='font-size:14px;line-height:21px'><b>PN07728EM</b> Crecimiento mensual de colocaciones</div><div style='font-size:14px;line-height:21px'><b>PN07807NM, PN07816NM</b> TAMN y TIPMN</div><div style='font-size:14px;line-height:21px'><b>PN07841NM a PN07848NM</b> Tasas por tipo de crédito</div><div style='font-size:14px;line-height:21px'><b>PN00533MM, PN00534MM</b> Saldos de consumo e hipotecario</div><div style='font-size:14px;line-height:21px'><b>PM06279MA, PM06276MA</b> ROE y cobertura, anuales</div>"
-			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Corte</div><div style='font-size:14px;line-height:21px'>Real de enero de 2025 a setiembre de 2026, con corte "
-			        & "al " & [LA Fecha Corte] & ". El DAX se mide siempre al último mes de cierre.</div></div>"
-			        & "<div style='position:absolute;left:516px;top:76px;width:848px'>"
-			        & "<div style='font-size:15px;font-weight:600;margin:18px 0 4px'>Cifras de control: tres cálculos que tienen que coincidir</div>"
-			        & "<table style='border-collapse:collapse;width:100%;font-size:13px'><thead><tr>"
-			        & "<th style='text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>Cifra</th><th style='text-align:right;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>Python</th><th style='text-align:right;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>SQL (dbt)</th>"
-			        & "<th style='text-align:right;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>DAX</th><th style='text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid " & _Tinta & ";color:" & _Suave & "'>Estado</th></tr></thead><tbody>"
-			        & _Filas & "</tbody></table></div></div>"
-			
-			RETURN _Html
+	/// Propósito : color del rol lienzo, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Lienzo' = "#F1F7F9"
 		isHidden
-		displayFolder: Origen
-		lineageTag: 1067a9a9-0a12-5cfa-b34e-c2f6f901a937
+		displayFolder: Diseño
+		lineageTag: 585f0f5c-3651-5676-a598-091357cbe015
 
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol borde, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Borde' = "#D8E2E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: babc1c23-ccff-5590-803f-77928329d338
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol tinta, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Tinta' = "#112228"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 50a6145f-4fdb-546d-b757-a88458908f9a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol tintaSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Tinta Suave' = "#4C5E65"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 4ef835b4-7d8b-518e-8885-1454434ab5d8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol accion, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Accion' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: f84c82ff-6754-5fbd-af49-cb745629fbca
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol accionSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Accion Suave' = "#D6F0FA"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 7b377ec7-003b-552a-9399-1cd19b7ce07e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol marcaTinta, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Marca Tinta' = "#003948"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 2b7d595d-eeb4-5c0c-82e2-cd9ac13ae81b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol contexto, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Contexto' = "#7697A2"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 7ee3ce29-a452-5c67-a857-12de094401a4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol panel, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Panel' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: c7cbc298-ce7c-5fbe-999a-5bad40a14972
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol sobreAccion, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Sobre Accion' = "#FFFFFF"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 9079e532-384f-5a3e-b06e-fd490d719503
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol principal, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Principal' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 554a6c09-f79e-5bc8-ade1-e22d60092b9f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol serieSecundaria, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Serie Secundaria' = "#7697A2"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 6a09fb6a-8962-51c9-8e86-5933b4f61a30
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bordePanel, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Borde Panel' = "#D8E2E5"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 1249029b-8c5b-5232-bb1a-aa6a66a9ca68
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol foco, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Foco' = "#07657D"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 8fb05092-3ebf-592c-bca6-f5b28b523696
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES","AVOID_DUPLICATE_MEASURES"]}
+
+	/// Propósito : color del rol bien, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Bien' = "#1C7355"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 5a43961c-18cc-53be-979f-335d5f779546
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol aviso, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Aviso' = "#946000"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 34b07111-5f35-5f65-9205-4d6a8a5f7583
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol falla, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Falla' = "#B83A28"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 5c1a6690-d649-59d0-8a79-bcc3e4d68931
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol bienSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Bien Suave' = "#E0F7E9"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 996f1172-2625-55e4-b4af-e7f36ccfc19a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
+
+	/// Propósito : color del rol fallaSuave, modo claro; se genera de los tokens y no se edita.
+	measure 'CO Falla Suave' = "#FEEBE8"
+		isHidden
+		displayFolder: Diseño
+		lineageTag: 9c318ebd-f1b0-54c8-959c-5f4484035398
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","UNNECESSARY_MEASURES"]}
 
 	column Columna1
 		dataType: string

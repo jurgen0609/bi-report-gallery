@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_tbl_estado",
   "position": {
-    "x": 48,
-    "y": 152,
+    "x": 136,
+    "y": 128,
     "z": 1010,
-    "height": 868,
-    "width": 1208,
+    "height": 892,
+    "width": 1149.4,
     "tabOrder": 1010
   },
   "visual": {

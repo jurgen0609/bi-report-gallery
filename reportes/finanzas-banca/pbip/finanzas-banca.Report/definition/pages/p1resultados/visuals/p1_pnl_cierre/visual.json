@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_pnl_cierre",
   "position": {
-    "x": 1280,
-    "y": 392,
+    "x": 1309.3,
+    "y": 352,
     "z": 1030,
-    "height": 628,
-    "width": 592,
+    "height": 668,
+    "width": 562.7,
     "tabOrder": 1030
   },
   "visual": {

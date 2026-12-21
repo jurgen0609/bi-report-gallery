@@ -184,7 +184,7 @@ declarado. Esta tabla es la base de `generadores/banca/calibracion.toml`. Cada c
   y la serie anual PM06272MA, 3.946.
 - Mix de Empresas y MYPE: el resto del saldo (57.8 %) se reparte 48 % y 9.8 %. Es un parámetro propio, sin serie
   pública del agregado que lo fije.
-- Se cita «Fuente: BCRP» en el README y en la ficha del sitio (D28); el reporte construido la lleva también en el pie y en el overlay de origen. Las condiciones de
+- Se cita «Fuente: BCRP» en el README y en la ficha del sitio (D28); el reporte construido no la muestra (el pie lleva la página y la fecha de la información). Las condiciones de
   BCRPData permiten reproducir citando la fuente. No se versiona ningún archivo de la fuente ni se usan series por
   banco.
 

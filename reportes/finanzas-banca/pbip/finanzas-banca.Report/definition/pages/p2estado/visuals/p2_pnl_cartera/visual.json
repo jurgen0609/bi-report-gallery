@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_pnl_cartera",
   "position": {
-    "x": 1280,
-    "y": 598,
+    "x": 1309.3,
+    "y": 588,
     "z": 1030,
-    "height": 422,
-    "width": 592,
+    "height": 432,
+    "width": 562.7,
     "tabOrder": 1030
   },
   "visual": {

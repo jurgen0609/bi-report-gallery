@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_kpi_roe",
   "position": {
-    "x": 417.6,
-    "y": 152,
+    "x": 488,
+    "y": 128,
     "z": 1011,
-    "height": 216,
-    "width": 345.6,
+    "height": 200,
+    "width": 328,
     "tabOrder": 1011
   },
   "visual": {

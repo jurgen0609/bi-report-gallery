@@ -1,0 +1,61 @@
+/// Propósito : fotos de las tarjetas de producto, una fila por foto con la imagen como texto base64
+table Foto
+	lineageTag: 69871c01-8b87-5018-8ae8-8c9a7064cf39
+
+	column IdFoto
+		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
+		lineageTag: 0678b70d-c56f-53bf-89ea-4ee36e294e98
+		summarizeBy: none
+		sourceColumn: IdFoto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE","UNNECESSARY_COLUMNS"]}
+
+	/// Producto al que pertenece la foto, igual a SelectorProducto[NombreProducto].
+	column Categoria
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 737da9b1-d5cf-55f6-aaa0-e983cafdb7c0
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	/// Imagen JPEG como data URI base64, de 23 KB o menos.
+	column Foto
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 5bed3e13-1fa9-5e58-9262-60458eaa6cd3
+		summarizeBy: none
+		sourceColumn: Foto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Foto = m
+		mode: import
+		source =
+				// Propósito : importa fotos.csv, que escribe herramientas/fotos.py, a la tabla Foto del modelo.
+				// Entradas  : fotos.csv, en la carpeta del parámetro CarpetaFotos.
+				// Salidas   : la tabla Foto del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Csv.Document(File.Contents(CarpetaFotos & "\fotos.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Fuente, [PromoteAllScalars = true]),
+				    ColumnasTipadas = Table.TransformColumnTypes(Encabezados, {{"IdFoto", type text}, {"Categoria", type text}, {"Foto", type text}}),
+				    ColumnasQuitadas = Table.RemoveColumns(ColumnasTipadas, {"Bytes"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

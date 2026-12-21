@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_pnl_puente",
   "position": {
-    "x": 48,
-    "y": 392,
+    "x": 136,
+    "y": 352,
     "z": 1020,
-    "height": 628,
-    "width": 1208,
+    "height": 668,
+    "width": 1149.4,
     "tabOrder": 1020
   },
   "visual": {

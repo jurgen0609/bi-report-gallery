@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_pnl_meses",
   "position": {
-    "x": 1280,
-    "y": 152,
+    "x": 1309.3,
+    "y": 128,
     "z": 1020,
-    "height": 422,
-    "width": 592,
+    "height": 436,
+    "width": 562.7,
     "tabOrder": 1020
   },
   "visual": {
