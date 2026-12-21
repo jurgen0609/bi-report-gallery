@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["Fecha", "Producto", "Rubro", "Escenario", "Agencia", "Ejecutivo", "Plan", "Cartera", "Desembolso", "Solicitud", "Medidas", "CarpetaGold"]
+annotation PBI_QueryOrder = ["Fecha", "Producto", "Rubro", "Escenario", "Agencia", "Ejecutivo", "Plan", "Cartera", "Desembolso", "Solicitud", "Foto", "Medidas", "CarpetaGold", "CarpetaFotos"]
 
 ref table Fecha
 ref table Producto
@@ -27,4 +27,5 @@ ref table Semana
 ref table SelectorZona
 ref table SelectorProducto
 ref table SelectorAgencia
+ref table Foto
 ref table Medidas

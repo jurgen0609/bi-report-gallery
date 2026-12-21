@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_txt_pie",
   "position": {
-    "x": 1372,
+    "x": 272,
     "y": 1046,
     "z": 1104,
-    "height": 26,
-    "width": 524,
+    "height": 28,
+    "width": 1624,
     "tabOrder": 1104
   },
   "visual": {

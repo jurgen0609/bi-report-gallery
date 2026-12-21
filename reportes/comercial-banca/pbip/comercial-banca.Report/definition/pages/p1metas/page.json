@@ -65,127 +65,12 @@
     },
     {
       "source": "p1_seg_agencia",
-      "target": "p1_btn_pestana",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
       "target": "p1_txt_pie",
       "type": "NoFilter"
     },
     {
       "source": "p1_seg_agencia",
-      "target": "p1_txt_chip_semana",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_chip_semana",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_velo_semana",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_pnl_semana",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_seg_semana",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_cerrar_semana",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_txt_chip_zona",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_chip_zona",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_velo_zona",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_pnl_zona",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
       "target": "p1_seg_zona",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_cerrar_zona",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_txt_chip_producto",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_chip_producto",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_velo_producto",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_pnl_producto",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_seg_producto",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_cerrar_producto",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_chip_agencia",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_velo_agencia",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_pnl_agencia",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_cerrar_agencia",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p1_seg_agencia",
-      "target": "p1_btn_ver_ejecutivos",
       "type": "NoFilter"
     },
     {
@@ -249,13 +134,133 @@
       "type": "NoFilter"
     },
     {
+      "source": "p1_grf_fotos",
+      "target": "p1_grf_embudo",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_fotos",
+      "target": "p1_grf_ranking",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_fotos",
+      "target": "p1_kpi_aprobacion",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_fotos",
+      "target": "p1_kpi_mes",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_fotos",
+      "target": "p1_kpi_semana",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_fotos",
+      "target": "p1_kpi_solicitudes",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_fotos",
+      "target": "p1_txt_titular",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_grf_embudo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_grf_fotos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_kpi_aprobacion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_kpi_mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_kpi_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_kpi_solicitudes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_txt_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_grf_fotos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_grf_ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_kpi_aprobacion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_kpi_mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_kpi_semana",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_kpi_solicitudes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_txt_titular",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_seg_agencia",
+      "target": "p1_grf_fotos",
+      "type": "NoFilter"
+    },
+    {
       "source": "p1_seg_agencia",
       "target": "p1_txt_tasas",
       "type": "NoFilter"
     },
     {
-      "source": "p1_seg_agencia",
-      "target": "p1_grf_producto",
+      "source": "p1_grf_fotos",
+      "target": "p1_txt_tasas",
+      "type": "DataFilter"
+    },
+    {
+      "source": "p1_grf_ranking",
+      "target": "p1_txt_tasas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1_grf_embudo",
+      "target": "p1_txt_tasas",
       "type": "NoFilter"
     }
   ]

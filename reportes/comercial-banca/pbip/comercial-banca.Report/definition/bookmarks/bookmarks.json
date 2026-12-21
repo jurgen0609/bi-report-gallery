@@ -2,28 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
   "items": [
     {
-      "name": "PanelSemanaAbrirP1"
+      "name": "RestablecerP1"
     },
     {
-      "name": "PanelSemanaCerrarP1"
-    },
-    {
-      "name": "PanelZonaAbrirP1"
-    },
-    {
-      "name": "PanelZonaCerrarP1"
-    },
-    {
-      "name": "PanelProductoAbrirP1"
-    },
-    {
-      "name": "PanelProductoCerrarP1"
-    },
-    {
-      "name": "PanelAgenciaAbrirP1"
-    },
-    {
-      "name": "PanelAgenciaCerrarP1"
+      "name": "RestablecerP2"
     },
     {
       "name": "ComoLeerAbrirP1"
@@ -36,30 +18,6 @@
     },
     {
       "name": "OrigenCerrarP1"
-    },
-    {
-      "name": "PanelSemanaAbrirP2"
-    },
-    {
-      "name": "PanelSemanaCerrarP2"
-    },
-    {
-      "name": "PanelZonaAbrirP2"
-    },
-    {
-      "name": "PanelZonaCerrarP2"
-    },
-    {
-      "name": "PanelProductoAbrirP2"
-    },
-    {
-      "name": "PanelProductoCerrarP2"
-    },
-    {
-      "name": "PanelAgenciaAbrirP2"
-    },
-    {
-      "name": "PanelAgenciaCerrarP2"
     },
     {
       "name": "ComoLeerAbrirP2"

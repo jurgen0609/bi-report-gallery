@@ -24,8 +24,8 @@ class Reporte:
     graficos_deneb: int
     # Todo format() de un tooltip declara su unidad: la alternancia de unidades del reporte.
     unidades: str
-    # Gráficos sin tooltip a propósito: su visual queda debajo de otro y no recibe el puntero, o el
-    # prototipo firmado no lo dibuja.
+    # Gráficos sin tooltip a propósito: su visual queda debajo de otro y no recibe el puntero, el
+    # prototipo firmado no lo dibuja o es un control sin cifras.
     sin_tooltip: frozenset[str] = frozenset()
     # Cultura con que las medidas formatean los textos.
     locale: str = "es-PE"
@@ -59,9 +59,9 @@ REPORTES = [
     Reporte("operaciones-mineria", graficos_deneb=1, unidades="t"),
     Reporte(
         "comercial-banca",
-        graficos_deneb=6,
+        graficos_deneb=7,
         unidades="M|K|%|pp|solicitudes",
-        sin_tooltip=frozenset({"p2_grf_colocaciones"}),
+        sin_tooltip=frozenset({"p2_grf_colocaciones", "p2_grf_selector"}),
     ),
     # Los porcentajes de la calibración son los únicos con format() en un tooltip; la curva y las
     # franjas de la página 2 no llevan tooltip, igual que el prototipo.

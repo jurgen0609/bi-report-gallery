@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_txt_tasas",
   "position": {
-    "x": 1587,
-    "y": 452,
+    "x": 1264,
+    "y": 714,
     "z": 1031,
-    "height": 240,
-    "width": 284,
+    "height": 280,
+    "width": 608,
     "tabOrder": 1031
   },
   "visual": {
@@ -23,56 +23,17 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tasas Embudo"
+                  "Property": "HTML Tasas Solicitudes"
                 }
               },
-              "queryRef": "Medidas.HTML Tasas Embudo",
-              "nativeQueryRef": "HTML Tasas Embudo"
+              "queryRef": "Medidas.HTML Tasas Solicitudes",
+              "nativeQueryRef": "HTML Tasas Solicitudes"
             }
           ]
         }
       }
     },
     "visualContainerObjects": {
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "visualHeader": [
         {
           "properties": {
@@ -133,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TXT Tasas'"
+                  "Value": "'TXT Tasas de solicitudes'"
                 }
               }
             }
@@ -147,6 +108,45 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

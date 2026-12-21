@@ -1,15 +1,20 @@
 """Pruebas de los literales del overlay «Origen y cifras de control» de cada reporte.
 
 Entradas  : la medida del overlay de origen del PBIP, ``generadores/<sector>/manifiesto.json`` y
-            la consulta de cifras de ``diseno/prototipo/datos.json``, de ``finanzas-banca``, de
-            ``operaciones-mineria`` y de ``comercial-banca``. De ``desercion-educacion``: la medida
-            del origen, ``qa/cuadre.json`` y los manifiestos de ``generadores/educacion`` y de
+            la consulta de cifras de ``diseno/prototipo/datos.json``, de ``finanzas-banca`` y de
+            ``operaciones-mineria``. De ``desercion-educacion``: la medida del origen,
+            ``qa/cuadre.json`` y los manifiestos de ``generadores/educacion`` y de
             ``ml/desercion``.
+            De ``comercial-banca``: la medida del origen, ``diseno/prototipo/datos.json``
+            y ``diseno/fotos/fotos.json``.
 Salidas   : una prueba por columna escrita en la medida y por reporte: Python, SQL y la semilla.
             Para ``desercion-educacion``, que mide en vivo y solo escribe el valor de Python: las
-            cifras que declara, su valor con los decimales y la frase de la fila C4.
+            cifras que declara, su valor con los decimales y la frase de la fila C4. Para
+            ``comercial-banca``, que escribe el contenido del prototipo: el recuento de cifras que
+            cuadran, el valor de cada fila de control y el crédito de cada foto.
 """
 
+import html
 import json
 import re
 from dataclasses import dataclass
@@ -32,9 +37,6 @@ class Reporte:
     tablas_desconectadas: tuple[str, ...]
     # Consulta de ``datos.json`` con las cifras de control de dbt.
     consulta_cifras: str
-    # Bloque del manifiesto con las cifras de la tabla y prefijos que la tabla no lleva.
-    bloque_manifiesto: str = "totales"
-    cifras_fuera: tuple[str, ...] = ()
 
     @property
     def carpeta(self) -> Path:
@@ -61,15 +63,6 @@ class Reporte:
 REPORTES = [
     Reporte("finanzas-banca", "banca", ("MesCierre",), consulta_cifras="cifras"),
     Reporte("operaciones-mineria", "mineria", ("Corte",), consulta_cifras="control"),
-    # La tabla de Comercial lleva las cifras C10 a C13 del embudo: C14 es una prueba de dbt.
-    Reporte(
-        "comercial-banca",
-        "banca",
-        ("Semana", "SelectorZona", "SelectorProducto", "SelectorAgencia"),
-        consulta_cifras="control",
-        bloque_manifiesto="totales_embudo",
-        cifras_fuera=("c14",),
-    ),
 ]
 
 
@@ -95,11 +88,7 @@ def medidas(reporte):
 @pytest.fixture(scope="module")
 def filas(reporte, medidas, manifiesto):
     encontradas = [c.groupdict() for c in reporte.patron_fila.finditer(medidas)]
-    codigos = sorted(
-        codigo
-        for codigo in manifiesto[reporte.bloque_manifiesto]
-        if not codigo.startswith(reporte.cifras_fuera)
-    )
+    codigos = sorted(manifiesto["totales"])
     assert [int(fila["orden"]) for fila in encontradas] == list(range(1, len(codigos) + 1))
     return dict(zip(codigos, encontradas, strict=True))
 
@@ -111,7 +100,7 @@ def test_cada_fila_nombra_la_cifra_de_su_codigo(filas):
 
 def test_la_columna_python_es_la_del_manifiesto(reporte, filas, manifiesto):
     for codigo, fila in filas.items():
-        total = manifiesto[reporte.bloque_manifiesto][codigo]
+        total = manifiesto["totales"][codigo]
         assert Decimal(fila["python"]) == Decimal(total["valor"]), codigo
         assert int(fila["decimales"]) == total["decimales"], codigo
 
@@ -188,3 +177,46 @@ def test_desercion_la_fila_c4_dice_lo_que_miden_sus_cifras(totales_desercion):
     assert FRASE_C4 in (DESERCION / "diseno" / "prototipo" / "overlays.js").read_text(
         encoding="utf-8"
     )
+
+
+# Comercial escribe el contenido del prototipo (``overlays.js``): sin columnas en vivo ni semilla.
+COMERCIAL = RAIZ / "reportes" / "comercial-banca"
+MEDIDAS_COMERCIAL = (
+    COMERCIAL / "pbip" / "comercial-banca.SemanticModel" / "definition" / "tables" / "Medidas.tmdl"
+)
+
+
+@pytest.fixture(scope="module")
+def origen_comercial() -> str:
+    texto = MEDIDAS_COMERCIAL.read_text(encoding="utf-8")
+    inicio = texto.index("measure 'HTML Origen Comercial'")
+    fin = texto.find("\n\tmeasure ", inicio + 1)
+    return html.unescape(texto[inicio : fin if fin != -1 else len(texto)])
+
+
+def test_comercial_el_recuento_de_cifras_es_el_del_prototipo(origen_comercial):
+    cuadre = leer_json(COMERCIAL / "diseno" / "prototipo" / "datos.json")["cuadre"]
+    cuadradas = sum(1 for entrada in cuadre if entrada["cuadra"])
+
+    assert f"lee {len(cuadre)} cifras y cuadra {cuadradas}." in origen_comercial
+
+
+def test_comercial_cada_foto_lleva_su_credito_y_su_licencia(origen_comercial):
+    fotos = leer_json(COMERCIAL / "diseno" / "fotos" / "fotos.json")["fotos"]
+
+    assert len(fotos) == 4
+    for foto in fotos:
+        assert foto["credito"] in origen_comercial, foto["categoria"]
+        assert f"licencia CC {foto['licencia'].upper()}" in origen_comercial, foto["categoria"]
+        assert foto["origen"] in origen_comercial, foto["categoria"]
+
+
+def test_comercial_cada_fila_de_control_dice_si_cuadra(origen_comercial):
+    cuadre = leer_json(COMERCIAL / "diseno" / "prototipo" / "datos.json")["cuadre"]
+
+    # Cada código de dos cifras (c01, c02, ...) es una fila de la tabla de control.
+    filas_con_cifras = {entrada["cifra"][:3] for entrada in cuadre}
+
+    assert all(entrada["cuadra"] for entrada in cuadre)
+    assert origen_comercial.count(">Cuadra</span>") == len(filas_con_cifras)
+    assert "No cuadra" not in origen_comercial

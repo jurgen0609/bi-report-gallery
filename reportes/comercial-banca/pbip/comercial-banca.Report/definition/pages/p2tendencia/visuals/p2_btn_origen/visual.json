@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_btn_origen",
   "position": {
-    "x": 1618,
+    "x": 272,
     "y": 1046,
     "z": 38040,
-    "height": 26,
-    "width": 156,
+    "height": 28,
+    "width": 160,
     "tabOrder": 38040
   },
   "visual": {

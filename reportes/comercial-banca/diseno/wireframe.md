@@ -7,18 +7,17 @@ tiene una casa. Las cifras de referencia son las del [prototipo](prototipo.html)
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con el manifiesto del generador (91 de 91 cifras de
 control). Las decisiones nuevas son D27 a D33 de la spec.
 
-El diseño nuevo vive en [propuesta/](propuesta/) (estilo, tokens, tema y chrome) para no mover el PBIP antes de la
-firma: el paso 1 de la reconstrucción lo pasa a `estilo.json` y `chrome/` y regenera los derivados.
+El diseño vive en `estilo.json` y [chrome/](chrome/); los tokens, el tema y `vega-config.json` son sus derivados.
 
 ## Dirección de arte
 
 | Capa | Valor | Archivo |
 |---|---|---|
-| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `propuesta/estilo.json` |
+| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `estilo.json` |
 | Modo | claro | ídem |
 | Superficie | flotante: tarjetas blancas con sombra de una capa sobre el lienzo | ídem |
 | Radio | suave, 12 px | ídem |
-| Riel | ancho, 248 px, con páginas y filtros | `propuesta/chrome/spec.json` |
+| Riel | ancho, 248 px, con páginas y filtros | `chrome/spec.json` |
 
 **Silueta, contra lo ya rediseñado.** V4 Deserción es oscuro y plano, con riel compacto de íconos, una franja de
 puntos a todo el ancho y las fotos en columna. V3 es claro y flotante, con riel ancho que lleva los filtros, una
@@ -29,13 +28,13 @@ abre con su puente, no con otra fila de tarjetas.
 ## Lienzo y chrome comunes
 
 Plantilla `ejecutivo-84` de layout-toolkit 1.9.0 con riel ancho, 1920x1080. El chrome sale de
-[propuesta/chrome/spec.json](propuesta/chrome/spec.json) y es igual en las 2 páginas salvo la página activa.
+[chrome/spec.json](chrome/spec.json) y es igual en las 2 páginas salvo la página activa.
 
 | Zona | Posición | Contenido | Estático en el SVG | Lo pinta Power BI |
 |---|---|---|---|---|
 | Riel | x 0 a 248 | monograma «P», «Plenabank», «Seguimiento comercial»; páginas; filtros; pie «Datos de ejemplo» | todo menos el valor de cada filtro | botón transparente sobre cada página y el valor de cada filtro |
 | Páginas | «Metas de la semana» x 16, y 116; «Tendencia y equipo» x 16, y 164; 216 x 44 | navegación propia con la activa llena | las dos páginas y la marca | la acción de navegar, que conserva los filtros |
-| Filtros | Año y 288, Mes y 360, Zona y 432, Agencia y 504; x 24, 200 x 40 | listas desplegables; la lista abierta sale a la derecha del riel (x 236, 280 de ancho) | la etiqueta | el valor y la lista |
+| Filtros | Año y 288, Mes y 360, Zona y 432, Agencia y 504; x 24, 200 x 40 | listas desplegables, con «Todas» en Zona y Agencia mientras no se elige; la lista abierta sale a la derecha del riel (x 236, 280 de ancho) | la etiqueta | el valor y la lista |
 | Titular | x 272, y 24, 1257 x 72 | titular de hallazgo y bajada | nada | los dos, desde medidas |
 | Botones | «Restablecer filtros» x 1553, 184 x 44; «¿Cómo leer?» x 1749, 147 x 44; y 24 | restablecer y ayuda | el dibujo | el marcador de cada uno (ADR 0025) |
 | Contenido | x 272, y 108, 1624 x 936 | 4 columnas de 397 px en x 272, 681, 1090 y 1499 | nada | todo |
@@ -118,7 +117,7 @@ entre {mínimo} M y {máximo} M por semana». Bajada: «Semanas del 06/07 al 27/
 | Tendencia | x 272, y 120, 1624 x 408 | 12 semanas cerradas hasta la elegida y, en setiembre de 2026, la semana en curso rayada contra su meta al corte; real en barra, meta en contorno, año pasado en raya, avance encima, la elegida con banda; selector Todos, Empresas, MYPE, Consumo, Hipotecario (D30) | Deneb | K1 | del 06/07 (91.9 %) al 21/09 (87.5 %); mínimo 81.8 % (del 10/08), máximo 107.1 % (del 14/09); en curso 95.3 % (227.2 de 238.4) |
 | Colocaciones por zona | x 272, y 540, 1215 x 492, sin agencia | por zona, el avance como punto sobre la franja de su agencia más baja a la más alta, con la línea de 100 %; saldo, meta, avance y rango | Deneb | K7 | Red 39,717.0 de 39,200.0, 101.3 %, agencias de 97.0 % a 106.2 % |
 | Ejecutivos | mismo lugar, con agencia | por ejecutivo, monto y operaciones contra la mediana de sus pares de cartera y zona, ventana fija del 31/08 al 27/09 (D23) | Deneb | K2 por ejecutivo | CEN-07: 10 ejecutivos; EJ0981, empresa, 3.03 contra 1.56 de mediana |
-| Tiempo de respuesta | x 1499, y 540, 397 x 492 | por producto: barra del % en plazo con la raya del año pasado, chip en puntos, promedio de días; atenuado si está inmaduro | HTML Content | K6 | MYPE 83.5 % (▼ 4.5 puntos), 1.4 días (1.3); Consumo 81.7 % (▼ 6.1 puntos), 0.8 días (0.7); Empresas y Hipotecario aún en evaluación (40 % y 8 %) |
+| Tiempo de respuesta | x 1499, y 540, 397 x 492 | de toda la red, por producto, con el subtítulo «Toda la red. En plazo; la raya, el año pasado»: barra del % en plazo con la raya del año pasado, chip en puntos, promedio de días; atenuado si está inmaduro | HTML Content | K6 | MYPE 83.5 % (▼ 4.5 puntos), 1.4 días (1.3); Consumo 81.7 % (▼ 6.1 puntos), 0.8 días (0.7); Empresas y Hipotecario aún en evaluación (40 % y 8 %) |
 
 ## Overlays
 
@@ -159,7 +158,7 @@ canastas, sin personas), Consumo (CC0, sin la marca de la tarjeta) e Hipotecario
 - Con filtros, `docs/rediseno-visual/verificar_v3.py` (cuartel): 190 estados (4 meses por zona y producto en la
   página 1, la tendencia por zona, producto y agencia en la página 2) contra un SQL propio sobre el gold, sin
   tolerancia; titular de 90 caracteres o menos y prosa de 60 palabras o menos en todos; jerga y lista negra en 0.
-- Contraste AA: los 14 pares de `propuesta/tokens.json` (el más justo, el chip desfavorable, 4.97).
+- Contraste AA: los 14 pares de `tokens.json` (el más justo, el chip desfavorable, 4.97).
 
 ## Reglas para la reconstrucción
 
