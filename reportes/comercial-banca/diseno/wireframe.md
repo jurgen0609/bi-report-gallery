@@ -34,7 +34,7 @@ Plantilla `ejecutivo-84` de layout-toolkit 1.9.0 con riel ancho, 1920x1080. El c
 |---|---|---|---|---|
 | Riel | x 0 a 248 | monograma «P», «Plenabank», «Seguimiento comercial»; páginas; filtros; pie «Datos de ejemplo» | todo menos el valor de cada filtro | botón transparente sobre cada página y el valor de cada filtro |
 | Páginas | «Metas de la semana» x 16, y 116; «Tendencia y equipo» x 16, y 164; 216 x 44 | navegación propia con la activa llena | las dos páginas y la marca | la acción de navegar, que conserva los filtros |
-| Filtros | Año y 288, Mes y 360, Zona y 432, Agencia y 504; x 24, 200 x 40 | listas desplegables; la lista abierta sale a la derecha del riel (x 236, 280 de ancho) | la etiqueta | el valor y la lista |
+| Filtros | Año y 288, Mes y 360, Zona y 432, Agencia y 504; x 24, 200 x 40 | listas desplegables, con «Todas» en Zona y Agencia mientras no se elige; la lista abierta sale a la derecha del riel (x 236, 280 de ancho) | la etiqueta | el valor y la lista |
 | Titular | x 272, y 24, 1257 x 72 | titular de hallazgo y bajada | nada | los dos, desde medidas |
 | Botones | «Restablecer filtros» x 1553, 184 x 44; «¿Cómo leer?» x 1749, 147 x 44; y 24 | restablecer y ayuda | el dibujo | el marcador de cada uno (ADR 0025) |
 | Contenido | x 272, y 108, 1624 x 936 | 4 columnas de 397 px en x 272, 681, 1090 y 1499 | nada | todo |

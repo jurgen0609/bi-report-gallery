@@ -194,7 +194,7 @@ function cifraManifiesto(texto) {
  * Los datos de una fila de la tabla de cifras de control.
  * @param {object} cifra - definición de la cifra.
  * @param {object} datos - datos.json.
- * @returns {object} nombre, valor, cuántas cifras tiene el origen, la lectura del prototipo y su estado.
+ * @returns {object} nombre, valor, cuántas cifras tiene el origen, la lectura del reporte y su estado.
  */
 function datosFila(cifra, datos) {
   const totales = datos.origen.totales;
@@ -219,7 +219,7 @@ function datosFila(cifra, datos) {
 }
 
 /**
- * Una fila de la tabla de cifras de control: su valor, cuántas cifras tiene el origen y cuántas cuadra el prototipo.
+ * Una fila de la tabla de cifras de control: su valor, cuántas cifras tiene el origen y cuántas cuadra el reporte.
  * @param {object} fila - los datos de la fila.
  * @returns {string} la fila.
  */
@@ -249,7 +249,7 @@ export const TEXTOS_ORIGEN = {
   corteTitulo: "Corte",
   fotosTitulo: "Fotos",
   controlTitulo: "Cifras de control",
-  encabezadoControl: ["Cifra", "Valor", "En el origen", "En el prototipo", "Estado"],
+  encabezadoControl: ["Cifra", "Valor", "En el origen", "En el reporte", "Estado"],
 };
 
 /**
@@ -308,7 +308,7 @@ export function dibujarOrigen(datos, fotos) {
     `<h3>${t.corteTitulo}</h3><p>Desembolsos desde el 02/01/2025 y solicitudes desde el 02/12/2024, con corte al ${origen.corte}.</p>` +
     `<h3>${t.fotosTitulo}</h3><ul class="creditos">${creditos}</ul></div>` +
     `<div><h3>${t.controlTitulo}</h3>` +
-    `<p>El programa de origen, la base de datos y el reporte tienen que dar lo mismo, sin tolerancia. Este prototipo ` +
+    `<p>El programa de origen, la base de datos y el reporte tienen que dar lo mismo, sin tolerancia. Este reporte ` +
     `lee ${origen.leidas} cifras y cuadra ${origen.cuadradas}.</p>` +
     `<table><thead><tr><th>${cifra}</th><th class="num">${valor}</th><th class="num">${enOrigen}</th>` +
     `<th class="num">${enPrototipo}</th><th>${estado}</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;

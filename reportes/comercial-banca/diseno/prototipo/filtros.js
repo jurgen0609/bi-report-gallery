@@ -70,9 +70,9 @@ function armarOpciones(estado, datos, pagina) {
       ),
     },
     Zona: {
-      valor: estado.zona || "Toda la red",
+      valor: estado.zona || "Todas",
       opciones: ["", ...ZONAS].map((zona) =>
-        opcion(enlace(estado, { zona, agencia: "" }, pagina), zona || "Toda la red", zona === estado.zona),
+        opcion(enlace(estado, { zona, agencia: "" }, pagina), zona || "Todas", zona === estado.zona),
       ),
     },
     Agencia: {
@@ -122,7 +122,7 @@ export function armarFiltros(filtros, estado, datos, pagina) {
       const { valor } = opciones[filtro.etiqueta];
       const abierto = estado.panel === filtro.etiqueta;
       const href = enlace(estado, { panel: abierto ? "" : filtro.etiqueta }, pagina);
-      const elegido = ["Zona", "Agencia"].includes(filtro.etiqueta) && !["Toda la red", "Todas"].includes(valor);
+      const elegido = ["Zona", "Agencia"].includes(filtro.etiqueta) && valor !== "Todas";
       return caja(
         filtro.slicer,
         `<a class="campo${elegido ? " elegido" : ""}" href="${href}"><span>${escapar(valor)}</span>${FLECHA}</a>`,

@@ -70,7 +70,8 @@ function semanasTendencia(datos, estado, semana) {
  * @returns {string} el SVG de la semana.
  */
 function marcasSemana({ semana, fila }, centro, altura) {
-  const relleno = semana.EnCurso ? 'fill="url(#rayaTendencia)"' : "";
+  // El estilo en línea pisa la regla `.real`; un atributo `fill` no.
+  const relleno = semana.EnCurso ? 'style="fill:url(#rayaTendencia)"' : "";
   const real = altura(fila.Monto);
   const meta = semana.ConMeta
     ? `<rect class="meta-contorno" x="${centro - ANCHO_META / 2}" y="${altura(fila.MetaCorte)}" width="${ANCHO_META}" height="${BASE_TENDENCIA - altura(fila.MetaCorte)}"/>`
