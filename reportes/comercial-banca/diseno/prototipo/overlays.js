@@ -77,7 +77,7 @@ const AYUDA = {
         titulo: "Tiempo de respuesta",
         texto:
           "Qué parte de las solicitudes de la semana se respondió en el plazo de su producto. En gris, los " +
-          "productos con menos del 80 % de respuestas.",
+          "productos con menos del 80 % de respuestas. Es de toda la red: la zona no lo cambia.",
       },
       { bloque: { x: 224, y: 288 }, titulo: "Filtros", texto: TEXTO_FILTROS },
     ],

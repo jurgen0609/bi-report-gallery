@@ -3339,7 +3339,7 @@ table Medidas
 			VAR _Html =
 			    "<div style='box-sizing:border-box;width:397px;height:486px;overflow:hidden;padding:20px 24px;font-family:Segoe UI;line-height:1.4;font-variant-numeric:tabular-nums;color:" & [CO Tinta] & "'>"
 			        & "<div style='font-size:16px;font-weight:600;line-height:22px'>Tiempo de respuesta por producto</div>"
-			        & "<div style='font-size:13px;line-height:18px;margin-top:2px;color:" & [CO Tinta Suave] & "'>En plazo; la raya, el año pasado</div>"
+			        & "<div style='font-size:13px;line-height:18px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Toda la red. En plazo; la raya, el año pasado</div>"
 			        & "<div style='margin-top:10px'>"
 			        & "<div style='padding:8px 0 10px;'>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;line-height:20px'><b style='font-weight:600;color:" & IF( _EsMadura1, [CO Tinta], [CO Tinta Suave] ) & "'>Empresas</b><span style='font-size:13px;color:" & [CO Tinta Suave] & "'>plazo: " & IF( _Limite1 = 1, "1 día hábil", _Limite1 & " días hábiles" ) & "</span></div>"

@@ -330,20 +330,19 @@ function bloqueRespuesta(solicitud, producto, semana) {
 }
 
 /**
- * El panel de tiempo de respuesta por producto, de las solicitudes que entraron en la semana elegida.
+ * El panel de tiempo de respuesta por producto de toda la red, de las solicitudes que entraron en la semana elegida.
  * @param {object} datos - datos.json.
- * @param {object} estado - estado de la URL.
  * @param {object} semana - la semana elegida.
  * @returns {string} el marcado del panel.
  */
-function dibujarRespuesta(datos, estado, semana) {
+function dibujarRespuesta(datos, semana) {
   const bloques = PRODUCTOS.map((nombre) => {
     const producto = datos.consultas.productos.find((fila) => fila.Producto === nombre);
-    return bloqueRespuesta(celda(datos, "solicitudes", semana.Clave, estado.zona, nombre), producto, semana);
+    return bloqueRespuesta(celda(datos, "solicitudes", semana.Clave, null, nombre), producto, semana);
   }).join("");
   const contenido =
     "<h2>Tiempo de respuesta por producto</h2>" +
-    '<p class="sub" data-prosa>En plazo; la raya, el año pasado</p>' +
+    '<p class="sub" data-prosa>Toda la red. En plazo; la raya, el año pasado</p>' +
     `<div class="respuesta">${bloques}</div>`;
   return caja(PANEL_RESPUESTA, contenido, "superficie panel", 'data-bloque="respuesta"');
 }
@@ -401,6 +400,6 @@ export function dibujarTendenciaEquipo(datos, estado, colores) {
   return {
     titular: armarTitularTendencia(semanas, estado),
     bajada: `Semanas del ${fechaCorta(primera.Inicio)} al ${fechaCompleta(semana.Fin)}, en millones de soles`,
-    contenido: dibujarTendencia(semanas, estado, colores) + equipo + dibujarRespuesta(datos, estado, semana),
+    contenido: dibujarTendencia(semanas, estado, colores) + equipo + dibujarRespuesta(datos, semana),
   };
 }
