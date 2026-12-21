@@ -278,3 +278,4 @@ ejecutivo (D6 de la spec) va con K2.
 | K5 Conversión a desembolso | `Solicitudes Desembolsadas`, `Solicitudes Sin Desembolso`, `Solicitudes Conversión`, `Solicitudes Conversión Año Anterior` |
 | K6 Tiempo de respuesta | `Solicitudes Respuesta Días`, `Solicitudes En Estándar`, `Estándar Respuesta Días` |
 | K7 Colocaciones contra meta | `Colocaciones Saldo`, `Colocaciones Meta`, `Colocaciones Avance` |
+| Fotos de producto (página 1) | `Foto Producto`, `Foto Monto`, `Foto Avance`, `Foto Variacion`, `Foto Contexto`, `Foto Orden` |
