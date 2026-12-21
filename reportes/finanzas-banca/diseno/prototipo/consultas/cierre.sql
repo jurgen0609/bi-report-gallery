@@ -1,7 +1,31 @@
--- Propósito : calcula el cierre proyectado de 2026 y cuánto depende de otros ingresos y gastos del T4.
--- Entradas  : las vistas de banca de galeria.duckdb (hechos de resultado y plan, y rubros).
--- Salidas   : una fila por concepto del cierre, con su valor en millones de soles.
-WITH Movimiento AS (
+-- Propósito : calcula, para cada mes de cierre del año de corte, el cierre proyectado del año y cuánto depende de
+--             otros ingresos y gastos de los meses por cerrar, con la regla de las medidas del modelo: con el
+--             último mes, el forecast publicado; antes, el real al mes más el plan del resto.
+-- Entradas  : las vistas de banca de galeria.duckdb (hechos de resultado y plan, y las dimensiones de fechas y
+--             rubros).
+-- Salidas   : una fila por mes de cierre y concepto del cierre, con su valor en millones de soles; HayForecast
+--             vale 1 en el último mes con real.
+WITH Ultimo AS (
+    SELECT MAX(IdFecha) AS IdUltimo
+    FROM banca_hecho_resultado
+)
+
+, Corte AS (
+    SELECT
+        CAST(fch.NumeroMes AS INTEGER) AS Mes
+        , fch.IdFecha AS IdCierre
+        , fch.IdFecha // 10000 * 10000 + 101 AS IdInicio
+        , fch.IdFecha // 10000 * 10000 + 1201 AS IdDiciembre
+        , CASE WHEN fch.IdFecha = ult.IdUltimo THEN 1 ELSE 0 END AS HayForecast
+    FROM banca_dim_fecha AS fch
+    CROSS JOIN Ultimo AS ult
+    WHERE
+        fch.IdFecha // 10000 = ult.IdUltimo // 10000
+        AND fch.IdFecha <= ult.IdUltimo
+        AND fch.IdFecha % 100 = 1
+)
+
+, Movimiento AS (
     SELECT
         res.IdFecha
         , 1 AS IdEscenario
@@ -22,63 +46,75 @@ WITH Movimiento AS (
     WHERE rub.Tipo = 'Resultado'
 )
 
+-- El año anterior es el real completo del año previo: restar 10000 a un IdFecha retrocede un año.
 , Cierre AS (
     SELECT
-        SUM(Monto) FILTER (WHERE IdEscenario = 3 AND IdFecha BETWEEN 20260101 AND 20261201) AS Forecast
-        , SUM(Monto) FILTER (WHERE IdEscenario = 2 AND IdFecha BETWEEN 20260101 AND 20261201) AS Plan
-        , SUM(Monto) FILTER (WHERE IdEscenario = 1 AND IdFecha BETWEEN 20250101 AND 20251201) AS AnioAnterior
-        , SUM(Monto) FILTER (
+        cor.Mes
+        , ANY_VALUE(cor.HayForecast) AS HayForecast
+        , SUM(mov.Monto) FILTER (
+            WHERE mov.IdEscenario = 2 AND mov.IdFecha BETWEEN cor.IdInicio AND cor.IdDiciembre
+        ) AS PlanAnual
+        , SUM(mov.Monto) FILTER (
+            WHERE mov.IdEscenario = 1 AND mov.IdFecha BETWEEN cor.IdInicio - 10000 AND cor.IdDiciembre - 10000
+        ) AS AnioAnterior
+        , SUM(mov.Monto) FILTER (
+            WHERE mov.IdEscenario = 3 AND mov.IdFecha BETWEEN cor.IdInicio AND cor.IdDiciembre
+        ) AS Forecast
+        , SUM(mov.Monto) FILTER (
+            WHERE mov.IdEscenario = 1 AND mov.IdFecha BETWEEN cor.IdInicio AND cor.IdCierre
+        ) AS RealAlMes
+        , SUM(mov.Monto) FILTER (
+            WHERE mov.IdEscenario = 2 AND mov.IdFecha > cor.IdCierre AND mov.IdFecha <= cor.IdDiciembre
+        ) AS PlanResto
+        , SUM(mov.Monto) FILTER (
             WHERE
-            IdEscenario = 3
-            AND IdFecha BETWEEN 20261001 AND 20261201
-            AND CodigoRubro = 'otros_ingresos_gastos'
-        ) AS OtrosT4Forecast
-        , SUM(Monto) FILTER (
+            mov.IdEscenario = 3
+            AND mov.IdFecha > cor.IdCierre
+            AND mov.IdFecha <= cor.IdDiciembre
+            AND mov.CodigoRubro = 'otros_ingresos_gastos'
+        ) AS OtrosRestoForecast
+        , SUM(mov.Monto) FILTER (
             WHERE
-            IdEscenario = 2
-            AND IdFecha BETWEEN 20261001 AND 20261201
-            AND CodigoRubro = 'otros_ingresos_gastos'
-        ) AS OtrosT4Plan
-        , SUM(Monto) FILTER (
+            mov.IdEscenario = 2
+            AND mov.IdFecha > cor.IdCierre
+            AND mov.IdFecha <= cor.IdDiciembre
+            AND mov.CodigoRubro = 'otros_ingresos_gastos'
+        ) AS OtrosRestoPlan
+        , SUM(mov.Monto) FILTER (
             WHERE
-            IdEscenario = 1
-            AND IdFecha BETWEEN 20260101 AND 20260901
-            AND CodigoRubro = 'otros_ingresos_gastos'
-        ) AS OtrosEneSetReal
-    FROM Movimiento
+            mov.IdEscenario = 1
+            AND mov.IdFecha BETWEEN cor.IdInicio AND cor.IdCierre
+            AND mov.CodigoRubro = 'otros_ingresos_gastos'
+        ) AS OtrosAcumuladoReal
+    FROM Corte AS cor
+    CROSS JOIN Movimiento AS mov
+    GROUP BY cor.Mes
+)
+
+, Proyectado AS (
+    SELECT
+        Mes
+        , HayForecast
+        , PlanAnual
+        , AnioAnterior
+        , OtrosRestoPlan
+        , OtrosAcumuladoReal
+        , RealAlMes + PlanResto AS RealMasPlanResto
+        , CASE WHEN HayForecast = 1 THEN Forecast ELSE RealAlMes + PlanResto END AS CierreProyectado
+        , CASE WHEN HayForecast = 1 THEN OtrosRestoForecast ELSE OtrosRestoPlan END AS OtrosRestoProyectado
+    FROM Cierre
 )
 
 SELECT
-    'cierre_forecast' AS Concepto
-    , Forecast AS Valor
-FROM Cierre
-UNION ALL
-SELECT
-    'plan_anual' AS Concepto
-    , Plan AS Valor
-FROM Cierre
-UNION ALL
-SELECT
-    'anio_anterior' AS Concepto
-    , AnioAnterior AS Valor
-FROM Cierre
-UNION ALL
-SELECT
-    'otros_t4_forecast' AS Concepto
-    , OtrosT4Forecast AS Valor
-FROM Cierre
-UNION ALL
-SELECT
-    'otros_t4_plan' AS Concepto
-    , OtrosT4Plan AS Valor
-FROM Cierre
-UNION ALL
-SELECT
-    'otros_ene_set_real' AS Concepto
-    , OtrosEneSetReal AS Valor
-FROM Cierre
-UNION ALL
-SELECT
-    'cierre_sin_otros_t4' AS Concepto
-    , Forecast - OtrosT4Forecast AS Valor
-FROM Cierre
+    Mes
+    , HayForecast
+    , PlanAnual
+    , AnioAnterior
+    , CierreProyectado
+    , OtrosRestoProyectado
+    , OtrosRestoPlan
+    , OtrosAcumuladoReal
+    , RealMasPlanResto
+    , CierreProyectado - OtrosRestoProyectado AS CierreSinOtrosResto
+FROM Proyectado
+ORDER BY Mes

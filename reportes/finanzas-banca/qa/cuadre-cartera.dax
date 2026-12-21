@@ -1,0 +1,53 @@
+// Propósito : devuelve la cartera y los desembolsos del banco y de cada producto, por mes de cierre.
+// Entradas  : las medidas del modelo, con el mes de cierre elegido en MesCierre y el producto en Producto.
+// Salidas   : una fila por cifra, con Codigo y Obtenido; el banco lleva * y los porcentajes van de 0 a 100.
+DEFINE
+    VAR _Meses =
+        SELECTCOLUMNS( MesCierre, "@Mes", MesCierre[PrimerDiaMes] )
+
+    VAR _Niveles =
+        UNION(
+            ROW( "@Producto", "*" )
+            , SELECTCOLUMNS(
+                FILTER( Producto, Producto[NombreProducto] <> "Sin producto" )
+                , "@Producto", Producto[NombreProducto]
+            )
+        )
+
+    VAR _Cartera =
+        GENERATE(
+            CROSSJOIN( _Meses, _Niveles )
+            , VAR _Mes = [@Mes]
+            VAR _Producto = [@Producto]
+            VAR _Codigo = "cartera_producto/" & MONTH( _Mes ) & "|" & _Producto & "/"
+            VAR _Cifras =
+                CALCULATETABLE(
+                    UNION(
+                        ROW( "Codigo", _Codigo & "Colocaciones", "Obtenido", [Colocaciones Real] )
+                        , ROW( "Codigo", _Codigo & "ColocacionesPlan", "Obtenido", [Colocaciones Plan] )
+                        , ROW( "Codigo", _Codigo & "Desembolsos", "Obtenido", [Desembolsos Real] )
+                        , ROW( "Codigo", _Codigo & "DesembolsosMeta", "Obtenido", [Desembolsos Plan] )
+                        , ROW( "Codigo", _Codigo & "DesembolsosAnioAnterior", "Obtenido", [Desembolsos Año Anterior] )
+                        , ROW( "Codigo", _Codigo & "Morosidad", "Obtenido", [Morosidad Real] * 100 )
+                        , ROW( "Codigo", _Codigo & "MorosidadPlan", "Obtenido", [Morosidad Plan] * 100 )
+                        , ROW(
+                            "Codigo", _Codigo & "MorosidadAnioAnterior"
+                            , "Obtenido", [Morosidad Año Anterior] * 100
+                        )
+                        , ROW( "Codigo", _Codigo & "Cobertura", "Obtenido", [Cobertura Real] * 100 )
+                        , ROW(
+                            "Codigo", _Codigo & "CoberturaAnioAnterior"
+                            , "Obtenido", [Cobertura Año Anterior] * 100
+                        )
+                    )
+                    , MesCierre[PrimerDiaMes] = _Mes
+                    , FILTER(
+                        VALUES( Producto[NombreProducto] )
+                        , _Producto = "*" || Producto[NombreProducto] = _Producto
+                    )
+                )
+            RETURN _Cifras
+        )
+
+EVALUATE
+    SELECTCOLUMNS( _Cartera, "Codigo", [Codigo], "Obtenido", [Obtenido] )

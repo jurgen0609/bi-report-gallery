@@ -47,7 +47,7 @@ Los códigos de agencia y de ejecutivo son sintéticos. Ninguna cifra, estructur
 | Audiencia | Gerencia de Finanzas (CFO) y directorio |
 | Nivel | Estratégico: pocas cifras grandes, real contra plan y forecast, notación inspirada en IBCS |
 | Ritmo | Mensual, al cierre contable; se lee en una sala o en PDF |
-| Interacción | Mínima: mes de cierre y escenario en la cabecera, sin fila de filtros |
+| Interacción | Mínima: Año y Mes bajo el titular, una foto por producto que filtra la página 2 y el desglose al reverso de cada lectura (D12, D13, D21) |
 | Prueba de los 5 segundos | «¿Cumplimos la utilidad del plan?» se responde sin hacer un clic |
 
 ## 4. Preguntas de negocio
@@ -184,7 +184,7 @@ declarado. Esta tabla es la base de `generadores/banca/calibracion.toml`. Cada c
   y la serie anual PM06272MA, 3.946.
 - Mix de Empresas y MYPE: el resto del saldo (57.8 %) se reparte 48 % y 9.8 %. Es un parámetro propio, sin serie
   pública del agregado que lo fije.
-- Se cita «Fuente: BCRP» en el README, en el pie de cada página y en el overlay de origen. Las condiciones de
+- Se cita «Fuente: BCRP» en el README y en la ficha del sitio (D28); el reporte construido la lleva también en el pie y en el overlay de origen. Las condiciones de
   BCRPData permiten reproducir citando la fuente. No se versiona ningún archivo de la fuente ni se usan series por
   banco.
 
@@ -217,6 +217,12 @@ Además, una prueba de rangos: la tasa de cada producto, el crecimiento mensual 
 gold caen dentro de los rangos de la sección 8.
 
 ## 10. Páginas
+
+**Rediseño visual (R3b, firmado el 2026-12-21).** El [wireframe](diseno/wireframe.md) describe el diseño nuevo:
+superficie plana con riel compacto (D10), el puente a 2/3 con los indicadores en filas (D11), Año y Mes bajo el titular
+(D12), fotos de producto que filtran hasta la contribución (D13), lenguaje llano (D14), las mejoras de impacto, narrativa
+y navegación (D15 a D25), los estándares de títulos y cifras (D26 y D27) y un reporte sin textos técnicos (D28). Lo que
+sigue describe el reporte construido en R4 y R5, vigente hasta la reconstrucción.
 
 Plantilla de chrome `estrategico`, modo claro, lienzo de 1920 × 1080 en la grilla de 12 px. Mes de cierre y
 escenario en la cabecera, sin fila de filtros. Pie de cada página: «Fuente: generador sintético de banca, semilla
@@ -257,6 +263,9 @@ de control» (semilla, series del BCRP con su cita, C1 a C12 con su estado y la 
 
 ## 12. Decisiones
 
+D1 a D9 son las de R1. D10 a D14 son del rediseño visual (R3b); D15 a D28, de las mejoras de impacto, narrativa y
+navegación. Jurgen las firmó con el [wireframe](diseno/wireframe.md) el 2026-12-21.
+
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
 | D1 | Nombre Plenabank (Jurgen, 2026-12-07) | Vilcanota y Pariacaca, nombres de lugar | Jurgen pidió un nombre corporativo de banco grande; el elegido es el que menos se parece a una entidad real |
@@ -268,6 +277,25 @@ de control» (semilla, series del BCRP con su cita, C1 a C12 con su estado y la 
 | D7 | Tarjeta de crédito fuera | Tarjeta como quinto producto | No tiene desembolso por operación; cambia el grano del hecho que comparte Comercial |
 | D8 | Morosidad como cartera atrasada / créditos directos | Cartera morosa con refinanciados | Es la definición de las series del BCRP que calibran el dato (PM06272MA y PN07746EM) |
 | D9 | Real de enero de 2025 a setiembre de 2026, corte fijo al 30/09/2026 | Solo 2026 | Setiembre de 2026 es el último mes del BCRP; 2025 da el PY de cada cifra |
+| D10 | Dirección de arte: Plenabank en claro, superficie plana con filetes, radio recto y riel compacto | La superficie flotante con riel ancho de Comercial (V3) | Comparten marca y no pueden compartir silueta; el filete sin caja es el estilo sobrio de un informe de directorio |
+| D11 | La página 1 abre con el puente del plan al real a 2/3 del ancho; los 5 indicadores van en filas a la derecha y el cierre del año debajo | Fila de 5 tarjetas arriba y el puente al medio | El puente responde P1 y P2 de una vez; una fila de tarjetas repetiría la silueta de Comercial |
+| D12 | Año y Mes en la fila bajo el titular. Año, solo 2026; Mes, de enero a setiembre | Sumar 2025 al filtro | 2025 no tiene año anterior en el dato. El modelo ya calcula cualquier mes de 2026: ninguna medida base cambia |
+| D13 | Las 4 fotos de producto encabezan la cartera en la página 2 y filtran hasta la contribución; 3 líneas de contexto llevan de ahí a la utilidad del banco. La página 1 no se filtra | Repartir los gastos centrales y el impuesto entre productos | El plan y el real no los reparten: repartirlos inventaría un dato. La contribución se declara y se concilia a la vista |
+| D14 | Texto visible en lenguaje llano: Real, Plan, Año pasado, Proyección, «Rentabilidad sobre el patrimonio», «puntos», «Mezcla de productos» y «Datos de ejemplo» | AC, PL, PY, FC, ROE, pp, T4, Mix y «datos sintéticos» | El lector es de negocio y de otra área. Las definiciones de K1 a K8 no cambian |
+| D15 | Las lecturas A, B y C nombran al responsable con su monto y, si la palanca resta, la acción | Explicar solo la cifra; señalar el peor porcentaje | P2 pide dónde poner el foco del mes siguiente. Por tamaño es Consumo (51.1 M de provisiones de más); por porcentaje sería MYPE, con 20.8 M |
+| D16 | Rentabilidad, morosidad y gasto sobre ingresos muestran sus 2 partes vs el plan | Abrir la cifra al pasar el mouse | El directorio lee en sala o en PDF, sin mouse. La morosidad sube porque el atraso creció 11.9 % y las colocaciones, 1.3 % |
+| D17 | Ventaja acumulada sobre el plan bajo la utilidad de cada mes | Un gráfico aparte; un selector de mes o acumulado | La utilidad va sobre el plan, pero la ventaja bajó de 93.9 M en mayo a 47.6 en setiembre, y no se veía en ninguna parte |
+| D18 | Una línea de contexto junto a los filtros y subtítulos que concluyen, con las leyendas dibujadas | Notas laterales y la clave de colores escrita en el subtítulo | Período, referencia y unidad se leen una sola vez y el subtítulo queda libre para el hallazgo |
+| D19 | Narrativa: frases completas, sin punto y coma en titulares ni subtítulos, sin repetir estructura entre páginas y con cada variante escrita entera | Una plantilla «dato; dato» para todos los titulares | Los textos sonaban a informe automático |
+| D20 | El riel lleva cada página con su ícono y un nombre de una palabra, y la activa en un bloque del color de la marca con una barra de acento | Número dentro de un recuadro | El número no dice qué hay en la página |
+| D21 | Cada lectura lleva su desglose al reverso y un enlace a la página 2 con el producto que explica la palanca | Reverso en los 5 indicadores, que ya muestran sus partes; una página de detalle | El reporte se abre también en la web, con mouse. Muestra que Consumo ingresó 58.2 M de más y provisionó 51.1. La conclusión sigue en el frente, para la sala y el PDF |
+| D22 | Si una sola palanca sostiene la ventaja, el titular dice cuánto faltaría sin ella | Nombrar solo la palanca que más suma | Sin el efecto de la tasa, la utilidad iría 79.2 M bajo el plan, y es así desde junio |
+| D23 | La utilidad por mes reciente, la que hace falta para el plan del año y la prevista, bajo el cierre | Solo el cierre proyectado | P5 pide revisar la meta anual: los últimos 3 meses promedian 124.7 M, hacen falta 127.5 y la proyección supone 146.4 |
+| D24 | Cada chip con color lleva un símbolo | Verde y rojo solos | Se lee sin distinguir los colores y en una impresión gris |
+| D25 | La cabecera lleva el nombre de la página y el del reporte, un filete y el titular a la derecha | Solo el titular | Quien abre el reporte, o una hoja suelta del PDF, sabe qué está leyendo antes de leer el hallazgo |
+| D26 | Páginas, secciones, gráficos y reversos llevan un título ejecutivo: el nombre de lo que muestran | Títulos que narran («Del plan al real», «Consumo también ingresó 58.2 M de más») | El título ubica y el titular concluye. Estándar de Jurgen para todos los reportes, 2026-12-21 |
+| D27 | Un decimal por debajo de 100 y ninguno desde 100, para montos, porcentajes y puntos | Decimales fijos por tipo de cifra | En un importe grande el decimal no aporta. Estándar de Jurgen para todos los reportes, 2026-12-21 |
+| D28 | El reporte no muestra origen de los datos, cifras de control ni «Datos de ejemplo»; el pie lleva la página y la fecha de la información | Overlay «Origen y cifras de control» y pie con la fuente | Es información técnica que un gerente no usa. Que el banco es ficticio, la fuente y el cuadre están en el README y en la ficha del sitio. Pedido de Jurgen, 2026-12-21 |
 
 ## 13. Enmiendas a la arquitectura aprobada
 
@@ -302,7 +330,7 @@ El detalle vive en el [wireframe](diseno/wireframe.md).
     notación (AC, PL, PY y FC): las tarjetas ya muestran ΔPL y ΔPY, y el FC es igual al AC de enero a setiembre.
     El panel de cierre declara cuánto del forecast depende de otros ingresos y gastos del T4 (63.6 en el FC, contra
     −23.0 de enero a setiembre), y las palancas de volumen, riesgo de crédito, gastos y otros llevan su línea de
-    contexto bajo el puente. K8 y C10 no cambian. Las páginas se titulan «Resultados frente al plan» y «Estado de
+    contexto bajo el puente. K8 y C10 no cambian. Las páginas se titulan «Resultados vs plan» y «Estado de
     resultados y cartera».
 
 ## 14. Fuentes consultadas el 2026-12-07

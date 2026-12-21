@@ -1,0 +1,55 @@
+// Propósito : devuelve el estado de resultados del banco y de cada producto, por mes de cierre.
+// Entradas  : las medidas de línea, con el mes de cierre elegido en MesCierre y el producto en Producto.
+// Salidas   : una fila por cifra, con Codigo y Obtenido, en millones de soles; el banco lleva *.
+DEFINE
+    VAR _Meses =
+        SELECTCOLUMNS( MesCierre, "@Mes", MesCierre[PrimerDiaMes] )
+
+    VAR _Niveles =
+        UNION(
+            ROW( "@Producto", "*" )
+            , SELECTCOLUMNS(
+                FILTER( Producto, Producto[NombreProducto] <> "Sin producto" )
+                , "@Producto", Producto[NombreProducto]
+            )
+        )
+
+    VAR _Resultado =
+        GENERATE(
+            CROSSJOIN( _Meses, _Niveles )
+            , VAR _Mes = [@Mes]
+            VAR _Producto = [@Producto]
+            VAR _Codigo = "resultado/" & MONTH( _Mes ) & "|" & _Producto & "|"
+            VAR _Lineas =
+                FILTER( Rubro, Rubro[Tipo] = "Resultado" )
+            // Una línea sin movimiento vale 0 en el prototipo: COALESCE evita que quede vacía.
+            VAR _Cifras =
+                CALCULATETABLE(
+                    UNION(
+                        SELECTCOLUMNS(
+                            _Lineas
+                            , "Codigo", _Codigo & Rubro[NombreRubro] & "/Ejecutado"
+                            , "Obtenido", COALESCE( [Línea Real], 0 )
+                        )
+                        , SELECTCOLUMNS(
+                            _Lineas
+                            , "Codigo", _Codigo & Rubro[NombreRubro] & "/Plan"
+                            , "Obtenido", COALESCE( [Línea Plan], 0 )
+                        )
+                        , SELECTCOLUMNS(
+                            _Lineas
+                            , "Codigo", _Codigo & Rubro[NombreRubro] & "/AnioAnterior"
+                            , "Obtenido", COALESCE( [Línea Año Anterior], 0 )
+                        )
+                    )
+                    , MesCierre[PrimerDiaMes] = _Mes
+                    , FILTER(
+                        VALUES( Producto[NombreProducto] )
+                        , _Producto = "*" || Producto[NombreProducto] = _Producto
+                    )
+                )
+            RETURN _Cifras
+        )
+
+EVALUATE
+    SELECTCOLUMNS( _Resultado, "Codigo", [Codigo], "Obtenido", [Obtenido] )

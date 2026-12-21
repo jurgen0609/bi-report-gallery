@@ -690,7 +690,7 @@ table Medidas
 			VAR _Promedio =
 			    CALCULATE(
 			        DIVIDE(
-			            [Saldo Cartera]
+			            CONVERT( [Saldo Cartera], DOUBLE )
 			            , DISTINCTCOUNT( Cartera[IdFecha] )
 			        )
 			        , DATESBETWEEN( Fecha[Fecha], DATE( YEAR( _Cierre ), 1, 1 ), EOMONTH( _Cierre, 0 ) )
@@ -709,7 +709,7 @@ table Medidas
 			VAR _Promedio =
 			    CALCULATE(
 			        DIVIDE(
-			            [Meta Saldo Colocaciones]
+			            CONVERT( [Meta Saldo Colocaciones], DOUBLE )
 			            , CALCULATE(
 			            DISTINCTCOUNT( 'Plan'[IdFecha] )
 			            , Escenario[CodigoEscenario] = "PL"
