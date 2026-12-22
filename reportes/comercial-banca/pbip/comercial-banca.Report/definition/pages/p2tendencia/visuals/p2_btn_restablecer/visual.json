@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Restablecer filtros'"
+                  "Value": "'  Restablecer filtros'"
                 }
               }
             },
