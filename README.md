@@ -20,19 +20,25 @@ Estado: 4 reportes publicados.
 
 **La pregunta de los 5 segundos:** ¿cumplimos la utilidad del plan? Se responde sin hacer un clic.
 
-Dos páginas de nivel estratégico para la Gerencia de Finanzas y el directorio de Plenabank, un banco ficticio: real
-contra plan, año anterior y forecast de cierre, con notación inspirada en IBCS y un solo control, el mes de cierre.
+Dos páginas de nivel estratégico para la Gerencia de Finanzas y el directorio de Plenabank, un banco ficticio. La
+primera explica palanca por palanca por qué la utilidad se apartó del plan, nombra al responsable de cada caída con su
+monto y su acción, y proyecta el cierre del año. La segunda abre el estado de resultados y la cartera. Año y Mes eligen
+el período, y un clic en la foto de un producto filtra la página.
 
-[![Página 1, Resultados frente al plan: cinco cifras grandes, puente del plan al real y acumulado del año](docs/img/finanzas-banca-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiZDkzNzkxMDItNTc1Yi00YThlLTgwNTgtZjE3NjE3ODI5ZWYyIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
+[![Página 1, Resultados vs plan: titular con el hallazgo, variación de la utilidad neta por palanca con tres lecturas y su acción, cinco indicadores clave y proyección de cierre](docs/img/finanzas-banca-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiZDkzNzkxMDItNTc1Yi00YThlLTgwNTgtZjE3NjE3ODI5ZWYyIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
 
 Cifras con corte al 30/09/2026, datos sintéticos:
 
 | Cifra | Valor |
 |---|---|
-| Utilidad neta, enero a setiembre: real | 1,237.6 M |
-| Utilidad neta, enero a setiembre: plan | 1,190.0 M |
+| Utilidad neta, enero a setiembre: real | 1,238 M |
+| Utilidad neta, enero a setiembre: plan | 1,190 M |
 | Brecha contra el plan | +47.6 M (+4.0 %) |
-| Forecast de cierre del año, contra un plan anual de 1,620.0 M | 1,676.7 M |
+| Proyección de cierre del año, contra un plan anual de 1,620 M | 1,677 M |
+
+**La historia del dato:** el banco gana 47.6 M más de lo planeado, pero sin una mejor tasa iría 79.2 M por debajo.
+Detrás hay tres caídas con responsable: a Empresas le faltan 495 M de desembolsos, Consumo provisiona 51.1 M de más y
+el personal cuesta 23.4 M de más.
 
 **Decisiones:**
 
@@ -40,16 +46,18 @@ Cifras con corte al 30/09/2026, datos sintéticos:
 - El generador fija los totales y después reparte, y el gold lleva huella ([ADR 0008](docs/adr/0008-totales-primero-y-huella-del-gold.md)).
 - El mes de cierre es una tabla desconectada y el modelo se cuadra contra el prototipo ([ADR 0009](docs/adr/0009-mes-de-cierre-y-cuadre-con-el-prototipo.md)).
 - Las páginas se dibujan con HTML Content y Deneb en Vega ([ADR 0010](docs/adr/0010-paginas-con-html-content-y-deneb-en-vega.md)).
+- El foco se elige por tamaño, y la frase nombra al responsable y su acción ([ADR 0028](docs/adr/0028-la-accion-lleva-tamano-y-responsable.md)).
+- Lo esencial va a la vista; el desglose al reverso de cada lectura es un detalle para el mouse ([ADR 0029](docs/adr/0029-la-explicacion-sigue-al-medio.md)).
 - Lo que se publica sale de `main` ([ADR 0011](docs/adr/0011-lo-publicado-sale-de-main.md)).
 
 **Cómo se verificó:** el generador, dbt y DAX calculan las cifras de control por separado y el modelo cuadra en
-[278 de 278 cifras](reportes/finanzas-banca/qa/cuadre-modelo.json); un [gate de calidad](docs/adr/0004-herramientas-y-gate.md) recorre el
-repo; y el reporte publicado se probó [en el servicio](reportes/finanzas-banca/qa/servicio.md). Más detalle en la
-[spec](reportes/finanzas-banca/spec.md) y en el [diccionario de datos](docs/diccionario/banca.md).
+[3,336 de 3,336 cifras](reportes/finanzas-banca/qa/cuadre-modelo.json); un [gate de calidad](docs/adr/0004-herramientas-y-gate.md) recorre el
+repo; y el reporte publicado se probó [en el servicio](reportes/finanzas-banca/qa/servicio.md), con sus tiempos de
+carga. Más detalle en la [spec](reportes/finanzas-banca/spec.md) y en el [diccionario de datos](docs/diccionario/banca.md).
 
-*Financial planning for a fictional bank: is net income on plan? A strategic, two-page Power BI report (actual vs.
-plan, prior year and year-end forecast) on synthetic data calibrated with public series. The model ties out on 278 of
-278 control figures.*
+*Financial planning for a fictional bank: is net income on plan? A strategic, two-page Power BI report (a plan-to-actual
+bridge with an owner and an action for each shortfall, year-end projection, income statement and loan book) on synthetic
+data calibrated with public series. The model ties out on 3,336 of 3,336 control figures.*
 
 ## Seguimiento comercial
 
@@ -220,6 +228,9 @@ Editar parámetros, por la carpeta del clon (en los reportes cero, `<clon>\gold\
 El banco sintético Plenabank (`generadores/banca/`) se calibra con series del agregado «Empresas Bancarias» de
 BCRPData. Fuente: BCRP. Cada serie, con su código, período, valor y URL, está en
 [calibracion.toml](generadores/banca/calibracion.toml). No se versiona ningún archivo de la fuente.
+
+Las 4 fotos de producto de Planeamiento financiero tienen licencia CC BY 2.0 o CC0; sus autores y orígenes están en
+[CREDITOS.md](reportes/finanzas-banca/diseno/fotos/CREDITOS.md).
 
 La mina sintética Minera Cuprandes (`generadores/mineria/`) no tiene fuente externa: es una simulación de flota con
 semilla fija. Las definiciones de tiempo (disponibilidad, uso y eficiencia) siguen la guía del Global Mining Guidelines
