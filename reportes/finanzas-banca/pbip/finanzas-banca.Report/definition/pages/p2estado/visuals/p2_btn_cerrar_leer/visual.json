@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_btn_cerrar_leer",
   "position": {
-    "x": 1830,
-    "y": 26,
-    "z": 40003,
-    "height": 32,
-    "width": 60,
-    "tabOrder": 40003
+    "x": 1812,
+    "y": 28,
+    "z": 40011,
+    "height": 36,
+    "width": 80,
+    "tabOrder": 40011
   },
   "parentGroupName": "p2_grp_leer",
   "visual": {

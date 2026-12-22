@@ -6,6 +6,11 @@
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "p1_btn_velo_leer",
+      "p1_btn_marca_1",
+      "p1_btn_marca_2",
+      "p1_btn_marca_3",
+      "p1_btn_marca_4",
+      "p1_btn_marca_5",
       "p1_pnl_leer",
       "p1_btn_cerrar_leer"
     ],
@@ -18,6 +23,21 @@
       "p1resultados": {
         "visualContainers": {
           "p1_btn_velo_leer": {
+            "singleVisual": {}
+          },
+          "p1_btn_marca_1": {
+            "singleVisual": {}
+          },
+          "p1_btn_marca_2": {
+            "singleVisual": {}
+          },
+          "p1_btn_marca_3": {
+            "singleVisual": {}
+          },
+          "p1_btn_marca_4": {
+            "singleVisual": {}
+          },
+          "p1_btn_marca_5": {
             "singleVisual": {}
           },
           "p1_pnl_leer": {

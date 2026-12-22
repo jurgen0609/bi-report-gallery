@@ -218,34 +218,24 @@ gold caen dentro de los rangos de la sección 8.
 
 ## 10. Páginas
 
-**Rediseño visual (R3b, firmado el 2026-12-21).** El [wireframe](diseno/wireframe.md) describe el diseño nuevo:
-superficie plana con riel compacto (D10), el puente a 2/3 con los indicadores en filas (D11), Año y Mes bajo el titular
-(D12), fotos de producto que filtran hasta la contribución (D13), lenguaje llano (D14), las mejoras de impacto, narrativa
-y navegación (D15 a D25), los estándares de títulos y cifras (D26 y D27) y un reporte sin textos técnicos (D28). Lo que
-sigue describe el reporte construido en R4 y R5, vigente hasta la reconstrucción.
+El [wireframe](diseno/wireframe.md), firmado el 2026-12-21, es la fuente de las páginas, sus bloques y sus textos, y
+el PBIP lo reconstruye (R8). Superficie plana con riel compacto (D10), el puente a 2/3 con los indicadores en filas
+(D11), Año y Mes bajo el titular (D12), fotos de producto que filtran hasta la contribución (D13), lenguaje llano (D14),
+las mejoras de impacto, narrativa y navegación (D15 a D25), los estándares de títulos y cifras (D26 y D27) y un reporte
+sin textos técnicos (D28).
 
-Plantilla de chrome `estrategico`, modo claro, lienzo de 1920 × 1080 en la grilla de 12 px. Mes de cierre y
-escenario en la cabecera, sin fila de filtros. Pie de cada página: «Fuente: generador sintético de banca, semilla
-fija, calibrado con el agregado «Empresas Bancarias» de BCRPData. Datos sintéticos.» y la fecha de corte, 30/09/2026.
+Lienzo de 1920 x 1080 con la plantilla de chrome `estrategico`. En la cabecera, el nombre de la página y del reporte, el
+titular de hallazgo, Año y Mes, la línea de contexto, «Restablecer filtros» y «¿Cómo leer?». Pie: la página y la fecha
+de la información.
 
-**Página 1. Tablero de directorio (dirección E2).**
+| Página | Qué responde | Bloques |
+|---|---|---|
+| Resultados vs plan | P1, P2, P4 y P5 | puente del plan al real (K8), 3 lecturas con su reverso y su enlace a la otra página, 5 indicadores (K1 a K5) y proyección de cierre |
+| Estado de resultados y cartera | P2, P3 y P4 | estado de resultados, utilidad neta mensual, colocaciones por producto con foto que filtra, morosidad, desembolsos y cobertura (K6) |
 
-- Título de hallazgo dinámico, por ejemplo: «Utilidad 48 M sobre el plan; la mora es la única cifra que va
-  peor que lo previsto».
-- Cinco cifras grandes: utilidad acumulada (K1), ROE (K2), colocaciones (K3), morosidad (K4) y eficiencia (K5),
-  cada una con su ΔPL y su ΔPY con signo.
-- Puente del plan al real de la utilidad acumulada por palanca (K8), con el eje recortado y declarado.
-- Acumulado del año con AC, FC y PL, y el cierre proyectado contra el plan anual (P5).
-
-**Página 2. Tabla de varianzas (dirección E1).**
-
-- Estado de resultados de enero al mes de cierre: PY, PL, AC, ΔPL, ΔPL %, ΔPY y ΔPY %, con barras de varianza
-  (derecha mejora, izquierda empeora; los gastos con signo negativo) y los totales en negrita.
-- Utilidad neta por mes: AC de enero a setiembre, FC de octubre a diciembre y PL en contorno.
-- Bloque de cartera y actividad: cobertura (K6), morosidad por producto y desembolsos contra meta.
-
-**Overlays.** «¿Cómo leer?» (notación, signos y por qué el eje del puente no empieza en cero) y «Origen y cifras
-de control» (semilla, series del BCRP con su cita, C1 a C12 con su estado y la fecha de corte).
+**Overlay.** «¿Cómo leer?»: 5 marcadores numerados por página y un panel a la derecha con la misma numeración y una
+entrada de cierre; la página 2 cierra con los autores de las fotos. Las cifras de control C1 a C12 se prueban en `qa/`,
+no se muestran en el reporte (D28).
 
 ## 11. Supuestos del generador
 

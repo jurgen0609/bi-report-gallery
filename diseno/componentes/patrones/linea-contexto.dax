@@ -1,0 +1,15 @@
+// Propósito : línea de contexto bajo el titular: período, referencias y unidad, leídas una sola vez.
+// Entradas  : Periodo, medida de texto con lo que acumula el filtro («Acumulado de enero a setiembre de 2026»);
+//             Referencias, contra qué se compara («el plan y el año pasado»); SaldosAl, medida de texto con el
+//             período del cierre de los saldos («setiembre»); Unidad, la de los montos («millones de soles»);
+//             las medidas CO.
+// Salidas   : el HTML de una línea para un visual HTML Content; solo recibe filtros.
+// Uso       : un solo renglón, junto a los filtros; lo que no entra se corta con puntos suspensivos, así que
+//             la frase se prueba con el período más largo.
+VAR _Texto =
+    {{Periodo}} & " vs {{Referencias}}. Saldos al cierre de " & {{SaldosAl}} & ". Montos en {{Unidad}}."
+VAR _Html =
+    "<div style=""font-family:'Segoe UI';font-size:13px;line-height:32px;white-space:nowrap;overflow:hidden;"
+        & "text-overflow:ellipsis;color:" & [CO Tinta Suave] & """>" & _Texto & "</div>"
+RETURN
+    _Html

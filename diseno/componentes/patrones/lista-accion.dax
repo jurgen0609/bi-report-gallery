@@ -1,26 +1,45 @@
-// Propósito : lista de qué hacer: los elementos que más necesitan atención, en orden.
-// Entradas  : la columna que nombra cada elemento (Columna), la medida que los ordena
-//             (Medida) con su formato (Formato) y las medidas CO.
+// Propósito : lista de qué hacer: quién pesa más, con su tamaño, su porcentaje y su acción (ADR 0028).
+// Entradas  : la columna que nombra al responsable (Columna); Tamano, medida en la unidad del negocio que
+//             solo es positiva cuando hay problema, con su formato (FormatoTamano) y su Unidad; Porcentaje,
+//             la medida que acompaña, con su formato (FormatoPorcentaje); Accion, medida de texto que empieza
+//             con un verbo; Base, medida con los casos de cada elemento, y Minimo, el menor número de casos
+//             que permite concluir (0 si no aplica); SinProblema, la frase cuando nadie tiene problema; las
+//             medidas CO.
 // Salidas   : el HTML de la lista para un visual HTML Content; solo recibe filtros.
-// Uso       : Cuantos filas; Orden es ASC si lo urgente es lo más bajo y DESC si es lo más alto.
+// Uso       : Cuantos filas. En empate de tamaño gana el primero por el nombre de la columna. Un grupo con
+//             menos casos que el mínimo se muestra sin acción.
 VAR _Elementos =
     TOPN(
         {{Cuantos}},
-        FILTER( ADDCOLUMNS( VALUES( {{Columna}} ), "@Valor", {{Medida}} ), NOT ISBLANK( [@Valor] ) ),
-        [@Valor], {{Orden}}
+        FILTER(
+            ADDCOLUMNS( VALUES( {{Columna}} ), "@Tamano", {{Tamano}}, "@Porcentaje", {{Porcentaje}}, "@Base", {{Base}} ),
+            [@Tamano] > 0
+        ),
+        [@Tamano], DESC, {{Columna}}, ASC
     )
 VAR _Filas =
     CONCATENATEX(
         _Elementos,
-        "<div style='display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid "
-            & [CO Borde] & "'><span>" & {{Columna}} & "</span><b style='font-variant-numeric:tabular-nums'>"
-            & FORMAT( [@Valor], "{{Formato}}", "en-US" ) & "</b></div>",
+        "<div style='padding:9px 0;border-top:1px solid " & [CO Borde] & "'>"
+            & "<div style='display:flex;justify-content:space-between;gap:12px'><span style='font-weight:600'>"
+            & {{Columna}} & "</span><span style='font-variant-numeric:tabular-nums'><b>"
+            & FORMAT( [@Tamano], "{{FormatoTamano}}", "en-US" ) & " {{Unidad}}</b>  "
+            & FORMAT( [@Porcentaje], "{{FormatoPorcentaje}}", "en-US" ) & "</span></div>"
+            & "<div style='font-size:13px;margin-top:2px;color:" & [CO Tinta Suave] & "'>"
+            & IF( [@Base] < {{Minimo}}, "Grupo chico: no se concluye.", {{Accion}} )
+            & "</div></div>",
         "",
-        [@Valor], {{Orden}}
+        [@Tamano], DESC, {{Columna}}, ASC
+    )
+VAR _Cuerpo =
+    IF(
+        ISEMPTY( _Elementos ),
+        "<div style='padding:9px 0;border-top:1px solid " & [CO Borde] & "'>{{SinProblema}}</div>",
+        _Filas
     )
 VAR _Html =
     "<div style=""font-family:'Segoe UI';color:" & [CO Tinta] & ";padding:20px 22px"">"
         & "<div style='font-size:16px;font-weight:600;margin-bottom:8px'>{{Titulo}}</div>"
-        & _Filas & "</div>"
+        & _Cuerpo & "</div>"
 RETURN
     _Html

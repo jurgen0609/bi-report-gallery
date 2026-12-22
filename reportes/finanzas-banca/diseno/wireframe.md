@@ -1,8 +1,7 @@
 # Wireframe del reporte: planeamiento financiero de Plenabank
 
 Estado: **firmado por Jurgen** (2026-12-21, rediseño visual de V1 Finanzas, sesión R3b). Reemplaza al wireframe firmado
-en R3 (2026-12-07), que describe el reporte construido en R4 y R5: el PBIP sigue en
-ese diseño hasta la reconstrucción. Cada página responde preguntas de la sección 4 de la [spec](../spec.md) y cada KPI de
+en R3 (2026-12-07); el PBIP lo reconstruye en R8. Cada página responde preguntas de la sección 4 de la [spec](../spec.md) y cada KPI de
 la sección 5 tiene una casa. Las cifras de referencia son las del [prototipo](prototipo.html), que las lee del gold con
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con el manifiesto del generador (21 de 21 cifras de
 control). Las decisiones nuevas son D10 a D28 de la spec.

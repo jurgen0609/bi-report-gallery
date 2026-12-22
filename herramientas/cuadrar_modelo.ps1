@@ -92,7 +92,7 @@ function Get-HuellaPbip {
     }
 }
 
-function Get-PuertoMotor {
+function Get-PuertoCuadre {
     <#
     .SYNOPSIS
         Devuelve el puerto en el que escucha el motor tabular (msmdsrv) de una instancia de Desktop.
@@ -207,7 +207,7 @@ try {
             throw "El refresco del modelo falló: $($resultadoRefresco.mensajes -join '; ')"
         }
     }
-    $puerto = Get-PuertoMotor -IdDesktop $idDesktop -EsperaSegundos $EsperaPuertoSegundos
+    $puerto = Get-PuertoCuadre -IdDesktop $idDesktop -EsperaSegundos $EsperaPuertoSegundos
     # Un modelo grande no cabe en una sola consulta (el motor de Desktop topa con 4 GB): se parte en archivos.
     $archivosConsulta = @(Get-ChildItem -LiteralPath $CarpetaQa -Filter 'cuadre*.dax' | Sort-Object -Property Name)
     if ($archivosConsulta.Count -eq 0) {

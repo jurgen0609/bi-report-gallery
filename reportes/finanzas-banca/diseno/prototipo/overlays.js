@@ -5,11 +5,11 @@
 
 import { ANIO, caja, escapar } from "./comun.js";
 
-const ZONA_PANEL_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
+export const ZONA_PANEL_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
 const LICENCIA_CON_AUTOR = "by 2.0";
 const PAGINA_CON_FOTOS = "p2";
-const LADO_MARCADOR = 28;
-const TEXTO_GUIA = "Los números coinciden con los marcadores sobre la página.";
+export const LADO_MARCADOR = 28;
+export const TEXTO_GUIA = "Los números coinciden con los marcadores sobre la página.";
 const ENTRADA_FILTROS = {
   bloque: { x: 112, y: 96 },
   titulo: "Filtros y período",
@@ -106,7 +106,7 @@ export const AYUDA = {
  * @param {object} fotos - fotos/fotos.json.
  * @returns {string} el texto.
  */
-function nombrarAutores(fotos) {
+export function nombrarAutores(fotos) {
   const autores = fotos.fotos
     .filter((foto) => foto.licencia === LICENCIA_CON_AUTOR)
     .map((foto) => foto.credito.split(", de ").pop());
