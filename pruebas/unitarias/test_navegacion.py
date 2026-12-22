@@ -44,8 +44,12 @@ def destino_del_enlace(carpeta: Path, propiedades: dict) -> str | None:
     if tipo == "PageNavigation":
         return texto_literal(propiedades, "navigationSection")
     if tipo == "Bookmark":
+        nombre = texto_literal(propiedades, "bookmark")
+        # Un marcador que elige una medida es un enlace de contenido (ADR 0029), no una pestaña.
+        if not nombre:
+            return None
         marcadores = carpeta_paginas(carpeta).parent / "bookmarks"
-        ruta = marcadores / f"{texto_literal(propiedades, 'bookmark')}.bookmark.json"
+        ruta = marcadores / f"{nombre}.bookmark.json"
         return leer_json(ruta)["explorationState"]["activeSection"]
     return None
 
@@ -171,6 +175,44 @@ def test_solo_esperan_navegacion_los_declarados():
 @pytest.mark.parametrize("reporte", REPORTES)
 def test_cada_reporte_se_recorre_con_sus_pestanas(reporte: str):
     assert revisar_navegacion(RAIZ / "reportes" / reporte) == []
+
+
+def test_los_marcadores_de_enlace_llevan_a_una_pagina_del_reporte():
+    """Cada marcador de enlace de la página 1 existe y lleva a la página 2."""
+    carpeta = RAIZ / "reportes" / "finanzas-banca"
+    orden = leer_orden(carpeta)
+    marcadores = sorted(
+        (carpeta_paginas(carpeta).parent / "bookmarks").glob("Enlace*.bookmark.json")
+    )
+    assert len(marcadores) == 5
+    for ruta in marcadores:
+        contenido = leer_json(ruta)
+        assert (
+            contenido["name"]
+            == contenido["displayName"]
+            == ruta.name.removesuffix(".bookmark.json")
+        )
+        assert contenido["explorationState"]["activeSection"] == orden[1]
+
+
+def test_los_marcadores_de_las_fotos_quedan_en_la_pagina_2():
+    """Cada marcador de foto filtra el producto o lo quita, y no sale de la página 2."""
+    carpeta = RAIZ / "reportes" / "finanzas-banca"
+    orden = leer_orden(carpeta)
+    marcadores = sorted(
+        (carpeta_paginas(carpeta).parent / "bookmarks").glob("Foto*.bookmark.json")
+    )
+    assert [ruta.name.removesuffix(".bookmark.json") for ruta in marcadores] == [
+        "FotoConsumo",
+        "FotoEmpresas",
+        "FotoHipotecario",
+        "FotoMYPE",
+        "FotoQuitar",
+    ]
+    for ruta in marcadores:
+        contenido = leer_json(ruta)
+        assert contenido["explorationState"]["activeSection"] == orden[1]
+        assert contenido["options"]["targetVisualNames"] == ["p2_seg_producto"]
 
 
 @pytest.fixture

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_btn_como_leer",
   "position": {
-    "x": 1737.3,
-    "y": 18,
+    "x": 1761.2,
+    "y": 24,
     "z": 38000,
-    "height": 36,
-    "width": 134.8,
+    "height": 44,
+    "width": 110.8,
     "tabOrder": 38000
   },
   "visual": {

@@ -33,3 +33,5 @@ agrega un ADR que la reemplaza.
 | [0025](0025-lo-que-filtra-va-en-deneb.md) | Lo que filtra va en Deneb, HTML Content solo recibe y el restablecer es un marcador | Rediseño visual, F3b | 2026-12-14 | aceptada, modificada en V4 Deserción, R6 |
 | [0026](0026-contenedor-explicito-por-visual.md) | El contenedor de cada visual va explícito y se genera desde los tokens | Rediseño visual, V4 R3b | 2026-12-14 | aceptada |
 | [0027](0027-superficie-plana-y-riel-compacto.md) | Un reporte puede ir sobre un solo plano y con el riel compacto | Rediseño visual, V4 R3b | 2026-12-14 | aceptada |
+| [0028](0028-la-accion-lleva-tamano-y-responsable.md) | La acción lleva tamaño y responsable, y el foco se elige por tamaño | V1 Finanzas, R8 | 2026-12-21 | aceptada |
+| [0029](0029-la-explicacion-sigue-al-medio.md) | La explicación sigue al medio, y el reverso es un detalle para el mouse | V1 Finanzas, R8 | 2026-12-21 | aceptada |

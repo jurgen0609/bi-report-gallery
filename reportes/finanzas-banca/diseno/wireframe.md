@@ -1,24 +1,23 @@
 # Wireframe del reporte: planeamiento financiero de Plenabank
 
 Estado: **firmado por Jurgen** (2026-12-21, rediseño visual de V1 Finanzas, sesión R3b). Reemplaza al wireframe firmado
-en R3 (2026-12-07), que describe el reporte construido en R4 y R5: el PBIP sigue en
-ese diseño hasta la reconstrucción. Cada página responde preguntas de la sección 4 de la [spec](../spec.md) y cada KPI de
+en R3 (2026-12-07); el PBIP lo reconstruye en R8. Cada página responde preguntas de la sección 4 de la [spec](../spec.md) y cada KPI de
 la sección 5 tiene una casa. Las cifras de referencia son las del [prototipo](prototipo.html), que las lee del gold con
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con el manifiesto del generador (21 de 21 cifras de
 control). Las decisiones nuevas son D10 a D28 de la spec.
 
-El diseño vive en [propuesta/](propuesta/) hasta la reconstrucción: `estilo.json`, `tokens.json`, `vega-config.json` y
-`chrome/`. Los archivos vigentes del PBIP no se tocan.
+El diseño vigente vive en `estilo.json`, `tokens.json`, `vega-config.json` y `chrome/` de esta carpeta, y el PBIP lo
+recoge con sus derivados (tema, medidas `CO *` y chrome).
 
 ## Dirección de arte
 
 | Capa | Valor | Archivo |
 |---|---|---|
-| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `propuesta/estilo.json` |
+| Marca | Plenabank: azul petróleo `accion` #07657D, tinta #112228, lienzo #F1F7F9 | `estilo.json` |
 | Modo | claro | ídem |
 | Superficie | plana: cada bloque abre con un filete de tinta de 2 px, sin caja ni sombra | ídem |
 | Radio | recto, 0 px | ídem |
-| Riel | compacto, 88 px, con las 2 páginas, cada una con ícono y nombre (D20); Año y Mes van en la fila bajo el titular | `propuesta/chrome/spec.json` |
+| Riel | compacto, 88 px, con las 2 páginas, cada una con ícono y nombre (D20); Año y Mes van en la fila bajo el titular | `chrome/spec.json` |
 
 **Silueta, contra lo ya rediseñado.** V3 Comercial, de la misma marca, es flotante, con riel ancho que lleva 4 filtros,
 una fila de 4 tarjetas y una franja horizontal de fotos. V4 Deserción es oscuro, con 885 puntos a todo el ancho y las
@@ -116,8 +115,9 @@ real al mes más el plan del resto, y el subtítulo lo dice: «Suma el real a ju
 
 Las acciones salen de las decisiones que la sección 4 de la spec asigna a P2, P3 y P4.
 
-**Reverso de cada lectura (D21).** Aparece al pasar el mouse, con el teclado o con un toque; el ícono del encabezado lo
-anuncia. Lleva su título, una barra por fila desde el cero y una segunda diferencia de contraste.
+**Reverso de cada lectura (D21).** Aparece al pasar el mouse o con un toque, y el ícono del encabezado lo anuncia. En el
+reporte el teclado no llega a un HTML Content: el reverso solo suma el desglose y lo esencial queda en el frente
+([ADR 0029](../../../docs/adr/0029-la-explicacion-sigue-al-medio.md)). Lleva su título, una barra por fila desde el cero y una segunda diferencia de contraste.
 
 | Lectura | Filas | Diferencias | Título | Referencia (setiembre) |
 |---|---|---|---|---|
@@ -215,11 +215,13 @@ Tres cifras parecen contradecirse; el reporte lo dice donde aparecen (decisiones
 - **Las frases salen de medidas de presentación**, una por texto, con todas sus variantes. El responsable se elige con el
   mayor exceso en millones. `Cartera Atrasada Plan` ya existe; el patrimonio promedio es una variable dentro de `ROE Real`
   y `ROE Plan`, así que su variación se calcula con la utilidad entre la rentabilidad, sin tocar esas medidas.
-- **Antes de reconstruir se prueban 2 cosas en Publish to Web:** que el reverso funcione dentro de HTML Content y que el
-  enlace llegue con el producto filtrado, que depende del mes. Si falla el reverso, el desglose pasa a un panel que se abre
-  con clic. Si falla el filtro, el enlace solo cambia de página y su texto no nombra al producto.
+- **Reverso y enlace, medidos en Publish to Web** ([ADR 0029](../../../docs/adr/0029-la-explicacion-sigue-al-medio.md)): el
+  reverso va en HTML Content con CSS (`:hover` y movimiento reducido) y la cabecera del visual apagada. El enlace llega a
+  la página 2 con el producto del mes y conserva el mes.
 - **El enlace es un botón nativo** con el texto desde una medida, fuera del área de la tarjeta: HTML Content no cambia de
-  página y, sobre un botón, el mouse deja de estar en la tarjeta.
+  página y, sobre un botón, el mouse deja de estar en la tarjeta. Su acción es un marcador con el destino desde una
+  medida; cada marcador lleva a la página 2, actúa solo sobre el segmentador de producto y tiene el `displayName` igual
+  a su nombre. El botón declara su `tooltip`, porque sin él Power BI muestra «Haga clic aquí para seguir».
 - **Página 1 sin producto:** el marcador de la foto actúa sobre un segmentador que no se sincroniza con la página 1.
 - **El overlay de origen sale del PBIP (D28):** se quitan sus botones, sus marcadores y su medida en las 2 páginas, y
   `pruebas/unitarias/test_overlay_origen.py` deja de exigirlo a este reporte. C1 a C12 se siguen probando en `qa/`.

@@ -1,6 +1,6 @@
 // Propósito : reúne lo que comparten las páginas del prototipo: el estado de la URL (mes, producto, lista
 //             abierta y ayuda), la lectura de datos.json, el formato de cifras y piezas de marcado.
-// Entradas  : los parámetros de la URL, las filas de datos.json y los colores de los tokens de la propuesta.
+// Entradas  : los parámetros de la URL, las filas de datos.json y los colores de los tokens del reporte.
 // Salidas   : funciones puras que devuelven valores, textos o marcado.
 
 // Las cifras usan coma de miles y punto decimal; el signo menos es U+2212.
@@ -50,7 +50,7 @@ const TRAZOS_ESTADO = { bien: "M5 12.5l4.5 4.5L19 7.5", falla: "M12 4v10M12 19v.
 
 /**
  * Lee los colores del modo claro de un archivo de tokens DTCG.
- * @param {object} tokens - tokens.json de la propuesta.
+ * @param {object} tokens - tokens.json del reporte.
  * @returns {Record<string, string>} el color de cada rol.
  */
 export function leerColores(tokens) {

@@ -1,32 +1,41 @@
 {
   "plantilla": "estrategico",
-  "tema": "diseno/estrategico/chrome/tema.json",
-  "reporte": "Planeamiento financiero",
+  "tema": "reportes/finanzas-banca/diseno/chrome/tema.json",
+  "reporte": "Planeamiento financiero de Plenabank",
   "salidaDir": "reportes/finanzas-banca/diseno/chrome/salida",
-  "assets": {
-    "logoDataUrl": "reportes/finanzas-banca/diseno/chrome/marca/marca.dataurl.txt",
-    "logoMeta": "reportes/finanzas-banca/diseno/chrome/marca/marca.meta.json"
+  "riel": {
+    "nombre": "Plenabank",
+    "monograma": "P"
   },
-  "fileteFijo": true,
   "botonComoLeer": true,
-  "huecoCabecera": true,
+  "botonRestablecer": true,
   "pie": {
-    "izquierda": "Fuente: generador sintético de banca, semilla fija, calibrado con el agregado «Empresas Bancarias» de BCRPData. Datos sintéticos."
+    "derecha": "Información al 30/09/2026"
   },
   "paginas": [
     {
       "id": "p1",
       "archivo": "p1.svg",
-      "titulo": "Planeamiento financiero",
-      "subtitulo": "Plenabank. Acumulado del año, millones de soles",
-      "nombreNavegacion": "Resultados frente al plan"
+      "titulo": "Resultados vs plan",
+      "nombreNavegacion": "Resultados",
+      "icono": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20V11M9.3 14V8M14.6 11V4M20 20V6M2.5 20.5h19\"/>",
+      "subtitulo": "Planeamiento financiero de Plenabank",
+      "filtros": [
+        { "etiqueta": "Año", "ancho": 112 },
+        { "etiqueta": "Mes", "ancho": 176 }
+      ]
     },
     {
       "id": "p2",
       "archivo": "p2.svg",
-      "titulo": "Planeamiento financiero",
-      "subtitulo": "Plenabank. Acumulado del año, millones de soles",
-      "nombreNavegacion": "Estado y cartera"
+      "titulo": "Estado de resultados y cartera",
+      "nombreNavegacion": "Detalle",
+      "icono": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h16v16H4zM4 9.5h16M4 14.8h16M10 9.5V20\"/>",
+      "subtitulo": "Planeamiento financiero de Plenabank",
+      "filtros": [
+        { "etiqueta": "Año", "ancho": 112 },
+        { "etiqueta": "Mes", "ancho": 176 }
+      ]
     }
   ]
 }

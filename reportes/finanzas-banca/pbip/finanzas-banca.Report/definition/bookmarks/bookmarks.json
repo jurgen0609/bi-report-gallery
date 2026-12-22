@@ -2,16 +2,16 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
   "items": [
     {
+      "name": "RestablecerP1"
+    },
+    {
+      "name": "RestablecerP2"
+    },
+    {
       "name": "ComoLeerAbrirP1"
     },
     {
       "name": "ComoLeerCerrarP1"
-    },
-    {
-      "name": "OrigenAbrirP1"
-    },
-    {
-      "name": "OrigenCerrarP1"
     },
     {
       "name": "ComoLeerAbrirP2"
@@ -20,10 +20,34 @@
       "name": "ComoLeerCerrarP2"
     },
     {
-      "name": "OrigenAbrirP2"
+      "name": "EnlaceEmpresas"
     },
     {
-      "name": "OrigenCerrarP2"
+      "name": "EnlaceMYPE"
+    },
+    {
+      "name": "EnlaceConsumo"
+    },
+    {
+      "name": "EnlaceHipotecario"
+    },
+    {
+      "name": "EnlaceBanco"
+    },
+    {
+      "name": "FotoEmpresas"
+    },
+    {
+      "name": "FotoMYPE"
+    },
+    {
+      "name": "FotoConsumo"
+    },
+    {
+      "name": "FotoHipotecario"
+    },
+    {
+      "name": "FotoQuitar"
     }
   ]
 }

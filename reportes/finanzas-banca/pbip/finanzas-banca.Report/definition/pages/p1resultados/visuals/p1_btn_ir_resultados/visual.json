@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_btn_ir_resultados",
   "position": {
-    "x": 773.7,
-    "y": 16,
-    "z": 38020,
-    "height": 40,
-    "width": 214.6,
-    "tabOrder": 38020
+    "x": 8,
+    "y": 128,
+    "z": 5010,
+    "height": 62,
+    "width": 72,
+    "tabOrder": 5010
   },
   "visual": {
     "visualType": "actionButton",
@@ -165,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'BTN Ir resultados'"
+                  "Value": "'BTN Ir a la pagina'"
                 }
               }
             }
@@ -212,7 +212,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Resultados frente al plan'"
+                  "Value": "'Resultados'"
                 }
               }
             }

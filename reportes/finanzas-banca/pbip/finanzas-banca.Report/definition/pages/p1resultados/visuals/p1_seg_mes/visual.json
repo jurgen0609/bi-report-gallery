@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_seg_mes",
   "position": {
-    "x": 1349.3,
-    "y": 20,
-    "z": 1102,
-    "height": 32,
-    "width": 130,
-    "tabOrder": 1102
+    "x": 357.9,
+    "y": 80,
+    "z": 5001,
+    "height": 30,
+    "width": 176,
+    "tabOrder": 5001
   },
   "visual": {
     "visualType": "slicer",
@@ -52,6 +52,13 @@
         {
           "properties": {
             "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "strictSingleSelect": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -103,16 +110,23 @@
                           "Entity": "Medidas"
                         }
                       },
-                      "Property": "CO Panel"
+                      "Property": "CO Lienzo"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             }
@@ -127,7 +141,7 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "m",
+                    "Name": "t",
                     "Entity": "MesCierre",
                     "Type": 0
                   }
@@ -141,7 +155,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "m"
+                                  "Source": "t"
                                 }
                               },
                               "Property": "NombreMes"
@@ -168,7 +182,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "MesCierre",
+      "groupName": "Mes",
       "fieldChanges": true,
       "filterChanges": true
     },
@@ -272,7 +286,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'SEG Mes cierre'"
+                  "Value": "'SEG Mes'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
