@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_btn_marca_4",
   "position": {
-    "x": 1073.0,
-    "y": 575.0,
+    "x": 255.0,
+    "y": 873.0,
     "z": 40005,
     "height": 34,
     "width": 34,

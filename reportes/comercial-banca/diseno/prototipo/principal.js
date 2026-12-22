@@ -1,7 +1,7 @@
 // Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular y contexto, los 4 filtros del
 //             riel con su lista, «Restablecer filtros», «¿Cómo leer?» y un enlace sobre cada página del riel), dibuja
 //             la página pedida con los filtros de la URL y abre la ayuda.
-// Entradas  : prototipo/datos.json, fotos/fotos.json, y los tokens y el chrome de diseno/propuesta/ (zonas.json y los
+// Entradas  : prototipo/datos.json, fotos/fotos.json, y los tokens y el chrome de diseno/chrome/ (zonas.json y los
 //             SVG de cada página).
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, los filtros
 //             ?anio=&mes=&zona=&agencia=&producto=&tprod=, ?panel= con la lista de un filtro abierta, ?ayuda=leer y
@@ -15,14 +15,14 @@ import { dibujarTendenciaEquipo } from "./tendencia.js";
 
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "propuesta/tokens.json",
-  zonas: "propuesta/chrome/salida/zonas.json",
+  tokens: "tokens.json",
+  zonas: "chrome/salida/zonas.json",
   fotos: "fotos/fotos.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
 const PAGINAS = {
-  p1: { indice: 0, svg: "propuesta/chrome/salida/svg/p1.svg", dibujar: dibujarMetas },
-  p2: { indice: 1, svg: "propuesta/chrome/salida/svg/p2.svg", dibujar: dibujarTendenciaEquipo },
+  p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarMetas },
+  p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarTendenciaEquipo },
 };
 const ICONO_AYUDA =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/></svg>';

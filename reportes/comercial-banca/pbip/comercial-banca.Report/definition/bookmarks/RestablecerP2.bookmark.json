@@ -16,13 +16,6 @@
               }
             }
           },
-          "p2_btn_cerrar_origen": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
           "p2_btn_marca_1": {
             "singleVisual": {
               "display": {
@@ -58,21 +51,7 @@
               }
             }
           },
-          "p2_btn_velo_origen": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
           "p2_pnl_leer": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "p2_pnl_origen": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"

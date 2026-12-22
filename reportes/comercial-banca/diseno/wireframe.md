@@ -11,7 +11,7 @@ El diseño vive en `estilo.json` y [chrome/](chrome/); los tokens, el tema y `ve
 
 ## Rediseño firmado por Jurgen el 2026-12-21
 
-El [prototipo](prototipo.html) ya la dibuja, con el marco de [propuesta/](propuesta/). Lo que sigue a esta sección describe el
+El [prototipo](prototipo.html) ya la dibuja, con el marco de [chrome/](chrome/). Lo que sigue a esta sección describe el
 reporte publicado, vigente hasta la reconstrucción. Decisiones D34 a D38 de la spec. Cifras de setiembre de 2026, sin filtros.
 
 | Pieza | Diseño | Referencia |

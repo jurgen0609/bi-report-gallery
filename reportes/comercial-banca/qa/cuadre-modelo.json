@@ -1,7 +1,7 @@
 {
-  "medido": "2026-12-22 00:10",
+  "medido": "2026-12-22 00:52",
   "desktop": "2.161.851.0 (26.12)+a953e383b77bfa581432e44c878bbea7c77959e9",
-  "huella": "011c03327a2716c935f2c41fc72274a6312ff8a3d2d82d785e8fdb7ccbe0b3a5",
+  "huella": "b32d13e756beed6d53eb5af7e1948a1115b5b5224bcfa10a043d7a65de8f03e2",
   "cifras": [
     {"codigo": "c01_meta_s40", "esperado": "409.4", "obtenido": 409.38733744588745, "cuadra": true},
     {"codigo": "c01_meta_s40_octubre", "esperado": "170.95", "obtenido": 170.94552380952382, "cuadra": true},

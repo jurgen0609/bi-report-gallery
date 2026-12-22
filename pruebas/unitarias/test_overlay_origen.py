@@ -6,16 +6,14 @@ Entradas  : la medida del overlay de origen del PBIP, ``generadores/<sector>/man
             la medida del origen,
             ``qa/cuadre.json`` y los manifiestos de ``generadores/educacion`` y de
             ``ml/desercion``.
-            De ``comercial-banca``: la medida del origen, ``diseno/prototipo/datos.json``
-            y ``diseno/fotos/fotos.json``.
+            De ``comercial-banca``, que no lleva el overlay desde R9 (D38): la medida de su ayuda y
+            ``diseno/fotos/fotos.json``.
 Salidas   : una prueba por columna escrita en la medida y por reporte: Python, SQL y la semilla.
             Para ``desercion-educacion``, que mide en vivo y solo escribe el valor de Python: las
             cifras que declara, su valor con los decimales y la frase de la fila C4. Para
-            ``comercial-banca``, que escribe el contenido del prototipo: el recuento de cifras que
-            cuadran, el valor de cada fila de control y el crédito de cada foto.
+            ``comercial-banca``: el autor de cada foto cuya licencia pide nombrarlo.
 """
 
-import html
 import json
 import re
 from dataclasses import dataclass
@@ -176,44 +174,21 @@ def test_desercion_la_fila_c4_dice_lo_que_miden_sus_cifras(totales_desercion):
     assert FRASE_C4 in MEDIDAS_DESERCION.read_text(encoding="utf-8")
 
 
-# Comercial escribe el contenido del prototipo (``overlays.js``): sin columnas en vivo ni semilla.
+# Comercial no lleva overlay de origen: la licencia CC BY pide nombrar al autor en su ayuda.
 COMERCIAL = RAIZ / "reportes" / "comercial-banca"
 MEDIDAS_COMERCIAL = (
     COMERCIAL / "pbip" / "comercial-banca.SemanticModel" / "definition" / "tables" / "Medidas.tmdl"
 )
 
 
-@pytest.fixture(scope="module")
-def origen_comercial() -> str:
+def test_comercial_la_ayuda_nombra_a_cada_autor_que_lo_pide():
     texto = MEDIDAS_COMERCIAL.read_text(encoding="utf-8")
-    inicio = texto.index("measure 'HTML Origen Comercial'")
-    fin = texto.find("\n\tmeasure ", inicio + 1)
-    return html.unescape(texto[inicio : fin if fin != -1 else len(texto)])
-
-
-def test_comercial_el_recuento_de_cifras_es_el_del_prototipo(origen_comercial):
-    cuadre = leer_json(COMERCIAL / "diseno" / "prototipo" / "datos.json")["cuadre"]
-    cuadradas = sum(1 for entrada in cuadre if entrada["cuadra"])
-
-    assert f"lee {len(cuadre)} cifras y cuadra {cuadradas}." in origen_comercial
-
-
-def test_comercial_cada_foto_lleva_su_credito_y_su_licencia(origen_comercial):
+    inicio = texto.index("measure 'HTML Ayuda Metas'")
+    ayuda = texto[inicio : texto.index("\n\tmeasure ", inicio + 1)]
     fotos = leer_json(COMERCIAL / "diseno" / "fotos" / "fotos.json")["fotos"]
+    autores = [f["credito"].split(", de ")[-1] for f in fotos if f["licencia"] == "by 2.0"]
 
-    assert len(fotos) == 4
-    for foto in fotos:
-        assert foto["credito"] in origen_comercial, foto["categoria"]
-        assert f"licencia CC {foto['licencia'].upper()}" in origen_comercial, foto["categoria"]
-        assert foto["origen"] in origen_comercial, foto["categoria"]
-
-
-def test_comercial_cada_fila_de_control_dice_si_cuadra(origen_comercial):
-    cuadre = leer_json(COMERCIAL / "diseno" / "prototipo" / "datos.json")["cuadre"]
-
-    # Cada código de dos cifras (c01, c02, ...) es una fila de la tabla de control.
-    filas_con_cifras = {entrada["cifra"][:3] for entrada in cuadre}
-
-    assert all(entrada["cuadra"] for entrada in cuadre)
-    assert origen_comercial.count(">Cuadra</span>") == len(filas_con_cifras)
-    assert "No cuadra" not in origen_comercial
+    assert autores
+    for autor in autores:
+        assert autor in ayuda, autor
+    assert "(CC BY 2.0)" in ayuda

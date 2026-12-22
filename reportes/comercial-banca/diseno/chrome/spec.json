@@ -1,39 +1,66 @@
 {
   "plantilla": "ejecutivo-84",
   "tema": "reportes/comercial-banca/diseno/chrome/tema.json",
-  "reporte": "Seguimiento comercial",
+  "reporte": "Seguimiento comercial de Plenabank",
   "salidaDir": "reportes/comercial-banca/diseno/chrome/salida",
   "riel": {
     "nombre": "Plenabank",
-    "detalle": "Seguimiento comercial",
-    "monograma": "P",
-    "pie": "Datos de ejemplo"
+    "monograma": "P"
   },
   "botonComoLeer": true,
   "botonRestablecer": true,
+  "pie": {
+    "derecha": "Información al 30/09/2026"
+  },
   "paginas": [
     {
       "id": "p1",
       "archivo": "p1.svg",
       "titulo": "Metas de la semana",
-      "subtitulo": "Datos de ejemplo",
+      "icono": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/></g><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/>",
+      "subtitulo": "Seguimiento comercial de Plenabank",
       "filtros": [
-        { "etiqueta": "Año", "ancho": 216 },
-        { "etiqueta": "Mes", "ancho": 216 },
-        { "etiqueta": "Zona", "ancho": 216 },
-        { "etiqueta": "Agencia", "ancho": 216 }
+        {
+          "etiqueta": "Año",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Mes",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Zona",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Agencia",
+          "ancho": 216
+        }
       ]
     },
     {
       "id": "p2",
       "archivo": "p2.svg",
       "titulo": "Tendencia y equipo",
-      "subtitulo": "Datos de ejemplo",
+      "icono": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 17l6-6 4 4 8-9M15.5 6H21v5.5\"/>",
+      "subtitulo": "Seguimiento comercial de Plenabank",
       "filtros": [
-        { "etiqueta": "Año", "ancho": 216 },
-        { "etiqueta": "Mes", "ancho": 216 },
-        { "etiqueta": "Zona", "ancho": 216 },
-        { "etiqueta": "Agencia", "ancho": 216 }
+        {
+          "etiqueta": "Año",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Mes",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Zona",
+          "ancho": 216
+        },
+        {
+          "etiqueta": "Agencia",
+          "ancho": 216
+        }
       ]
     }
   ]

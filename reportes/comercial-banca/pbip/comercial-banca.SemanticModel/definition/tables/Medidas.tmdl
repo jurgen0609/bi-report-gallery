@@ -1706,201 +1706,6 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : pie de la página: el enlace al overlay de origen a la izquierda y la fecha de los datos a la derecha.
-	measure 'HTML Pie Comercial' =
-			VAR _Corte =
-			    FORMAT( [PA Fecha Corte], "dd/mm/yyyy", [PA Locale] )
-			
-			VAR _Html =
-			    "<div style='display:flex;justify-content:space-between;width:1624px;height:28px;font-family:Segoe UI;font-size:12px;line-height:28px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
-			        & "<span style='font-weight:600;color:" & [CO Accion] & "'>Origen y cifras de control</span>"
-			        & "<span>Datos al " & _Corte & "</span></div>"
-			
-			RETURN _Html
-		isHidden
-		displayFolder: Pie
-		lineageTag: 6eebfcb3-ceb4-5370-9712-41c96fe90a15
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : overlay «Origen y cifras de control»: de dónde salen los datos, los parámetros de las solicitudes, el corte, los créditos de las fotos y las cifras de control con su estado.
-	measure 'HTML Origen Comercial' =
-			VAR _Html =
-			    "<div style='box-sizing:border-box;width:1624px;height:872px;padding:24px 28px;overflow:hidden;font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>Origen y cifras de control</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
-			        & "<div style='display:flex;gap:40px;margin-top:8px'><div style='width:700px;flex:none'>"
-			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>De dónde salen los datos</div>"
-			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Plenabank es un banco ficticio y todas sus cifras son datos de ejemplo. Un programa las arma siempre igual, a la escala del agregado «Empresas Bancarias» del BCRP (Fuente: BCRP). Ninguna cifra es de un banco real.</div>"
-			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Cómo avanzan las solicitudes</div>"
-			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>No hay una serie pública para la banca peruana: las tasas son supuestos escritos. Los estados siguen las categorías públicas de préstamos de Estados Unidos (HMDA).</div>"
-			        & "<table style='width:100%;border-collapse:collapse;margin-top:6px'><thead><tr>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:left'>Producto</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Aprobadas 2025 / 2026, %</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Se retiran, %</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Se desembolsan, %</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Plazo, días</th>"
-			        & "</tr></thead><tbody>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Empresas</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>82 / 82</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>93</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>8</td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>MYPE</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>70 / 64</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>7</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>90</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2</td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Consumo</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>66 / 59</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>9</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>88</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1</td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Hipotecario</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>74 / 74</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>12</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>80</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>15</td>"
-			        & "</tr>"
-			        & "</tbody></table>"
-			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Corte</div>"
-			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Desembolsos desde el 02/01/2025 y solicitudes desde el 02/12/2024, con corte al 30/09/2026.</div>"
-			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Fotos</div>"
-			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>Empresas</b>: «Office Buildings», de oatsy40, licencia CC BY 2.0. https://www.flickr.com/photos/68089229@N06/9569863543</div>"
-			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>MYPE</b>: «Taj food store, Brighton», de Denna Jones, licencia CC BY 2.0. https://www.flickr.com/photos/95267793@N00/250742877</div>"
-			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>Consumo</b>: «Credit card payment, shopping», de rawpixel, dominio público, licencia CC CC0 1.0. https://www.rawpixel.com/image/8809237/credit-card-payment-shopping</div>"
-			        & "<div style='padding:3px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";overflow-wrap:anywhere'><b style='font-weight:600;color:" & [CO Tinta] & "'>Hipotecario</b>: «Snout House Street Clackamas 5 PDX», de Brett VA, licencia CC BY 2.0. https://www.flickr.com/photos/23351990@N03/3881765344</div>"
-			        & "</div><div style='flex:1;min-width:0'>"
-			        & "<div style='margin:14px 0 4px;font-size:14px;line-height:20px;font-weight:600'>Cifras de control</div>"
-			        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>El programa de origen, la base de datos y el reporte tienen que dar lo mismo, sin tolerancia. Este reporte lee 91 cifras y cuadra 91.</div>"
-			        & "<table style='width:100%;border-collapse:collapse;margin-top:6px'><thead><tr>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:left'>Cifra</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>Valor</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>En el origen</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:right'>En el reporte</th>"
-			        & "<th style='padding:4px 8px 4px 0;font-size:12px;font-weight:400;color:" & [CO Tinta Suave] & ";text-align:left'>Estado</th>"
-			        & "</tr></thead><tbody>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Meta de la semana del 28/09 al 04/10</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>409.4: 238.44 + 170.95</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3 de 3</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 21 al 27/09 contra su meta</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>347.6 de 397.4: 87.5 %</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6 de 6</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 28/09, hasta el corte</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>227.2 de 238.4: 95.3 %</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4 de 4</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Setiembre de 2026</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1,660.1 de 1,748.6: 94.9 %</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4 de 4</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 21 al 27/09, por zona</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>De 61.0 % a 104.5 %</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>6 de 6</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Semana del 21 al 27/09, por producto</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>De 76.0 % a 97.8 %</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>4 de 4</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Trece semanas, del 06/07 al 30/09</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>De 81.8 % a 107.1 %</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>13</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>13 de 13</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Colocaciones a setiembre</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>39,716.97 de 39,200.00: 101.3 %</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>5</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>5 de 5</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Reparto de la meta por semana</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>Las partes de cada mes suman su meta</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>sin cifra</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'><span style='color:" & [CO Tinta Suave] & "'>Prueba en la base</span></td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Solicitudes desembolsadas</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1,191,776 operaciones</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2 de 2</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Cuentas de las solicitudes</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2,295,967 solicitudes</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>9</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>9 de 9</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Resumen por día</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>2,238,000 días de respuesta</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>3 de 3</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Tasas por producto y año</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>32 tasas dentro de su rango</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>32</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>32 de 32</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'><span style='padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:" & [CO Bien Suave] & ";color:" & [CO Bien] & "'>Cuadra</span></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Fechas en orden</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>0 fechas fuera de orden</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>1</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'><span style='color:" & [CO Tinta Suave] & "'>Prueba en la base</span></td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'></td>"
-			        & "</tr>"
-			        & "<tr>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'>Finanzas sin cambios</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>12 archivos iguales</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'>sin cifra</td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:right'><span style='color:" & [CO Tinta Suave] & "'>Prueba de datos</span></td>"
-			        & "<td style='padding:5px 8px 5px 0;font-size:13px;border-top:1px solid " & [CO Borde] & ";text-align:left'></td>"
-			        & "</tr>"
-			        & "</tbody></table>"
-			        & "</div></div></div>"
-			
-			RETURN _Html
-		isHidden
-		displayFolder: Origen
-		lineageTag: e44546a1-f0b1-5d99-a7c2-68dcbb0ce01f
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
 	/// Propósito : tarjeta de lo desembolsado en la semana: minigráfica con la meta, avance, año pasado, operaciones y monto promedio (K1, K2).
 	measure 'HTML Tarjeta Semana' =
 			VAR _Orden =
@@ -1972,7 +1777,7 @@ table Medidas
 			VAR _Comparacion =
 			    IF(
 			        _ConPy
-			        , "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _Variacion ) < 0.05, [CO Lienzo], IF( _Variacion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _Variacion ) < 0.05, [CO Tinta Suave], IF( _Variacion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _Variacion ) < 0.05, "", IF( _Variacion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _Variacion ), "#,0.0", [PA Locale] ) & " % contra el año pasado" & "</span>"
+			        , "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _Variacion ) < 0.05, [CO Lienzo], IF( _Variacion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _Variacion ) < 0.05, [CO Tinta Suave], IF( _Variacion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _Variacion ) < 0.05, "", IF( _Variacion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _Variacion ), IF( ABS( ROUND( ABS( _Variacion ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % contra el año pasado" & "</span>"
 			        , "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "Sin comparación: 2024 no está en el reporte" & "</span>"
 			    )
 			
@@ -1981,18 +1786,18 @@ table Medidas
 			        TRUE()
 			        , NOT _ConMeta && NOT _ConPy, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "2025 no tiene meta ni año previo para comparar" & "</span>"
 			        , NOT _ConMeta, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "2025 no tiene meta" & "</span>" & _Comparacion
-			        , "<span><b>" & FORMAT( [Desembolsos Avance Semana] * 100, "#,0.0", [PA Locale] ) & " %</b> de la meta: " & FORMAT( [Meta Semana a la Fecha], "#,0.0", [PA Locale] ) & "</span>" & _Comparacion
+			        , "<span><b>" & FORMAT( [Desembolsos Avance Semana] * 100, IF( ABS( ROUND( [Desembolsos Avance Semana] * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> de la meta: " & FORMAT( [Meta Semana a la Fecha], IF( ABS( ROUND( [Meta Semana a la Fecha], 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & "</span>" & _Comparacion
 			    )
 			
 			VAR _Detalle =
-			    FORMAT( _Operaciones, "#,0", [PA Locale] ) & " operaciones; monto promedio " & FORMAT( DIVIDE( 1000 * _Monto, _Operaciones ), "#,0.0", [PA Locale] ) & " K"
+			    FORMAT( _Operaciones, "#,0", [PA Locale] ) & " operaciones; monto promedio " & FORMAT( DIVIDE( 1000 * _Monto, _Operaciones ), IF( ABS( ROUND( DIVIDE( 1000 * _Monto, _Operaciones ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " K"
 			
 			VAR _Html =
 			    "<div style='box-sizing:border-box;width:397px;height:166px;overflow:hidden;padding:16px 22px 0;font-family:Segoe UI;line-height:1.4;font-variant-numeric:tabular-nums;color:" & [CO Tinta] & "'>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:baseline'><span style='font-size:13px;color:" & [CO Tinta Suave] & "'>"
 			        & "Desembolsado en la semana" & "</span><span style='font-size:11.5px;color:" & [CO Tinta Suave] & "'>" & IF( _ConMeta, "real y meta", "por semana" ) & "</span></div>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:flex-end;height:56px'>"
-			        & "<div style='font-size:36px;font-weight:700;line-height:44px;letter-spacing:-0.02em;white-space:nowrap;color:" & [CO Tinta] & "'>" & FORMAT( _Monto, "#,0.0", [PA Locale] ) & "<span style='font-size:0.55em;font-weight:600;margin-left:3px;color:" & [CO Tinta Suave] & "'>M</span>" & "</div>"
+			        & "<div style='font-size:36px;font-weight:700;line-height:44px;letter-spacing:-0.02em;white-space:nowrap;color:" & [CO Tinta] & "'>" & FORMAT( _Monto, IF( ABS( ROUND( _Monto, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & "<span style='font-size:0.55em;font-weight:600;margin-left:3px;color:" & [CO Tinta Suave] & "'>M</span>" & "</div>"
 			        & _Grafico & "</div>"
 			        & "<div style='display:flex;gap:10px;align-items:center;margin-top:12px;height:24px;font-size:13px;white-space:nowrap'>" & _Linea & "</div>"
 			        & "<div style='margin-top:8px;font-size:13px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>" & _Detalle & "</div>"
@@ -2085,7 +1890,7 @@ table Medidas
 			VAR _Linea =
 			    IF(
 			        _ConMeta
-			        , "<span><b>" & FORMAT( [Desembolsos Avance Mes] * 100, "#,0.0", [PA Locale] ) & " %</b> de la meta a la fecha: " & FORMAT( [Meta Mes a la Fecha], "#,0.0", [PA Locale] ) & "</span>"
+			        , "<span><b>" & FORMAT( [Desembolsos Avance Mes] * 100, IF( ABS( ROUND( [Desembolsos Avance Mes] * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> de la meta a la fecha: " & FORMAT( [Meta Mes a la Fecha], IF( ABS( ROUND( [Meta Mes a la Fecha], 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & "</span>"
 			        , "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "2025 no tiene meta" & "</span>"
 			    )
 			
@@ -2097,7 +1902,7 @@ table Medidas
 			        & "<div style='display:flex;justify-content:space-between;align-items:baseline'><span style='font-size:13px;color:" & [CO Tinta Suave] & "'>"
 			        & "Desembolsado en " & SWITCH( MONTH( _FinMes ), 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio", 8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", 12, "diciembre", "" ) & ", al " & FORMAT( DAY( _FinMes ), "00" ) & "/" & FORMAT( MONTH( _FinMes ), "00" ) & "</span><span style='font-size:11.5px;color:" & [CO Tinta Suave] & "'>" & "semanas del mes" & "</span></div>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:flex-end;height:56px'>"
-			        & "<div style='font-size:36px;font-weight:700;line-height:44px;letter-spacing:-0.02em;white-space:nowrap;color:" & [CO Tinta] & "'>" & FORMAT( COALESCE( CONVERT( [Desembolsos Mes a la Fecha], DOUBLE ), 0 ), "#,0.0", [PA Locale] ) & "<span style='font-size:0.55em;font-weight:600;margin-left:3px;color:" & [CO Tinta Suave] & "'>M</span>" & "</div>"
+			        & "<div style='font-size:36px;font-weight:700;line-height:44px;letter-spacing:-0.02em;white-space:nowrap;color:" & [CO Tinta] & "'>" & FORMAT( COALESCE( CONVERT( [Desembolsos Mes a la Fecha], DOUBLE ), 0 ), IF( ABS( ROUND( COALESCE( CONVERT( [Desembolsos Mes a la Fecha], DOUBLE ), 0 ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & "<span style='font-size:0.55em;font-weight:600;margin-left:3px;color:" & [CO Tinta Suave] & "'>M</span>" & "</div>"
 			        & _Grafico & "</div>"
 			        & "<div style='display:flex;gap:10px;align-items:center;margin-top:12px;height:24px;font-size:13px;white-space:nowrap'>" & _Linea & "</div>"
 			        & "<div style='margin-top:8px;font-size:13px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>" & _Detalle & "</div>"
@@ -2179,12 +1984,12 @@ table Medidas
 			VAR _Linea =
 			    IF(
 			        _ConPy
-			        , "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _Variacion ) < 0.05, [CO Lienzo], IF( _Variacion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _Variacion ) < 0.05, [CO Tinta Suave], IF( _Variacion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _Variacion ) < 0.05, "", IF( _Variacion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _Variacion ), "#,0.0", [PA Locale] ) & " % contra el año pasado: " & FORMAT( COALESCE( [Solicitudes Ingresadas Año Anterior], 0 ), "#,0", [PA Locale] ) & "</span>"
+			        , "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _Variacion ) < 0.05, [CO Lienzo], IF( _Variacion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _Variacion ) < 0.05, [CO Tinta Suave], IF( _Variacion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _Variacion ) < 0.05, "", IF( _Variacion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _Variacion ), IF( ABS( ROUND( ABS( _Variacion ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % contra el año pasado: " & FORMAT( COALESCE( [Solicitudes Ingresadas Año Anterior], 0 ), "#,0", [PA Locale] ) & "</span>"
 			        , "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "Sin comparación: 2024 no está en el reporte" & "</span>"
 			    )
 			
 			VAR _Detalle =
-			    FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % ya tiene respuesta: " & FORMAT( _Decididas, "#,0", [PA Locale] )
+			    FORMAT( _DecididaPct, IF( ABS( ROUND( _DecididaPct, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % ya tiene respuesta: " & FORMAT( _Decididas, "#,0", [PA Locale] )
 			
 			VAR _Html =
 			    "<div style='box-sizing:border-box;width:397px;height:166px;overflow:hidden;padding:16px 22px 0;font-family:Segoe UI;line-height:1.4;font-variant-numeric:tabular-nums;color:" & [CO Tinta] & "'>"
@@ -2282,9 +2087,9 @@ table Medidas
 			VAR _Linea =
 			    SWITCH(
 			        TRUE()
-			        , NOT _EsMadura, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % con respuesta</span>"
+			        , NOT _EsMadura, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _DecididaPct, IF( ABS( ROUND( _DecididaPct, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % con respuesta</span>"
 			        , NOT _ConPy, "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "Sin comparación: 2024 no está en el reporte" & "</span>"
-			        , "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _Diferencia ) < 0.05, [CO Lienzo], IF( _Diferencia > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _Diferencia ) < 0.05, [CO Tinta Suave], IF( _Diferencia > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _Diferencia ) < 0.05, "", IF( _Diferencia > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _Diferencia ), "#,0.0", [PA Locale] ) & " puntos contra el año pasado: " & FORMAT( _TasaPy, "#,0.0", [PA Locale] ) & " %" & "</span>"
+			        , "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _Diferencia ) < 0.05, [CO Lienzo], IF( _Diferencia > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _Diferencia ) < 0.05, [CO Tinta Suave], IF( _Diferencia > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _Diferencia ) < 0.05, "", IF( _Diferencia > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _Diferencia ), IF( ABS( ROUND( ABS( _Diferencia ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " puntos contra el año pasado: " & FORMAT( _TasaPy, IF( ABS( ROUND( _TasaPy, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %" & "</span>"
 			    )
 			
 			VAR _Detalle =
@@ -2295,7 +2100,7 @@ table Medidas
 			        & "<div style='display:flex;justify-content:space-between;align-items:baseline'><span style='font-size:13px;color:" & [CO Tinta Suave] & "'>"
 			        & "Solicitudes aprobadas" & "</span><span style='font-size:11.5px;color:" & [CO Tinta Suave] & "'>" & "por semana" & "</span></div>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:flex-end;height:56px'>"
-			        & "<div style='font-size:36px;font-weight:700;line-height:44px;letter-spacing:-0.02em;white-space:nowrap;color:" & IF( _EsMadura, [CO Tinta], [CO Tinta Suave] ) & "'>" & IF( ISBLANK( _Tasa ), "Sin respuestas", FORMAT( _Tasa, "#,0.0", [PA Locale] ) & "<span style='font-size:0.55em;font-weight:600;margin-left:3px;color:" & [CO Tinta Suave] & "'>%</span>" ) & "</div>"
+			        & "<div style='font-size:36px;font-weight:700;line-height:44px;letter-spacing:-0.02em;white-space:nowrap;color:" & IF( _EsMadura, [CO Tinta], [CO Tinta Suave] ) & "'>" & IF( ISBLANK( _Tasa ), "Sin respuestas", FORMAT( _Tasa, IF( ABS( ROUND( _Tasa, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & "<span style='font-size:0.55em;font-weight:600;margin-left:3px;color:" & [CO Tinta Suave] & "'>%</span>" ) & "</div>"
 			        & _Grafico & "</div>"
 			        & "<div style='display:flex;gap:10px;align-items:center;margin-top:12px;height:24px;font-size:13px;white-space:nowrap'>" & _Linea & "</div>"
 			        & "<div style='margin-top:8px;font-size:13px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>" & _Detalle & "</div>"
@@ -2335,10 +2140,10 @@ table Medidas
 			        & " al " & DAY( _Fin ) & " de " & SWITCH( MONTH( _Fin ), 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio", 8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", 12, "diciembre", "" )
 			
 			VAR _SinMeta =
-			    _Sujeto & " desembolsó " & FORMAT( COALESCE( [Desembolsos Semana], 0 ), "#,0.0", [PA Locale] ) & " M en la semana"
+			    _Sujeto & " desembolsó " & FORMAT( COALESCE( [Desembolsos Semana], 0 ), IF( ABS( ROUND( COALESCE( [Desembolsos Semana], 0 ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " M en la semana"
 			
 			VAR _Llego =
-			    _Sujeto & " llegó al " & FORMAT( [Desembolsos Avance Semana] * 100, "#,0.0", [PA Locale] ) & " % de su meta de la semana"
+			    _Sujeto & " llegó al " & FORMAT( [Desembolsos Avance Semana] * 100, IF( ABS( ROUND( [Desembolsos Avance Semana] * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % de su meta de la semana"
 			
 			VAR _Zonas =
 			    FILTER(
@@ -2366,8 +2171,8 @@ table Medidas
 			    SWITCH(
 			        TRUE()
 			        , [PA Semana Con Meta] <> 1, _SinMeta & " del " & _Rango & "; 2025 no tiene meta"
-			        , NOT ISBLANK( _Zona ), _Llego & "; " & _Agencia & " va más atrás en el mes, con " & FORMAT( MAXX( _PeorAgencia, [@Mes] ) * 100, "#,0.0", [PA Locale] ) & " %"
-			        , MINX( _PeorZona, [@Avance] ) < 1, _Llego & "; " & MAXX( _PeorZona, SelectorZona[Zona] ) & ", al " & FORMAT( MINX( _PeorZona, [@Avance] ) * 100, "#,0.0", [PA Locale] ) & " %"
+			        , NOT ISBLANK( _Zona ), _Llego & "; " & _Agencia & " va más atrás en el mes, con " & FORMAT( MAXX( _PeorAgencia, [@Mes] ) * 100, IF( ABS( ROUND( MAXX( _PeorAgencia, [@Mes] ) * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %"
+			        , MINX( _PeorZona, [@Avance] ) < 1, _Llego & "; " & MAXX( _PeorZona, SelectorZona[Zona] ) & ", al " & FORMAT( MINX( _PeorZona, [@Avance] ) * 100, IF( ABS( ROUND( MINX( _PeorZona, [@Avance] ) * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %"
 			        , _Llego & "; todas las zonas pasaron su meta"
 			    )
 			
@@ -2401,9 +2206,9 @@ table Medidas
 			    [PA Semana Fin]
 			
 			VAR _Html =
-			    "<div style='width:1250px;overflow:hidden;font-family:Segoe UI'>"
-			        & "<div style='font-size:28px;font-weight:600;line-height:36px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:" & [CO Tinta] & "'>" & [TX Titular Metas] & "</div>"
-			        & "<div style='margin-top:4px;font-size:14px;line-height:20px;color:" & [CO Tinta Suave] & "'>Semana del "
+			    "<div style='width:979px;overflow:hidden;font-family:Segoe UI'>"
+			        & "<div style='margin-top:-2px;font-size:22px;font-weight:600;line-height:30px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:" & [CO Tinta] & "'>" & [TX Titular Metas] & "</div>"
+			        & "<div style='margin-top:1px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Semana del "
 			        & FORMAT( DAY( _Inicio ), "00" ) & "/" & FORMAT( MONTH( _Inicio ), "00" ) & " al " & FORMAT( DAY( _Fin ), "00" ) & "/" & FORMAT( MONTH( _Fin ), "00" ) & "/" & YEAR( _Fin ) & ", en millones de soles</div>"
 			        & "</div>"
 			
@@ -2449,9 +2254,9 @@ table Medidas
 			VAR _Html =
 			    "<div style='position:relative;width:600px;height:274px;overflow:hidden;font-family:Segoe UI;font-variant-numeric:tabular-nums'>"
 			        & "<div style='position:absolute;left:0;top:3px;height:24px;display:flex;gap:10px;align-items:center;white-space:nowrap'>" & "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "en la semana" & "</span>" & "</div>"
-			        & "<div style='position:absolute;left:0;top:85px;height:24px;display:flex;gap:10px;align-items:center;white-space:nowrap'>" & "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'><b>" & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " %</b> de las que entraron</span>" & IF( NOT _EsMadura, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _DecididaPct, "#,0", [PA Locale] ) & " % con respuesta</span>" ) & "</div>"
-			        & "<div style='position:absolute;left:0;top:167px;height:24px;display:flex;gap:10px;align-items:center;white-space:nowrap'>" & IF( ISBLANK( _Aprobacion ), "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "Aún sin casos para calcularlo" & "</span>", "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'><b>" & FORMAT( _Aprobacion, "#,0.0", [PA Locale] ) & " %</b> de las que tienen respuesta</span>" & IF( _SeCompara && NOT ISBLANK( _AprobacionPy ), "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _DeltaAprobacion ) < 0.05, [CO Lienzo], IF( _DeltaAprobacion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _DeltaAprobacion ) < 0.05, [CO Tinta Suave], IF( _DeltaAprobacion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _DeltaAprobacion ) < 0.05, "", IF( _DeltaAprobacion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _DeltaAprobacion ), "#,0.0", [PA Locale] ) & " puntos contra el año pasado" & "</span>" ) ) & "</div>"
-			        & "<div style='position:absolute;left:0;top:249px;height:24px;display:flex;gap:10px;align-items:center;white-space:nowrap'>" & IF( ISBLANK( _Conversion ), "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "Aún sin casos para calcularlo" & "</span>", "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'><b>" & FORMAT( _Conversion, "#,0.0", [PA Locale] ) & " %</b> de las aprobadas que ya se resolvieron</span>" & IF( _SeCompara && NOT ISBLANK( _ConversionPy ), "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _DeltaConversion ) < 0.05, [CO Lienzo], IF( _DeltaConversion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _DeltaConversion ) < 0.05, [CO Tinta Suave], IF( _DeltaConversion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _DeltaConversion ) < 0.05, "", IF( _DeltaConversion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _DeltaConversion ), "#,0.0", [PA Locale] ) & " puntos contra el año pasado" & "</span>" ) ) & "</div>"
+			        & "<div style='position:absolute;left:0;top:85px;height:24px;display:flex;gap:10px;align-items:center;white-space:nowrap'>" & "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'><b>" & FORMAT( _DecididaPct, IF( ABS( ROUND( _DecididaPct, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> de las que entraron</span>" & IF( NOT _EsMadura, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _DecididaPct, IF( ABS( ROUND( _DecididaPct, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % con respuesta</span>" ) & "</div>"
+			        & "<div style='position:absolute;left:0;top:167px;height:24px;display:flex;gap:10px;align-items:center;white-space:nowrap'>" & IF( ISBLANK( _Aprobacion ), "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "Aún sin casos para calcularlo" & "</span>", "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'><b>" & FORMAT( _Aprobacion, IF( ABS( ROUND( _Aprobacion, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> de las que tienen respuesta</span>" & IF( _SeCompara && NOT ISBLANK( _AprobacionPy ), "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _DeltaAprobacion ) < 0.05, [CO Lienzo], IF( _DeltaAprobacion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _DeltaAprobacion ) < 0.05, [CO Tinta Suave], IF( _DeltaAprobacion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _DeltaAprobacion ) < 0.05, "", IF( _DeltaAprobacion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _DeltaAprobacion ), IF( ABS( ROUND( ABS( _DeltaAprobacion ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " puntos contra el año pasado" & "</span>" ) ) & "</div>"
+			        & "<div style='position:absolute;left:0;top:249px;height:24px;display:flex;gap:10px;align-items:center;white-space:nowrap'>" & IF( ISBLANK( _Conversion ), "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'>" & "Aún sin casos para calcularlo" & "</span>", "<span style='font-size:13px;color:" & [CO Tinta Suave] & "'><b>" & FORMAT( _Conversion, IF( ABS( ROUND( _Conversion, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> de las aprobadas que ya se resolvieron</span>" & IF( _SeCompara && NOT ISBLANK( _ConversionPy ), "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( _DeltaConversion ) < 0.05, [CO Lienzo], IF( _DeltaConversion > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( _DeltaConversion ) < 0.05, [CO Tinta Suave], IF( _DeltaConversion > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( _DeltaConversion ) < 0.05, "", IF( _DeltaConversion > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( _DeltaConversion ), IF( ABS( ROUND( ABS( _DeltaConversion ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " puntos contra el año pasado" & "</span>" ) ) & "</div>"
 			        & "</div>"
 			
 			RETURN _Html
@@ -2528,14 +2333,16 @@ table Medidas
 	measure 'HTML Ayuda Metas' =
 			VAR _Html =
 			    "<div style='box-sizing:border-box;width:400px;height:1080px;padding:28px 26px;overflow:hidden;font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer esta página?</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
+			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer?</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
 			        & "<div style='margin:8px 0 6px;font-size:12px;line-height:18px;color:" & [CO Tinta Suave] & "'>Los números coinciden con los marcadores sobre la página.</div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>1</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Tarjetas</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>La cifra es de la semana elegida. La línea muestra las 12 semanas hasta ella y la punteada, la meta. El chip compara con la misma semana del año pasado: verde si mejora, rojo si empeora.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>2</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Productos</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Cada foto es un producto. Un clic filtra la página por ese producto y otro clic lo quita. La barra es su avance contra la meta; la marca, el 100 %.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>3</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Avance por zona</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Lo desembolsado en la semana contra la meta de cada zona, de menor a mayor; en color, la más lejos. Al elegir una zona en el filtro, muestra sus agencias por el mes hasta la fecha.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>4</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Solicitudes</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Las solicitudes que entraron en la semana y dónde estaban al 30/09/2026. Si menos del 80 % tiene respuesta, las tasas van en gris y no se comparan: todavía pueden cambiar.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>5</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Filtros</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Año y Mes eligen la semana: la última semana cerrada de ese mes. Zona y Agencia valen en las 2 páginas. Restablecer filtros vuelve a la vista inicial.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div><div style='font-size:14px;line-height:20px;font-weight:600'>Por qué no coinciden las desembolsadas</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Las tarjetas cuentan lo desembolsado en la semana. Las solicitudes cuentan las que entraron en la semana, se desembolsen cuando se desembolsen.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>1</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Indicadores</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>La cifra es de la semana elegida o de su mes a la fecha. La línea muestra las 12 semanas hasta ella y la punteada, la meta. El chip compara con el año pasado: ▲ si mejora y ▼ si empeora.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>2</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Desembolsos por producto</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Un clic en una foto filtra la página por ese producto y otro clic lo quita. La barra es su avance y la marca punteada, su meta.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>3</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Brecha vs meta</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Los millones que faltaron o sobraron, de la zona más atrasada a la más adelantada. En color, las que nombra el titular. Con una zona elegida muestra sus agencias, por lo que les falta en el mes.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>4</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Llamadas del lunes</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Los 2 cruces de zona y producto a los que más les faltó, dentro de los filtros. Cada cuadro es una semana, de la más antigua a la elegida: en color si quedó bajo su meta.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>5</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Avance de las solicitudes</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Las recibidas en la semana y dónde estaban al 30/09/2026. Si menos del 80 % tiene respuesta, las tasas van en gris y no se comparan: todavía pueden cambiar.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>6</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Filtros</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Año y Mes eligen la última semana cerrada de ese mes. Zona y Agencia valen en las 2 páginas. Restablecer filtros vuelve a la vista inicial.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div><div style='font-size:14px;line-height:20px;font-weight:600'>Desembolsos y solicitudes</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Los indicadores cuentan lo desembolsado en la semana. Las solicitudes cuentan las recibidas en la semana, aunque se desembolsen después. Por eso no coinciden.</div></div></div>"
+			        & "<div style='margin-top:10px;font-size:12px;line-height:18px;color:" & [CO Tinta Suave] & "'>Fotos: oatsy40, Denna Jones y Brett VA (CC BY 2.0).</div>"
 			        & "</div>"
 			
 			RETURN _Html
@@ -2549,13 +2356,13 @@ table Medidas
 	measure 'HTML Ayuda Tendencia' =
 			VAR _Html =
 			    "<div style='box-sizing:border-box;width:400px;height:1080px;padding:28px 26px;overflow:hidden;font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer esta página?</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
+			        & "<div style='display:flex;justify-content:space-between;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer?</div><div style='box-sizing:border-box;width:80px;height:36px;border:1.5px solid " & [CO Borde] & ";border-radius:18px;text-align:center;line-height:33px;font-size:14px;font-weight:600'>Cerrar</div></div>"
 			        & "<div style='margin:8px 0 6px;font-size:12px;line-height:18px;color:" & [CO Tinta Suave] & "'>Los números coinciden con los marcadores sobre la página.</div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>1</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Semanas</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Cada columna es una semana: la barra es lo desembolsado, el contorno la meta y la raya el año pasado. La semana en curso va rayada, contra su meta hasta el corte. El selector de producto cambia solo este gráfico. La semana elegida va sobre fondo gris.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>2</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Equipo</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Sin agencia, las colocaciones de cada zona a fin de setiembre contra su meta. Con una agencia, sus ejecutivos contra la mediana de los de su cartera y zona, del 31/08 al 27/09.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>3</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Tiempo de respuesta</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Qué parte de las solicitudes de la semana se respondió en el plazo de su producto. En gris, los productos con menos del 80 % de respuestas. Es de toda la red: la zona no lo cambia.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>4</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Filtros</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Año y Mes eligen la semana: la última semana cerrada de ese mes. Zona y Agencia valen en las 2 páginas. Restablecer filtros vuelve a la vista inicial.</div></div></div>"
-			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div><div style='font-size:14px;line-height:20px;font-weight:600'>Por qué no hay meta por ejecutivo</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>El plan llega hasta la agencia y el producto. Repartirlo entre ejecutivos inventaría un dato: por eso cada uno se compara con sus pares.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>1</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Desembolsos semanales vs meta</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Cada columna es una semana, con su avance encima. La semana elegida va sobre un fondo gris y la que está en curso, rayada y con su meta hasta el corte. El selector de producto cambia solo este gráfico.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>2</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Colocaciones y ejecutivos</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Sin agencia, las colocaciones de cada zona a fin de setiembre vs su meta. Con una agencia, sus ejecutivos vs la mediana de los de su cartera y zona. Un triángulo marca un valor fuera de la escala.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>3</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Tiempo de respuesta por producto</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Qué parte de las solicitudes de la semana se respondió dentro del plazo de su producto. En gris, los productos con menos del 80 % de respuestas. Es de toda la red: la zona no lo cambia.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:14px;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & ";text-align:center;line-height:28px;font-size:14px;font-weight:700'>4</div><div><div style='font-size:14px;line-height:20px;font-weight:600'>Filtros</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Año y Mes eligen la última semana cerrada de ese mes. Zona y Agencia valen en las 2 páginas. Restablecer filtros vuelve a la vista inicial.</div></div></div>"
+			        & "<div style='display:flex;gap:14px;padding:12px 0;border-top:1px solid " & [CO Borde] & "'><div><div style='font-size:14px;line-height:20px;font-weight:600'>Meta por ejecutivo</div><div style='margin-top:2px;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>El plan llega hasta la agencia y el producto. Por eso cada ejecutivo se compara con sus pares.</div></div></div>"
 			        & "</div>"
 			
 			RETURN _Html
@@ -2842,17 +2649,17 @@ table Medidas
 			    )
 			
 			VAR _Rango =
-			    "entre " & FORMAT( MINX( _Cerradas, [@Avance] ), "#,0.0", [PA Locale] ) & " % y " & FORMAT( MAXX( _Cerradas, [@Avance] ), "#,0.0", [PA Locale] ) & " %"
+			    "entre " & FORMAT( MINX( _Cerradas, [@Avance] ), IF( ABS( ROUND( MINX( _Cerradas, [@Avance] ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % y " & FORMAT( MAXX( _Cerradas, [@Avance] ), IF( ABS( ROUND( MAXX( _Cerradas, [@Avance] ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %"
 			
 			VAR _Montos =
-			    "desembolsó entre " & FORMAT( MINX( _Cerradas, [@Monto] ), "#,0.0", [PA Locale] ) & " M y " & FORMAT( MAXX( _Cerradas, [@Monto] ), "#,0.0", [PA Locale] ) & " M por semana"
+			    "desembolsó entre " & FORMAT( MINX( _Cerradas, [@Monto] ), IF( ABS( ROUND( MINX( _Cerradas, [@Monto] ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " M y " & FORMAT( MAXX( _Cerradas, [@Monto] ), IF( ABS( ROUND( MAXX( _Cerradas, [@Monto] ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " M por semana"
 			
 			VAR _Cumplio =
 			    "En 12 semanas, " & _Lugar & " cumplió " & _Rango & " de su meta"
 			
 			// Cada caso trae sus variantes en orden; se muestra la primera que entra en 90 caracteres.
 			VAR _ConEnCurso =
-			    _Cumplio & IF( NOT ISBLANK( _AvanceEnCurso ), "; la semana en curso, " & FORMAT( _AvanceEnCurso, "#,0.0", [PA Locale] ) & " %" )
+			    _Cumplio & IF( NOT ISBLANK( _AvanceEnCurso ), "; la semana en curso, " & FORMAT( _AvanceEnCurso, IF( ABS( ROUND( _AvanceEnCurso, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %" )
 			
 			VAR _Semanal =
 			    _Cumplio & " semanal"
@@ -2899,9 +2706,9 @@ table Medidas
 			    [PA Semana Fin]
 			
 			VAR _Html =
-			    "<div style='width:1250px;overflow:hidden;font-family:Segoe UI'>"
-			        & "<div style='font-size:28px;font-weight:600;line-height:36px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:" & [CO Tinta] & "'>" & [TX Titular Tendencia] & "</div>"
-			        & "<div style='margin-top:4px;font-size:14px;line-height:20px;color:" & [CO Tinta Suave] & "'>Semanas del "
+			    "<div style='width:979px;overflow:hidden;font-family:Segoe UI'>"
+			        & "<div style='margin-top:-2px;font-size:22px;font-weight:600;line-height:30px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:" & [CO Tinta] & "'>" & [TX Titular Tendencia] & "</div>"
+			        & "<div style='margin-top:1px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Semanas del "
 			        & FORMAT( DAY( _Inicio ), "00" ) & "/" & FORMAT( MONTH( _Inicio ), "00" ) & " al " & FORMAT( DAY( _Fin ), "00" ) & "/" & FORMAT( MONTH( _Fin ), "00" ) & "/" & YEAR( _Fin ) & ", en millones de soles</div>"
 			        & "</div>"
 			
@@ -3433,7 +3240,7 @@ table Medidas
 			        & "<rect x='0' y='6' width='" & FORMAT( COALESCE( _Plazo1, 0 ) * 349, "0.00", "en-US" ) & "' height='10' rx='5' fill='" & [CO Contexto] & "'/>"
 			        & IF( _SeCompara1, "<rect y='0' width='3' height='22' fill='" & [CO Tinta] & "' x='" & FORMAT( _Previo1 * 349 - 1.5, "0.00", "en-US" ) & "'/>" )
 			        & "</svg>"
-			        & IF( _EsMadura1, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo1 * 100, "#,0.0", [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara1, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo1 - _Previo1 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo1 - _Previo1 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo1 - _Previo1 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo1 - _Previo1 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo1 - _Previo1 ) * 100 ) < 0.05, "", IF( ( _Plazo1 - _Previo1 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo1 - _Previo1 ) * 100 ), "#,0.0", [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias1, "#,0.0", [PA Locale] ) & " días" & IF( _SeCompara1, "; año pasado " & FORMAT( _DiasPrevios1, "#,0.0", [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida1, "#,0", [PA Locale] ) & " % con respuesta</span>" & "</div>" )
+			        & IF( _EsMadura1, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo1 * 100, IF( ABS( ROUND( _Plazo1 * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara1, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo1 - _Previo1 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo1 - _Previo1 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo1 - _Previo1 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo1 - _Previo1 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo1 - _Previo1 ) * 100 ) < 0.05, "", IF( ( _Plazo1 - _Previo1 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo1 - _Previo1 ) * 100 ), IF( ABS( ROUND( ABS( ( _Plazo1 - _Previo1 ) * 100 ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias1, IF( ABS( ROUND( _Dias1, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " días" & IF( _SeCompara1, "; año pasado " & FORMAT( _DiasPrevios1, IF( ABS( ROUND( _DiasPrevios1, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida1, IF( ABS( ROUND( _Decidida1, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % con respuesta</span>" & "</div>" )
 			        & "</div>"
 			        & "<div style='padding:8px 0 10px;border-top:1px solid " & [CO Borde] & ";'>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;line-height:20px'><b style='font-weight:600;color:" & IF( _EsMadura2, [CO Tinta], [CO Tinta Suave] ) & "'>MYPE</b><span style='font-size:13px;color:" & [CO Tinta Suave] & "'>plazo: " & IF( _Limite2 = 1, "1 día hábil", _Limite2 & " días hábiles" ) & "</span></div>"
@@ -3442,7 +3249,7 @@ table Medidas
 			        & "<rect x='0' y='6' width='" & FORMAT( COALESCE( _Plazo2, 0 ) * 349, "0.00", "en-US" ) & "' height='10' rx='5' fill='" & [CO Contexto] & "'/>"
 			        & IF( _SeCompara2, "<rect y='0' width='3' height='22' fill='" & [CO Tinta] & "' x='" & FORMAT( _Previo2 * 349 - 1.5, "0.00", "en-US" ) & "'/>" )
 			        & "</svg>"
-			        & IF( _EsMadura2, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo2 * 100, "#,0.0", [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara2, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo2 - _Previo2 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo2 - _Previo2 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo2 - _Previo2 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo2 - _Previo2 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo2 - _Previo2 ) * 100 ) < 0.05, "", IF( ( _Plazo2 - _Previo2 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo2 - _Previo2 ) * 100 ), "#,0.0", [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias2, "#,0.0", [PA Locale] ) & " días" & IF( _SeCompara2, "; año pasado " & FORMAT( _DiasPrevios2, "#,0.0", [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida2, "#,0", [PA Locale] ) & " % con respuesta</span>" & "</div>" )
+			        & IF( _EsMadura2, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo2 * 100, IF( ABS( ROUND( _Plazo2 * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara2, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo2 - _Previo2 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo2 - _Previo2 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo2 - _Previo2 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo2 - _Previo2 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo2 - _Previo2 ) * 100 ) < 0.05, "", IF( ( _Plazo2 - _Previo2 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo2 - _Previo2 ) * 100 ), IF( ABS( ROUND( ABS( ( _Plazo2 - _Previo2 ) * 100 ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias2, IF( ABS( ROUND( _Dias2, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " días" & IF( _SeCompara2, "; año pasado " & FORMAT( _DiasPrevios2, IF( ABS( ROUND( _DiasPrevios2, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida2, IF( ABS( ROUND( _Decidida2, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % con respuesta</span>" & "</div>" )
 			        & "</div>"
 			        & "<div style='padding:8px 0 10px;border-top:1px solid " & [CO Borde] & ";'>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;line-height:20px'><b style='font-weight:600;color:" & IF( _EsMadura3, [CO Tinta], [CO Tinta Suave] ) & "'>Consumo</b><span style='font-size:13px;color:" & [CO Tinta Suave] & "'>plazo: " & IF( _Limite3 = 1, "1 día hábil", _Limite3 & " días hábiles" ) & "</span></div>"
@@ -3451,7 +3258,7 @@ table Medidas
 			        & "<rect x='0' y='6' width='" & FORMAT( COALESCE( _Plazo3, 0 ) * 349, "0.00", "en-US" ) & "' height='10' rx='5' fill='" & [CO Contexto] & "'/>"
 			        & IF( _SeCompara3, "<rect y='0' width='3' height='22' fill='" & [CO Tinta] & "' x='" & FORMAT( _Previo3 * 349 - 1.5, "0.00", "en-US" ) & "'/>" )
 			        & "</svg>"
-			        & IF( _EsMadura3, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo3 * 100, "#,0.0", [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara3, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo3 - _Previo3 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo3 - _Previo3 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo3 - _Previo3 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo3 - _Previo3 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo3 - _Previo3 ) * 100 ) < 0.05, "", IF( ( _Plazo3 - _Previo3 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo3 - _Previo3 ) * 100 ), "#,0.0", [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias3, "#,0.0", [PA Locale] ) & " días" & IF( _SeCompara3, "; año pasado " & FORMAT( _DiasPrevios3, "#,0.0", [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida3, "#,0", [PA Locale] ) & " % con respuesta</span>" & "</div>" )
+			        & IF( _EsMadura3, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo3 * 100, IF( ABS( ROUND( _Plazo3 * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara3, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo3 - _Previo3 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo3 - _Previo3 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo3 - _Previo3 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo3 - _Previo3 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo3 - _Previo3 ) * 100 ) < 0.05, "", IF( ( _Plazo3 - _Previo3 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo3 - _Previo3 ) * 100 ), IF( ABS( ROUND( ABS( ( _Plazo3 - _Previo3 ) * 100 ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias3, IF( ABS( ROUND( _Dias3, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " días" & IF( _SeCompara3, "; año pasado " & FORMAT( _DiasPrevios3, IF( ABS( ROUND( _DiasPrevios3, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida3, IF( ABS( ROUND( _Decidida3, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % con respuesta</span>" & "</div>" )
 			        & "</div>"
 			        & "<div style='padding:8px 0 10px;border-top:1px solid " & [CO Borde] & ";'>"
 			        & "<div style='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;line-height:20px'><b style='font-weight:600;color:" & IF( _EsMadura4, [CO Tinta], [CO Tinta Suave] ) & "'>Hipotecario</b><span style='font-size:13px;color:" & [CO Tinta Suave] & "'>plazo: " & IF( _Limite4 = 1, "1 día hábil", _Limite4 & " días hábiles" ) & "</span></div>"
@@ -3460,7 +3267,7 @@ table Medidas
 			        & "<rect x='0' y='6' width='" & FORMAT( COALESCE( _Plazo4, 0 ) * 349, "0.00", "en-US" ) & "' height='10' rx='5' fill='" & [CO Contexto] & "'/>"
 			        & IF( _SeCompara4, "<rect y='0' width='3' height='22' fill='" & [CO Tinta] & "' x='" & FORMAT( _Previo4 * 349 - 1.5, "0.00", "en-US" ) & "'/>" )
 			        & "</svg>"
-			        & IF( _EsMadura4, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo4 * 100, "#,0.0", [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara4, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo4 - _Previo4 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo4 - _Previo4 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo4 - _Previo4 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo4 - _Previo4 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo4 - _Previo4 ) * 100 ) < 0.05, "", IF( ( _Plazo4 - _Previo4 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo4 - _Previo4 ) * 100 ), "#,0.0", [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias4, "#,0.0", [PA Locale] ) & " días" & IF( _SeCompara4, "; año pasado " & FORMAT( _DiasPrevios4, "#,0.0", [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida4, "#,0", [PA Locale] ) & " % con respuesta</span>" & "</div>" )
+			        & IF( _EsMadura4, "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'><span><b style='font-weight:600'>" & FORMAT( _Plazo4 * 100, IF( ABS( ROUND( _Plazo4 * 100, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %</b> en plazo</span>" & IF( _SeCompara4, "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & IF( ABS( ( _Plazo4 - _Previo4 ) * 100 ) < 0.05, [CO Lienzo], IF( ( _Plazo4 - _Previo4 ) * 100 > 0, [CO Bien Suave], [CO Falla Suave] ) ) & ";color:" & IF( ABS( ( _Plazo4 - _Previo4 ) * 100 ) < 0.05, [CO Tinta Suave], IF( ( _Plazo4 - _Previo4 ) * 100 > 0, [CO Bien], [CO Falla] ) ) & "'>" & IF( ABS( ( _Plazo4 - _Previo4 ) * 100 ) < 0.05, "", IF( ( _Plazo4 - _Previo4 ) * 100 > 0, "▲ ", "▼ " ) ) & FORMAT( ABS( ( _Plazo4 - _Previo4 ) * 100 ), IF( ABS( ROUND( ABS( ( _Plazo4 - _Previo4 ) * 100 ), 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " puntos" & "</span>" ) & "</div><div style='margin-top:4px;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>Promedio " & FORMAT( _Dias4, IF( ABS( ROUND( _Dias4, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " días" & IF( _SeCompara4, "; año pasado " & FORMAT( _DiasPrevios4, IF( ABS( ROUND( _DiasPrevios4, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) ) & "</div>", "<div style='display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;height:24px'>" & "<span style='display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:" & [CO Lienzo] & ";color:" & [CO Tinta Suave] & "'>Aún en evaluación: " & FORMAT( _Decidida4, IF( ABS( ROUND( _Decidida4, 1 ) ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % con respuesta</span>" & "</div>" )
 			        & "</div>"
 			        & "</div></div>"
 			
