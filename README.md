@@ -65,24 +65,25 @@ data calibrated with public series. The model ties out on 3,336 of 3,336 control
 responde sin hacer un clic.
 
 Dos páginas de nivel táctico para la reunión del lunes de la gerencia comercial de Plenabank, con sus jefes zonales y
-de agencia: la semana ISO cerrada contra su meta, el ranking de zonas y agencias, el embudo de solicitudes, los
-ejecutivos contra la mediana de sus pares y el tiempo de respuesta. Año y Mes eligen la semana, Zona y Agencia
-acotan la red, y un clic en la foto de un producto filtra la página.
+de agencia: la semana ISO cerrada vs su meta, la brecha en millones por zona y agencia, las dos llamadas del lunes,
+el avance de las solicitudes, los ejecutivos vs la mediana de sus pares y el tiempo de respuesta. Año y Mes eligen
+la semana, Zona y Agencia acotan la red, y un clic en la foto de un producto filtra la página.
 
 El reto de modelado: la meta vive al mes, la reunión es por semana y las semanas no respetan el borde del mes. La meta
 semanal no se guarda: es una medida que reparte el plan de cada mes por sus días hábiles.
 
-[![Página 1, Metas de la semana: titular con el avance y la zona más atrasada, cuatro cifras, ranking de zonas, embudo de solicitudes y avance por producto](docs/img/comercial-banca-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiY2VkNGE0NGEtYjUwYy00YzQ5LTgwMGMtM2YwZTJmZGZmMmQwIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
+[![Página 1, Metas de la semana: titular con lo que faltó y en qué zonas, cuatro cifras, fotos de producto, brecha vs meta por zona con las llamadas del lunes y avance de las solicitudes](docs/img/comercial-banca-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiY2VkNGE0NGEtYjUwYy00YzQ5LTgwMGMtM2YwZTJmZGZmMmQwIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
 
 Cifras de la semana 39 (21 al 27/09/2026), con corte al 30/09/2026, datos sintéticos:
 
 | Cifra | Valor |
 |---|---|
-| Desembolsos de la semana, contra una meta de 397.4 M | 347.6 M (87.5 %) |
-| Variación contra la misma semana de 2025 | −7.6 % |
-| Setiembre de 2026, contra una meta de 1,748.6 M | 1,660.1 M (94.9 %) |
-| Zona más atrasada de la semana: Centro | 61.0 % de su meta |
-| Tasa de aprobación de la cohorte, contra 66.8 % un año antes | 60.1 % |
+| Desembolsos de la semana, vs una meta de 397 M | 348 M (87.5 %) |
+| Lo que faltó para la meta de la semana | 49.9 M |
+| Zonas a las que más les faltó: Lima Centro y Centro | 20.5 M y 15.1 M |
+| Variación vs la misma semana de 2025 | −7.6 % |
+| Setiembre de 2026, vs una meta de 1,749 M | 1,660 M (94.9 %) |
+| Tasa de aprobación de las solicitudes de la semana, vs 66.8 % un año antes | 60.1 % |
 
 **La historia del dato:** de enero a setiembre de 2026 la red llega a 93.4 % de su meta por dos causas. En Consumo y
 MYPE se aprueba menos (la aprobación baja 7 y 6 puntos) y en Empresas las operaciones son casi las mismas, con un
@@ -98,13 +99,13 @@ desembolsos no llegan.
 - Lo que se publica de cada reporte sale de `main` ([ADR 0011](docs/adr/0011-lo-publicado-sale-de-main.md)).
 
 **Cómo se verificó:** el generador, dbt y DAX calculan las cifras de control por separado y el modelo cuadra en
-[36,860 de 36,860 cifras](reportes/comercial-banca/qa/cuadre-modelo.json); un [gate de calidad](docs/qa/gate.md)
+[37,820 de 37,820 cifras](reportes/comercial-banca/qa/cuadre-modelo.json); un [gate de calidad](docs/qa/gate.md)
 recorre el repo; y el reporte publicado se probó [en el servicio](reportes/comercial-banca/qa/servicio.md). Más
 detalle en la [spec](reportes/comercial-banca/spec.md) y en el [diccionario de datos](docs/diccionario/banca.md).
 
 *Weekly sales tracking for a fictional bank: did we hit the disbursement target, and who fell behind? A tactical,
-two-page Power BI report (ISO week vs. prorated monthly target, zone and branch ranking, application funnel and peer
-comparison) on synthetic data. The model ties out on 23,217 of 23,217 control figures.*
+two-page Power BI report (ISO week vs. prorated monthly target, zone and branch gap to target, Monday call list,
+application progress and peer comparison) on synthetic data. The model ties out on 37,820 of 37,820 control figures.*
 
 ## Carguío y acarreo
 
