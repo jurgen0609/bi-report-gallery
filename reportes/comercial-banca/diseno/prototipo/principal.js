@@ -1,32 +1,29 @@
-// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular y bajada, los 4 filtros del
-//             riel con su lista, «Restablecer filtros», «¿Cómo leer?», el enlace al origen, la fecha de corte y un
-//             enlace sobre cada página del riel), dibuja la página pedida con los filtros de la URL y abre los
-//             overlays.
-// Entradas  : prototipo/datos.json, fotos/fotos.json, los tokens compuestos y el chrome de diseno/ (zonas.json y
-//             los SVG de cada página).
+// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular y contexto, los 4 filtros del
+//             riel con su lista, «Restablecer filtros», «¿Cómo leer?» y un enlace sobre cada página del riel), dibuja
+//             la página pedida con los filtros de la URL y abre la ayuda.
+// Entradas  : prototipo/datos.json, fotos/fotos.json, y los tokens y el chrome de diseno/propuesta/ (zonas.json y los
+//             SVG de cada página).
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, los filtros
-//             ?anio=&mes=&zona=&agencia=&producto=&tprod=, ?panel= con la lista de un filtro abierta, ?ayuda=leer u
-//             ?ayuda=origen, y ?captura=1 para el render sin escala.
+//             ?anio=&mes=&zona=&agencia=&producto=&tprod=, ?panel= con la lista de un filtro abierta, ?ayuda=leer y
+//             ?captura=1 para el render sin escala.
 
-import { FECHA_CORTE, caja, enlace, escapar, leerColores, leerEstado } from "./comun.js";
+import { caja, enlace, escapar, leerColores, leerEstado } from "./comun.js";
 import { armarFiltros } from "./filtros.js";
 import { dibujarMetas } from "./metas.js";
-import { dibujarComoLeer, dibujarOrigen } from "./overlays.js";
+import { dibujarComoLeer } from "./overlays.js";
 import { dibujarTendenciaEquipo } from "./tendencia.js";
 
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "tokens.json",
-  zonas: "chrome/salida/zonas.json",
+  tokens: "propuesta/tokens.json",
+  zonas: "propuesta/chrome/salida/zonas.json",
   fotos: "fotos/fotos.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
 const PAGINAS = {
-  p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarMetas },
-  p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarTendenciaEquipo },
+  p1: { indice: 0, svg: "propuesta/chrome/salida/svg/p1.svg", dibujar: dibujarMetas },
+  p2: { indice: 1, svg: "propuesta/chrome/salida/svg/p2.svg", dibujar: dibujarTendenciaEquipo },
 };
-const ZONA_ORIGEN = { x: 272, y: 1046, w: 260, h: 28 };
-const ZONA_CORTE = { x: 1636, y: 1046, w: 260, h: 28 };
 const ICONO_AYUDA =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/></svg>';
 const ICONO_RESTABLECER =
@@ -69,11 +66,11 @@ function armarNavegacion(paginas, estado) {
 /**
  * El chrome que pinta el BI encima del SVG.
  * @param {object} zonas - la página de zonas.json.
- * @param {{titular: string, bajada: string, estado: object, datos: object, clave: string}} contexto - lo que
+ * @param {{titular: string, contexto: string, estado: object, datos: object, clave: string}} piezas - lo que
  *   necesita el chrome.
  * @returns {string} el marcado del chrome.
  */
-function armarChrome(zonas, { titular, bajada, estado, datos, clave }) {
+function armarChrome(zonas, { titular, contexto, estado, datos, clave }) {
   const restablecer = caja(
     zonas.botonRestablecer,
     `<a class="boton contorno" href="?#${clave}">${ICONO_RESTABLECER}Restablecer filtros</a>`,
@@ -85,17 +82,12 @@ function armarChrome(zonas, { titular, bajada, estado, datos, clave }) {
   return (
     caja(
       zonas.titular,
-      `<h1 class="titular" data-prosa>${escapar(titular)}</h1><p class="bajada" data-prosa>${escapar(bajada)}</p>`,
+      `<h1 class="titular" data-prosa>${escapar(titular)}</h1><p class="contexto-pagina num">${escapar(contexto)}</p>`,
       "",
       'data-bloque="titular"',
     ) +
     restablecer +
     ayuda +
-    caja(
-      ZONA_ORIGEN,
-      `<a class="enlace" href="${enlace(estado, { ayuda: "origen" }, clave)}">Origen y cifras de control</a>`,
-    ) +
-    caja(ZONA_CORTE, `<span class="etq">Datos al ${FECHA_CORTE}</span>`, "der") +
     armarNavegacion(zonas.navegacion ?? [], estado) +
     armarFiltros(zonas.filtros, estado, datos, clave)
   );
@@ -122,19 +114,14 @@ function dibujar(recursos) {
   const clave = location.hash.slice(1) in PAGINAS ? location.hash.slice(1) : "p1";
   const pagina = PAGINAS[clave];
   const estado = leerEstado(parametros, recursos.datos);
-  const { titular, bajada, contenido } = pagina.dibujar(recursos.datos, estado, recursos.colores);
-  let overlay = "";
-  if (estado.ayuda === "leer") {
-    overlay = dibujarComoLeer(clave);
-  } else if (estado.ayuda === "origen") {
-    overlay = dibujarOrigen(recursos.datos, recursos.fotos);
-  }
+  const { titular, contexto, contenido } = pagina.dibujar(recursos.datos, estado, recursos.colores);
+  const overlay = estado.ayuda === "leer" ? dibujarComoLeer(clave, recursos.fotos) : "";
   const lienzo = document.getElementById("lienzo");
-  const contexto = { titular, bajada, estado, datos: recursos.datos, clave };
+  const piezas = { titular, contexto, estado, datos: recursos.datos, clave };
   lienzo.innerHTML =
     `<img class="fondo" src="${pagina.svg}" alt="">` +
     contenido +
-    armarChrome(recursos.zonas.paginas[pagina.indice], contexto) +
+    armarChrome(recursos.zonas.paginas[pagina.indice], piezas) +
     (overlay ? `<a class="velo" href="${enlace(estado, {}, clave)}" aria-label="Cerrar"></a>${overlay}` : "");
   for (const cerrar of lienzo.querySelectorAll("[data-cerrar]")) {
     cerrar.setAttribute("href", enlace(estado, {}, clave));

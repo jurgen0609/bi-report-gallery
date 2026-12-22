@@ -7,6 +7,9 @@
 // Las cifras usan coma de miles y punto decimal, como la spec; el signo menos es U+2212.
 const FORMATO = "en-US";
 const MENOS = "−";
+const DESDE_SIN_DECIMALES = 100;
+// Una cifra se redondea antes a estos decimales: un empate no depende del error de punto flotante.
+const DECIMALES_ESTABLES = 6;
 export const FECHA_CORTE = "30/09/2026";
 export const MES_CORTE = 202609;
 export const ANIO_INICIAL = 2026;
@@ -185,6 +188,15 @@ export function celda(datos, consulta, clave, zona, producto) {
 }
 
 /**
+ * Dice si una fila quedó bajo su meta, tal como se lee su avance: 99.96 % se muestra como 100 % y no está bajo ella.
+ * @param {object} fila - fila de avance, con AvancePct.
+ * @returns {boolean} verdadero si el avance escrito es menor que 100 %.
+ */
+export function estaBajoMeta(fila) {
+  return leerNumero(escribirNumero(fila.AvancePct, 1)) < 100;
+}
+
+/**
  * El porcentaje de solicitudes con respuesta del banco y si ya se pueden comparar.
  * @param {object} solicitud - fila de solicitudes.
  * @returns {{decididaPct: number, esMadura: boolean}} la madurez.
@@ -241,26 +253,76 @@ export function nombreMes(semana) {
 // Formato
 
 /**
- * Formatea un número sin signo forzado.
+ * El tamaño de una cifra ya escrita, sin su signo.
+ * @param {string} texto - la cifra escrita.
+ * @returns {number} su valor absoluto.
+ */
+function leerNumero(texto) {
+  return Number(texto.replace(/[,−]/g, ""));
+}
+
+/**
+ * Escribe un número con los decimales pedidos.
  * @param {number} valor - la cifra.
  * @param {number} decimales - decimales a mostrar.
  * @returns {string} la cifra con coma de miles, punto decimal y menos tipográfico.
  */
-export function formatear(valor, decimales) {
-  const texto = Math.abs(valor).toLocaleString(FORMATO, {
+function escribirNumero(valor, decimales) {
+  const texto = Number(Math.abs(valor).toFixed(DECIMALES_ESTABLES)).toLocaleString(FORMATO, {
     minimumFractionDigits: decimales,
     maximumFractionDigits: decimales,
   });
-  return valor < 0 && Number(texto.replace(/,/g, "")) !== 0 ? MENOS + texto : texto;
+  return valor < 0 && leerNumero(texto) !== 0 ? MENOS + texto : texto;
 }
 
 /**
- * Un porcentaje con un decimal.
+ * Formatea una cifra del reporte: un decimal si es menor que 100 y ninguno desde 100, sin contar el signo.
+ * @param {number} valor - la cifra.
+ * @returns {string} la cifra; 99.96 se escribe «100».
+ */
+export function formatear(valor) {
+  const conDecimal = escribirNumero(valor, 1);
+  return leerNumero(conDecimal) < DESDE_SIN_DECIMALES ? conDecimal : escribirNumero(valor, 0);
+}
+
+/**
+ * Formatea una cuenta, que no lleva decimales: operaciones o solicitudes.
+ * @param {number} valor - la cuenta.
+ * @returns {string} la cifra con coma de miles.
+ */
+export function entero(valor) {
+  return escribirNumero(valor, 0);
+}
+
+/**
+ * Formatea una diferencia con su signo siempre visible, salvo que redondee a cero.
+ * @param {number} valor - la diferencia.
+ * @returns {string} la diferencia con «+» o «−».
+ */
+export function conSigno(valor) {
+  const texto = formatear(Math.abs(valor));
+  if (leerNumero(texto) === 0) {
+    return texto;
+  }
+  return (valor > 0 ? "+" : MENOS) + texto;
+}
+
+/**
+ * Dice si una cifra se lee como cero.
+ * @param {number} valor - la cifra.
+ * @returns {boolean} verdadero si redondea a 0.0.
+ */
+export function esCero(valor) {
+  return leerNumero(formatear(valor)) === 0;
+}
+
+/**
+ * Un porcentaje, con los decimales de su tamaño.
  * @param {number} valor - el porcentaje.
- * @returns {string} el texto, 87.5 %.
+ * @returns {string} el texto, 87.5 % o 105 %.
  */
 export function porcentaje(valor) {
-  return `${formatear(valor, 1)} %`;
+  return `${formatear(valor)} %`;
 }
 
 /**
@@ -275,19 +337,19 @@ export function escapar(texto) {
 // Piezas de marcado
 
 /**
- * Chip de comparación con el mismo período del año pasado: flecha, cifra y su color de bien o de falla.
+ * Chip de comparación con el mismo período del año pasado: símbolo, signo, cifra y su color de bien o de falla.
  * @param {number} delta - la variación; positiva es mejor.
- * @param {string} texto - la cifra y el resto de la frase, sin la flecha.
+ * @param {string} resto - lo que sigue a la cifra: la unidad y la comparación.
  * @returns {string} el marcado del chip.
  */
-export function chipVarianza(delta, texto) {
-  // Una variación que redondea a 0.0 no mejora ni empeora: va sin flecha ni color.
-  if (Math.abs(delta) < 0.05) {
-    return `<span class="chip neutro">${escapar(texto)}</span>`;
+export function chipVarianza(delta, resto) {
+  // Una variación que redondea a cero no mejora ni empeora: va sin símbolo ni color, y no se cuenta como diferencia.
+  if (esCero(delta)) {
+    return '<span class="chip neutro">Igual que el año pasado</span>';
   }
   const estado = delta > 0 ? "bien" : "falla";
-  const flecha = delta > 0 ? "▲" : "▼";
-  return `<span class="chip ${estado}">${flecha} ${escapar(texto)}</span>`;
+  const simbolo = delta > 0 ? "▲" : "▼";
+  return `<span class="chip ${estado}">${simbolo} ${conSigno(delta)} ${escapar(resto)}</span>`;
 }
 
 /**
@@ -296,7 +358,7 @@ export function chipVarianza(delta, texto) {
  * @returns {string} el marcado del aviso.
  */
 export function avisoMadurez(decididaPct) {
-  return `<span class="aviso-madurez">Aún en evaluación: ${formatear(decididaPct, 0)} % con respuesta</span>`;
+  return `<span class="aviso-madurez">Aún en evaluación: ${porcentaje(decididaPct)} con respuesta</span>`;
 }
 
 /**

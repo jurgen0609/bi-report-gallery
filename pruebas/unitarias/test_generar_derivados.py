@@ -101,6 +101,19 @@ def test_el_riel_con_iconos_suma_la_cabecera_con_el_nombre_de_la_pagina():
     assert PATRON_COLOR_LITERAL.findall(str(tema["colores"])) == []
 
 
+def test_el_riel_ancho_con_iconos_suma_la_cabecera_y_conserva_los_filtros_en_el_riel():
+    direccion = ESTILO_PLANO["direccion"] | {"riel": "ancho-iconos"}
+    tokens = componer_estilo(RAIZ, ESTILO_PLANO | {"direccion": direccion})
+    tema = armar_tema_chrome(tokens, "operativo", "reportes/x/diseno/tokens.json")
+    geometria = tema["geometria"]
+    cabecera = geometria["rielAncho"]["cabecera"]
+    assert "rielCompacto" not in geometria
+    assert cabecera["titulo"]["y"] < cabecera["subtitulo"]["y"] <= geometria["cabecera"]["h"]
+    normal = componer_estilo(RAIZ, ESTILO_PLANO | {"direccion": direccion | {"riel": "ancho"}})
+    tema_normal = armar_tema_chrome(normal, "operativo", "reportes/x/diseno/tokens.json")
+    assert "cabecera" not in tema_normal["geometria"]["rielAncho"]
+
+
 def test_la_config_de_vega_toma_el_foco_de_los_tokens(tokens: dict):
     foco = tokens["color"]["claro"]["foco"]["$value"]
     assert armar_config_vega(tokens)["style"]["foco"]["stroke"] == foco

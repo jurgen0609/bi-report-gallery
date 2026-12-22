@@ -7,6 +7,8 @@
         "NombreAgencia": "Agencia CEN-01",
         "Zona": "Centro",
         "Monto": 0.8215,
+        "MontoMes": 7.7251,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -16,6 +18,8 @@
         "NombreAgencia": "Agencia CEN-02",
         "Zona": "Centro",
         "Monto": 2.8232,
+        "MontoMes": 6.7417,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -25,6 +29,8 @@
         "NombreAgencia": "Agencia CEN-03",
         "Zona": "Centro",
         "Monto": 0.4394,
+        "MontoMes": 2.8265,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -34,6 +40,8 @@
         "NombreAgencia": "Agencia CEN-04",
         "Zona": "Centro",
         "Monto": 3.9088,
+        "MontoMes": 23.0328,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -43,6 +51,8 @@
         "NombreAgencia": "Agencia CEN-05",
         "Zona": "Centro",
         "Monto": 1.3824,
+        "MontoMes": 6.9317,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -52,6 +62,8 @@
         "NombreAgencia": "Agencia CEN-06",
         "Zona": "Centro",
         "Monto": 0.9215,
+        "MontoMes": 8.5846,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -61,6 +73,8 @@
         "NombreAgencia": "Agencia CEN-07",
         "Zona": "Centro",
         "Monto": 2.3927,
+        "MontoMes": 20.3893,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -70,6 +84,8 @@
         "NombreAgencia": "Agencia CEN-08",
         "Zona": "Centro",
         "Monto": 1.3178,
+        "MontoMes": 9.5699,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -79,6 +95,8 @@
         "NombreAgencia": "Agencia CEN-09",
         "Zona": "Centro",
         "Monto": 1.0403,
+        "MontoMes": 3.9468,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -88,6 +106,8 @@
         "NombreAgencia": "Agencia CEN-10",
         "Zona": "Centro",
         "Monto": 5.0083,
+        "MontoMes": 12.6103,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -97,6 +117,8 @@
         "NombreAgencia": "Agencia CEN-11",
         "Zona": "Centro",
         "Monto": 3.8104,
+        "MontoMes": 12.6885,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -106,6 +128,8 @@
         "NombreAgencia": "Agencia CEN-12",
         "Zona": "Centro",
         "Monto": 5.2528,
+        "MontoMes": 29.9134,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -115,6 +139,8 @@
         "NombreAgencia": "Agencia LC-01",
         "Zona": "Lima Centro",
         "Monto": 5.9363,
+        "MontoMes": 15.8166,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -124,6 +150,8 @@
         "NombreAgencia": "Agencia LC-02",
         "Zona": "Lima Centro",
         "Monto": 1.4525,
+        "MontoMes": 9.309,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -133,6 +161,8 @@
         "NombreAgencia": "Agencia LC-03",
         "Zona": "Lima Centro",
         "Monto": 1.7827,
+        "MontoMes": 8.8682,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -142,6 +172,8 @@
         "NombreAgencia": "Agencia LC-04",
         "Zona": "Lima Centro",
         "Monto": 3.2859,
+        "MontoMes": 7.1788,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -151,6 +183,8 @@
         "NombreAgencia": "Agencia LC-05",
         "Zona": "Lima Centro",
         "Monto": 3.2651,
+        "MontoMes": 7.1882,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -160,6 +194,8 @@
         "NombreAgencia": "Agencia LC-06",
         "Zona": "Lima Centro",
         "Monto": 1.5934,
+        "MontoMes": 5.2622,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -169,6 +205,8 @@
         "NombreAgencia": "Agencia LC-07",
         "Zona": "Lima Centro",
         "Monto": 8.3505,
+        "MontoMes": 35.0951,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -178,6 +216,8 @@
         "NombreAgencia": "Agencia LC-08",
         "Zona": "Lima Centro",
         "Monto": 2.766,
+        "MontoMes": 12.3821,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -187,6 +227,8 @@
         "NombreAgencia": "Agencia LC-09",
         "Zona": "Lima Centro",
         "Monto": 2.4229,
+        "MontoMes": 13.9286,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -196,6 +238,8 @@
         "NombreAgencia": "Agencia LC-10",
         "Zona": "Lima Centro",
         "Monto": 3.0617,
+        "MontoMes": 17.9537,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -205,6 +249,8 @@
         "NombreAgencia": "Agencia LC-11",
         "Zona": "Lima Centro",
         "Monto": 2.2069,
+        "MontoMes": 11.4773,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -214,6 +260,8 @@
         "NombreAgencia": "Agencia LC-12",
         "Zona": "Lima Centro",
         "Monto": 3.212,
+        "MontoMes": 12.7543,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -223,6 +271,8 @@
         "NombreAgencia": "Agencia LC-13",
         "Zona": "Lima Centro",
         "Monto": 3.0898,
+        "MontoMes": 15.4445,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -232,6 +282,8 @@
         "NombreAgencia": "Agencia LC-14",
         "Zona": "Lima Centro",
         "Monto": 1.792,
+        "MontoMes": 4.9504,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -241,6 +293,8 @@
         "NombreAgencia": "Agencia LC-15",
         "Zona": "Lima Centro",
         "Monto": 13.6655,
+        "MontoMes": 50.1982,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -250,6 +304,8 @@
         "NombreAgencia": "Agencia LC-16",
         "Zona": "Lima Centro",
         "Monto": 2.8939,
+        "MontoMes": 16.9749,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -259,6 +315,8 @@
         "NombreAgencia": "Agencia LC-17",
         "Zona": "Lima Centro",
         "Monto": 4.7591,
+        "MontoMes": 16.9642,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -268,6 +326,8 @@
         "NombreAgencia": "Agencia LC-18",
         "Zona": "Lima Centro",
         "Monto": 2.4651,
+        "MontoMes": 10.6155,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -277,6 +337,8 @@
         "NombreAgencia": "Agencia LC-19",
         "Zona": "Lima Centro",
         "Monto": 5.4997,
+        "MontoMes": 28.798,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -286,6 +348,8 @@
         "NombreAgencia": "Agencia LC-20",
         "Zona": "Lima Centro",
         "Monto": 5.6985,
+        "MontoMes": 19.3746,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -295,6 +359,8 @@
         "NombreAgencia": "Agencia LC-21",
         "Zona": "Lima Centro",
         "Monto": 1.4105,
+        "MontoMes": 4.6108,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -304,6 +370,8 @@
         "NombreAgencia": "Agencia LC-22",
         "Zona": "Lima Centro",
         "Monto": 5.4208,
+        "MontoMes": 24.9701,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -313,6 +381,8 @@
         "NombreAgencia": "Agencia LC-23",
         "Zona": "Lima Centro",
         "Monto": 6.1235,
+        "MontoMes": 19.502,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -322,6 +392,8 @@
         "NombreAgencia": "Agencia LC-24",
         "Zona": "Lima Centro",
         "Monto": 6.5517,
+        "MontoMes": 25.6018,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -331,6 +403,8 @@
         "NombreAgencia": "Agencia LC-25",
         "Zona": "Lima Centro",
         "Monto": 8.2996,
+        "MontoMes": 24.6785,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -340,6 +414,8 @@
         "NombreAgencia": "Agencia LC-26",
         "Zona": "Lima Centro",
         "Monto": 3.0131,
+        "MontoMes": 12.251,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -349,6 +425,8 @@
         "NombreAgencia": "Agencia LN-01",
         "Zona": "Lima Norte",
         "Monto": 1.3306,
+        "MontoMes": 4.7079,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -358,6 +436,8 @@
         "NombreAgencia": "Agencia LN-02",
         "Zona": "Lima Norte",
         "Monto": 1.9801,
+        "MontoMes": 7.6708,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -367,6 +447,8 @@
         "NombreAgencia": "Agencia LN-03",
         "Zona": "Lima Norte",
         "Monto": 1.2108,
+        "MontoMes": 9.252,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -376,6 +458,8 @@
         "NombreAgencia": "Agencia LN-04",
         "Zona": "Lima Norte",
         "Monto": 4.8097,
+        "MontoMes": 32.0511,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -385,6 +469,8 @@
         "NombreAgencia": "Agencia LN-05",
         "Zona": "Lima Norte",
         "Monto": 4.984,
+        "MontoMes": 14.3976,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -394,6 +480,8 @@
         "NombreAgencia": "Agencia LN-06",
         "Zona": "Lima Norte",
         "Monto": 1.6509,
+        "MontoMes": 6.348,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -403,6 +491,8 @@
         "NombreAgencia": "Agencia LN-07",
         "Zona": "Lima Norte",
         "Monto": 3.1716,
+        "MontoMes": 23.7931,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -412,6 +502,8 @@
         "NombreAgencia": "Agencia LN-08",
         "Zona": "Lima Norte",
         "Monto": 1.5453,
+        "MontoMes": 5.3481,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -421,6 +513,8 @@
         "NombreAgencia": "Agencia LN-09",
         "Zona": "Lima Norte",
         "Monto": 1.9876,
+        "MontoMes": 8.1928,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -430,6 +524,8 @@
         "NombreAgencia": "Agencia LN-10",
         "Zona": "Lima Norte",
         "Monto": 0.8317,
+        "MontoMes": 5.2567,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -439,6 +535,8 @@
         "NombreAgencia": "Agencia LN-11",
         "Zona": "Lima Norte",
         "Monto": 0.8024,
+        "MontoMes": 6.0536,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -448,6 +546,8 @@
         "NombreAgencia": "Agencia LN-12",
         "Zona": "Lima Norte",
         "Monto": 1.5088,
+        "MontoMes": 7.7555,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -457,6 +557,8 @@
         "NombreAgencia": "Agencia LN-13",
         "Zona": "Lima Norte",
         "Monto": 1.8048,
+        "MontoMes": 3.9091,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -466,6 +568,8 @@
         "NombreAgencia": "Agencia LN-14",
         "Zona": "Lima Norte",
         "Monto": 0.899,
+        "MontoMes": 3.6324,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -475,6 +579,8 @@
         "NombreAgencia": "Agencia LN-15",
         "Zona": "Lima Norte",
         "Monto": 1.452,
+        "MontoMes": 11.4528,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -484,6 +590,8 @@
         "NombreAgencia": "Agencia LN-16",
         "Zona": "Lima Norte",
         "Monto": 1.1324,
+        "MontoMes": 8.3186,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -493,6 +601,8 @@
         "NombreAgencia": "Agencia LN-17",
         "Zona": "Lima Norte",
         "Monto": 8.471,
+        "MontoMes": 15.0648,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -502,6 +612,8 @@
         "NombreAgencia": "Agencia LN-18",
         "Zona": "Lima Norte",
         "Monto": 2.9918,
+        "MontoMes": 9.7534,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -511,6 +623,8 @@
         "NombreAgencia": "Agencia LN-19",
         "Zona": "Lima Norte",
         "Monto": 0.8136,
+        "MontoMes": 5.0531,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -520,6 +634,8 @@
         "NombreAgencia": "Agencia LN-20",
         "Zona": "Lima Norte",
         "Monto": 4.3924,
+        "MontoMes": 12.4854,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -529,6 +645,8 @@
         "NombreAgencia": "Agencia LN-21",
         "Zona": "Lima Norte",
         "Monto": 1.7074,
+        "MontoMes": 9.1176,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -538,6 +656,8 @@
         "NombreAgencia": "Agencia LN-22",
         "Zona": "Lima Norte",
         "Monto": 1.2394,
+        "MontoMes": 4.8805,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -547,6 +667,8 @@
         "NombreAgencia": "Agencia LSE-01",
         "Zona": "Lima Sur y Este",
         "Monto": 3.5197,
+        "MontoMes": 11.2223,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -556,6 +678,8 @@
         "NombreAgencia": "Agencia LSE-02",
         "Zona": "Lima Sur y Este",
         "Monto": 2.822,
+        "MontoMes": 8.1241,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -565,6 +689,8 @@
         "NombreAgencia": "Agencia LSE-03",
         "Zona": "Lima Sur y Este",
         "Monto": 4.5161,
+        "MontoMes": 15.2639,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -574,6 +700,8 @@
         "NombreAgencia": "Agencia LSE-04",
         "Zona": "Lima Sur y Este",
         "Monto": 1.0916,
+        "MontoMes": 6.244,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -583,6 +711,8 @@
         "NombreAgencia": "Agencia LSE-05",
         "Zona": "Lima Sur y Este",
         "Monto": 5.7918,
+        "MontoMes": 17.407,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -592,6 +722,8 @@
         "NombreAgencia": "Agencia LSE-06",
         "Zona": "Lima Sur y Este",
         "Monto": 1.1469,
+        "MontoMes": 8.2931,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -601,6 +733,8 @@
         "NombreAgencia": "Agencia LSE-07",
         "Zona": "Lima Sur y Este",
         "Monto": 4.3307,
+        "MontoMes": 10.4219,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -610,6 +744,8 @@
         "NombreAgencia": "Agencia LSE-08",
         "Zona": "Lima Sur y Este",
         "Monto": 4.0641,
+        "MontoMes": 19.082,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -619,6 +755,8 @@
         "NombreAgencia": "Agencia LSE-09",
         "Zona": "Lima Sur y Este",
         "Monto": 4.1529,
+        "MontoMes": 12.9795,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -628,6 +766,8 @@
         "NombreAgencia": "Agencia LSE-10",
         "Zona": "Lima Sur y Este",
         "Monto": 1.1988,
+        "MontoMes": 5.3469,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -637,6 +777,8 @@
         "NombreAgencia": "Agencia LSE-11",
         "Zona": "Lima Sur y Este",
         "Monto": 1.7941,
+        "MontoMes": 14.2207,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -646,6 +788,8 @@
         "NombreAgencia": "Agencia LSE-12",
         "Zona": "Lima Sur y Este",
         "Monto": 1.2908,
+        "MontoMes": 7.843,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -655,6 +799,8 @@
         "NombreAgencia": "Agencia LSE-13",
         "Zona": "Lima Sur y Este",
         "Monto": 5.5993,
+        "MontoMes": 19.6984,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -664,6 +810,8 @@
         "NombreAgencia": "Agencia LSE-14",
         "Zona": "Lima Sur y Este",
         "Monto": 1.3321,
+        "MontoMes": 5.8656,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -673,6 +821,8 @@
         "NombreAgencia": "Agencia LSE-15",
         "Zona": "Lima Sur y Este",
         "Monto": 0.9203,
+        "MontoMes": 5.7447,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -682,6 +832,8 @@
         "NombreAgencia": "Agencia LSE-16",
         "Zona": "Lima Sur y Este",
         "Monto": 0.5948,
+        "MontoMes": 2.6025,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -691,6 +843,8 @@
         "NombreAgencia": "Agencia LSE-17",
         "Zona": "Lima Sur y Este",
         "Monto": 4.8657,
+        "MontoMes": 11.0647,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -700,6 +854,8 @@
         "NombreAgencia": "Agencia LSE-18",
         "Zona": "Lima Sur y Este",
         "Monto": 0.9131,
+        "MontoMes": 4.5945,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -709,6 +865,8 @@
         "NombreAgencia": "Agencia LSE-19",
         "Zona": "Lima Sur y Este",
         "Monto": 3.0049,
+        "MontoMes": 10.2207,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -718,6 +876,8 @@
         "NombreAgencia": "Agencia LSE-20",
         "Zona": "Lima Sur y Este",
         "Monto": 1.0243,
+        "MontoMes": 5.5576,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -727,6 +887,8 @@
         "NombreAgencia": "Agencia LSE-21",
         "Zona": "Lima Sur y Este",
         "Monto": 4.958,
+        "MontoMes": 15.542,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -736,6 +898,8 @@
         "NombreAgencia": "Agencia LSE-22",
         "Zona": "Lima Sur y Este",
         "Monto": 3.7371,
+        "MontoMes": 11.7618,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -745,6 +909,8 @@
         "NombreAgencia": "Agencia LSE-23",
         "Zona": "Lima Sur y Este",
         "Monto": 2.6931,
+        "MontoMes": 8.3909,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -754,6 +920,8 @@
         "NombreAgencia": "Agencia LSE-24",
         "Zona": "Lima Sur y Este",
         "Monto": 1.8727,
+        "MontoMes": 12.0037,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -763,6 +931,8 @@
         "NombreAgencia": "Agencia NOR-01",
         "Zona": "Norte",
         "Monto": 1.0859,
+        "MontoMes": 3.3842,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -772,6 +942,8 @@
         "NombreAgencia": "Agencia NOR-02",
         "Zona": "Norte",
         "Monto": 1.7472,
+        "MontoMes": 10.6473,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -781,6 +953,8 @@
         "NombreAgencia": "Agencia NOR-03",
         "Zona": "Norte",
         "Monto": 3.642,
+        "MontoMes": 8.1167,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -790,6 +964,8 @@
         "NombreAgencia": "Agencia NOR-04",
         "Zona": "Norte",
         "Monto": 2.0625,
+        "MontoMes": 13.2195,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -799,6 +975,8 @@
         "NombreAgencia": "Agencia NOR-05",
         "Zona": "Norte",
         "Monto": 2.2308,
+        "MontoMes": 19.6049,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -808,6 +986,8 @@
         "NombreAgencia": "Agencia NOR-06",
         "Zona": "Norte",
         "Monto": 1.1899,
+        "MontoMes": 5.3366,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -817,6 +997,8 @@
         "NombreAgencia": "Agencia NOR-07",
         "Zona": "Norte",
         "Monto": 1.3995,
+        "MontoMes": 6.3995,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -826,6 +1008,8 @@
         "NombreAgencia": "Agencia NOR-08",
         "Zona": "Norte",
         "Monto": 2.3003,
+        "MontoMes": 10.6239,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -835,6 +1019,8 @@
         "NombreAgencia": "Agencia NOR-09",
         "Zona": "Norte",
         "Monto": 4.0265,
+        "MontoMes": 9.4059,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -844,6 +1030,8 @@
         "NombreAgencia": "Agencia NOR-10",
         "Zona": "Norte",
         "Monto": 0.9807,
+        "MontoMes": 12.0423,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -853,6 +1041,8 @@
         "NombreAgencia": "Agencia NOR-11",
         "Zona": "Norte",
         "Monto": 0.752,
+        "MontoMes": 2.9556,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -862,6 +1052,8 @@
         "NombreAgencia": "Agencia NOR-12",
         "Zona": "Norte",
         "Monto": 2.6016,
+        "MontoMes": 6.8946,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -871,6 +1063,8 @@
         "NombreAgencia": "Agencia NOR-13",
         "Zona": "Norte",
         "Monto": 11.4366,
+        "MontoMes": 39.5955,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -880,6 +1074,8 @@
         "NombreAgencia": "Agencia NOR-14",
         "Zona": "Norte",
         "Monto": 8.1901,
+        "MontoMes": 16.9998,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -889,6 +1085,8 @@
         "NombreAgencia": "Agencia NOR-15",
         "Zona": "Norte",
         "Monto": 5.1545,
+        "MontoMes": 11.3337,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -898,6 +1096,8 @@
         "NombreAgencia": "Agencia NOR-16",
         "Zona": "Norte",
         "Monto": 3.7243,
+        "MontoMes": 15.4092,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -907,6 +1107,8 @@
         "NombreAgencia": "Agencia NOR-17",
         "Zona": "Norte",
         "Monto": 1.158,
+        "MontoMes": 8.1776,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -916,6 +1118,8 @@
         "NombreAgencia": "Agencia NOR-18",
         "Zona": "Norte",
         "Monto": 4.6299,
+        "MontoMes": 23.8475,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -925,6 +1129,8 @@
         "NombreAgencia": "Agencia NOR-19",
         "Zona": "Norte",
         "Monto": 1.9749,
+        "MontoMes": 5.5989,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -934,6 +1140,8 @@
         "NombreAgencia": "Agencia NOR-20",
         "Zona": "Norte",
         "Monto": 3.0243,
+        "MontoMes": 19.8819,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -943,6 +1151,8 @@
         "NombreAgencia": "Agencia SUR-01",
         "Zona": "Sur",
         "Monto": 2.856,
+        "MontoMes": 12.9805,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -952,6 +1162,8 @@
         "NombreAgencia": "Agencia SUR-02",
         "Zona": "Sur",
         "Monto": 2.6638,
+        "MontoMes": 9.8505,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -961,6 +1173,8 @@
         "NombreAgencia": "Agencia SUR-03",
         "Zona": "Sur",
         "Monto": 4.6581,
+        "MontoMes": 10.1827,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -970,6 +1184,8 @@
         "NombreAgencia": "Agencia SUR-04",
         "Zona": "Sur",
         "Monto": 2.6449,
+        "MontoMes": 6.9348,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -979,6 +1195,8 @@
         "NombreAgencia": "Agencia SUR-05",
         "Zona": "Sur",
         "Monto": 5.7305,
+        "MontoMes": 30.2615,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -988,6 +1206,8 @@
         "NombreAgencia": "Agencia SUR-06",
         "Zona": "Sur",
         "Monto": 6.9121,
+        "MontoMes": 14.5285,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -997,6 +1217,8 @@
         "NombreAgencia": "Agencia SUR-07",
         "Zona": "Sur",
         "Monto": 2.1407,
+        "MontoMes": 8.1382,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1006,6 +1228,8 @@
         "NombreAgencia": "Agencia SUR-08",
         "Zona": "Sur",
         "Monto": 6.4676,
+        "MontoMes": 31.0205,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1015,6 +1239,8 @@
         "NombreAgencia": "Agencia SUR-09",
         "Zona": "Sur",
         "Monto": 4.0802,
+        "MontoMes": 12.3226,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1024,6 +1250,8 @@
         "NombreAgencia": "Agencia SUR-10",
         "Zona": "Sur",
         "Monto": 4.0259,
+        "MontoMes": 13.6471,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1033,6 +1261,8 @@
         "NombreAgencia": "Agencia SUR-11",
         "Zona": "Sur",
         "Monto": 0.6722,
+        "MontoMes": 12.0829,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1042,6 +1272,8 @@
         "NombreAgencia": "Agencia SUR-12",
         "Zona": "Sur",
         "Monto": 3.2315,
+        "MontoMes": 12.6095,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1051,6 +1283,8 @@
         "NombreAgencia": "Agencia SUR-13",
         "Zona": "Sur",
         "Monto": 2.3479,
+        "MontoMes": 5.8367,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1060,6 +1294,8 @@
         "NombreAgencia": "Agencia SUR-14",
         "Zona": "Sur",
         "Monto": 0.6511,
+        "MontoMes": 3.0003,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1069,6 +1305,8 @@
         "NombreAgencia": "Agencia SUR-15",
         "Zona": "Sur",
         "Monto": 3.6801,
+        "MontoMes": 14.0442,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1078,6 +1316,8 @@
         "NombreAgencia": "Agencia SUR-16",
         "Zona": "Sur",
         "Monto": 2.9138,
+        "MontoMes": 15.0434,
+        "MetaMes": null,
         "AvanceSemanaPct": null,
         "AvanceMesPct": null
       },
@@ -1087,6 +1327,8 @@
         "NombreAgencia": "Agencia CEN-01",
         "Zona": "Centro",
         "Monto": 0.9539,
+        "MontoMes": 8.8937,
+        "MetaMes": 11.484,
         "AvanceSemanaPct": 55.375595,
         "AvanceMesPct": 77.44427
       },
@@ -1096,6 +1338,8 @@
         "NombreAgencia": "Agencia CEN-02",
         "Zona": "Centro",
         "Monto": 0.5139,
+        "MontoMes": 12.857,
+        "MetaMes": 8.3295,
         "AvanceSemanaPct": 41.13092,
         "AvanceMesPct": 154.355003
       },
@@ -1105,6 +1349,8 @@
         "NombreAgencia": "Agencia CEN-03",
         "Zona": "Centro",
         "Monto": 0.6669,
+        "MontoMes": 4.9652,
+        "MetaMes": 3.3007,
         "AvanceSemanaPct": 134.6987,
         "AvanceMesPct": 150.428697
       },
@@ -1114,6 +1360,8 @@
         "NombreAgencia": "Agencia CEN-04",
         "Zona": "Centro",
         "Monto": 2.3951,
+        "MontoMes": 25.8821,
+        "MetaMes": 20.5984,
         "AvanceSemanaPct": 77.517348,
         "AvanceMesPct": 125.651021
       },
@@ -1123,6 +1371,8 @@
         "NombreAgencia": "Agencia CEN-05",
         "Zona": "Centro",
         "Monto": 0.7171,
+        "MontoMes": 12.4508,
+        "MetaMes": 12.019,
         "AvanceSemanaPct": 39.77591,
         "AvanceMesPct": 103.592645
       },
@@ -1132,6 +1382,8 @@
         "NombreAgencia": "Agencia CEN-06",
         "Zona": "Centro",
         "Monto": 1.2965,
+        "MontoMes": 8.1126,
+        "MetaMes": 13.8104,
         "AvanceSemanaPct": 62.585684,
         "AvanceMesPct": 58.742687
       },
@@ -1141,6 +1393,8 @@
         "NombreAgencia": "Agencia CEN-07",
         "Zona": "Centro",
         "Monto": 3.122,
+        "MontoMes": 15.7545,
+        "MetaMes": 20.463,
         "AvanceSemanaPct": 101.712033,
         "AvanceMesPct": 76.990177
       },
@@ -1150,6 +1404,8 @@
         "NombreAgencia": "Agencia CEN-08",
         "Zona": "Centro",
         "Monto": 3.4236,
+        "MontoMes": 13.0432,
+        "MetaMes": 28.8362,
         "AvanceSemanaPct": 79.150512,
         "AvanceMesPct": 45.232035
       },
@@ -1159,6 +1415,8 @@
         "NombreAgencia": "Agencia CEN-09",
         "Zona": "Centro",
         "Monto": 0.5666,
+        "MontoMes": 5.0347,
+        "MetaMes": 7.2229,
         "AvanceSemanaPct": 52.296631,
         "AvanceMesPct": 69.704689
       },
@@ -1168,6 +1426,8 @@
         "NombreAgencia": "Agencia CEN-10",
         "Zona": "Centro",
         "Monto": 1.4484,
+        "MontoMes": 9.5983,
+        "MetaMes": 6.7557,
         "AvanceSemanaPct": 142.931154,
         "AvanceMesPct": 142.077061
       },
@@ -1177,6 +1437,8 @@
         "NombreAgencia": "Agencia CEN-11",
         "Zona": "Centro",
         "Monto": 0.6958,
+        "MontoMes": 10.2266,
+        "MetaMes": 6.7834,
         "AvanceSemanaPct": 68.38262,
         "AvanceMesPct": 150.759206
       },
@@ -1186,6 +1448,8 @@
         "NombreAgencia": "Agencia CEN-12",
         "Zona": "Centro",
         "Monto": 5.3023,
+        "MontoMes": 25.2654,
+        "MetaMes": 25.8901,
         "AvanceSemanaPct": 136.533527,
         "AvanceMesPct": 97.587109
       },
@@ -1195,6 +1459,8 @@
         "NombreAgencia": "Agencia LC-01",
         "Zona": "Lima Centro",
         "Monto": 2.1495,
+        "MontoMes": 18.7627,
+        "MetaMes": 21.2312,
         "AvanceSemanaPct": 67.495007,
         "AvanceMesPct": 88.373243
       },
@@ -1204,6 +1470,8 @@
         "NombreAgencia": "Agencia LC-02",
         "Zona": "Lima Centro",
         "Monto": 1.652,
+        "MontoMes": 7.2435,
+        "MetaMes": 16.5364,
         "AvanceSemanaPct": 66.60055,
         "AvanceMesPct": 43.803367
       },
@@ -1213,6 +1481,8 @@
         "NombreAgencia": "Agencia LC-03",
         "Zona": "Lima Centro",
         "Monto": 1.3986,
+        "MontoMes": 18.1238,
+        "MetaMes": 11.9062,
         "AvanceSemanaPct": 78.31214,
         "AvanceMesPct": 152.221532
       },
@@ -1222,6 +1492,8 @@
         "NombreAgencia": "Agencia LC-04",
         "Zona": "Lima Centro",
         "Monto": 0.6273,
+        "MontoMes": 7.1699,
+        "MetaMes": 4.2572,
         "AvanceSemanaPct": 98.233581,
         "AvanceMesPct": 168.418209
       },
@@ -1231,6 +1503,8 @@
         "NombreAgencia": "Agencia LC-05",
         "Zona": "Lima Centro",
         "Monto": 2.3621,
+        "MontoMes": 8.3169,
+        "MetaMes": 6.4946,
         "AvanceSemanaPct": 242.468102,
         "AvanceMesPct": 128.058695
       },
@@ -1240,6 +1514,8 @@
         "NombreAgencia": "Agencia LC-06",
         "Zona": "Lima Centro",
         "Monto": 0.8868,
+        "MontoMes": 8.0005,
+        "MetaMes": 13.4282,
         "AvanceSemanaPct": 44.02675,
         "AvanceMesPct": 59.579839
       },
@@ -1249,6 +1525,8 @@
         "NombreAgencia": "Agencia LC-07",
         "Zona": "Lima Centro",
         "Monto": 5.5421,
+        "MontoMes": 34.5695,
+        "MetaMes": 50.1726,
         "AvanceSemanaPct": 73.64046,
         "AvanceMesPct": 68.901153
       },
@@ -1258,6 +1536,8 @@
         "NombreAgencia": "Agencia LC-08",
         "Zona": "Lima Centro",
         "Monto": 1.4654,
+        "MontoMes": 13.8793,
+        "MetaMes": 14.966,
         "AvanceSemanaPct": 65.27685,
         "AvanceMesPct": 92.738875
       },
@@ -1267,6 +1547,8 @@
         "NombreAgencia": "Agencia LC-09",
         "Zona": "Lima Centro",
         "Monto": 1.928,
+        "MontoMes": 11.5141,
+        "MetaMes": 13.8223,
         "AvanceSemanaPct": 92.98983,
         "AvanceMesPct": 83.300898
       },
@@ -1276,6 +1558,8 @@
         "NombreAgencia": "Agencia LC-10",
         "Zona": "Lima Centro",
         "Monto": 2.9447,
+        "MontoMes": 17.6221,
+        "MetaMes": 20.9112,
         "AvanceSemanaPct": 93.879516,
         "AvanceMesPct": 84.271108
       },
@@ -1285,6 +1569,8 @@
         "NombreAgencia": "Agencia LC-11",
         "Zona": "Lima Centro",
         "Monto": 1.7958,
+        "MontoMes": 19.5399,
+        "MetaMes": 13.9804,
         "AvanceSemanaPct": 85.634174,
         "AvanceMesPct": 139.766387
       },
@@ -1294,6 +1580,8 @@
         "NombreAgencia": "Agencia LC-12",
         "Zona": "Lima Centro",
         "Monto": 5.9821,
+        "MontoMes": 16.3562,
+        "MetaMes": 11.4417,
         "AvanceSemanaPct": 348.55543,
         "AvanceMesPct": 142.952533
       },
@@ -1303,6 +1591,8 @@
         "NombreAgencia": "Agencia LC-13",
         "Zona": "Lima Centro",
         "Monto": 8.7788,
+        "MontoMes": 25.829,
+        "MetaMes": 21.5125,
         "AvanceSemanaPct": 272.052683,
         "AvanceMesPct": 120.065078
       },
@@ -1312,6 +1602,8 @@
         "NombreAgencia": "Agencia LC-14",
         "Zona": "Lima Centro",
         "Monto": 0.4855,
+        "MontoMes": 9.9005,
+        "MetaMes": 4.2513,
         "AvanceSemanaPct": 76.133575,
         "AvanceMesPct": 232.881707
       },
@@ -1321,6 +1613,8 @@
         "NombreAgencia": "Agencia LC-15",
         "Zona": "Lima Centro",
         "Monto": 6.4285,
+        "MontoMes": 52.1053,
+        "MetaMes": 58.0506,
         "AvanceSemanaPct": 73.826397,
         "AvanceMesPct": 89.758418
       },
@@ -1330,6 +1624,8 @@
         "NombreAgencia": "Agencia LC-16",
         "Zona": "Lima Centro",
         "Monto": 1.2864,
+        "MontoMes": 9.4125,
+        "MetaMes": 10.1344,
         "AvanceSemanaPct": 84.622671,
         "AvanceMesPct": 92.876737
       },
@@ -1339,6 +1635,8 @@
         "NombreAgencia": "Agencia LC-17",
         "Zona": "Lima Centro",
         "Monto": 2.8965,
+        "MontoMes": 26.2043,
+        "MetaMes": 34.6912,
         "AvanceSemanaPct": 55.662531,
         "AvanceMesPct": 75.535871
       },
@@ -1348,6 +1646,8 @@
         "NombreAgencia": "Agencia LC-18",
         "Zona": "Lima Centro",
         "Monto": 1.172,
+        "MontoMes": 22.0158,
+        "MetaMes": 13.3273,
         "AvanceSemanaPct": 58.626529,
         "AvanceMesPct": 165.19325
       },
@@ -1357,6 +1657,8 @@
         "NombreAgencia": "Agencia LC-19",
         "Zona": "Lima Centro",
         "Monto": 4.2155,
+        "MontoMes": 24.6146,
+        "MetaMes": 30.6344,
         "AvanceSemanaPct": 91.737828,
         "AvanceMesPct": 80.349542
       },
@@ -1366,6 +1668,8 @@
         "NombreAgencia": "Agencia LC-20",
         "Zona": "Lima Centro",
         "Monto": 3.4147,
+        "MontoMes": 31.6709,
+        "MetaMes": 20.6252,
         "AvanceSemanaPct": 110.373071,
         "AvanceMesPct": 153.55439
       },
@@ -1375,6 +1679,8 @@
         "NombreAgencia": "Agencia LC-21",
         "Zona": "Lima Centro",
         "Monto": 1.3166,
+        "MontoMes": 6.2984,
+        "MetaMes": 16.3936,
         "AvanceSemanaPct": 53.541219,
         "AvanceMesPct": 38.419871
       },
@@ -1384,6 +1690,8 @@
         "NombreAgencia": "Agencia LC-22",
         "Zona": "Lima Centro",
         "Monto": 4.2502,
+        "MontoMes": 25.3729,
+        "MetaMes": 29.3076,
         "AvanceSemanaPct": 96.68027,
         "AvanceMesPct": 86.574472
       },
@@ -1393,6 +1701,8 @@
         "NombreAgencia": "Agencia LC-23",
         "Zona": "Lima Centro",
         "Monto": 2.0557,
+        "MontoMes": 16.9919,
+        "MetaMes": 18.3144,
         "AvanceSemanaPct": 74.830006,
         "AvanceMesPct": 92.778906
       },
@@ -1402,6 +1712,8 @@
         "NombreAgencia": "Agencia LC-24",
         "Zona": "Lima Centro",
         "Monto": 6.1271,
+        "MontoMes": 37.8207,
+        "MetaMes": 34.1734,
         "AvanceSemanaPct": 119.529615,
         "AvanceMesPct": 110.672921
       },
@@ -1411,6 +1723,8 @@
         "NombreAgencia": "Agencia LC-25",
         "Zona": "Lima Centro",
         "Monto": 3.0717,
+        "MontoMes": 19.0387,
+        "MetaMes": 24.6787,
         "AvanceSemanaPct": 82.978439,
         "AvanceMesPct": 77.146284
       },
@@ -1420,6 +1734,8 @@
         "NombreAgencia": "Agencia LC-26",
         "Zona": "Lima Centro",
         "Monto": 0.9428,
+        "MontoMes": 9.1647,
+        "MetaMes": 16.7425,
         "AvanceSemanaPct": 37.541188,
         "AvanceMesPct": 54.739137
       },
@@ -1429,6 +1745,8 @@
         "NombreAgencia": "Agencia LN-01",
         "Zona": "Lima Norte",
         "Monto": 1.1398,
+        "MontoMes": 6.7095,
+        "MetaMes": 7.8843,
         "AvanceSemanaPct": 96.377188,
         "AvanceMesPct": 85.099502
       },
@@ -1438,6 +1756,8 @@
         "NombreAgencia": "Agencia LN-02",
         "Zona": "Lima Norte",
         "Monto": 0.6526,
+        "MontoMes": 8.8952,
+        "MetaMes": 8.1923,
         "AvanceSemanaPct": 53.106779,
         "AvanceMesPct": 108.580008
       },
@@ -1447,6 +1767,8 @@
         "NombreAgencia": "Agencia LN-03",
         "Zona": "Lima Norte",
         "Monto": 0.9742,
+        "MontoMes": 8.8496,
+        "MetaMes": 10.6734,
         "AvanceSemanaPct": 60.849089,
         "AvanceMesPct": 82.912661
       },
@@ -1456,6 +1778,8 @@
         "NombreAgencia": "Agencia LN-04",
         "Zona": "Lima Norte",
         "Monto": 4.0348,
+        "MontoMes": 31.0396,
+        "MetaMes": 29.7854,
         "AvanceSemanaPct": 90.308227,
         "AvanceMesPct": 104.210788
       },
@@ -1465,6 +1789,8 @@
         "NombreAgencia": "Agencia LN-05",
         "Zona": "Lima Norte",
         "Monto": 2.3974,
+        "MontoMes": 16.1206,
+        "MetaMes": 18.4912,
         "AvanceSemanaPct": 86.433907,
         "AvanceMesPct": 87.179848
       },
@@ -1474,6 +1800,8 @@
         "NombreAgencia": "Agencia LN-06",
         "Zona": "Lima Norte",
         "Monto": 1.1548,
+        "MontoMes": 7.7604,
+        "MetaMes": 10.6361,
         "AvanceSemanaPct": 72.382421,
         "AvanceMesPct": 72.962834
       },
@@ -1483,6 +1811,8 @@
         "NombreAgencia": "Agencia LN-07",
         "Zona": "Lima Norte",
         "Monto": 4.0697,
+        "MontoMes": 24.7896,
+        "MetaMes": 23.2847,
         "AvanceSemanaPct": 116.520004,
         "AvanceMesPct": 106.463042
       },
@@ -1492,6 +1822,8 @@
         "NombreAgencia": "Agencia LN-08",
         "Zona": "Lima Norte",
         "Monto": 0.771,
+        "MontoMes": 8.0822,
+        "MetaMes": 8.7126,
         "AvanceSemanaPct": 58.995019,
         "AvanceMesPct": 92.764502
       },
@@ -1501,6 +1833,8 @@
         "NombreAgencia": "Agencia LN-09",
         "Zona": "Lima Norte",
         "Monto": 1.3254,
+        "MontoMes": 10.6829,
+        "MetaMes": 12.5035,
         "AvanceSemanaPct": 70.668213,
         "AvanceMesPct": 85.439277
       },
@@ -1510,6 +1844,8 @@
         "NombreAgencia": "Agencia LN-10",
         "Zona": "Lima Norte",
         "Monto": 0.3762,
+        "MontoMes": 3.1326,
+        "MetaMes": 4.5431,
         "AvanceSemanaPct": 55.204596,
         "AvanceMesPct": 68.952918
       },
@@ -1519,6 +1855,8 @@
         "NombreAgencia": "Agencia LN-11",
         "Zona": "Lima Norte",
         "Monto": 0.9319,
+        "MontoMes": 5.2218,
+        "MetaMes": 9.2951,
         "AvanceSemanaPct": 66.838083,
         "AvanceMesPct": 56.177986
       },
@@ -1528,6 +1866,8 @@
         "NombreAgencia": "Agencia LN-12",
         "Zona": "Lima Norte",
         "Monto": 0.7696,
+        "MontoMes": 8.5199,
+        "MetaMes": 14.5675,
         "AvanceSemanaPct": 35.219953,
         "AvanceMesPct": 58.48567
       },
@@ -1537,6 +1877,8 @@
         "NombreAgencia": "Agencia LN-13",
         "Zona": "Lima Norte",
         "Monto": 0.3441,
+        "MontoMes": 6.2093,
+        "MetaMes": 9.9722,
         "AvanceSemanaPct": 23.003951,
         "AvanceMesPct": 62.2661
       },
@@ -1546,6 +1888,8 @@
         "NombreAgencia": "Agencia LN-14",
         "Zona": "Lima Norte",
         "Monto": 0.6915,
+        "MontoMes": 8.4728,
+        "MetaMes": 6.3793,
         "AvanceSemanaPct": 72.264982,
         "AvanceMesPct": 132.81708
       },
@@ -1555,6 +1899,8 @@
         "NombreAgencia": "Agencia LN-15",
         "Zona": "Lima Norte",
         "Monto": 1.1817,
+        "MontoMes": 14.3282,
+        "MetaMes": 14.2372,
         "AvanceSemanaPct": 55.333914,
         "AvanceMesPct": 100.639171
       },
@@ -1564,6 +1910,8 @@
         "NombreAgencia": "Agencia LN-16",
         "Zona": "Lima Norte",
         "Monto": 1.9841,
+        "MontoMes": 10.018,
+        "MetaMes": 5.1565,
         "AvanceSemanaPct": 256.517664,
         "AvanceMesPct": 194.279065
       },
@@ -1573,6 +1921,8 @@
         "NombreAgencia": "Agencia LN-17",
         "Zona": "Lima Norte",
         "Monto": 1.4108,
+        "MontoMes": 15.3165,
+        "MetaMes": 10.5238,
         "AvanceSemanaPct": 89.372027,
         "AvanceMesPct": 145.541534
       },
@@ -1582,6 +1932,8 @@
         "NombreAgencia": "Agencia LN-18",
         "Zona": "Lima Norte",
         "Monto": 2.2258,
+        "MontoMes": 10.757,
+        "MetaMes": 8.5148,
         "AvanceSemanaPct": 174.269116,
         "AvanceMesPct": 126.332973
       },
@@ -1591,6 +1943,8 @@
         "NombreAgencia": "Agencia LN-19",
         "Zona": "Lima Norte",
         "Monto": 0.6533,
+        "MontoMes": 4.9551,
+        "MetaMes": 5.1703,
         "AvanceSemanaPct": 84.237536,
         "AvanceMesPct": 95.837766
       },
@@ -1600,6 +1954,8 @@
         "NombreAgencia": "Agencia LN-20",
         "Zona": "Lima Norte",
         "Monto": 2.433,
+        "MontoMes": 12.3573,
+        "MetaMes": 16.3726,
         "AvanceSemanaPct": 99.067955,
         "AvanceMesPct": 75.47549
       },
@@ -1609,6 +1965,8 @@
         "NombreAgencia": "Agencia LN-21",
         "Zona": "Lima Norte",
         "Monto": 1.2615,
+        "MontoMes": 14.7207,
+        "MetaMes": 8.7461,
         "AvanceSemanaPct": 96.157144,
         "AvanceMesPct": 168.31159
       },
@@ -1618,6 +1976,8 @@
         "NombreAgencia": "Agencia LN-22",
         "Zona": "Lima Norte",
         "Monto": 0.5724,
+        "MontoMes": 7.2557,
+        "MetaMes": 5.5089,
         "AvanceSemanaPct": 69.269727,
         "AvanceMesPct": 131.70869
       },
@@ -1627,6 +1987,8 @@
         "NombreAgencia": "Agencia LSE-01",
         "Zona": "Lima Sur y Este",
         "Monto": 0.8916,
+        "MontoMes": 16.8828,
+        "MetaMes": 23.4483,
         "AvanceSemanaPct": 25.349386,
         "AvanceMesPct": 72.000102
       },
@@ -1636,6 +1998,8 @@
         "NombreAgencia": "Agencia LSE-02",
         "Zona": "Lima Sur y Este",
         "Monto": 0.5753,
+        "MontoMes": 5.172,
+        "MetaMes": 11.1736,
         "AvanceSemanaPct": 34.324956,
         "AvanceMesPct": 46.287678
       },
@@ -1645,6 +2009,8 @@
         "NombreAgencia": "Agencia LSE-03",
         "Zona": "Lima Sur y Este",
         "Monto": 2.9291,
+        "MontoMes": 17.3729,
+        "MetaMes": 22.6195,
         "AvanceSemanaPct": 86.329642,
         "AvanceMesPct": 76.804969
       },
@@ -1654,6 +2020,8 @@
         "NombreAgencia": "Agencia LSE-04",
         "Zona": "Lima Sur y Este",
         "Monto": 0.6265,
+        "MontoMes": 6.1173,
+        "MetaMes": 6.2286,
         "AvanceSemanaPct": 67.056267,
         "AvanceMesPct": 98.213082
       },
@@ -1663,6 +2031,8 @@
         "NombreAgencia": "Agencia LSE-05",
         "Zona": "Lima Sur y Este",
         "Monto": 1.7994,
+        "MontoMes": 19.211,
+        "MetaMes": 21.7503,
         "AvanceSemanaPct": 55.153262,
         "AvanceMesPct": 88.325219
       },
@@ -1672,6 +2042,8 @@
         "NombreAgencia": "Agencia LSE-06",
         "Zona": "Lima Sur y Este",
         "Monto": 1.1744,
+        "MontoMes": 7.2692,
+        "MetaMes": 13.2059,
         "AvanceSemanaPct": 59.286632,
         "AvanceMesPct": 55.045093
       },
@@ -1681,6 +2053,8 @@
         "NombreAgencia": "Agencia LSE-07",
         "Zona": "Lima Sur y Este",
         "Monto": 0.5122,
+        "MontoMes": 4.4693,
+        "MetaMes": 6.3584,
         "AvanceSemanaPct": 53.703238,
         "AvanceMesPct": 70.289696
       },
@@ -1690,6 +2064,8 @@
         "NombreAgencia": "Agencia LSE-08",
         "Zona": "Lima Sur y Este",
         "Monto": 4.5371,
+        "MontoMes": 28.5161,
+        "MetaMes": 32.2825,
         "AvanceSemanaPct": 93.695759,
         "AvanceMesPct": 88.332998
       },
@@ -1699,6 +2075,8 @@
         "NombreAgencia": "Agencia LSE-09",
         "Zona": "Lima Sur y Este",
         "Monto": 1.2129,
+        "MontoMes": 15.8025,
+        "MetaMes": 13.9332,
         "AvanceSemanaPct": 58.034048,
         "AvanceMesPct": 113.416157
       },
@@ -1708,6 +2086,8 @@
         "NombreAgencia": "Agencia LSE-10",
         "Zona": "Lima Sur y Este",
         "Monto": 0.5921,
+        "MontoMes": 6.9095,
+        "MetaMes": 5.5835,
         "AvanceSemanaPct": 70.696397,
         "AvanceMesPct": 123.748545
       },
@@ -1717,6 +2097,8 @@
         "NombreAgencia": "Agencia LSE-11",
         "Zona": "Lima Sur y Este",
         "Monto": 2.7395,
+        "MontoMes": 12.0792,
+        "MetaMes": 15.5397,
         "AvanceSemanaPct": 117.526936,
         "AvanceMesPct": 77.73123
       },
@@ -1726,6 +2108,8 @@
         "NombreAgencia": "Agencia LSE-12",
         "Zona": "Lima Sur y Este",
         "Monto": 1.0677,
+        "MontoMes": 10.4729,
+        "MetaMes": 9.1143,
         "AvanceSemanaPct": 78.097056,
         "AvanceMesPct": 114.906246
       },
@@ -1735,6 +2119,8 @@
         "NombreAgencia": "Agencia LSE-13",
         "Zona": "Lima Sur y Este",
         "Monto": 1.9017,
+        "MontoMes": 14.5965,
+        "MetaMes": 12.9806,
         "AvanceSemanaPct": 97.668829,
         "AvanceMesPct": 112.448577
       },
@@ -1744,6 +2130,8 @@
         "NombreAgencia": "Agencia LSE-14",
         "Zona": "Lima Sur y Este",
         "Monto": 0.7399,
+        "MontoMes": 9.776,
+        "MetaMes": 14.4462,
         "AvanceSemanaPct": 34.145081,
         "AvanceMesPct": 67.671775
       },
@@ -1753,6 +2141,8 @@
         "NombreAgencia": "Agencia LSE-15",
         "Zona": "Lima Sur y Este",
         "Monto": 0.4105,
+        "MontoMes": 3.2528,
+        "MetaMes": 4.0098,
         "AvanceSemanaPct": 68.249456,
         "AvanceMesPct": 81.121253
       },
@@ -1762,6 +2152,8 @@
         "NombreAgencia": "Agencia LSE-16",
         "Zona": "Lima Sur y Este",
         "Monto": 1.0485,
+        "MontoMes": 3.897,
+        "MetaMes": 4.9289,
         "AvanceSemanaPct": 141.816633,
         "AvanceMesPct": 79.064294
       },
@@ -1771,6 +2163,8 @@
         "NombreAgencia": "Agencia LSE-17",
         "Zona": "Lima Sur y Este",
         "Monto": 2.717,
+        "MontoMes": 10.1756,
+        "MetaMes": 12.0853,
         "AvanceSemanaPct": 149.879054,
         "AvanceMesPct": 84.198158
       },
@@ -1780,6 +2174,8 @@
         "NombreAgencia": "Agencia LSE-18",
         "Zona": "Lima Sur y Este",
         "Monto": 1.1673,
+        "MontoMes": 6.4646,
+        "MetaMes": 6.4511,
         "AvanceSemanaPct": 120.63059,
         "AvanceMesPct": 100.209267
       },
@@ -1789,6 +2185,8 @@
         "NombreAgencia": "Agencia LSE-19",
         "Zona": "Lima Sur y Este",
         "Monto": 5.9711,
+        "MontoMes": 17.2911,
+        "MetaMes": 21.9825,
         "AvanceSemanaPct": 181.08647,
         "AvanceMesPct": 78.658478
       },
@@ -1798,6 +2196,8 @@
         "NombreAgencia": "Agencia LSE-20",
         "Zona": "Lima Sur y Este",
         "Monto": 0.9297,
+        "MontoMes": 5.7876,
+        "MetaMes": 13.4519,
         "AvanceSemanaPct": 46.075276,
         "AvanceMesPct": 43.024405
       },
@@ -1807,6 +2207,8 @@
         "NombreAgencia": "Agencia LSE-21",
         "Zona": "Lima Sur y Este",
         "Monto": 1.3829,
+        "MontoMes": 19.0765,
+        "MetaMes": 16.943,
         "AvanceSemanaPct": 54.413819,
         "AvanceMesPct": 112.592221
       },
@@ -1816,6 +2218,8 @@
         "NombreAgencia": "Agencia LSE-22",
         "Zona": "Lima Sur y Este",
         "Monto": 2.2394,
+        "MontoMes": 15.5474,
+        "MetaMes": 10.9553,
         "AvanceSemanaPct": 136.274984,
         "AvanceMesPct": 141.916698
       },
@@ -1825,6 +2229,8 @@
         "NombreAgencia": "Agencia LSE-23",
         "Zona": "Lima Sur y Este",
         "Monto": 1.0949,
+        "MontoMes": 13.5399,
+        "MetaMes": 21.0461,
         "AvanceSemanaPct": 34.682594,
         "AvanceMesPct": 64.334485
       },
@@ -1834,6 +2240,8 @@
         "NombreAgencia": "Agencia LSE-24",
         "Zona": "Lima Sur y Este",
         "Monto": 0.9182,
+        "MontoMes": 15.6201,
+        "MetaMes": 10.5587,
         "AvanceSemanaPct": 57.974309,
         "AvanceMesPct": 147.935825
       },
@@ -1843,6 +2251,8 @@
         "NombreAgencia": "Agencia NOR-01",
         "Zona": "Norte",
         "Monto": 0.5027,
+        "MontoMes": 13.1585,
+        "MetaMes": 8.0023,
         "AvanceSemanaPct": 41.879626,
         "AvanceMesPct": 164.433975
       },
@@ -1852,6 +2262,8 @@
         "NombreAgencia": "Agencia NOR-02",
         "Zona": "Norte",
         "Monto": 0.9161,
+        "MontoMes": 8.435,
+        "MetaMes": 7.0632,
         "AvanceSemanaPct": 86.466946,
         "AvanceMesPct": 119.421792
       },
@@ -1861,6 +2273,8 @@
         "NombreAgencia": "Agencia NOR-03",
         "Zona": "Norte",
         "Monto": 0.6953,
+        "MontoMes": 8.9825,
+        "MetaMes": 10.5301,
         "AvanceSemanaPct": 44.019842,
         "AvanceMesPct": 85.303084
       },
@@ -1870,6 +2284,8 @@
         "NombreAgencia": "Agencia NOR-04",
         "Zona": "Norte",
         "Monto": 1.3101,
+        "MontoMes": 13.6207,
+        "MetaMes": 17.4276,
         "AvanceSemanaPct": 50.115908,
         "AvanceMesPct": 78.155914
       },
@@ -1879,6 +2295,8 @@
         "NombreAgencia": "Agencia NOR-05",
         "Zona": "Norte",
         "Monto": 0.8677,
+        "MontoMes": 17.3366,
+        "MetaMes": 14.3606,
         "AvanceSemanaPct": 40.281511,
         "AvanceMesPct": 120.723368
       },
@@ -1888,6 +2306,8 @@
         "NombreAgencia": "Agencia NOR-06",
         "Zona": "Norte",
         "Monto": 0.7017,
+        "MontoMes": 9.429,
+        "MetaMes": 8.1779,
         "AvanceSemanaPct": 57.202949,
         "AvanceMesPct": 115.298549
       },
@@ -1897,6 +2317,8 @@
         "NombreAgencia": "Agencia NOR-07",
         "Zona": "Norte",
         "Monto": 1.8665,
+        "MontoMes": 8.6025,
+        "MetaMes": 10.0939,
         "AvanceSemanaPct": 123.275774,
         "AvanceMesPct": 85.22474
       },
@@ -1906,6 +2328,8 @@
         "NombreAgencia": "Agencia NOR-08",
         "Zona": "Norte",
         "Monto": 2.8486,
+        "MontoMes": 14.2067,
+        "MetaMes": 9.767,
         "AvanceSemanaPct": 194.43705,
         "AvanceMesPct": 145.456128
       },
@@ -1915,6 +2339,8 @@
         "NombreAgencia": "Agencia NOR-09",
         "Zona": "Norte",
         "Monto": 2.6748,
+        "MontoMes": 13.7075,
+        "MetaMes": 34.3657,
         "AvanceSemanaPct": 51.888947,
         "AvanceMesPct": 39.887155
       },
@@ -1924,6 +2350,8 @@
         "NombreAgencia": "Agencia NOR-10",
         "Zona": "Norte",
         "Monto": 0.7553,
+        "MontoMes": 13.7298,
+        "MetaMes": 11.9711,
         "AvanceSemanaPct": 42.062411,
         "AvanceMesPct": 114.691215
       },
@@ -1933,6 +2361,8 @@
         "NombreAgencia": "Agencia NOR-11",
         "Zona": "Norte",
         "Monto": 0.4487,
+        "MontoMes": 5.7821,
+        "MetaMes": 4.923,
         "AvanceSemanaPct": 60.762408,
         "AvanceMesPct": 117.450741
       },
@@ -1942,6 +2372,8 @@
         "NombreAgencia": "Agencia NOR-12",
         "Zona": "Norte",
         "Monto": 0.4222,
+        "MontoMes": 3.6809,
+        "MetaMes": 4.2682,
         "AvanceSemanaPct": 65.945051,
         "AvanceMesPct": 86.240101
       },
@@ -1951,6 +2383,8 @@
         "NombreAgencia": "Agencia NOR-13",
         "Zona": "Norte",
         "Monto": 5.7137,
+        "MontoMes": 42.6599,
+        "MetaMes": 39.9501,
         "AvanceSemanaPct": 95.347279,
         "AvanceMesPct": 106.782962
       },
@@ -1960,6 +2394,8 @@
         "NombreAgencia": "Agencia NOR-14",
         "Zona": "Norte",
         "Monto": 1.5006,
+        "MontoMes": 19.6303,
+        "MetaMes": 27.411,
         "AvanceSemanaPct": 36.496297,
         "AvanceMesPct": 71.61468
       },
@@ -1969,6 +2405,8 @@
         "NombreAgencia": "Agencia NOR-15",
         "Zona": "Norte",
         "Monto": 3.5256,
+        "MontoMes": 16.3375,
+        "MetaMes": 16.9738,
         "AvanceSemanaPct": 138.472234,
         "AvanceMesPct": 96.251281
       },
@@ -1978,6 +2416,8 @@
         "NombreAgencia": "Agencia NOR-16",
         "Zona": "Norte",
         "Monto": 1.8145,
+        "MontoMes": 13.4456,
+        "MetaMes": 33.4883,
         "AvanceSemanaPct": 36.122069,
         "AvanceMesPct": 40.150142
       },
@@ -1987,6 +2427,8 @@
         "NombreAgencia": "Agencia NOR-17",
         "Zona": "Norte",
         "Monto": 1.2667,
+        "MontoMes": 11.8115,
+        "MetaMes": 8.0367,
         "AvanceSemanaPct": 105.076296,
         "AvanceMesPct": 146.969527
       },
@@ -1996,6 +2438,8 @@
         "NombreAgencia": "Agencia NOR-18",
         "Zona": "Norte",
         "Monto": 3.3397,
+        "MontoMes": 28.6931,
+        "MetaMes": 34.2612,
         "AvanceSemanaPct": 64.985075,
         "AvanceMesPct": 83.748088
       },
@@ -2005,6 +2449,8 @@
         "NombreAgencia": "Agencia NOR-19",
         "Zona": "Norte",
         "Monto": 1.444,
+        "MontoMes": 6.4143,
+        "MetaMes": 23.3218,
         "AvanceSemanaPct": 41.277546,
         "AvanceMesPct": 27.503452
       },
@@ -2014,6 +2460,8 @@
         "NombreAgencia": "Agencia NOR-20",
         "Zona": "Norte",
         "Monto": 1.459,
+        "MontoMes": 19.7573,
+        "MetaMes": 19.9068,
         "AvanceSemanaPct": 48.861026,
         "AvanceMesPct": 99.249
       },
@@ -2023,6 +2471,8 @@
         "NombreAgencia": "Agencia SUR-01",
         "Zona": "Sur",
         "Monto": 2.7974,
+        "MontoMes": 15.2986,
+        "MetaMes": 17.5727,
         "AvanceSemanaPct": 106.126738,
         "AvanceMesPct": 87.058904
       },
@@ -2032,6 +2482,8 @@
         "NombreAgencia": "Agencia SUR-02",
         "Zona": "Sur",
         "Monto": 1.2999,
+        "MontoMes": 11.6358,
+        "MetaMes": 12.198,
         "AvanceSemanaPct": 71.044434,
         "AvanceMesPct": 95.391048
       },
@@ -2041,6 +2493,8 @@
         "NombreAgencia": "Agencia SUR-03",
         "Zona": "Sur",
         "Monto": 1.2062,
+        "MontoMes": 5.8408,
+        "MetaMes": 6.5649,
         "AvanceSemanaPct": 122.489807,
         "AvanceMesPct": 88.970129
       },
@@ -2050,6 +2504,8 @@
         "NombreAgencia": "Agencia SUR-04",
         "Zona": "Sur",
         "Monto": 1.2099,
+        "MontoMes": 6.4266,
+        "MetaMes": 6.0944,
         "AvanceSemanaPct": 132.351011,
         "AvanceMesPct": 105.450906
       },
@@ -2059,6 +2515,8 @@
         "NombreAgencia": "Agencia SUR-05",
         "Zona": "Sur",
         "Monto": 5.1165,
+        "MontoMes": 26.9257,
+        "MetaMes": 34.264,
         "AvanceSemanaPct": 99.550549,
         "AvanceMesPct": 78.583061
       },
@@ -2068,6 +2526,8 @@
         "NombreAgencia": "Agencia SUR-06",
         "Zona": "Sur",
         "Monto": 2.3844,
+        "MontoMes": 12.4378,
+        "MetaMes": 9.0796,
         "AvanceSemanaPct": 175.073792,
         "AvanceMesPct": 136.986211
       },
@@ -2077,6 +2537,8 @@
         "NombreAgencia": "Agencia SUR-07",
         "Zona": "Sur",
         "Monto": 0.9478,
+        "MontoMes": 12.8231,
+        "MetaMes": 10.5757,
         "AvanceSemanaPct": 59.74703,
         "AvanceMesPct": 121.250603
       },
@@ -2086,6 +2548,8 @@
         "NombreAgencia": "Agencia SUR-08",
         "Zona": "Sur",
         "Monto": 4.2386,
+        "MontoMes": 33.2759,
+        "MetaMes": 38.5546,
         "AvanceSemanaPct": 73.29173,
         "AvanceMesPct": 86.308508
       },
@@ -2095,6 +2559,8 @@
         "NombreAgencia": "Agencia SUR-09",
         "Zona": "Sur",
         "Monto": 1.1912,
+        "MontoMes": 13.0245,
+        "MetaMes": 14.3355,
         "AvanceSemanaPct": 55.396277,
         "AvanceMesPct": 90.854871
       },
@@ -2104,6 +2570,8 @@
         "NombreAgencia": "Agencia SUR-10",
         "Zona": "Sur",
         "Monto": 2.3364,
+        "MontoMes": 15.5976,
+        "MetaMes": 17.8696,
         "AvanceSemanaPct": 87.164794,
         "AvanceMesPct": 87.28567
       },
@@ -2113,6 +2581,8 @@
         "NombreAgencia": "Agencia SUR-11",
         "Zona": "Sur",
         "Monto": 0.4456,
+        "MontoMes": 6.9462,
+        "MetaMes": 9.7254,
         "AvanceSemanaPct": 30.545445,
         "AvanceMesPct": 71.423283
       },
@@ -2122,6 +2592,8 @@
         "NombreAgencia": "Agencia SUR-12",
         "Zona": "Sur",
         "Monto": 1.7494,
+        "MontoMes": 12.726,
+        "MetaMes": 8.8243,
         "AvanceSemanaPct": 132.165346,
         "AvanceMesPct": 144.215405
       },
@@ -2131,6 +2603,8 @@
         "NombreAgencia": "Agencia SUR-13",
         "Zona": "Sur",
         "Monto": 0.7303,
+        "MontoMes": 7.6251,
+        "MetaMes": 7.5322,
         "AvanceSemanaPct": 64.638043,
         "AvanceMesPct": 101.233371
       },
@@ -2140,6 +2614,8 @@
         "NombreAgencia": "Agencia SUR-14",
         "Zona": "Sur",
         "Monto": 0.9394,
+        "MontoMes": 5.0652,
+        "MetaMes": 6.9953,
         "AvanceSemanaPct": 89.526778,
         "AvanceMesPct": 72.408617
       },
@@ -2149,6 +2625,8 @@
         "NombreAgencia": "Agencia SUR-15",
         "Zona": "Sur",
         "Monto": 0.6052,
+        "MontoMes": 8.5732,
+        "MetaMes": 4.4214,
         "AvanceSemanaPct": 91.253148,
         "AvanceMesPct": 193.902384
       },
@@ -2158,6 +2636,8 @@
         "NombreAgencia": "Agencia SUR-16",
         "Zona": "Sur",
         "Monto": 2.5295,
+        "MontoMes": 25.5582,
+        "MetaMes": 17.9653,
         "AvanceSemanaPct": 93.866138,
         "AvanceMesPct": 142.264254
       },
@@ -2167,6 +2647,8 @@
         "NombreAgencia": "Agencia CEN-01",
         "Zona": "Centro",
         "Monto": 2.0067,
+        "MontoMes": 6.1966,
+        "MetaMes": 7.734615,
         "AvanceSemanaPct": 98.588747,
         "AvanceMesPct": 80.115171
       },
@@ -2176,6 +2658,8 @@
         "NombreAgencia": "Agencia CEN-02",
         "Zona": "Centro",
         "Monto": 2.8825,
+        "MontoMes": 10.2222,
+        "MetaMes": 6.58141,
         "AvanceSemanaPct": 166.430902,
         "AvanceMesPct": 155.319301
       },
@@ -2185,6 +2669,8 @@
         "NombreAgencia": "Agencia CEN-03",
         "Zona": "Centro",
         "Monto": 0.9067,
+        "MontoMes": 4.9189,
+        "MetaMes": 7.228075,
         "AvanceSemanaPct": 47.66774,
         "AvanceMesPct": 68.052697
       },
@@ -2194,6 +2680,8 @@
         "NombreAgencia": "Agencia CEN-04",
         "Zona": "Centro",
         "Monto": 5.0875,
+        "MontoMes": 19.5029,
+        "MetaMes": 30.299965,
         "AvanceSemanaPct": 63.803704,
         "AvanceMesPct": 64.366081
       },
@@ -2203,6 +2691,8 @@
         "NombreAgencia": "Agencia CEN-05",
         "Zona": "Centro",
         "Monto": 3.591,
+        "MontoMes": 15.655,
+        "MetaMes": 9.482045,
         "AvanceSemanaPct": 143.911994,
         "AvanceMesPct": 165.101516
       },
@@ -2212,6 +2702,8 @@
         "NombreAgencia": "Agencia CEN-06",
         "Zona": "Centro",
         "Monto": 5.7123,
+        "MontoMes": 14.7056,
+        "MetaMes": 20.96517,
         "AvanceSemanaPct": 103.537152,
         "AvanceMesPct": 70.143004
       },
@@ -2221,6 +2713,8 @@
         "NombreAgencia": "Agencia CEN-07",
         "Zona": "Centro",
         "Monto": 3.1363,
+        "MontoMes": 14.8217,
+        "MetaMes": 15.25814,
         "AvanceSemanaPct": 78.108734,
         "AvanceMesPct": 97.139625
       },
@@ -2230,6 +2724,8 @@
         "NombreAgencia": "Agencia CEN-08",
         "Zona": "Centro",
         "Monto": 1.9056,
+        "MontoMes": 8.2341,
+        "MetaMes": 7.28441,
         "AvanceSemanaPct": 99.407914,
         "AvanceMesPct": 113.037295
       },
@@ -2239,6 +2735,8 @@
         "NombreAgencia": "Agencia CEN-09",
         "Zona": "Centro",
         "Monto": 0.7051,
+        "MontoMes": 7.373,
+        "MetaMes": 3.839995,
         "AvanceSemanaPct": 69.775612,
         "AvanceMesPct": 192.005458
       },
@@ -2248,6 +2746,8 @@
         "NombreAgencia": "Agencia CEN-10",
         "Zona": "Centro",
         "Monto": 7.2562,
+        "MontoMes": 13.9387,
+        "MetaMes": 8.827685,
         "AvanceSemanaPct": 312.353239,
         "AvanceMesPct": 157.897569
       },
@@ -2257,6 +2757,8 @@
         "NombreAgencia": "Agencia CEN-11",
         "Zona": "Centro",
         "Monto": 1.8625,
+        "MontoMes": 8.6669,
+        "MetaMes": 9.642785,
         "AvanceSemanaPct": 73.396845,
         "AvanceMesPct": 89.879635
       },
@@ -2266,6 +2768,8 @@
         "NombreAgencia": "Agencia CEN-12",
         "Zona": "Centro",
         "Monto": 8.1342,
+        "MontoMes": 21.3326,
+        "MetaMes": 32.899735,
         "AvanceSemanaPct": 93.952003,
         "AvanceMesPct": 64.841252
       },
@@ -2275,6 +2779,8 @@
         "NombreAgencia": "Agencia LC-01",
         "Zona": "Lima Centro",
         "Monto": 11.0858,
+        "MontoMes": 23.7315,
+        "MetaMes": 25.730085,
         "AvanceSemanaPct": 163.722895,
         "AvanceMesPct": 92.232497
       },
@@ -2284,6 +2790,8 @@
         "NombreAgencia": "Agencia LC-02",
         "Zona": "Lima Centro",
         "Monto": 4.8374,
+        "MontoMes": 15.3888,
+        "MetaMes": 13.86069,
         "AvanceSemanaPct": 132.620526,
         "AvanceMesPct": 111.024776
       },
@@ -2293,6 +2801,8 @@
         "NombreAgencia": "Agencia LC-03",
         "Zona": "Lima Centro",
         "Monto": 4.3304,
+        "MontoMes": 20.9679,
+        "MetaMes": 17.98635,
         "AvanceSemanaPct": 91.488935,
         "AvanceMesPct": 116.576737
       },
@@ -2302,6 +2812,8 @@
         "NombreAgencia": "Agencia LC-04",
         "Zona": "Lima Centro",
         "Monto": 2.2709,
+        "MontoMes": 6.9014,
+        "MetaMes": 5.521875,
         "AvanceSemanaPct": 156.276989,
         "AvanceMesPct": 124.982909
       },
@@ -2311,6 +2823,8 @@
         "NombreAgencia": "Agencia LC-05",
         "Zona": "Lima Centro",
         "Monto": 1.3244,
+        "MontoMes": 5.9471,
+        "MetaMes": 10.247365,
         "AvanceSemanaPct": 49.112333,
         "AvanceMesPct": 58.035407
       },
@@ -2320,6 +2834,8 @@
         "NombreAgencia": "Agencia LC-06",
         "Zona": "Lima Centro",
         "Monto": 2.1075,
+        "MontoMes": 6.2968,
+        "MetaMes": 10.17336,
         "AvanceSemanaPct": 78.720305,
         "AvanceMesPct": 61.894988
       },
@@ -2329,6 +2845,8 @@
         "NombreAgencia": "Agencia LC-07",
         "Zona": "Lima Centro",
         "Monto": 6.7411,
+        "MontoMes": 33.4555,
+        "MetaMes": 41.642015,
         "AvanceSemanaPct": 61.515227,
         "AvanceMesPct": 80.340733
       },
@@ -2338,6 +2856,8 @@
         "NombreAgencia": "Agencia LC-08",
         "Zona": "Lima Centro",
         "Monto": 3.9381,
+        "MontoMes": 10.9033,
+        "MetaMes": 17.78495,
         "AvanceSemanaPct": 84.142941,
         "AvanceMesPct": 61.306329
       },
@@ -2347,6 +2867,8 @@
         "NombreAgencia": "Agencia LC-09",
         "Zona": "Lima Centro",
         "Monto": 2.6501,
+        "MontoMes": 8.1962,
+        "MetaMes": 9.735695,
         "AvanceSemanaPct": 103.43771,
         "AvanceMesPct": 84.187107
       },
@@ -2356,6 +2878,8 @@
         "NombreAgencia": "Agencia LC-10",
         "Zona": "Lima Centro",
         "Monto": 2.2915,
+        "MontoMes": 13.199,
+        "MetaMes": 12.29908,
         "AvanceSemanaPct": 70.799605,
         "AvanceMesPct": 107.31697
       },
@@ -2365,6 +2889,8 @@
         "NombreAgencia": "Agencia LC-11",
         "Zona": "Lima Centro",
         "Monto": 1.8082,
+        "MontoMes": 14.979,
+        "MetaMes": 11.971805,
         "AvanceSemanaPct": 57.39452,
         "AvanceMesPct": 125.118977
       },
@@ -2374,6 +2900,8 @@
         "NombreAgencia": "Agencia LC-12",
         "Zona": "Lima Centro",
         "Monto": 4.1671,
+        "MontoMes": 15.4753,
+        "MetaMes": 9.0573,
         "AvanceSemanaPct": 174.831131,
         "AvanceMesPct": 170.859969
       },
@@ -2383,6 +2911,8 @@
         "NombreAgencia": "Agencia LC-13",
         "Zona": "Lima Centro",
         "Monto": 2.5644,
+        "MontoMes": 16.3296,
+        "MetaMes": 22.2034,
         "AvanceSemanaPct": 43.888413,
         "AvanceMesPct": 73.545493
       },
@@ -2392,6 +2922,8 @@
         "NombreAgencia": "Agencia LC-14",
         "Zona": "Lima Centro",
         "Monto": 0.9772,
+        "MontoMes": 2.8099,
+        "MetaMes": 4.882905,
         "AvanceSemanaPct": 76.048172,
         "AvanceMesPct": 57.545662
       },
@@ -2401,6 +2933,8 @@
         "NombreAgencia": "Agencia LC-15",
         "Zona": "Lima Centro",
         "Monto": 10.4671,
+        "MontoMes": 50.7299,
+        "MetaMes": 50.622935,
         "AvanceSemanaPct": 78.571067,
         "AvanceMesPct": 100.211298
       },
@@ -2410,6 +2944,8 @@
         "NombreAgencia": "Agencia LC-16",
         "Zona": "Lima Centro",
         "Monto": 3.4875,
+        "MontoMes": 17.1964,
+        "MetaMes": 8.550855,
         "AvanceSemanaPct": 154.984502,
         "AvanceMesPct": 201.107375
       },
@@ -2419,6 +2955,8 @@
         "NombreAgencia": "Agencia LC-17",
         "Zona": "Lima Centro",
         "Monto": 4.1497,
+        "MontoMes": 10.1037,
+        "MetaMes": 17.457105,
         "AvanceSemanaPct": 90.329181,
         "AvanceMesPct": 57.877294
       },
@@ -2428,6 +2966,8 @@
         "NombreAgencia": "Agencia LC-18",
         "Zona": "Lima Centro",
         "Monto": 4.1824,
+        "MontoMes": 14.5504,
+        "MetaMes": 15.29386,
         "AvanceSemanaPct": 103.918304,
         "AvanceMesPct": 95.138833
       },
@@ -2437,6 +2977,8 @@
         "NombreAgencia": "Agencia LC-19",
         "Zona": "Lima Centro",
         "Monto": 5.5966,
+        "MontoMes": 18.4615,
+        "MetaMes": 18.375945,
         "AvanceSemanaPct": 115.733259,
         "AvanceMesPct": 100.465581
       },
@@ -2446,6 +2988,8 @@
         "NombreAgencia": "Agencia LC-20",
         "Zona": "Lima Centro",
         "Monto": 7.9775,
+        "MontoMes": 31.1249,
+        "MetaMes": 27.588095,
         "AvanceSemanaPct": 109.882542,
         "AvanceMesPct": 112.820041
       },
@@ -2455,6 +2999,8 @@
         "NombreAgencia": "Agencia LC-21",
         "Zona": "Lima Centro",
         "Monto": 0.5613,
+        "MontoMes": 9.4672,
+        "MetaMes": 4.49065,
         "AvanceSemanaPct": 47.497356,
         "AvanceMesPct": 210.82026
       },
@@ -2464,6 +3010,8 @@
         "NombreAgencia": "Agencia LC-22",
         "Zona": "Lima Centro",
         "Monto": 14.0672,
+        "MontoMes": 32.7125,
+        "MetaMes": 30.18131,
         "AvanceSemanaPct": 177.114115,
         "AvanceMesPct": 108.386614
       },
@@ -2473,6 +3021,8 @@
         "NombreAgencia": "Agencia LC-23",
         "Zona": "Lima Centro",
         "Monto": 2.2294,
+        "MontoMes": 12.9187,
+        "MetaMes": 22.976225,
         "AvanceSemanaPct": 36.871679,
         "AvanceMesPct": 56.226382
       },
@@ -2482,6 +3032,8 @@
         "NombreAgencia": "Agencia LC-24",
         "Zona": "Lima Centro",
         "Monto": 7.7263,
+        "MontoMes": 28.6062,
+        "MetaMes": 29.45114,
         "AvanceSemanaPct": 99.690335,
         "AvanceMesPct": 97.131045
       },
@@ -2491,6 +3043,8 @@
         "NombreAgencia": "Agencia LC-25",
         "Zona": "Lima Centro",
         "Monto": 3.5736,
+        "MontoMes": 17.1902,
+        "MetaMes": 22.196085,
         "AvanceSemanaPct": 61.180519,
         "AvanceMesPct": 77.446991
       },
@@ -2500,6 +3054,8 @@
         "NombreAgencia": "Agencia LC-26",
         "Zona": "Lima Centro",
         "Monto": 2.7872,
+        "MontoMes": 8.8227,
+        "MetaMes": 12.845235,
         "AvanceSemanaPct": 82.45361,
         "AvanceMesPct": 68.684613
       },
@@ -2509,6 +3065,8 @@
         "NombreAgencia": "Agencia LN-01",
         "Zona": "Lima Norte",
         "Monto": 1.1884,
+        "MontoMes": 8.2191,
+        "MetaMes": 3.632135,
         "AvanceSemanaPct": 124.332383,
         "AvanceMesPct": 226.288395
       },
@@ -2518,6 +3076,8 @@
         "NombreAgencia": "Agencia LN-02",
         "Zona": "Lima Norte",
         "Monto": 3.5616,
+        "MontoMes": 11.0956,
+        "MetaMes": 9.958565,
         "AvanceSemanaPct": 135.903918,
         "AvanceMesPct": 111.417659
       },
@@ -2527,6 +3087,8 @@
         "NombreAgencia": "Agencia LN-03",
         "Zona": "Lima Norte",
         "Monto": 1.4815,
+        "MontoMes": 6.3393,
+        "MetaMes": 9.39341,
         "AvanceSemanaPct": 59.932442,
         "AvanceMesPct": 67.486674
       },
@@ -2536,6 +3098,8 @@
         "NombreAgencia": "Agencia LN-04",
         "Zona": "Lima Norte",
         "Monto": 8.3968,
+        "MontoMes": 23.803,
+        "MetaMes": 29.74906,
         "AvanceSemanaPct": 107.256633,
         "AvanceMesPct": 80.012612
       },
@@ -2545,6 +3109,8 @@
         "NombreAgencia": "Agencia LN-05",
         "Zona": "Lima Norte",
         "Monto": 3.0185,
+        "MontoMes": 17.7989,
+        "MetaMes": 21.505055,
         "AvanceSemanaPct": 53.337692,
         "AvanceMesPct": 82.766122
       },
@@ -2554,6 +3120,8 @@
         "NombreAgencia": "Agencia LN-06",
         "Zona": "Lima Norte",
         "Monto": 2.588,
+        "MontoMes": 6.6673,
+        "MetaMes": 8.24429,
         "AvanceSemanaPct": 119.28741,
         "AvanceMesPct": 80.871731
       },
@@ -2563,6 +3131,8 @@
         "NombreAgencia": "Agencia LN-07",
         "Zona": "Lima Norte",
         "Monto": 2.9262,
+        "MontoMes": 16.7661,
+        "MetaMes": 13.80996,
         "AvanceSemanaPct": 80.518408,
         "AvanceMesPct": 121.405855
       },
@@ -2572,6 +3142,8 @@
         "NombreAgencia": "Agencia LN-08",
         "Zona": "Lima Norte",
         "Monto": 1.1043,
+        "MontoMes": 5.1611,
+        "MetaMes": 8.58762,
         "AvanceSemanaPct": 48.864994,
         "AvanceMesPct": 60.099306
       },
@@ -2581,6 +3153,8 @@
         "NombreAgencia": "Agencia LN-09",
         "Zona": "Lima Norte",
         "Monto": 5.0041,
+        "MontoMes": 11.0439,
+        "MetaMes": 10.22865,
         "AvanceSemanaPct": 185.90508,
         "AvanceMesPct": 107.97026
       },
@@ -2590,6 +3164,8 @@
         "NombreAgencia": "Agencia LN-10",
         "Zona": "Lima Norte",
         "Monto": 1.9356,
+        "MontoMes": 8.783,
+        "MetaMes": 4.62859,
         "AvanceSemanaPct": 158.909733,
         "AvanceMesPct": 189.755411
       },
@@ -2599,6 +3175,8 @@
         "NombreAgencia": "Agencia LN-11",
         "Zona": "Lima Norte",
         "Monto": 1.7468,
+        "MontoMes": 6.5523,
+        "MetaMes": 7.91977,
         "AvanceSemanaPct": 83.813545,
         "AvanceMesPct": 82.733463
       },
@@ -2608,6 +3186,8 @@
         "NombreAgencia": "Agencia LN-12",
         "Zona": "Lima Norte",
         "Monto": 1.4638,
+        "MontoMes": 8.2385,
+        "MetaMes": 9.562035,
         "AvanceSemanaPct": 58.172136,
         "AvanceMesPct": 86.158438
       },
@@ -2617,6 +3197,8 @@
         "NombreAgencia": "Agencia LN-13",
         "Zona": "Lima Norte",
         "Monto": 0.6302,
+        "MontoMes": 3.3669,
+        "MetaMes": 5.429725,
         "AvanceSemanaPct": 44.104628,
         "AvanceMesPct": 62.008665
       },
@@ -2626,6 +3208,8 @@
         "NombreAgencia": "Agencia LN-14",
         "Zona": "Lima Norte",
         "Monto": 1.2237,
+        "MontoMes": 10.4757,
+        "MetaMes": 8.527485,
         "AvanceSemanaPct": 54.530263,
         "AvanceMesPct": 122.846302
       },
@@ -2635,6 +3219,8 @@
         "NombreAgencia": "Agencia LN-15",
         "Zona": "Lima Norte",
         "Monto": 5.9799,
+        "MontoMes": 21.144,
+        "MetaMes": 13.97127,
         "AvanceSemanaPct": 162.645343,
         "AvanceMesPct": 151.339141
       },
@@ -2644,6 +3230,8 @@
         "NombreAgencia": "Agencia LN-16",
         "Zona": "Lima Norte",
         "Monto": 2.6563,
+        "MontoMes": 6.9363,
+        "MetaMes": 4.302455,
         "AvanceSemanaPct": 234.608845,
         "AvanceMesPct": 161.217259
       },
@@ -2653,6 +3241,8 @@
         "NombreAgencia": "Agencia LN-17",
         "Zona": "Lima Norte",
         "Monto": 2.3524,
+        "MontoMes": 12.3716,
+        "MetaMes": 15.003445,
         "AvanceSemanaPct": 59.58045,
         "AvanceMesPct": 82.458395
       },
@@ -2662,6 +3252,8 @@
         "NombreAgencia": "Agencia LN-18",
         "Zona": "Lima Norte",
         "Monto": 1.4873,
+        "MontoMes": 9.9384,
+        "MetaMes": 9.400535,
         "AvanceSemanaPct": 60.121472,
         "AvanceMesPct": 105.721642
       },
@@ -2671,6 +3263,8 @@
         "NombreAgencia": "Agencia LN-19",
         "Zona": "Lima Norte",
         "Monto": 0.5919,
+        "MontoMes": 3.0252,
+        "MetaMes": 2.56994,
         "AvanceSemanaPct": 87.520331,
         "AvanceMesPct": 117.71481
       },
@@ -2680,6 +3274,8 @@
         "NombreAgencia": "Agencia LN-20",
         "Zona": "Lima Norte",
         "Monto": 3.278,
+        "MontoMes": 13.1074,
+        "MetaMes": 10.0985,
         "AvanceSemanaPct": 123.349012,
         "AvanceMesPct": 129.795514
       },
@@ -2689,6 +3285,8 @@
         "NombreAgencia": "Agencia LN-21",
         "Zona": "Lima Norte",
         "Monto": 2.0254,
+        "MontoMes": 9.1723,
+        "MetaMes": 19.978405,
         "AvanceSemanaPct": 38.524197,
         "AvanceMesPct": 45.911072
       },
@@ -2698,6 +3296,8 @@
         "NombreAgencia": "Agencia LN-22",
         "Zona": "Lima Norte",
         "Monto": 0.8337,
+        "MontoMes": 8.1436,
+        "MetaMes": 7.568935,
         "AvanceSemanaPct": 41.856087,
         "AvanceMesPct": 107.592416
       },
@@ -2707,6 +3307,8 @@
         "NombreAgencia": "Agencia LSE-01",
         "Zona": "Lima Sur y Este",
         "Monto": 3.1993,
+        "MontoMes": 10.0727,
+        "MetaMes": 14.01991,
         "AvanceSemanaPct": 86.714822,
         "AvanceMesPct": 71.845682
       },
@@ -2716,6 +3318,8 @@
         "NombreAgencia": "Agencia LSE-02",
         "Zona": "Lima Sur y Este",
         "Monto": 2.8707,
+        "MontoMes": 13.4889,
+        "MetaMes": 7.03266,
         "AvanceSemanaPct": 155.114281,
         "AvanceMesPct": 191.80367
       },
@@ -2725,6 +3329,8 @@
         "NombreAgencia": "Agencia LSE-03",
         "Zona": "Lima Sur y Este",
         "Monto": 6.6615,
+        "MontoMes": 20.3006,
+        "MetaMes": 13.471285,
         "AvanceSemanaPct": 187.908577,
         "AvanceMesPct": 150.695349
       },
@@ -2734,6 +3340,8 @@
         "NombreAgencia": "Agencia LSE-04",
         "Zona": "Lima Sur y Este",
         "Monto": 0.935,
+        "MontoMes": 4.5363,
+        "MetaMes": 8.298155,
         "AvanceSemanaPct": 42.816747,
         "AvanceMesPct": 54.666369
       },
@@ -2743,6 +3351,8 @@
         "NombreAgencia": "Agencia LSE-05",
         "Zona": "Lima Sur y Este",
         "Monto": 2.9091,
+        "MontoMes": 13.6612,
+        "MetaMes": 18.96865,
         "AvanceSemanaPct": 58.278159,
         "AvanceMesPct": 72.019885
       },
@@ -2752,6 +3362,8 @@
         "NombreAgencia": "Agencia LSE-06",
         "Zona": "Lima Sur y Este",
         "Monto": 3.4066,
+        "MontoMes": 7.6796,
+        "MetaMes": 9.11924,
         "AvanceSemanaPct": 141.953496,
         "AvanceMesPct": 84.213158
       },
@@ -2761,6 +3373,8 @@
         "NombreAgencia": "Agencia LSE-07",
         "Zona": "Lima Sur y Este",
         "Monto": 1.3574,
+        "MontoMes": 11.3394,
+        "MetaMes": 8.782085,
         "AvanceSemanaPct": 58.734572,
         "AvanceMesPct": 129.119679
       },
@@ -2770,6 +3384,8 @@
         "NombreAgencia": "Agencia LSE-08",
         "Zona": "Lima Sur y Este",
         "Monto": 12.3891,
+        "MontoMes": 28.0718,
+        "MetaMes": 28.380775,
         "AvanceSemanaPct": 165.881939,
         "AvanceMesPct": 98.911323
       },
@@ -2779,6 +3395,8 @@
         "NombreAgencia": "Agencia LSE-09",
         "Zona": "Lima Sur y Este",
         "Monto": 2.9563,
+        "MontoMes": 13.6526,
+        "MetaMes": 14.80556,
         "AvanceSemanaPct": 75.876495,
         "AvanceMesPct": 92.212655
       },
@@ -2788,6 +3406,8 @@
         "NombreAgencia": "Agencia LSE-10",
         "Zona": "Lima Sur y Este",
         "Monto": 0.6912,
+        "MontoMes": 3.7145,
+        "MetaMes": 5.32912,
         "AvanceSemanaPct": 49.286937,
         "AvanceMesPct": 69.70194
       },
@@ -2797,6 +3417,8 @@
         "NombreAgencia": "Agencia LSE-11",
         "Zona": "Lima Sur y Este",
         "Monto": 3.4227,
+        "MontoMes": 9.6846,
+        "MetaMes": 11.16991,
         "AvanceSemanaPct": 116.44015,
         "AvanceMesPct": 86.702579
       },
@@ -2806,6 +3428,8 @@
         "NombreAgencia": "Agencia LSE-12",
         "Zona": "Lima Sur y Este",
         "Monto": 1.2251,
+        "MontoMes": 5.485,
+        "MetaMes": 11.95062,
         "AvanceSemanaPct": 38.955134,
         "AvanceMesPct": 45.8972
       },
@@ -2815,6 +3439,8 @@
         "NombreAgencia": "Agencia LSE-13",
         "Zona": "Lima Sur y Este",
         "Monto": 2.4021,
+        "MontoMes": 16.8243,
+        "MetaMes": 23.40534,
         "AvanceSemanaPct": 38.999562,
         "AvanceMesPct": 71.882314
       },
@@ -2824,6 +3450,8 @@
         "NombreAgencia": "Agencia LSE-14",
         "Zona": "Lima Sur y Este",
         "Monto": 5.3922,
+        "MontoMes": 11.735,
+        "MetaMes": 7.245365,
         "AvanceSemanaPct": 282.806456,
         "AvanceMesPct": 161.965615
       },
@@ -2833,6 +3461,8 @@
         "NombreAgencia": "Agencia LSE-15",
         "Zona": "Lima Sur y Este",
         "Monto": 1.8541,
+        "MontoMes": 4.3495,
+        "MetaMes": 5.340235,
         "AvanceSemanaPct": 131.933894,
         "AvanceMesPct": 81.447727
       },
@@ -2842,6 +3472,8 @@
         "NombreAgencia": "Agencia LSE-16",
         "Zona": "Lima Sur y Este",
         "Monto": 0.894,
+        "MontoMes": 6.2467,
+        "MetaMes": 3.403945,
         "AvanceSemanaPct": 99.801848,
         "AvanceMesPct": 183.513541
       },
@@ -2851,6 +3483,8 @@
         "NombreAgencia": "Agencia LSE-17",
         "Zona": "Lima Sur y Este",
         "Monto": 4.3913,
+        "MontoMes": 12.776,
+        "MetaMes": 12.102335,
         "AvanceSemanaPct": 137.881987,
         "AvanceMesPct": 105.566405
       },
@@ -2860,6 +3494,8 @@
         "NombreAgencia": "Agencia LSE-18",
         "Zona": "Lima Sur y Este",
         "Monto": 4.2122,
+        "MontoMes": 7.0311,
+        "MetaMes": 6.123035,
         "AvanceSemanaPct": 261.412192,
         "AvanceMesPct": 114.830309
       },
@@ -2869,6 +3505,8 @@
         "NombreAgencia": "Agencia LSE-19",
         "Zona": "Lima Sur y Este",
         "Monto": 4.0106,
+        "MontoMes": 20.1544,
+        "MetaMes": 12.018165,
         "AvanceSemanaPct": 126.810374,
         "AvanceMesPct": 167.699478
       },
@@ -2878,6 +3516,8 @@
         "NombreAgencia": "Agencia LSE-20",
         "Zona": "Lima Sur y Este",
         "Monto": 1.6482,
+        "MontoMes": 5.882,
+        "MetaMes": 10.82981,
         "AvanceSemanaPct": 57.832594,
         "AvanceMesPct": 54.313049
       },
@@ -2887,6 +3527,8 @@
         "NombreAgencia": "Agencia LSE-21",
         "Zona": "Lima Sur y Este",
         "Monto": 5.6766,
+        "MontoMes": 14.0188,
+        "MetaMes": 15.721645,
         "AvanceSemanaPct": 137.206253,
         "AvanceMesPct": 89.168786
       },
@@ -2896,6 +3538,8 @@
         "NombreAgencia": "Agencia LSE-22",
         "Zona": "Lima Sur y Este",
         "Monto": 2.2836,
+        "MontoMes": 9.3967,
+        "MetaMes": 21.361415,
         "AvanceSemanaPct": 40.623152,
         "AvanceMesPct": 43.989127
       },
@@ -2905,6 +3549,8 @@
         "NombreAgencia": "Agencia LSE-23",
         "Zona": "Lima Sur y Este",
         "Monto": 3.3845,
+        "MontoMes": 20.625,
+        "MetaMes": 16.352635,
         "AvanceSemanaPct": 78.648487,
         "AvanceMesPct": 126.126462
       },
@@ -2914,6 +3560,8 @@
         "NombreAgencia": "Agencia LSE-24",
         "Zona": "Lima Sur y Este",
         "Monto": 1.335,
+        "MontoMes": 6.7358,
+        "MetaMes": 9.21671,
         "AvanceSemanaPct": 55.041333,
         "AvanceMesPct": 73.082477
       },
@@ -2923,6 +3571,8 @@
         "NombreAgencia": "Agencia NOR-01",
         "Zona": "Norte",
         "Monto": 0.6532,
+        "MontoMes": 3.5059,
+        "MetaMes": 5.88563,
         "AvanceSemanaPct": 42.173225,
         "AvanceMesPct": 59.567115
       },
@@ -2932,6 +3582,8 @@
         "NombreAgencia": "Agencia NOR-02",
         "Zona": "Norte",
         "Monto": 1.2501,
+        "MontoMes": 4.014,
+        "MetaMes": 7.932785,
         "AvanceSemanaPct": 59.882878,
         "AvanceMesPct": 50.600136
       },
@@ -2941,6 +3593,8 @@
         "NombreAgencia": "Agencia NOR-03",
         "Zona": "Norte",
         "Monto": 3.4432,
+        "MontoMes": 11.5416,
+        "MetaMes": 10.695195,
         "AvanceSemanaPct": 122.336806,
         "AvanceMesPct": 107.913881
       },
@@ -2950,6 +3604,8 @@
         "NombreAgencia": "Agencia NOR-04",
         "Zona": "Norte",
         "Monto": 9.829,
+        "MontoMes": 14.5331,
+        "MetaMes": 19.33497,
         "AvanceSemanaPct": 193.174336,
         "AvanceMesPct": 75.164844
       },
@@ -2959,6 +3615,8 @@
         "NombreAgencia": "Agencia NOR-05",
         "Zona": "Norte",
         "Monto": 2.4227,
+        "MontoMes": 8.625,
+        "MetaMes": 10.060025,
         "AvanceSemanaPct": 91.513291,
         "AvanceMesPct": 85.735373
       },
@@ -2968,6 +3626,8 @@
         "NombreAgencia": "Agencia NOR-06",
         "Zona": "Norte",
         "Monto": 1.1227,
+        "MontoMes": 5.7735,
+        "MetaMes": 8.881835,
         "AvanceSemanaPct": 48.033543,
         "AvanceMesPct": 65.003459
       },
@@ -2977,6 +3637,8 @@
         "NombreAgencia": "Agencia NOR-07",
         "Zona": "Norte",
         "Monto": 1.0171,
+        "MontoMes": 5.9515,
+        "MetaMes": 16.177265,
         "AvanceSemanaPct": 23.89143,
         "AvanceMesPct": 36.789284
       },
@@ -2986,6 +3648,8 @@
         "NombreAgencia": "Agencia NOR-08",
         "Zona": "Norte",
         "Monto": 4.4575,
+        "MontoMes": 11.0554,
+        "MetaMes": 12.14879,
         "AvanceSemanaPct": 139.425408,
         "AvanceMesPct": 91.000009
       },
@@ -2995,6 +3659,8 @@
         "NombreAgencia": "Agencia NOR-09",
         "Zona": "Norte",
         "Monto": 2.1989,
+        "MontoMes": 16.4278,
+        "MetaMes": 19.0019,
         "AvanceSemanaPct": 43.973603,
         "AvanceMesPct": 86.45346
       },
@@ -3004,6 +3670,8 @@
         "NombreAgencia": "Agencia NOR-10",
         "Zona": "Norte",
         "Monto": 3.6938,
+        "MontoMes": 7.7975,
+        "MetaMes": 10.64646,
         "AvanceSemanaPct": 131.841382,
         "AvanceMesPct": 73.240307
       },
@@ -3013,6 +3681,8 @@
         "NombreAgencia": "Agencia NOR-11",
         "Zona": "Norte",
         "Monto": 2.6381,
+        "MontoMes": 6.3916,
+        "MetaMes": 5.81191,
         "AvanceSemanaPct": 172.486842,
         "AvanceMesPct": 109.974174
       },
@@ -3022,6 +3692,8 @@
         "NombreAgencia": "Agencia NOR-12",
         "Zona": "Norte",
         "Monto": 1.3306,
+        "MontoMes": 3.8785,
+        "MetaMes": 8.367505,
         "AvanceSemanaPct": 60.427571,
         "AvanceMesPct": 46.351929
       },
@@ -3031,6 +3703,8 @@
         "NombreAgencia": "Agencia NOR-13",
         "Zona": "Norte",
         "Monto": 11.3593,
+        "MontoMes": 38.0707,
+        "MetaMes": 40.46696,
         "AvanceSemanaPct": 106.668107,
         "AvanceMesPct": 94.078478
       },
@@ -3040,6 +3714,8 @@
         "NombreAgencia": "Agencia NOR-14",
         "Zona": "Norte",
         "Monto": 6.1568,
+        "MontoMes": 15.4162,
+        "MetaMes": 17.394215,
         "AvanceSemanaPct": 134.503569,
         "AvanceMesPct": 88.628317
       },
@@ -3049,6 +3725,8 @@
         "NombreAgencia": "Agencia NOR-15",
         "Zona": "Norte",
         "Monto": 3.5417,
+        "MontoMes": 10.9506,
+        "MetaMes": 11.26757,
         "AvanceSemanaPct": 119.44421,
         "AvanceMesPct": 97.186882
       },
@@ -3058,6 +3736,8 @@
         "NombreAgencia": "Agencia NOR-16",
         "Zona": "Norte",
         "Monto": 3.4105,
+        "MontoMes": 17.6143,
+        "MetaMes": 27.489485,
         "AvanceSemanaPct": 47.144936,
         "AvanceMesPct": 64.076501
       },
@@ -3067,6 +3747,8 @@
         "NombreAgencia": "Agencia NOR-17",
         "Zona": "Norte",
         "Monto": 1.2831,
+        "MontoMes": 9.7311,
+        "MetaMes": 14.18426,
         "AvanceSemanaPct": 34.374581,
         "AvanceMesPct": 68.604918
       },
@@ -3076,6 +3758,8 @@
         "NombreAgencia": "Agencia NOR-18",
         "Zona": "Norte",
         "Monto": 7.3863,
+        "MontoMes": 23.902,
+        "MetaMes": 26.838735,
         "AvanceSemanaPct": 104.579966,
         "AvanceMesPct": 89.057849
       },
@@ -3085,6 +3769,8 @@
         "NombreAgencia": "Agencia NOR-19",
         "Zona": "Norte",
         "Monto": 1.6864,
+        "MontoMes": 6.6724,
+        "MetaMes": 11.53813,
         "AvanceSemanaPct": 55.540369,
         "AvanceMesPct": 57.829128
       },
@@ -3094,6 +3780,8 @@
         "NombreAgencia": "Agencia NOR-20",
         "Zona": "Norte",
         "Monto": 9.4882,
+        "MontoMes": 26.2946,
+        "MetaMes": 27.56748,
         "AvanceSemanaPct": 130.788741,
         "AvanceMesPct": 95.382676
       },
@@ -3103,6 +3791,8 @@
         "NombreAgencia": "Agencia SUR-01",
         "Zona": "Sur",
         "Monto": 4.5211,
+        "MontoMes": 13.94,
+        "MetaMes": 17.96355,
         "AvanceSemanaPct": 95.639114,
         "AvanceMesPct": 77.601588
       },
@@ -3112,6 +3802,8 @@
         "NombreAgencia": "Agencia SUR-02",
         "Zona": "Sur",
         "Monto": 2.5379,
+        "MontoMes": 11.5849,
+        "MetaMes": 11.70324,
         "AvanceSemanaPct": 82.404702,
         "AvanceMesPct": 98.988827
       },
@@ -3121,6 +3813,8 @@
         "NombreAgencia": "Agencia SUR-03",
         "Zona": "Sur",
         "Monto": 1.9381,
+        "MontoMes": 8.9692,
+        "MetaMes": 10.34835,
         "AvanceSemanaPct": 71.16864,
         "AvanceMesPct": 86.672755
       },
@@ -3130,6 +3824,8 @@
         "NombreAgencia": "Agencia SUR-04",
         "Zona": "Sur",
         "Monto": 0.9967,
+        "MontoMes": 7.3485,
+        "MetaMes": 7.863055,
         "AvanceSemanaPct": 48.167792,
         "AvanceMesPct": 93.456042
       },
@@ -3139,6 +3835,8 @@
         "NombreAgencia": "Agencia SUR-05",
         "Zona": "Sur",
         "Monto": 8.1841,
+        "MontoMes": 38.6967,
+        "MetaMes": 33.91519,
         "AvanceSemanaPct": 91.698086,
         "AvanceMesPct": 114.098432
       },
@@ -3148,6 +3846,8 @@
         "NombreAgencia": "Agencia SUR-06",
         "Zona": "Sur",
         "Monto": 3.708,
+        "MontoMes": 16.2921,
+        "MetaMes": 12.50827,
         "AvanceSemanaPct": 112.648672,
         "AvanceMesPct": 130.250626
       },
@@ -3157,6 +3857,8 @@
         "NombreAgencia": "Agencia SUR-07",
         "Zona": "Sur",
         "Monto": 2.0627,
+        "MontoMes": 9.0044,
+        "MetaMes": 11.202115,
         "AvanceSemanaPct": 69.971251,
         "AvanceMesPct": 80.381249
       },
@@ -3166,6 +3868,8 @@
         "NombreAgencia": "Agencia SUR-08",
         "Zona": "Sur",
         "Monto": 7.7143,
+        "MontoMes": 30.8388,
+        "MetaMes": 29.931555,
         "AvanceSemanaPct": 97.937912,
         "AvanceMesPct": 103.031065
       },
@@ -3175,6 +3879,8 @@
         "NombreAgencia": "Agencia SUR-09",
         "Zona": "Sur",
         "Monto": 2.3444,
+        "MontoMes": 11.0387,
+        "MetaMes": 25.03573,
         "AvanceSemanaPct": 35.584023,
         "AvanceMesPct": 44.091784
       },
@@ -3184,6 +3890,8 @@
         "NombreAgencia": "Agencia SUR-10",
         "Zona": "Sur",
         "Monto": 3.1371,
+        "MontoMes": 12.356,
+        "MetaMes": 17.600555,
         "AvanceSemanaPct": 67.730705,
         "AvanceMesPct": 70.202332
       },
@@ -3193,6 +3901,8 @@
         "NombreAgencia": "Agencia SUR-11",
         "Zona": "Sur",
         "Monto": 1.6375,
+        "MontoMes": 3.6575,
+        "MetaMes": 7.76815,
         "AvanceSemanaPct": 80.102727,
         "AvanceMesPct": 47.083282
       },
@@ -3202,6 +3912,8 @@
         "NombreAgencia": "Agencia SUR-12",
         "Zona": "Sur",
         "Monto": 6.7931,
+        "MontoMes": 17.6055,
+        "MetaMes": 16.54577,
         "AvanceSemanaPct": 156.014377,
         "AvanceMesPct": 106.404839
       },
@@ -3211,6 +3923,8 @@
         "NombreAgencia": "Agencia SUR-13",
         "Zona": "Sur",
         "Monto": 2.9806,
+        "MontoMes": 7.0656,
+        "MetaMes": 10.298285,
         "AvanceSemanaPct": 109.982196,
         "AvanceMesPct": 68.609482
       },
@@ -3220,6 +3934,8 @@
         "NombreAgencia": "Agencia SUR-14",
         "Zona": "Sur",
         "Monto": 1.405,
+        "MontoMes": 3.3783,
+        "MetaMes": 7.0376,
         "AvanceSemanaPct": 75.863931,
         "AvanceMesPct": 48.003581
       },
@@ -3229,6 +3945,8 @@
         "NombreAgencia": "Agencia SUR-15",
         "Zona": "Sur",
         "Monto": 1.5102,
+        "MontoMes": 6.7107,
+        "MetaMes": 5.35762,
         "AvanceSemanaPct": 107.11398,
         "AvanceMesPct": 125.255244
       },
@@ -3238,6 +3956,8 @@
         "NombreAgencia": "Agencia SUR-16",
         "Zona": "Sur",
         "Monto": 4.3202,
+        "MontoMes": 15.2884,
+        "MetaMes": 14.342625,
         "AvanceSemanaPct": 114.461335,
         "AvanceMesPct": 106.594156
       },
@@ -3247,6 +3967,8 @@
         "NombreAgencia": "Agencia CEN-01",
         "Zona": "Centro",
         "Monto": 1.4138,
+        "MontoMes": 7.9652,
+        "MetaMes": 7.492995,
         "AvanceSemanaPct": 71.699496,
         "AvanceMesPct": 106.301946
       },
@@ -3256,6 +3978,8 @@
         "NombreAgencia": "Agencia CEN-02",
         "Zona": "Centro",
         "Monto": 0.9243,
+        "MontoMes": 5.1983,
+        "MetaMes": 6.374759,
         "AvanceSemanaPct": 55.097612,
         "AvanceMesPct": 81.545042
       },
@@ -3265,6 +3989,8 @@
         "NombreAgencia": "Agencia CEN-03",
         "Zona": "Centro",
         "Monto": 0.8535,
+        "MontoMes": 2.7612,
+        "MetaMes": 3.0552,
         "AvanceSemanaPct": 106.156716,
         "AvanceMesPct": 90.377062
       },
@@ -3274,6 +4000,8 @@
         "NombreAgencia": "Agencia CEN-04",
         "Zona": "Centro",
         "Monto": 3.2189,
+        "MontoMes": 20.2821,
+        "MetaMes": 23.545491,
         "AvanceSemanaPct": 51.949734,
         "AvanceMesPct": 86.14006
       },
@@ -3283,6 +4011,8 @@
         "NombreAgencia": "Agencia CEN-05",
         "Zona": "Centro",
         "Monto": 1.2263,
+        "MontoMes": 6.89,
+        "MetaMes": 6.970927,
         "AvanceSemanaPct": 66.848209,
         "AvanceMesPct": 98.839074
       },
@@ -3292,6 +4022,8 @@
         "NombreAgencia": "Agencia CEN-06",
         "Zona": "Centro",
         "Monto": 2.0799,
+        "MontoMes": 9.452,
+        "MetaMes": 9.6425,
         "AvanceSemanaPct": 81.966502,
         "AvanceMesPct": 98.024371
       },
@@ -3301,6 +4033,8 @@
         "NombreAgencia": "Agencia CEN-07",
         "Zona": "Centro",
         "Monto": 2.2131,
+        "MontoMes": 11.1537,
+        "MetaMes": 21.257977,
         "AvanceSemanaPct": 39.560584,
         "AvanceMesPct": 52.468303
       },
@@ -3310,6 +4044,8 @@
         "NombreAgencia": "Agencia CEN-08",
         "Zona": "Centro",
         "Monto": 2.4245,
+        "MontoMes": 8.5677,
+        "MetaMes": 11.730341,
         "AvanceSemanaPct": 78.540769,
         "AvanceMesPct": 73.038798
       },
@@ -3319,6 +4055,8 @@
         "NombreAgencia": "Agencia CEN-09",
         "Zona": "Centro",
         "Monto": 1.0349,
+        "MontoMes": 3.5003,
+        "MetaMes": 3.812177,
         "AvanceSemanaPct": 103.159421,
         "AvanceMesPct": 91.81892
       },
@@ -3328,6 +4066,8 @@
         "NombreAgencia": "Agencia CEN-10",
         "Zona": "Centro",
         "Monto": 1.531,
+        "MontoMes": 7.5495,
+        "MetaMes": 12.0061,
         "AvanceSemanaPct": 48.457034,
         "AvanceMesPct": 62.880536
       },
@@ -3337,6 +4077,8 @@
         "NombreAgencia": "Agencia CEN-11",
         "Zona": "Centro",
         "Monto": 1.4663,
+        "MontoMes": 6.8633,
+        "MetaMes": 12.217345,
         "AvanceSemanaPct": 45.606797,
         "AvanceMesPct": 56.176688
       },
@@ -3346,6 +4088,8 @@
         "NombreAgencia": "Agencia CEN-12",
         "Zona": "Centro",
         "Monto": 5.2194,
+        "MontoMes": 24.5106,
+        "MetaMes": 28.946068,
         "AvanceSemanaPct": 68.519565,
         "AvanceMesPct": 84.676785
       },
@@ -3355,6 +4099,8 @@
         "NombreAgencia": "Agencia LC-01",
         "Zona": "Lima Centro",
         "Monto": 2.9844,
+        "MontoMes": 13.1961,
+        "MetaMes": 15.283773,
         "AvanceSemanaPct": 74.201051,
         "AvanceMesPct": 86.340593
       },
@@ -3364,6 +4110,8 @@
         "NombreAgencia": "Agencia LC-02",
         "Zona": "Lima Centro",
         "Monto": 2.6367,
+        "MontoMes": 11.9627,
+        "MetaMes": 10.010236,
         "AvanceSemanaPct": 100.092142,
         "AvanceMesPct": 119.504671
       },
@@ -3373,6 +4121,8 @@
         "NombreAgencia": "Agencia LC-03",
         "Zona": "Lima Centro",
         "Monto": 3.1532,
+        "MontoMes": 22.4149,
+        "MetaMes": 8.739827,
         "AvanceSemanaPct": 137.098362,
         "AvanceMesPct": 256.468455
       },
@@ -3382,6 +4132,8 @@
         "NombreAgencia": "Agencia LC-04",
         "Zona": "Lima Centro",
         "Monto": 0.7934,
+        "MontoMes": 8.6453,
+        "MetaMes": 6.791377,
         "AvanceSemanaPct": 44.393352,
         "AvanceMesPct": 127.298185
       },
@@ -3391,6 +4143,8 @@
         "NombreAgencia": "Agencia LC-05",
         "Zona": "Lima Centro",
         "Monto": 1.4156,
+        "MontoMes": 4.1504,
+        "MetaMes": 6.903909,
         "AvanceSemanaPct": 77.916437,
         "AvanceMesPct": 60.116666
       },
@@ -3400,6 +4154,8 @@
         "NombreAgencia": "Agencia LC-06",
         "Zona": "Lima Centro",
         "Monto": 1.1049,
+        "MontoMes": 5.8671,
+        "MetaMes": 5.177327,
         "AvanceSemanaPct": 81.096283,
         "AvanceMesPct": 113.32295
       },
@@ -3409,6 +4165,8 @@
         "NombreAgencia": "Agencia LC-07",
         "Zona": "Lima Centro",
         "Monto": 7.6533,
+        "MontoMes": 24.7609,
+        "MetaMes": 35.896873,
         "AvanceSemanaPct": 81.016918,
         "AvanceMesPct": 68.977875
       },
@@ -3418,6 +4176,8 @@
         "NombreAgencia": "Agencia LC-08",
         "Zona": "Lima Centro",
         "Monto": 2.0719,
+        "MontoMes": 12.0432,
+        "MetaMes": 12.552609,
         "AvanceSemanaPct": 62.721781,
         "AvanceMesPct": 95.941807
       },
@@ -3427,6 +4187,8 @@
         "NombreAgencia": "Agencia LC-09",
         "Zona": "Lima Centro",
         "Monto": 1.3576,
+        "MontoMes": 7.1573,
+        "MetaMes": 13.804191,
         "AvanceSemanaPct": 37.371839,
         "AvanceMesPct": 51.848747
       },
@@ -3436,6 +4198,8 @@
         "NombreAgencia": "Agencia LC-10",
         "Zona": "Lima Centro",
         "Monto": 4.7857,
+        "MontoMes": 18.754,
+        "MetaMes": 17.370059,
         "AvanceSemanaPct": 104.695441,
         "AvanceMesPct": 107.967393
       },
@@ -3445,6 +4209,8 @@
         "NombreAgencia": "Agencia LC-11",
         "Zona": "Lima Centro",
         "Monto": 1.6953,
+        "MontoMes": 8.8597,
+        "MetaMes": 11.7401,
         "AvanceSemanaPct": 54.872957,
         "AvanceMesPct": 75.465286
       },
@@ -3454,6 +4220,8 @@
         "NombreAgencia": "Agencia LC-12",
         "Zona": "Lima Centro",
         "Monto": 1.6614,
+        "MontoMes": 9.8253,
+        "MetaMes": 13.72845,
         "AvanceSemanaPct": 45.987129,
         "AvanceMesPct": 71.568895
       },
@@ -3463,6 +4231,8 @@
         "NombreAgencia": "Agencia LC-13",
         "Zona": "Lima Centro",
         "Monto": 7.3507,
+        "MontoMes": 20.5216,
+        "MetaMes": 15.123309,
         "AvanceSemanaPct": 184.699392,
         "AvanceMesPct": 135.69517
       },
@@ -3472,6 +4242,8 @@
         "NombreAgencia": "Agencia LC-14",
         "Zona": "Lima Centro",
         "Monto": 0.5234,
+        "MontoMes": 5.5637,
+        "MetaMes": 5.193132,
         "AvanceSemanaPct": 38.299047,
         "AvanceMesPct": 107.135736
       },
@@ -3481,6 +4253,8 @@
         "NombreAgencia": "Agencia LC-15",
         "Zona": "Lima Centro",
         "Monto": 12.0798,
+        "MontoMes": 47.9915,
+        "MetaMes": 51.549245,
         "AvanceSemanaPct": 89.047356,
         "AvanceMesPct": 93.098356
       },
@@ -3490,6 +4264,8 @@
         "NombreAgencia": "Agencia LC-16",
         "Zona": "Lima Centro",
         "Monto": 3.3567,
+        "MontoMes": 13.7362,
+        "MetaMes": 16.596068,
         "AvanceSemanaPct": 76.858325,
         "AvanceMesPct": 82.767797
       },
@@ -3499,6 +4275,8 @@
         "NombreAgencia": "Agencia LC-17",
         "Zona": "Lima Centro",
         "Monto": 1.9847,
+        "MontoMes": 21.3634,
+        "MetaMes": 16.119427,
         "AvanceSemanaPct": 46.787394,
         "AvanceMesPct": 132.532004
       },
@@ -3508,6 +4286,8 @@
         "NombreAgencia": "Agencia LC-18",
         "Zona": "Lima Centro",
         "Monto": 1.5525,
+        "MontoMes": 13.8405,
+        "MetaMes": 10.01775,
         "AvanceSemanaPct": 58.890469,
         "AvanceMesPct": 138.159766
       },
@@ -3517,6 +4297,8 @@
         "NombreAgencia": "Agencia LC-19",
         "Zona": "Lima Centro",
         "Monto": 6.2788,
+        "MontoMes": 20.2737,
+        "MetaMes": 27.834482,
         "AvanceSemanaPct": 85.719002,
         "AvanceMesPct": 72.836635
       },
@@ -3526,6 +4308,8 @@
         "NombreAgencia": "Agencia LC-20",
         "Zona": "Lima Centro",
         "Monto": 4.298,
+        "MontoMes": 15.1016,
+        "MetaMes": 19.228086,
         "AvanceSemanaPct": 84.94033,
         "AvanceMesPct": 78.539277
       },
@@ -3535,6 +4319,8 @@
         "NombreAgencia": "Agencia LC-21",
         "Zona": "Lima Centro",
         "Monto": 0.8997,
+        "MontoMes": 6.3043,
+        "MetaMes": 4.849664,
         "AvanceSemanaPct": 70.496848,
         "AvanceMesPct": 129.994583
       },
@@ -3544,6 +4330,8 @@
         "NombreAgencia": "Agencia LC-22",
         "Zona": "Lima Centro",
         "Monto": 7.0313,
+        "MontoMes": 20.9339,
+        "MetaMes": 27.769795,
         "AvanceSemanaPct": 96.215833,
         "AvanceMesPct": 75.383703
       },
@@ -3553,6 +4341,8 @@
         "NombreAgencia": "Agencia LC-23",
         "Zona": "Lima Centro",
         "Monto": 4.0714,
+        "MontoMes": 16.4364,
+        "MetaMes": 18.306414,
         "AvanceSemanaPct": 84.513113,
         "AvanceMesPct": 89.784926
       },
@@ -3562,6 +4352,8 @@
         "NombreAgencia": "Agencia LC-24",
         "Zona": "Lima Centro",
         "Monto": 7.7114,
+        "MontoMes": 27.7933,
+        "MetaMes": 27.861168,
         "AvanceSemanaPct": 105.176207,
         "AvanceMesPct": 99.756406
       },
@@ -3571,6 +4363,8 @@
         "NombreAgencia": "Agencia LC-25",
         "Zona": "Lima Centro",
         "Monto": 3.0501,
+        "MontoMes": 15.4087,
+        "MetaMes": 23.599123,
         "AvanceSemanaPct": 49.113605,
         "AvanceMesPct": 65.293529
       },
@@ -3580,6 +4374,8 @@
         "NombreAgencia": "Agencia LC-26",
         "Zona": "Lima Centro",
         "Monto": 2.3179,
+        "MontoMes": 8.7518,
+        "MetaMes": 12.351123,
         "AvanceSemanaPct": 71.313517,
         "AvanceMesPct": 70.858336
       },
@@ -3589,6 +4385,8 @@
         "NombreAgencia": "Agencia LN-01",
         "Zona": "Lima Norte",
         "Monto": 1.2664,
+        "MontoMes": 4.5765,
+        "MetaMes": 4.540827,
         "AvanceSemanaPct": 105.978927,
         "AvanceMesPct": 100.7856
       },
@@ -3598,6 +4396,8 @@
         "NombreAgencia": "Agencia LN-02",
         "Zona": "Lima Norte",
         "Monto": 1.2484,
+        "MontoMes": 5.1932,
+        "MetaMes": 7.730409,
         "AvanceSemanaPct": 61.366998,
         "AvanceMesPct": 67.178851
       },
@@ -3607,6 +4407,8 @@
         "NombreAgencia": "Agencia LN-03",
         "Zona": "Lima Norte",
         "Monto": 4.3771,
+        "MontoMes": 14.2441,
+        "MetaMes": 9.255505,
         "AvanceSemanaPct": 179.709058,
         "AvanceMesPct": 153.898687
       },
@@ -3616,6 +4418,8 @@
         "NombreAgencia": "Agencia LN-04",
         "Zona": "Lima Norte",
         "Monto": 4.7982,
+        "MontoMes": 21.2717,
+        "MetaMes": 31.343695,
         "AvanceSemanaPct": 58.171698,
         "AvanceMesPct": 67.865961
       },
@@ -3625,6 +4429,8 @@
         "NombreAgencia": "Agencia LN-05",
         "Zona": "Lima Norte",
         "Monto": 2.1489,
+        "MontoMes": 11.158,
+        "MetaMes": 14.775782,
         "AvanceSemanaPct": 55.264893,
         "AvanceMesPct": 75.515463
       },
@@ -3634,6 +4440,8 @@
         "NombreAgencia": "Agencia LN-06",
         "Zona": "Lima Norte",
         "Monto": 2.1321,
+        "MontoMes": 6.876,
+        "MetaMes": 7.793455,
         "AvanceSemanaPct": 103.958777,
         "AvanceMesPct": 88.227884
       },
@@ -3643,6 +4451,8 @@
         "NombreAgencia": "Agencia LN-07",
         "Zona": "Lima Norte",
         "Monto": 2.7533,
+        "MontoMes": 15.7887,
+        "MetaMes": 22.728145,
         "AvanceSemanaPct": 46.033408,
         "AvanceMesPct": 69.467612
       },
@@ -3652,6 +4462,8 @@
         "NombreAgencia": "Agencia LN-08",
         "Zona": "Lima Norte",
         "Monto": 2.1018,
+        "MontoMes": 9.6801,
+        "MetaMes": 5.322677,
         "AvanceSemanaPct": 150.053058,
         "AvanceMesPct": 181.865244
       },
@@ -3661,6 +4473,8 @@
         "NombreAgencia": "Agencia LN-09",
         "Zona": "Lima Norte",
         "Monto": 2.2922,
+        "MontoMes": 12.4919,
+        "MetaMes": 8.221732,
         "AvanceSemanaPct": 105.94313,
         "AvanceMesPct": 151.937576
       },
@@ -3670,6 +4484,8 @@
         "NombreAgencia": "Agencia LN-10",
         "Zona": "Lima Norte",
         "Monto": 3.939,
+        "MontoMes": 5.531,
+        "MetaMes": 4.979555,
         "AvanceSemanaPct": 300.593153,
         "AvanceMesPct": 111.074192
       },
@@ -3679,6 +4495,8 @@
         "NombreAgencia": "Agencia LN-11",
         "Zona": "Lima Norte",
         "Monto": 1.0554,
+        "MontoMes": 4.612,
+        "MetaMes": 5.819009,
         "AvanceSemanaPct": 68.921013,
         "AvanceMesPct": 79.257481
       },
@@ -3688,6 +4506,8 @@
         "NombreAgencia": "Agencia LN-12",
         "Zona": "Lima Norte",
         "Monto": 0.9159,
+        "MontoMes": 10.5346,
+        "MetaMes": 7.389877,
         "AvanceSemanaPct": 47.097129,
         "AvanceMesPct": 142.554465
       },
@@ -3697,6 +4517,8 @@
         "NombreAgencia": "Agencia LN-13",
         "Zona": "Lima Norte",
         "Monto": 1.4949,
+        "MontoMes": 2.609,
+        "MetaMes": 3.770291,
         "AvanceSemanaPct": 150.667949,
         "AvanceMesPct": 69.198904
       },
@@ -3706,6 +4528,8 @@
         "NombreAgencia": "Agencia LN-14",
         "Zona": "Lima Norte",
         "Monto": 1.269,
+        "MontoMes": 6.3632,
+        "MetaMes": 3.762432,
         "AvanceSemanaPct": 128.167107,
         "AvanceMesPct": 169.124659
       },
@@ -3715,6 +4539,8 @@
         "NombreAgencia": "Agencia LN-15",
         "Zona": "Lima Norte",
         "Monto": 3.6169,
+        "MontoMes": 19.5984,
+        "MetaMes": 12.219677,
         "AvanceSemanaPct": 112.476129,
         "AvanceMesPct": 160.383941
       },
@@ -3724,6 +4550,8 @@
         "NombreAgencia": "Agencia LN-16",
         "Zona": "Lima Norte",
         "Monto": 0.797,
+        "MontoMes": 3.2343,
+        "MetaMes": 8.093741,
         "AvanceSemanaPct": 37.419038,
         "AvanceMesPct": 39.960508
       },
@@ -3733,6 +4561,8 @@
         "NombreAgencia": "Agencia LN-17",
         "Zona": "Lima Norte",
         "Monto": 1.9789,
+        "MontoMes": 16.9533,
+        "MetaMes": 14.31745,
         "AvanceSemanaPct": 52.522062,
         "AvanceMesPct": 118.410052
       },
@@ -3742,6 +4572,8 @@
         "NombreAgencia": "Agencia LN-18",
         "Zona": "Lima Norte",
         "Monto": 3.9198,
+        "MontoMes": 13.3499,
+        "MetaMes": 10.365882,
         "AvanceSemanaPct": 143.694866,
         "AvanceMesPct": 128.786921
       },
@@ -3751,6 +4583,8 @@
         "NombreAgencia": "Agencia LN-19",
         "Zona": "Lima Norte",
         "Monto": 0.8326,
+        "MontoMes": 2.6348,
+        "MetaMes": 4.769345,
         "AvanceSemanaPct": 66.337824,
         "AvanceMesPct": 55.244478
       },
@@ -3760,6 +4594,8 @@
         "NombreAgencia": "Agencia LN-20",
         "Zona": "Lima Norte",
         "Monto": 2.2184,
+        "MontoMes": 16.7812,
+        "MetaMes": 12.243514,
         "AvanceSemanaPct": 68.852131,
         "AvanceMesPct": 137.061962
       },
@@ -3769,6 +4605,8 @@
         "NombreAgencia": "Agencia LN-21",
         "Zona": "Lima Norte",
         "Monto": 1.5497,
+        "MontoMes": 6.4463,
+        "MetaMes": 8.709341,
         "AvanceSemanaPct": 67.615449,
         "AvanceMesPct": 74.015934
       },
@@ -3778,6 +4616,8 @@
         "NombreAgencia": "Agencia LN-22",
         "Zona": "Lima Norte",
         "Monto": 0.56,
+        "MontoMes": 4.1439,
+        "MetaMes": 4.714591,
         "AvanceSemanaPct": 45.136472,
         "AvanceMesPct": 87.895219
       },
@@ -3787,6 +4627,8 @@
         "NombreAgencia": "Agencia LSE-01",
         "Zona": "Lima Sur y Este",
         "Monto": 2.5437,
+        "MontoMes": 11.924,
+        "MetaMes": 12.082014,
         "AvanceSemanaPct": 80.003717,
         "AvanceMesPct": 98.692158
       },
@@ -3796,6 +4638,8 @@
         "NombreAgencia": "Agencia LSE-02",
         "Zona": "Lima Sur y Este",
         "Monto": 1.901,
+        "MontoMes": 5.9556,
+        "MetaMes": 7.920064,
         "AvanceSemanaPct": 91.208863,
         "AvanceMesPct": 75.196366
       },
@@ -3805,6 +4649,8 @@
         "NombreAgencia": "Agencia LSE-03",
         "Zona": "Lima Sur y Este",
         "Monto": 6.5247,
+        "MontoMes": 15.1556,
+        "MetaMes": 14.571014,
         "AvanceSemanaPct": 170.158787,
         "AvanceMesPct": 104.011981
       },
@@ -3814,6 +4660,8 @@
         "NombreAgencia": "Agencia LSE-04",
         "Zona": "Lima Sur y Este",
         "Monto": 2.9815,
+        "MontoMes": 7.7108,
+        "MetaMes": 6.007973,
         "AvanceSemanaPct": 188.577754,
         "AvanceMesPct": 128.342793
       },
@@ -3823,6 +4671,8 @@
         "NombreAgencia": "Agencia LSE-05",
         "Zona": "Lima Sur y Este",
         "Monto": 3.5337,
+        "MontoMes": 13.249,
+        "MetaMes": 16.731227,
         "AvanceSemanaPct": 80.257472,
         "AvanceMesPct": 79.187257
       },
@@ -3832,6 +4682,8 @@
         "NombreAgencia": "Agencia LSE-06",
         "Zona": "Lima Sur y Este",
         "Monto": 3.5892,
+        "MontoMes": 10.2378,
+        "MetaMes": 8.350586,
         "AvanceSemanaPct": 163.329369,
         "AvanceMesPct": 122.599774
       },
@@ -3841,6 +4693,8 @@
         "NombreAgencia": "Agencia LSE-07",
         "Zona": "Lima Sur y Este",
         "Monto": 1.09,
+        "MontoMes": 4.4355,
+        "MetaMes": 9.732232,
         "AvanceSemanaPct": 42.559611,
         "AvanceMesPct": 45.575363
       },
@@ -3850,6 +4704,8 @@
         "NombreAgencia": "Agencia LSE-08",
         "Zona": "Lima Sur y Este",
         "Monto": 4.494,
+        "MontoMes": 18.2551,
+        "MetaMes": 22.473891,
         "AvanceSemanaPct": 75.986842,
         "AvanceMesPct": 81.228035
       },
@@ -3859,6 +4715,8 @@
         "NombreAgencia": "Agencia LSE-09",
         "Zona": "Lima Sur y Este",
         "Monto": 4.8659,
+        "MontoMes": 13.6387,
+        "MetaMes": 12.654173,
         "AvanceSemanaPct": 146.121129,
         "AvanceMesPct": 107.780258
       },
@@ -3868,6 +4726,8 @@
         "NombreAgencia": "Agencia LSE-10",
         "Zona": "Lima Sur y Este",
         "Monto": 1.7666,
+        "MontoMes": 5.1425,
+        "MetaMes": 5.446609,
         "AvanceSemanaPct": 123.252466,
         "AvanceMesPct": 94.416543
       },
@@ -3877,6 +4737,8 @@
         "NombreAgencia": "Agencia LSE-11",
         "Zona": "Lima Sur y Este",
         "Monto": 2.0459,
+        "MontoMes": 9.8419,
+        "MetaMes": 13.475059,
         "AvanceSemanaPct": 57.694886,
         "AvanceMesPct": 73.037899
       },
@@ -3886,6 +4748,8 @@
         "NombreAgencia": "Agencia LSE-12",
         "Zona": "Lima Sur y Este",
         "Monto": 2.4455,
+        "MontoMes": 7.553,
+        "MetaMes": 7.601986,
         "AvanceSemanaPct": 122.24305,
         "AvanceMesPct": 99.355611
       },
@@ -3895,6 +4759,8 @@
         "NombreAgencia": "Agencia LSE-13",
         "Zona": "Lima Sur y Este",
         "Monto": 2.219,
+        "MontoMes": 20.5945,
+        "MetaMes": 18.428186,
         "AvanceSemanaPct": 45.75708,
         "AvanceMesPct": 111.755436
       },
@@ -3904,6 +4770,8 @@
         "NombreAgencia": "Agencia LSE-14",
         "Zona": "Lima Sur y Este",
         "Monto": 1.2879,
+        "MontoMes": 6.2366,
+        "MetaMes": 5.641445,
         "AvanceSemanaPct": 86.751171,
         "AvanceMesPct": 110.549682
       },
@@ -3913,6 +4781,8 @@
         "NombreAgencia": "Agencia LSE-15",
         "Zona": "Lima Sur y Este",
         "Monto": 2.6259,
+        "MontoMes": 6.2737,
+        "MetaMes": 5.907618,
         "AvanceSemanaPct": 168.907666,
         "AvanceMesPct": 106.196775
       },
@@ -3922,6 +4792,8 @@
         "NombreAgencia": "Agencia LSE-16",
         "Zona": "Lima Sur y Este",
         "Monto": 0.7867,
+        "MontoMes": 4.2634,
+        "MetaMes": 2.558695,
         "AvanceSemanaPct": 116.835319,
         "AvanceMesPct": 166.623972
       },
@@ -3931,6 +4803,8 @@
         "NombreAgencia": "Agencia LSE-17",
         "Zona": "Lima Sur y Este",
         "Monto": 1.5891,
+        "MontoMes": 6.8513,
+        "MetaMes": 10.436441,
         "AvanceSemanaPct": 57.86053,
         "AvanceMesPct": 65.647859
       },
@@ -3940,6 +4814,8 @@
         "NombreAgencia": "Agencia LSE-18",
         "Zona": "Lima Sur y Este",
         "Monto": 1.6219,
+        "MontoMes": 6.2508,
+        "MetaMes": 6.203414,
         "AvanceSemanaPct": 99.352072,
         "AvanceMesPct": 100.763876
       },
@@ -3949,6 +4825,8 @@
         "NombreAgencia": "Agencia LSE-19",
         "Zona": "Lima Sur y Este",
         "Monto": 1.8268,
+        "MontoMes": 14.0502,
+        "MetaMes": 10.644577,
         "AvanceSemanaPct": 65.214802,
         "AvanceMesPct": 131.993969
       },
@@ -3958,6 +4836,8 @@
         "NombreAgencia": "Agencia LSE-20",
         "Zona": "Lima Sur y Este",
         "Monto": 0.7681,
+        "MontoMes": 4.5305,
+        "MetaMes": 5.549036,
         "AvanceSemanaPct": 52.599763,
         "AvanceMesPct": 81.644806
       },
@@ -3967,6 +4847,8 @@
         "NombreAgencia": "Agencia LSE-21",
         "Zona": "Lima Sur y Este",
         "Monto": 2.2695,
+        "MontoMes": 12.0963,
+        "MetaMes": 14.847809,
         "AvanceSemanaPct": 58.083317,
         "AvanceMesPct": 81.468585
       },
@@ -3976,6 +4858,8 @@
         "NombreAgencia": "Agencia LSE-22",
         "Zona": "Lima Sur y Este",
         "Monto": 4.8332,
+        "MontoMes": 14.6385,
+        "MetaMes": 11.782936,
         "AvanceSemanaPct": 155.870824,
         "AvanceMesPct": 124.234737
       },
@@ -3985,6 +4869,8 @@
         "NombreAgencia": "Agencia LSE-23",
         "Zona": "Lima Sur y Este",
         "Monto": 2.5352,
+        "MontoMes": 8.3384,
+        "MetaMes": 8.942695,
         "AvanceSemanaPct": 107.727699,
         "AvanceMesPct": 93.24258
       },
@@ -3994,6 +4880,8 @@
         "NombreAgencia": "Agencia LSE-24",
         "Zona": "Lima Sur y Este",
         "Monto": 4.4989,
+        "MontoMes": 11.7099,
+        "MetaMes": 11.769118,
         "AvanceSemanaPct": 145.259991,
         "AvanceMesPct": 99.496834
       },
@@ -4003,6 +4891,8 @@
         "NombreAgencia": "Agencia NOR-01",
         "Zona": "Norte",
         "Monto": 1.5294,
+        "MontoMes": 4.9593,
+        "MetaMes": 3.305568,
         "AvanceSemanaPct": 175.816068,
         "AvanceMesPct": 150.028671
       },
@@ -4012,6 +4902,8 @@
         "NombreAgencia": "Agencia NOR-02",
         "Zona": "Norte",
         "Monto": 0.8681,
+        "MontoMes": 4.2133,
+        "MetaMes": 10.002636,
         "AvanceSemanaPct": 32.979106,
         "AvanceMesPct": 42.121895
       },
@@ -4021,6 +4913,8 @@
         "NombreAgencia": "Agencia NOR-03",
         "Zona": "Norte",
         "Monto": 5.0973,
+        "MontoMes": 17.8404,
+        "MetaMes": 7.937768,
         "AvanceSemanaPct": 244.019976,
         "AvanceMesPct": 224.753351
       },
@@ -4030,6 +4924,8 @@
         "NombreAgencia": "Agencia NOR-04",
         "Zona": "Norte",
         "Monto": 2.935,
+        "MontoMes": 9.2273,
+        "MetaMes": 13.921905,
         "AvanceSemanaPct": 80.111166,
         "AvanceMesPct": 66.279006
       },
@@ -4039,6 +4935,8 @@
         "NombreAgencia": "Agencia NOR-05",
         "Zona": "Norte",
         "Monto": 2.1887,
+        "MontoMes": 8.8604,
+        "MetaMes": 18.472059,
         "AvanceSemanaPct": 45.025083,
         "AvanceMesPct": 47.966499
       },
@@ -4048,6 +4946,8 @@
         "NombreAgencia": "Agencia NOR-06",
         "Zona": "Norte",
         "Monto": 1.7025,
+        "MontoMes": 8.5493,
+        "MetaMes": 5.335805,
         "AvanceSemanaPct": 121.246945,
         "AvanceMesPct": 160.225134
       },
@@ -4057,6 +4957,8 @@
         "NombreAgencia": "Agencia NOR-07",
         "Zona": "Norte",
         "Monto": 2.347,
+        "MontoMes": 7.2793,
+        "MetaMes": 6.144082,
         "AvanceSemanaPct": 145.157572,
         "AvanceMesPct": 118.476612
       },
@@ -4066,6 +4968,8 @@
         "NombreAgencia": "Agencia NOR-08",
         "Zona": "Norte",
         "Monto": 7.4447,
+        "MontoMes": 16.6991,
+        "MetaMes": 12.887786,
         "AvanceSemanaPct": 219.50907,
         "AvanceMesPct": 129.573067
       },
@@ -4075,6 +4979,8 @@
         "NombreAgencia": "Agencia NOR-09",
         "Zona": "Norte",
         "Monto": 2.3471,
+        "MontoMes": 12.8627,
+        "MetaMes": 9.8952,
         "AvanceSemanaPct": 90.134409,
         "AvanceMesPct": 129.989288
       },
@@ -4084,6 +4990,8 @@
         "NombreAgencia": "Agencia NOR-10",
         "Zona": "Norte",
         "Monto": 1.3226,
+        "MontoMes": 10.1062,
+        "MetaMes": 13.350782,
         "AvanceSemanaPct": 37.644837,
         "AvanceMesPct": 75.69744
       },
@@ -4093,6 +5001,8 @@
         "NombreAgencia": "Agencia NOR-11",
         "Zona": "Norte",
         "Monto": 4.0671,
+        "MontoMes": 6.6786,
+        "MetaMes": 2.8405,
         "AvanceSemanaPct": 544.093645,
         "AvanceMesPct": 235.120577
       },
@@ -4102,6 +5012,8 @@
         "NombreAgencia": "Agencia NOR-12",
         "Zona": "Norte",
         "Monto": 0.8106,
+        "MontoMes": 4.4821,
+        "MetaMes": 7.2352,
         "AvanceSemanaPct": 42.573529,
         "AvanceMesPct": 61.948529
       },
@@ -4111,6 +5023,8 @@
         "NombreAgencia": "Agencia NOR-13",
         "Zona": "Norte",
         "Monto": 10.1304,
+        "MontoMes": 37.5242,
+        "MetaMes": 38.781073,
         "AvanceSemanaPct": 99.26368,
         "AvanceMesPct": 96.759056
       },
@@ -4120,6 +5034,8 @@
         "NombreAgencia": "Agencia NOR-14",
         "Zona": "Norte",
         "Monto": 4.776,
+        "MontoMes": 21.7883,
+        "MetaMes": 16.013459,
         "AvanceSemanaPct": 113.334664,
         "AvanceMesPct": 136.06242
       },
@@ -4129,6 +5045,8 @@
         "NombreAgencia": "Agencia NOR-15",
         "Zona": "Norte",
         "Monto": 3.8573,
+        "MontoMes": 14.2007,
+        "MetaMes": 11.810573,
         "AvanceSemanaPct": 124.106937,
         "AvanceMesPct": 120.237183
       },
@@ -4138,6 +5056,8 @@
         "NombreAgencia": "Agencia NOR-16",
         "Zona": "Norte",
         "Monto": 2.6235,
+        "MontoMes": 18.9066,
+        "MetaMes": 15.016909,
         "AvanceSemanaPct": 66.387164,
         "AvanceMesPct": 125.902074
       },
@@ -4147,6 +5067,8 @@
         "NombreAgencia": "Agencia NOR-17",
         "Zona": "Norte",
         "Monto": 2.4355,
+        "MontoMes": 11.6761,
+        "MetaMes": 8.229073,
         "AvanceSemanaPct": 112.465891,
         "AvanceMesPct": 141.888405
       },
@@ -4156,6 +5078,8 @@
         "NombreAgencia": "Agencia NOR-18",
         "Zona": "Norte",
         "Monto": 4.5729,
+        "MontoMes": 22.4161,
+        "MetaMes": 25.472436,
         "AvanceSemanaPct": 68.218916,
         "AvanceMesPct": 88.001398
       },
@@ -4165,6 +5089,8 @@
         "NombreAgencia": "Agencia NOR-19",
         "Zona": "Norte",
         "Monto": 2.418,
+        "MontoMes": 6.4041,
+        "MetaMes": 5.3523,
         "AvanceSemanaPct": 171.671991,
         "AvanceMesPct": 119.651365
       },
@@ -4174,6 +5100,8 @@
         "NombreAgencia": "Agencia NOR-20",
         "Zona": "Norte",
         "Monto": 6.2488,
+        "MontoMes": 20.7351,
+        "MetaMes": 21.556277,
         "AvanceSemanaPct": 110.15557,
         "AvanceMesPct": 96.190542
       },
@@ -4183,6 +5111,8 @@
         "NombreAgencia": "Agencia SUR-01",
         "Zona": "Sur",
         "Monto": 4.445,
+        "MontoMes": 15.7012,
+        "MetaMes": 12.901605,
         "AvanceSemanaPct": 130.9217,
         "AvanceMesPct": 121.699591
       },
@@ -4192,6 +5122,8 @@
         "NombreAgencia": "Agencia SUR-02",
         "Zona": "Sur",
         "Monto": 2.5134,
+        "MontoMes": 7.9003,
+        "MetaMes": 9.534805,
         "AvanceSemanaPct": 100.169017,
         "AvanceMesPct": 82.857493
       },
@@ -4201,6 +5133,8 @@
         "NombreAgencia": "Agencia SUR-03",
         "Zona": "Sur",
         "Monto": 2.8792,
+        "MontoMes": 7.3809,
+        "MetaMes": 9.922491,
         "AvanceSemanaPct": 110.264248,
         "AvanceMesPct": 74.385556
       },
@@ -4210,6 +5144,8 @@
         "NombreAgencia": "Agencia SUR-04",
         "Zona": "Sur",
         "Monto": 0.9221,
+        "MontoMes": 4.5244,
+        "MetaMes": 6.525636,
         "AvanceSemanaPct": 53.695606,
         "AvanceMesPct": 69.332702
       },
@@ -4219,6 +5155,8 @@
         "NombreAgencia": "Agencia SUR-05",
         "Zona": "Sur",
         "Monto": 7.3904,
+        "MontoMes": 25.9792,
+        "MetaMes": 31.492327,
         "AvanceSemanaPct": 89.175753,
         "AvanceMesPct": 82.493745
       },
@@ -4228,6 +5166,8 @@
         "NombreAgencia": "Agencia SUR-06",
         "Zona": "Sur",
         "Monto": 3.1052,
+        "MontoMes": 9.5805,
+        "MetaMes": 14.117518,
         "AvanceSemanaPct": 83.582396,
         "AvanceMesPct": 67.862495
       },
@@ -4237,6 +5177,8 @@
         "NombreAgencia": "Agencia SUR-07",
         "Zona": "Sur",
         "Monto": 2.5395,
+        "MontoMes": 9.2807,
+        "MetaMes": 8.176305,
         "AvanceSemanaPct": 118.025203,
         "AvanceMesPct": 113.507269
       },
@@ -4246,6 +5188,8 @@
         "NombreAgencia": "Agencia SUR-08",
         "Zona": "Sur",
         "Monto": 6.473,
+        "MontoMes": 32.319,
+        "MetaMes": 31.162505,
         "AvanceSemanaPct": 78.93268,
         "AvanceMesPct": 103.711176
       },
@@ -4255,6 +5199,8 @@
         "NombreAgencia": "Agencia SUR-09",
         "Zona": "Sur",
         "Monto": 4.8897,
+        "MontoMes": 12.7348,
+        "MetaMes": 12.481964,
         "AvanceSemanaPct": 148.861674,
         "AvanceMesPct": 102.025614
       },
@@ -4264,6 +5210,8 @@
         "NombreAgencia": "Agencia SUR-10",
         "Zona": "Sur",
         "Monto": 2.2799,
+        "MontoMes": 15.246,
+        "MetaMes": 13.092382,
         "AvanceSemanaPct": 66.172986,
         "AvanceMesPct": 116.449399
       },
@@ -4273,6 +5221,8 @@
         "NombreAgencia": "Agencia SUR-11",
         "Zona": "Sur",
         "Monto": 0.4635,
+        "MontoMes": 4.1864,
+        "MetaMes": 11.802886,
         "AvanceSemanaPct": 14.922621,
         "AvanceMesPct": 35.46929
       },
@@ -4282,6 +5232,8 @@
         "NombreAgencia": "Agencia SUR-12",
         "Zona": "Sur",
         "Monto": 1.8539,
+        "MontoMes": 19.2166,
+        "MetaMes": 12.725164,
         "AvanceSemanaPct": 55.361331,
         "AvanceMesPct": 151.012596
       },
@@ -4291,6 +5243,8 @@
         "NombreAgencia": "Agencia SUR-13",
         "Zona": "Sur",
         "Monto": 2.7759,
+        "MontoMes": 6.3102,
+        "MetaMes": 5.959868,
         "AvanceSemanaPct": 176.990827,
         "AvanceMesPct": 105.878181
       },
@@ -4300,6 +5254,8 @@
         "NombreAgencia": "Agencia SUR-14",
         "Zona": "Sur",
         "Monto": 1.5379,
+        "MontoMes": 6.7818,
+        "MetaMes": 4.424841,
         "AvanceSemanaPct": 132.072997,
         "AvanceMesPct": 153.266527
       },
@@ -4309,6 +5265,8 @@
         "NombreAgencia": "Agencia SUR-15",
         "Zona": "Sur",
         "Monto": 1.2036,
+        "MontoMes": 7.8256,
+        "MetaMes": 13.1879,
         "AvanceSemanaPct": 34.680882,
         "AvanceMesPct": 59.339243
       },
@@ -4318,6 +5276,8 @@
         "NombreAgencia": "Agencia SUR-16",
         "Zona": "Sur",
         "Monto": 3.2205,
+        "MontoMes": 13.1701,
+        "MetaMes": 14.986768,
         "AvanceSemanaPct": 81.658032,
         "AvanceMesPct": 87.878186
       }

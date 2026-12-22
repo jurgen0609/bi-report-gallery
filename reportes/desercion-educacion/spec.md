@@ -432,7 +432,7 @@ enmienda M1, firmada el 2026-12-13 antes de escribir el código del modelo y sin
 el 2026-12-13, antes de abrir la prueba. D34 a D37 son de la revisión M2, firmada el 2026-12-13 con la prueba ya
 abierta: por eso ninguna mueve una predicción. D38 a D47 son de la firma de R3, el 2026-12-13, sobre el prototipo
 publicado, D48 es de la aprobación del plan de R4, el 2026-12-14, y D49 y D50 son de la sesión 3 de R4, firmadas por
-Jurgen el 2026-12-14: tampoco mueven una predicción.
+Jurgen el 2026-12-14: tampoco mueven una predicción. D58 a D62 son del rediseño que Jurgen firmó el 2026-12-21.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -493,6 +493,11 @@ Jurgen el 2026-12-14: tampoco mueven una predicción.
 | D55 | «¿Cómo leer?» con marcadores numerados en cada bloque y el panel de 440 px a la derecha: 4 en la página 1 y 5 en la página 2 | Un panel con 7 secciones | El lector ubica cada explicación en la página |
 | D56 | Página 2 en 5 bloques: franjas de 284 puntos por método, curva completa en cantidad de alumnos, riesgo dicho contra lo que pasó, grupos y pesos. Las medidas técnicas y la tabla de 10 grupos pasan al panel de origen | 4 paneles con sus tablas al costado (D46) | El tutor lee alumnos, no puntos porcentuales; quien revisa el modelo encuentra las medidas en el origen |
 | D57 | La foto de una carrera y el tema no se suman: elegir uno suelta el otro, como hace Power BI con la selección de dos visuales. Para ver un tema dentro de una carrera, la carrera se elige en el filtro Carrera, que convive con el tema. El prototipo hace lo mismo | La foto en un estado propio, con una tabla desconectada; o sumar con Ctrl+clic | Una tabla desconectada también se elige con una selección, y se suelta igual al hacer clic en otro visual: solo un filtro convive con una selección. Ctrl+clic sí suma foto y tema en el servicio (verificado en R5), pero no se descubre solo: la ayuda de «De qué trata la llamada» lo dice. El filtro Carrera ya da el cruce, verificado en el servicio en R5 |
+| D58 | El titular de la página 2 dice qué grupo queda fuera: «De los 284 abandonos, la lista encuentra 126, pero solo 18 de los 70 de 19 años o menos». La comparación con la regla pasa al subtítulo del primer panel | El modelo contra la regla (D51) | La ventaja sobre la regla ya está decidida (D4); el hueco en los más jóvenes es lo que pide una acción |
+| D59 | El grupo en foco es al que más abandonos le faltan para encontrarse al ritmo del total, entre los de 30 alumnos o más (D11): 13 en 19 años o menos, 8 en 20 a 24 y 4 en becarios. Va en color y con su acción: «Dar un seguimiento aparte a este grupo.» | El de menor porcentaje, o el de más abandonos sin encontrar | El menor porcentaje es de los becarios, con 16 abandonos. Sin encontrar, los 3 tramos de edad casi empatan (52, 53 y 53). La acción no promete cupos: reservarlos lo decide la institución (D37) |
+| D60 | La página 2 se llama «Desempeño del modelo» y todo título nombra lo que muestra («Abandonos encontrados por método»); la conclusión va en el subtítulo | Títulos en forma de pregunta (D56) | Estándar de títulos de la vitrina del 2026-12-21 |
+| D61 | Riel con ícono y nombre, cabecera con página, reporte, filete y titular, y pie con «Información al cierre del 1er semestre». Salen «Origen y cifras de control» y la fuente del pie; la cita de UCI y los créditos de las fotos van al final de «¿Cómo leer?» | Mantener el panel de origen (D43, D55) | El tutor no lee cifras de control; las licencias CC BY piden la cita, y ahí sigue a la vista |
+| D62 | Un decimal bajo 100 y ninguno desde 100 en todo el reporte: K4 se lee 129, los pesos y la ventaja sobre la regla bajan de 2 decimales a 1, y las notas y el PIB dentro de una razón siguen la misma regla | Los decimales de R3b | Estándar de cifras de la vitrina del 2026-12-21. La reconstrucción cambia el formato en `ml/desercion/catalogo.py`; las predicciones no se mueven |
 
 ## 13. Fuentes consultadas el 2026-12-13
 

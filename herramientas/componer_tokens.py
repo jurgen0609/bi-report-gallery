@@ -32,7 +32,9 @@ RIEL_ANCHO = "ancho"
 RIEL_COMPACTO = "compacto"
 # Compacto con un ícono por página y la cabecera con el nombre de la página y el del reporte.
 RIEL_ICONOS = "iconos"
-RIELES = (RIEL_ANCHO, RIEL_COMPACTO, RIEL_ICONOS)
+# Ancho, con los filtros dentro, un ícono por página y la misma cabecera.
+RIEL_ANCHO_ICONOS = "ancho-iconos"
+RIELES = (RIEL_ANCHO, RIEL_COMPACTO, RIEL_ICONOS, RIEL_ANCHO_ICONOS)
 # Valor de ``$extensions.marca.estados`` de una marca que toma los colores de estado de la base.
 ESTADOS_DE_LA_BASE = "base"
 PATRON_ALIAS = re.compile(r"^\{(?P<grupo>\w+)\.(?P<nombre>\w+)\}$")

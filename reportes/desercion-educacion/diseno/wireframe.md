@@ -7,6 +7,31 @@ Las cifras de referencia son las del [prototipo](prototipo.html), que las lee de
 (`generadores/educacion/manifiesto.json`) y el del modelo (`ml/desercion/manifiesto.json`). Cuadran 226 de 226 cifras.
 Con esta firma la spec suma D51 a D56; D57 se sumó en R5.
 
+## Rediseño firmado por Jurgen el 2026-12-21
+
+El [prototipo](prototipo.html) ya la dibuja, con el marco de [propuesta/](propuesta/). Lo que sigue a esta sección describe el
+reporte publicado, vigente hasta la reconstrucción. Decisiones D58 a D62 de la spec. Los puntos, las fotos, los temas y la lista
+conservan su diseño.
+
+| Pieza | Diseño | Referencia, sin filtro |
+|---|---|---|
+| Cabecera | página y reporte a la izquierda, filete en x 435.8 y titular en x 459.8; el contexto, junto a los filtros | «Corte al cierre del 1er semestre. Riesgo de abandono estimado por el modelo.» |
+| Riel | con ícono y nombre por página, 88 px | «Lista» y «Modelo» |
+| Filtro Carrera | 320 px en lugar de 260: el nombre más largo se lee entero | |
+| Titular de la página 1 | cuántos llamar y la razón más común, como frase; si no entra en 90 caracteres, la forma breve | «133 alumnos por llamar esta semana, y 124 de ellos aprobaron pocas unidades» |
+| Títulos de la página 1 | «Alumnos por riesgo», «Llamadas por carrera», «Temas de la llamada», «Lista de llamadas» | |
+| Titular de la página 2 | lo que encuentra la lista y el grupo que queda fuera | «De los 284 abandonos, la lista encuentra 126, pero solo 18 de los 70 de 19 años o menos» |
+| Abandonos encontrados por método | la ventaja sobre la regla, en el subtítulo | 126, 115 y 42.7; 6.2 puntos al elegirlo y 3.9 en la prueba final |
+| Abandonos encontrados según llamadas | la raya marca las llamadas de la semana | 133 |
+| Riesgo estimado vs abandono real | un punto por cada uno de los 10 grupos | «Se cumple mejor en los extremos.» |
+| Abandonos encontrados por grupo | el grupo en foco en color y los demás en gris; al pie, la acción | 25.7 % vs 44.4 % del total |
+| Datos con más peso en el puntaje | los que se pueden conversar, en color | «Primero, las unidades aprobadas.» |
+| Overlays | solo «¿Cómo leer?», con la cita de UCI y los créditos de las fotos al final | |
+| Pie | «Página N de 2» e «Información al cierre del 1er semestre» | |
+
+**Verificación:** `verificar_v4.py` (cuartel), 63 estados contra un cálculo propio del gold, sin tolerancia: cada carrera por foto y
+por filtro, cada turno, cada tema y sus cruces, y la página 2. Comprueba además que los datos sostengan las frases fijas.
+
 ## Lienzo y marco comunes
 
 Marca Brezania en oscuro, superficie plana, esquinas rectas y riel compacto

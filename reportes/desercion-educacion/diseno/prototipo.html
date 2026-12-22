@@ -2,8 +2,8 @@
 <!--
 Propósito : prototipo del reporte de alumnos en riesgo del Instituto Politécnico Brezania, en oscuro y con los filtros
             bajo el titular, para firmar el diseño y las cifras antes del PBIP.
-Entradas  : prototipo/datos.json (herramientas/extraer_prototipo.py), tokens.json, fotos/ (herramientas/fotos.py),
-            chrome/salida/ (SVG y zonas.json) y los módulos de prototipo/.
+Entradas  : prototipo/datos.json (herramientas/extraer_prototipo.py), fotos/ (herramientas/fotos.py), propuesta/
+            (tokens y chrome) y los módulos de prototipo/.
 Salidas   : las 2 páginas en un lienzo de 1920x1080 escalado a la ventana, #p1 y #p2; los parámetros de la URL están
             en prototipo/principal.js.
 Ejecución : python -m http.server 8765 desde la raíz del repo y abrir
@@ -15,7 +15,7 @@ Ejecución : python -m http.server 8765 desde la raíz del repo y abrir
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alumnos en riesgo, prototipo</title>
-<meta name="claude:search" content="Prototipo navegable de un reporte de alumnos en riesgo de abandonar sus estudios: una lista de a quién llamar, con filtros por carrera y turno, y una página que muestra cómo decide el modelo. Fondo oscuro, un punto por alumno y fotos por carrera.">
+<meta name="claude:search" content="Prototipo navegable de un reporte de alumnos en riesgo de abandonar sus estudios: una lista de a quién llamar, con filtros por carrera y turno, y una página que mide el desempeño del modelo. Fondo oscuro, un punto por alumno y fotos por carrera.">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
@@ -32,14 +32,12 @@ a { color: var(--accion); }
 .error-carga { padding: 48px; font-size: 18px; }
 
 /* Chrome que pinta el BI. */
-h1 { font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -0.01em; }
+h1 { font-size: 22px; font-weight: 600; line-height: 40px; letter-spacing: -0.005em; }
 .corte { font-size: 14px; line-height: 32px; color: var(--tintaSuave); white-space: nowrap; }
 .pagina { display: block; height: 100%; }
 .boton { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; white-space: nowrap; }
 .boton:hover { color: var(--accion); }
 .boton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.enlace { font-size: 13px; color: var(--tintaSuave); text-decoration: underline; text-underline-offset: 3px; }
-.enlace:hover { color: var(--tinta); }
 .campo { width: 100%; height: 100%; padding: 0 4px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
 .campo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .campo.elegido { box-shadow: inset 0 -2px var(--tinta); }
@@ -82,6 +80,7 @@ h2 + .carrera, h2 + .tema { margin-top: 8px; }
 .cierre-temas { border-top: 1px solid var(--borde); padding-top: 12px; }
 .sirve { font-size: 13.5px; line-height: 20px; color: var(--tintaSuave); margin-bottom: 10px; }
 .sirve b { color: var(--tinta); }
+.campo-alumnos { position: absolute; top: 0; left: 0; }
 .cabeza-lista { display: flex; align-items: baseline; gap: 14px; }
 .alumno { display: grid; grid-template-columns: 44px 50px 186px 96px 296px 1fr; gap: 14px; align-items: center; min-height: 44px; padding: 6px 12px 6px 0; border-top: 1px solid var(--borde); font-size: 14px; line-height: 18px; }
 .alumno b { font-weight: 600; }
@@ -94,8 +93,8 @@ h2 + .carrera, h2 + .tema { margin-top: 8px; }
 .corte-lista { padding: 10px 0; border-top: 2px solid var(--tinta); font-weight: 600; }
 
 /* Página 2. */
-.metodo { display: grid; grid-template-columns: 104px 64px 618px 58px; gap: 12px; align-items: center; height: 82px; font-size: 15px; }
-h2 + .metodo { margin-top: 10px; }
+.metodo { display: grid; grid-template-columns: 104px 64px 618px 58px; gap: 12px; align-items: center; height: 80px; font-size: 15px; }
+.sub + .metodo { margin-top: 6px; }
 .metodo b { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .metodo.modelo b { font-size: 34px; color: var(--accion); }
 .metodo + .sub { margin-top: 8px; }
@@ -108,10 +107,15 @@ h2 + .metodo { margin-top: 10px; }
 .referencia { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--tintaSuave); }
 .grupo { display: grid; grid-template-columns: 112px 124px 1fr 56px 74px; gap: 12px; align-items: center; height: 40px; font-size: 14px; }
 .grupo.primero { border-top: 1px solid var(--borde); }
+.grupo.en-foco > span:not(.linea) { color: var(--accion); font-weight: 600; }
+.grupo.en-foco > span:first-child { color: var(--tintaSuave); font-weight: 400; }
+.con-leyenda { display: flex; justify-content: space-between; }
+.accion { margin-top: 10px; font-weight: 600; line-height: 20px; }
 .peso { display: grid; grid-template-columns: 282px 1fr 40px; gap: 18px; align-items: center; height: 35px; font-size: 14px; }
 .leyenda { display: flex; gap: 24px; }
 .llave::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; background: var(--contexto); }
 .llave.foco::before { background: var(--principal); }
+.llave.raya::before { width: 2px; height: 14px; border-radius: 0; vertical-align: -2px; background: var(--tintaSuave); }
 .filas + .nota { margin-top: 10px; }
 
 /* Overlays. */
@@ -122,20 +126,13 @@ h2 + .metodo { margin-top: 10px; }
 .cabeza-overlay { display: flex; align-items: center; justify-content: space-between; }
 .cerrar { height: 36px; padding: 0 16px; border: 1px solid var(--contexto); font-weight: 600; }
 .lateral { padding: 28px; }
+.creditos { padding-top: 14px; border-top: 1px solid var(--borde); }
+.overlay .creditos p { font-size: 12px; line-height: 17px; }
 .marcador { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accion); color: var(--sobreAccion); font-weight: 700; }
 .marcador.sobre { box-shadow: 0 0 0 3px var(--lienzo); }
 .entrada { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 14px 0; margin-top: 2px; border-top: 1px solid var(--borde); }
 .entrada.cierre { grid-template-columns: 1fr; }
 .entrada p { margin-top: 2px; }
-.modal { padding: 24px 28px; }
-.origen { display: grid; grid-template-columns: 420px 400px 1fr; gap: 40px; margin-top: 12px; }
-.origen h3 { margin: 14px 0 4px; }
-.origen li { list-style: none; padding: 2px 0; }
-.origen li b { color: var(--tinta); font-weight: 600; }
-.origen table { width: 100%; border-collapse: collapse; }
-.origen th { font-size: 12.5px; font-weight: 400; color: var(--tintaSuave); text-align: left; padding: 4px 8px 4px 0; }
-.origen th.num { text-align: right; }
-.origen td { font-size: 13px; padding: 6px 8px 6px 0; border-top: 1px solid var(--borde); }
 .revision { position: absolute; left: 300px; bottom: 60px; padding: 12px; background: #fff; color: #000; font-size: 14px; }
 </style>
 </head>

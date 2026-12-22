@@ -9,6 +9,30 @@ control). Las decisiones nuevas son D27 a D33 de la spec.
 
 El diseño vive en `estilo.json` y [chrome/](chrome/); los tokens, el tema y `vega-config.json` son sus derivados.
 
+## Rediseño firmado por Jurgen el 2026-12-21
+
+El [prototipo](prototipo.html) ya la dibuja, con el marco de [propuesta/](propuesta/). Lo que sigue a esta sección describe el
+reporte publicado, vigente hasta la reconstrucción. Decisiones D34 a D38 de la spec. Cifras de setiembre de 2026, sin filtros.
+
+| Pieza | Diseño | Referencia |
+|---|---|---|
+| Cabecera | página y reporte a la izquierda, filete en x 526.2, titular en x 550.2 y el contexto debajo | «A la red le faltaron 49.9 M para su meta de la semana, sobre todo en Lima Centro y Centro» |
+| Riel | ancho, con ícono y nombre por página; conserva los 4 filtros | |
+| Tarjetas | la de la semana abre su variación en operaciones y monto promedio | 348 M, 87.5 % de la meta; operaciones +2.2 % y monto promedio −9.6 % |
+| Brecha vs meta por zona | barras desde cero por los millones que faltan o sobran; al lado, el avance de la semana y del mes; en color, las que nombra el titular | Lima Centro −20.5, Centro −15.1, Lima Norte −8.8, Sur −7.4, Lima Sur y Este −1.1, Norte +3.0 |
+| Brecha del mes por agencia | con zona elegida: las 8 a las que más les falta y una línea con el resto | Lima Centro: LC-07 −11.1; «y 18 agencias más: a ninguna le faltan más de 3.6 M» |
+| Llamadas del lunes | 2, en el mismo panel: cuánto faltó, qué cambió vs el año pasado y un cuadro por semana | Centro, por Empresas: 13.7 M, 6 operaciones vs 11; Lima Centro, por Empresas: 11.8 M, 28 vs 43; 9 de 12 semanas en las 2 |
+| Tendencia y equipo | el titular cuenta las semanas en que se alcanzó la meta; las claves van como leyenda dibujada | «La red alcanzó su meta en 1 de las últimas 12 semanas, la del 14 al 20 de setiembre» |
+| Ejecutivos | montos en miles, vs la mediana de sus pares | |
+| Overlays | solo «¿Cómo leer?»: 6 entradas en la página 1 y 4 en la 2, con los créditos de las fotos al final | |
+| Pie | «Página N de 2» e «Información al 30/09/2026» | |
+
+**Variantes del titular de la página 1:** falta con 1, 2 o ningún responsable; meta cumplida, con el que quedó atrás si lo hay;
+producto y zona elegidos; y 2025, sin meta. Cada una tiene una forma corta para no pasar de 90 caracteres.
+
+**Verificación:** `verificar_v3.py` (cuartel), 401 estados contra un cálculo propio del gold, sin tolerancia: 4 meses por zona y
+producto en las 2 páginas, y cada agencia. Titular de 90 caracteres o menos, prosa de 60 palabras o menos y contraste AA en todos.
+
 ## Dirección de arte
 
 | Capa | Valor | Archivo |

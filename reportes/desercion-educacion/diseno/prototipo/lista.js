@@ -2,16 +2,16 @@
 //             encendidos; las carreras con su foto y los temas de la llamada, que filtran; y la lista de a quién llamar.
 //             No muestra quién abandonó (D12).
 // Entradas  : datos.json, el estado (carrera, turno y tema elegidos), las fotos y los colores de los tokens.
-// Salidas   : el titular y el marcado de la página, en coordenadas del lienzo de 1920x1080.
+// Salidas   : el titular, el contexto y el marcado de la página, en coordenadas del lienzo de 1920x1080.
 
 import {
   caja,
+  entero,
   escapar,
   formatear,
   iniciarMayuscula,
   porcentaje,
   pulsador,
-  razonCorta,
   textoProbabilidad,
 } from "./comun.js";
 import {
@@ -28,7 +28,7 @@ import {
 import { campoPuntos } from "./graficos.js";
 
 const ZONAS = {
-  puntos: { x: 136, y: 128, w: 1736, h: 196 },
+  puntos: { x: 136, y: 124, w: 1736, h: 208 },
   carreras: { x: 136, y: 356, w: 344, h: 676 },
   temas: { x: 536, y: 356, w: 304, h: 676 },
   lista: { x: 896, y: 356, w: 976, h: 676 },
@@ -37,11 +37,38 @@ const CARRERAS_EN_LISTA = 4;
 const FOTO_TODAS = "Todas";
 const FOTO_OTRAS = "Otras carreras";
 const LARGO_TITULAR = 90;
+const CONTEXTO = "Corte al cierre del 1er semestre. Riesgo de abandono estimado por el modelo.";
+// Lo que se dice en el titular de quienes tienen cada razón: de uno y de varios. Si con la frase no entra, va la
+// forma breve.
+const FRASES_RAZON = {
+  unidades_aprobadas_s1: ["aprobó pocas unidades", "aprobaron pocas unidades", "con pocas unidades aprobadas"],
+  unidades_inscritas_s1: ["inscribió muchas unidades", "inscribieron muchas unidades", "con muchas unidades inscritas"],
+  unidades_acreditadas_s1: ["tiene unidades acreditadas", "tienen unidades acreditadas", "con unidades acreditadas"],
+  evaluaciones_s1: ["rindió pocas evaluaciones", "rindieron pocas evaluaciones", "con pocas evaluaciones"],
+  unidades_sin_evaluacion_s1: [
+    "tiene unidades sin evaluación",
+    "tienen unidades sin evaluación",
+    "con unidades sin evaluación",
+  ],
+  nota_s1: ["tiene una nota media baja", "tienen una nota media baja", "con nota media baja"],
+  pension_al_dia: ["no tiene la pensión al día", "no tienen la pensión al día", "sin la pensión al día"],
+  deudor: ["tiene una deuda", "tienen una deuda", "con deuda"],
+  becario: ["no tiene beca", "no tienen beca", "sin beca"],
+  desplazado: ["vive lejos de su lugar de origen", "viven lejos de su lugar de origen", "lejos de su lugar de origen"],
+  necesidades_especiales: [
+    "tiene necesidades especiales",
+    "tienen necesidades especiales",
+    "con necesidades especiales",
+  ],
+};
+// Con lo que empieza una razón que es una falta.
+const NEGACION = "no ";
 // 8 por columna: los 885 ocupan todo el ancho del contenido.
 const CAMPO = { porColumna: 8, paso: 15.66, radio: 5.5 };
 const CAMPO_TEMA = { paso: 12.6, radio: 4.4, porFila: 24 };
-const Y_CAMPO = 34;
-const Y_MARCAS = 182;
+const Y_ROTULOS = 48;
+const Y_CAMPO = 59;
+const Y_MARCAS = 202;
 // Riesgos que se rotulan bajo los puntos, además del primero y el último a llamar.
 const MARCAS_RIESGO = [
   { riesgo: 0.5, texto: "50 % de riesgo" },
@@ -53,28 +80,45 @@ const MARCAS_RIESGO = [
 const OPACIDAD = { fuera: 0.13, esperaMinima: 0.3, esperaRango: 0.6 };
 // La lista es del cierre del 1er semestre y ya lo dice la fila de filtros.
 const PATRON_SEMESTRE = / (?:del|en el) 1er semestre/g;
+// Una nota o un indicador dentro de una razón, que se escribe con los decimales de toda cifra del reporte.
+const PATRON_CIFRA = /\d+\.\d+/g;
 
 /**
- * El titular: cuántos llamar y la razón más común que se puede conversar en la llamada. Si no entra, queda el sujeto.
+ * Las dos formas de sumar al titular la razón más común: la frase completa y la breve.
+ * @param {number} cantidad - los alumnos por llamar.
+ * @param {{Variable: string, Alumnos: number}} razon - la razón y cuántos la tienen.
+ * @returns {string[]} los dos finales, del más largo al más corto.
+ */
+function cerrarConRazon(cantidad, { Variable, Alumnos }) {
+  const [deUno, deVarios, breve] = FRASES_RAZON[Variable];
+  if (cantidad === 1) {
+    return [`, y ${deUno}`, `, ${breve}`];
+  }
+  if (Alumnos === cantidad) {
+    // «Todos no tienen» se lee mal: lo que a todos les falta se dice con «ninguno».
+    const deTodos = deUno.startsWith(NEGACION) ? `ninguno ${deUno.slice(NEGACION.length)}` : `todos ${deVarios}`;
+    return [`, y ${deTodos}`, `, todos ${breve}`];
+  }
+  return [`, y ${Alumnos} de ellos ${Alumnos === 1 ? deUno : deVarios}`, `, ${Alumnos} ${breve}`];
+}
+
+/**
+ * El titular: cuántos llamar y la razón más común que se puede conversar en la llamada.
  * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
  * @param {object} recorte - el recorte de lo elegido.
  * @returns {string} el titular, de 90 caracteres o menos.
  */
 function titular(datos, estado, { aLlamar, alcance }) {
-  if (!aLlamar.length) {
-    return `Ningún alumno a llamar ${alcance || "esta semana"}`;
+  const cantidad = aLlamar.length;
+  if (!cantidad) {
+    return `Ningún alumno${alcance && ` ${alcance}`} por llamar esta semana`;
   }
-  const sujeto = `${aLlamar.length} ${aLlamar.length === 1 ? "alumno" : "alumnos"} a llamar ${alcance || "esta semana"}`;
+  const alumnos = `${cantidad} ${cantidad === 1 ? "alumno" : "alumnos"}`;
+  const sujeto = alcance ? `${alumnos} ${alcance} por llamar` : `${alumnos} por llamar esta semana`;
   const razon = razonesFrecuentes(datos, estado).find((fila) => fila.Atendible);
-  if (!razon) {
-    return sujeto;
-  }
-  const texto = razonCorta(datos, razon.Variable);
-  const parte = razon.Alumnos === aLlamar.length ? "todos " : `${razon.Alumnos} `;
-  const union = aLlamar.length === 1 ? ", " : `; ${parte}`;
-  const completo = `${sujeto}${union}${texto.startsWith("sin ") ? "" : "con "}${texto}`;
-  return completo.length <= LARGO_TITULAR ? completo : sujeto;
+  const finales = razon ? cerrarConRazon(cantidad, razon) : [];
+  return finales.map((final) => sujeto + final).find((texto) => texto.length <= LARGO_TITULAR) ?? sujeto;
 }
 
 // Un punto por alumno
@@ -89,11 +133,11 @@ function rotularCampo(estado, { filas, aLlamar }) {
   if (estado.tema) {
     const conTema = aLlamar.filter((fila) => temaDe(fila) === estado.tema).length;
     const { nombre } = TEMAS.find(({ clave }) => clave === estado.tema);
-    return { llamar: `${conTema} de los ${aLlamar.length} a llamar`, esperar: `Tema «${nombre}»` };
+    return { llamar: `${conTema} de los ${aLlamar.length} por llamar`, esperar: `Tema «${nombre}»` };
   }
   return {
-    llamar: `${aLlamar.length} a llamar esta semana`,
-    esperar: `${formatear(filas.length - aLlamar.length, 0)} quedan para después`,
+    llamar: `${aLlamar.length} por llamar esta semana`,
+    esperar: `${entero(filas.length - aLlamar.length)} quedan para después`,
   };
 }
 
@@ -128,11 +172,14 @@ function dibujarCampo(datos, estado, recorte, colores) {
   const { llamar, esperar } = rotularCampo(estado, recorte);
   return caja(
     ZONAS.puntos,
-    `<svg width="${ZONAS.puntos.w}" height="${ZONAS.puntos.h}" role="img" aria-label="${Alumnos} alumnos en orden de riesgo; ` +
-      `los ${Capacidad} primeros son los que hay que llamar"><text x="0" y="17" class="rotulo-llamar">${llamar}</text>` +
-      `<text x="${(xCorte + 14).toFixed(1)}" y="17" class="eje">${esperar}. Cada punto es un alumno, de mayor a menor riesgo</text>` +
+    `<div class="cabeza-lista"><h2>Alumnos por riesgo</h2>` +
+      `<p class="sub">Cada punto es un alumno, de mayor a menor riesgo.</p></div>` +
+      `<svg class="campo-alumnos" width="${ZONAS.puntos.w}" height="${ZONAS.puntos.h}" role="img" ` +
+      `aria-label="${Alumnos} alumnos en orden de riesgo. Los ${Capacidad} primeros son los que hay que llamar">` +
+      `<text x="0" y="${Y_ROTULOS}" class="rotulo-llamar">${llamar}</text>` +
+      `<text x="${(xCorte + 14).toFixed(1)}" y="${Y_ROTULOS}" class="eje">${esperar}</text>` +
       `<g transform="translate(0 ${Y_CAMPO})">${marcado}</g>` +
-      `<line x1="${xCorte.toFixed(1)}" x2="${xCorte.toFixed(1)}" y1="0" y2="${Y_MARCAS}" stroke="${colores.tinta}" stroke-width="1.5"/>` +
+      `<line x1="${xCorte.toFixed(1)}" x2="${xCorte.toFixed(1)}" y1="${Y_ROTULOS - 14}" y2="${Y_MARCAS}" stroke="${colores.tinta}" stroke-width="1.5"/>` +
       `<text x="0" y="${Y_MARCAS}" class="eje">${textoProbabilidad(alumnos[0].Probabilidad)}</text>` +
       `<text x="${(xCorte - 8).toFixed(1)}" y="${Y_MARCAS}" text-anchor="end" class="eje">${textoProbabilidad(ultimo.Probabilidad)}</text>` +
       `${marcas.join("")}</svg>`,
@@ -175,7 +222,7 @@ function notaOtras(datos, estado, conFoto) {
   const otras = sumarCarreras(datos, estado.turno).slice(CARRERAS_EN_LISTA);
   const aLlamar = conFoto[0].ALlamar - conFoto.slice(1).reduce((suma, fila) => suma + fila.ALlamar, 0);
   return otras.length
-    ? `<p class="nota" data-prosa>Las otras ${otras.length} suman ${aLlamar}: están en el filtro Carrera</p>`
+    ? `<p class="nota" data-prosa>Las otras ${otras.length} suman ${aLlamar} y están en el filtro Carrera.</p>`
     : "";
 }
 
@@ -195,15 +242,34 @@ function dibujarCarreras(datos, estado, fotos) {
     const foto = fotos.get(fila.Carrera || FOTO_TODAS) ?? fotos.get(FOTO_OTRAS);
     const contenido =
       `<img src="${foto}" alt=""><span><span class="nombre-carrera">${escapar(fila.Carrera || "Todas las carreras")}</span>` +
-      `<span class="detalle">${porcentaje(fila.ALlamar / fila.Alumnos)} de ${formatear(fila.Alumnos, 0)} alumnos</span></span>` +
+      `<span class="detalle">${porcentaje(fila.ALlamar / fila.Alumnos)} de ${entero(fila.Alumnos)} alumnos</span></span>` +
       `<b class="cantidad">${fila.ALlamar}</b>`;
     const cambio = fila.Carrera && !esElegida ? { carrera: fila.Carrera, via: VIA_FOTO, tema: "" } : SIN_FILTROS;
     return pulsador(cambio, contenido, "carrera", esElegida);
   });
-  return caja(ZONAS.carreras, `<h2>A llamar, por carrera</h2>${filas.join("")}${notaOtras(datos, estado, carreras)}`);
+  return caja(ZONAS.carreras, `<h2>Llamadas por carrera</h2>${filas.join("")}${notaOtras(datos, estado, carreras)}`);
 }
 
 // Temas
+
+/**
+ * Para qué sirve la lista: cuántos abandonos espera el modelo entre los que hay que llamar y cuántos más encuentra que
+ * la regla simple. Con un solo alumno se dice su riesgo.
+ * @param {object} recorte - el recorte de lo elegido.
+ * @returns {string} el marcado.
+ */
+function dibujarPara({ aLlamar, esperado, resumen }) {
+  const diferencia = resumen.HalladosModelo - resumen.HalladosRegla;
+  const espera =
+    aLlamar.length === 1
+      ? `Su riesgo de abandono es de <b>${textoProbabilidad(aLlamar[0].Probabilidad)}</b>.`
+      : `De los <b>${aLlamar.length}</b>, el modelo espera que abandonen <b>${formatear(esperado)}</b>.`;
+  return (
+    (aLlamar.length ? `<p class="sirve" data-prosa>${espera}</p>` : "") +
+    `<p class="sirve" data-prosa>Con ${resumen.Capacidad} llamadas, la lista encuentra ${resumen.HalladosModelo} abandonos, ` +
+    `${diferencia} más que una regla simple.</p>`
+  );
+}
 
 /**
  * De qué trata la llamada: los que hay que llamar, partidos en 3 grupos sin cruce. Un clic en un tema filtra los
@@ -232,11 +298,10 @@ function dibujarTemas(estado, { aLlamar, esperado, resumen }, colores) {
       `fill="${colores.principal}" opacity="${opacidad}">${puntos.join("")}</svg>`;
     return pulsador({ ...sueltaFoto, tema: esElegido ? "" : clave }, contenido, "tema", esElegido);
   });
-  const sirve =
-    `<p class="sirve" data-prosa>De los <b>${aLlamar.length}</b>, el modelo espera que abandonen <b>${formatear(esperado, 1)}</b></p>` +
-    `<p class="sirve" data-prosa>Con ${resumen.Capacidad} llamadas, la lista encuentra ${resumen.HalladosModelo} abandonos; ` +
-    `una regla simple, ${resumen.HalladosRegla}</p>`;
-  return caja(ZONAS.temas, `<h2>De qué trata la llamada</h2>${temas.join("")}<div class="cierre-temas">${sirve}</div>`);
+  return caja(
+    ZONAS.temas,
+    `<h2>Temas de la llamada</h2>${temas.join("")}<div class="cierre-temas">${dibujarPara({ aLlamar, esperado, resumen })}</div>`,
+  );
 }
 
 // Lista
@@ -244,7 +309,7 @@ function dibujarTemas(estado, { aLlamar, esperado, resumen }, colores) {
 /**
  * Las razones de un alumno, separadas en lo que se puede conversar y lo que solo da contexto (D36).
  * @param {object} fila - fila de la lista.
- * @returns {{conversar: string, contexto: string}} los dos textos, con mayúscula inicial.
+ * @returns {{conversar: string, contexto: string}} los dos textos, cada razón con mayúscula inicial.
  */
 function separarRazones(fila) {
   const razones = [
@@ -253,12 +318,11 @@ function separarRazones(fila) {
     [fila.Razon3, fila.Atendible3],
   ].filter(([texto]) => texto);
   const unir = (esAtendible) =>
-    iniciarMayuscula(
-      razones
-        .filter(([, atendible]) => atendible === esAtendible)
-        .map(([texto]) => texto.replace(PATRON_SEMESTRE, ""))
-        .join("; "),
-    );
+    razones
+      .filter(([, atendible]) => atendible === esAtendible)
+      .map(([texto]) => texto.replace(PATRON_SEMESTRE, "").replace(PATRON_CIFRA, (cifra) => formatear(Number(cifra))))
+      .map(iniciarMayuscula)
+      .join(". ");
   return { conversar: unir(true), contexto: unir(false) };
 }
 
@@ -289,12 +353,12 @@ function alcanceLista(estado, { aLlamar, filas: alumnos, resumen, alcance }, fil
   if (estado.tema) {
     const { nombre } = TEMAS.find(({ clave }) => clave === estado.tema);
     const conTema = filas.filter((fila) => fila.EnCapacidad).length;
-    return `Tema «${nombre}»: ${conTema} de los ${aLlamar.length} a llamar`;
+    return `Tema «${nombre}»: ${conTema} de los ${aLlamar.length} por llamar`;
   }
   if (alcance) {
-    return `${aLlamar.length} a llamar de sus ${formatear(alumnos.length, 0)} alumnos`;
+    return `${aLlamar.length} por llamar de sus ${entero(alumnos.length)} alumnos`;
   }
-  return `Los ${resumen.Capacidad} primeros de ${formatear(resumen.Alumnos, 0)}, en orden de riesgo`;
+  return `Los ${resumen.Capacidad} primeros de ${entero(resumen.Alumnos)}, en orden de riesgo`;
 }
 
 /**
@@ -310,7 +374,7 @@ function dibujarAlumnos(estado, recorte) {
   const cuerpo = filas.map((fila, indice) => dibujarAlumno(fila) + (indice === ultimoALlamar ? corte : "")).join("");
   return caja(
     ZONAS.lista,
-    `<div class="cabeza-lista"><h2>A quién llamar</h2><p class="sub" data-prosa>${escapar(alcanceLista(estado, recorte, filas))}</p></div>` +
+    `<div class="cabeza-lista"><h2>Lista de llamadas</h2><p class="sub" data-prosa>${escapar(alcanceLista(estado, recorte, filas))}</p></div>` +
       `<div class="alumno encabezado"><span class="num">Puesto</span><span>Alumno</span><span>Carrera</span>` +
       `<span class="num">Riesgo</span><span>Qué conversar</span><span>Contexto, no se atiende</span></div>` +
       `<div class="cuerpo-lista">${cuerpo}</div>`,
@@ -322,12 +386,13 @@ function dibujarAlumnos(estado, recorte) {
  * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
  * @param {{colores: Record<string, string>, fotos: Map<string, string>}} recursos - colores y fotos.
- * @returns {{titular: string, contenido: string}} el titular y el marcado de la página.
+ * @returns {{titular: string, contexto: string, contenido: string}} el titular, el contexto y el marcado de la página.
  */
 export function dibujarLista(datos, estado, { colores, fotos }) {
   const recorte = recortar(datos, estado);
   return {
     titular: titular(datos, estado, recorte),
+    contexto: CONTEXTO,
     contenido:
       dibujarCampo(datos, estado, recorte, colores) +
       dibujarCarreras(datos, estado, fotos) +

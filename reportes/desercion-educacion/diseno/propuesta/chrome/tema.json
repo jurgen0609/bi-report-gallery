@@ -1,0 +1,141 @@
+{
+  "$comment": "Generado por herramientas/generar_derivados.py desde los tokens: no se edita.",
+  "plantilla": "operativo",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "tokens": "reportes/desercion-educacion/diseno/propuesta/tokens.json",
+  "fuente": "{tipo.familia}",
+  "familiaSemibold": "{tipo.familiaSemibold}",
+  "fuenteRespaldoCss": "system-ui, sans-serif",
+  "textos": {
+    "pie": "Página {n} de {m}",
+    "sufijoFiltro": ""
+  },
+  "colores": {
+    "fondoPagina": "{color.oscuro.lienzo}",
+    "riel": "{color.oscuro.lienzo}",
+    "rielTexto": "{color.oscuro.tinta}",
+    "rielTextoSuave": "{color.oscuro.tintaSuave}",
+    "rielPaginaActiva": "{color.oscuro.accion}",
+    "rielPaginaActivaTexto": "{color.oscuro.sobreAccion}",
+    "rielNumeroFondo": "{color.oscuro.lienzo}",
+    "rielNumeroTexto": "{color.oscuro.tintaSuave}",
+    "filtrosEtiqueta": "{color.oscuro.tintaSuave}",
+    "filtrosCajaFondo": "{color.oscuro.panel}",
+    "filtrosCajaTexto": "{color.oscuro.tinta}",
+    "filtrosCajaBorde": "{color.oscuro.contexto}",
+    "pieTexto": "{color.oscuro.tintaSuave}",
+    "titularTexto": "{color.oscuro.tinta}",
+    "rielBorde": "{color.oscuro.borde}",
+    "rielNumeroBorde": "{color.oscuro.contexto}",
+    "monogramaFondo": "{color.oscuro.accion}",
+    "monogramaTexto": "{color.oscuro.sobreAccion}",
+    "rielAcento": "{color.oscuro.tinta}",
+    "cabeceraFilete": "{color.oscuro.contexto}"
+  },
+  "geometria": {
+    "margenContenido": "{dimension.margen}",
+    "canaleta": "{dimension.canaleta}",
+    "bandaPie": "{dimension.bandaPie}",
+    "cabecera": {
+      "h": 92
+    },
+    "titular": {
+      "y": 21,
+      "h": 40,
+      "lead": {
+        "fontSize": "{tipo.tamano.titular}",
+        "fontWeight": 600,
+        "lineHeight": 1.2
+      }
+    },
+    "pie": {
+      "y": 1064,
+      "fontSize": "{tipo.tamano.pie}",
+      "fontWeight": 400
+    },
+    "botonAyuda": {
+      "texto": "¿Cómo leer?",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "iconoSize": 18,
+      "gapIconoTexto": 8,
+      "paddingX": 0,
+      "h": 44,
+      "radio": "{dimension.radio}",
+      "colorFondo": "{color.oscuro.lienzo}",
+      "colorTexto": "{color.oscuro.tinta}",
+      "icono": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#E9F0F2\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6\"/><path d=\"M12 17h.01\"/></svg>",
+      "margenDerechoCabecera": "{dimension.margen}"
+    },
+    "botonRestablecer": {
+      "texto": "Restablecer filtros",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "iconoSize": 18,
+      "gapIconoTexto": 8,
+      "paddingX": 0,
+      "h": 44,
+      "radio": "{dimension.radio}",
+      "colorFondo": "{color.oscuro.lienzo}",
+      "colorTexto": "{color.oscuro.tinta}",
+      "icono": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#E9F0F2\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z\"/><path d=\"M16 15l5 5M21 15l-5 5\"/></svg>",
+      "margenDerechoFiltros": "{dimension.margen}",
+      "margenMinimoContraFiltros": 0
+    },
+    "corte": {
+      "w": 560,
+      "h": 48,
+      "margenDerecho": 24,
+      "gapAntes": 16
+    },
+    "rielCompacto": {
+      "w": 88,
+      "marca": {
+        "rx": "{dimension.radio}"
+      },
+      "pagina": {
+        "y": 128,
+        "fontWeightActiva": 700,
+        "icono": {
+          "lado": 26,
+          "y": 9,
+          "base": 52,
+          "paso": 78,
+          "bloque": {
+            "x": 8,
+            "w": 72,
+            "h": 62,
+            "rx": "{dimension.radio}"
+          },
+          "acento": {
+            "w": 4
+          }
+        }
+      },
+      "filtros": {
+        "y": 80,
+        "margenInferior": 16
+      },
+      "cabecera": {
+        "titulo": {
+          "y": 40,
+          "fontSize": 24,
+          "fontWeight": 600
+        },
+        "subtitulo": {
+          "y": 61,
+          "fontSize": 13,
+          "fontWeight": 400
+        },
+        "filete": {
+          "y": 18,
+          "h": 46
+        },
+        "gap": 24
+      }
+    }
+  }
+}

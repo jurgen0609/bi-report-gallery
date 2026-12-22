@@ -1,9 +1,8 @@
 // Propósito : dibuja la página 1, metas de la semana: cuatro tarjetas con minigráfica (semana, mes a la fecha,
-//             solicitudes y aprobación), la fila de fotos de producto que filtra la página, el avance por zona (o
-//             por agencia de la zona elegida) y las solicitudes de la semana, de la entrada al desembolso.
-// Entradas  : datos.json (semanas, prorrateo, avance, agencias y solicitudes), el estado de la URL y los colores
-//             de los tokens.
-// Salidas   : el titular, la bajada y el marcado del contenido, en coordenadas del lienzo de 1920x1080.
+//             solicitudes y aprobación), la fila de fotos de producto que filtra la página, la brecha por zona (o
+//             por agencia de la zona elegida) con las llamadas del lunes, y el avance de las solicitudes.
+// Entradas  : datos.json (semanas, prorrateo, avance, agencias y solicitudes) y el estado de la URL.
+// Salidas   : el titular, el contexto y el marcado del contenido, en coordenadas del lienzo de 1920x1080.
 
 import {
   FECHA_CORTE,
@@ -14,18 +13,21 @@ import {
   celda,
   chipVarianza,
   chispa,
+  conSigno,
   enlace,
+  entero,
+  esCero,
   escapar,
+  estaBajoMeta,
   fechaCompleta,
   fechaCorta,
   formatear,
   leerSemana,
   madurez,
-  nombreMes,
   porcentaje,
-  rangoSemana,
   semanasHasta,
 } from "./comun.js";
+import { armarLlamadas, leerSemanaMetas } from "./lecturas.js";
 
 const COLUMNAS = [272, 681, 1090, 1499];
 const ANCHO_COLUMNA = 397;
@@ -36,16 +38,17 @@ const PANEL_ZONAS = { x: 272, y: 592, w: 806, h: 440 };
 const PANEL_SOLICITUDES = { x: 1090, y: 592, w: 806, h: 440 };
 const CHISPA = { ancho: 140, alto: 44 };
 const ANCHO_BARRAS_ZONA = 430;
-// Ancho medio de una letra de la anotación, para saber si entra pasada la meta.
-const ANCHO_LETRA_NOTA = 7;
+// Espacio a cada lado de las barras para su cifra.
+const MARGEN_CIFRA_BARRA = 56;
 const SIN_COMPARACION = "Sin comparación: 2024 no está en el reporte";
+const VS_ANIO_PASADO = "vs año pasado";
+// Alto del panel para las filas y las llamadas, descontados su título, su subtítulo y el encabezado.
 const ALTO_UTIL_RANKING = 330;
-const ALTO_MAXIMO_FILA = 46;
-// Una operación grande lleva la semana de una agencia sobre 500 %: el eje se corta y la cifra va en la columna.
-const TECHO_RANKING = 260;
-const MAXIMO_AGENCIAS = 12;
+const ALTO_MAXIMO_FILA = 40;
+const ALTO_CABEZA_LLAMADAS = 38;
+const ALTO_LLAMADA = 42;
+const MAXIMO_AGENCIAS = 8;
 const ANCHO_BARRAS_SOLICITUD = 440;
-const LARGO_MAXIMO_TITULAR = 90;
 
 // Tarjetas
 
@@ -66,7 +69,7 @@ function serieTarjetas(datos, estado, semana) {
 }
 
 /**
- * Columnas de las semanas del mes: real contra meta, con la elegida en color.
+ * Columnas de las semanas del mes: real y meta, con la elegida en color.
  * @param {object[]} semanas - semanas del mes hasta la elegida.
  * @param {object[]} filas - su avance.
  * @param {boolean} conMeta - si el año tiene meta.
@@ -97,11 +100,11 @@ function columnasMes(semanas, filas, conMeta) {
  * Comparación con el mismo período del año pasado, o por qué no la hay.
  * @param {object} semana - la semana elegida.
  * @param {number} delta - la variación; positiva es mejor.
- * @param {string} texto - la variación escrita.
+ * @param {string} resto - la unidad y la comparación.
  * @returns {string} el chip o la nota.
  */
-function comparacion(semana, delta, texto) {
-  return semana.ConPy ? chipVarianza(delta, texto) : `<span class="etq">${SIN_COMPARACION}</span>`;
+function comparacion(semana, delta, resto) {
+  return semana.ConPy ? chipVarianza(delta, resto) : `<span class="etq">${SIN_COMPARACION}</span>`;
 }
 
 /**
@@ -130,16 +133,33 @@ function lineasDesembolso(semana, avance) {
   if (!semana.ConMeta && !semana.ConPy) {
     return { semana: '<span class="etq">2025 no tiene meta ni año previo para comparar</span>', mes: sinMeta };
   }
-  const variacion = `${formatear(Math.abs(avance.VariacionPyPct ?? 0), 1)} % contra el año pasado`;
+  const variacion = comparacion(semana, avance.VariacionPyPct, `% ${VS_ANIO_PASADO}`);
   if (!semana.ConMeta) {
-    return { semana: sinMeta + comparacion(semana, avance.VariacionPyPct, variacion), mes: sinMeta };
+    return { semana: sinMeta + variacion, mes: sinMeta };
   }
   return {
-    semana:
-      `<span><b>${porcentaje(avance.AvancePct)}</b> de la meta: ${formatear(avance.MetaCorte, 1)}</span>` +
-      comparacion(semana, avance.VariacionPyPct, variacion),
-    mes: `<span><b>${porcentaje(avance.AvanceMesPct)}</b> de la meta a la fecha: ${formatear(avance.MetaMes, 1)}</span>`,
+    semana: `<span><b>${porcentaje(avance.AvancePct)}</b> de la meta: ${formatear(avance.MetaCorte)}</span>${variacion}`,
+    mes: `<span><b>${porcentaje(avance.AvanceMesPct)}</b> de la meta a la fecha: ${formatear(avance.MetaMes)}</span>`,
   };
+}
+
+/**
+ * De qué se compone la variación de la semana: cuántas operaciones y de qué monto promedio.
+ * @param {object} semana - la semana elegida.
+ * @param {object} avance - su fila de avance.
+ * @returns {string} las dos variaciones o, sin año previo, las dos cifras.
+ */
+function detalleSemana(semana, avance) {
+  const promedio = (1000 * avance.Monto) / avance.Operaciones;
+  if (!semana.ConPy) {
+    return `${entero(avance.Operaciones)} operaciones, monto promedio ${formatear(promedio)} K`;
+  }
+  const promedioPy = (1000 * avance.MontoPy) / avance.OperacionesPy;
+  const variar = (actual, previo) => `${conSigno(100 * (actual / previo - 1))} %`;
+  return (
+    `Operaciones ${variar(avance.Operaciones, avance.OperacionesPy)} y ` +
+    `monto promedio ${variar(promedio, promedioPy)}`
+  );
 }
 
 /**
@@ -157,11 +177,7 @@ function lineaAprobacion(semana, solicitud) {
     return `<span class="etq">${SIN_COMPARACION}</span>`;
   }
   const previo = solicitud.AprobacionPyPct;
-  const diferencia = solicitud.AprobacionPct - previo;
-  return chipVarianza(
-    diferencia,
-    `${formatear(Math.abs(diferencia), 1)} puntos contra el año pasado: ${porcentaje(previo)}`,
-  );
+  return chipVarianza(solicitud.AprobacionPct - previo, `puntos ${VS_ANIO_PASADO}: ${porcentaje(previo)}`);
 }
 
 /**
@@ -173,44 +189,41 @@ function lineaAprobacion(semana, solicitud) {
  */
 function dibujarTarjetas(datos, estado, { semana, avance, solicitud }) {
   const serie = serieTarjetas(datos, estado, semana);
-  const ticket = (1000 * avance.Monto) / avance.Operaciones;
   const delMes = serie.semanas
     .map((otra, indice) => ({ otra, fila: serie.avance[indice] }))
     .filter(({ otra }) => otra.Mes === semana.Mes);
-  const mes = nombreMes(semana);
   const lineas = lineasDesembolso(semana, avance);
   const { decididaPct, esMadura } = madurez(solicitud);
   const tasa = solicitud.AprobacionPct;
-  const variacionIngresadas = solicitud.VariacionIngresadasPyPct;
   const contenidos = [
     tarjeta({
-      etiqueta: "Desembolsado en la semana",
+      etiqueta: "Desembolsos de la semana",
       leyenda: semana.ConMeta ? "real y meta" : "por semana",
-      cifra: `${formatear(avance.Monto, 1)}<small>M</small>`,
+      cifra: `${formatear(avance.Monto)}<small>M</small>`,
       grafico: chispa(
         serie.avance.map((fila) => fila.Monto),
         semana.ConMeta ? serie.avance.map((fila) => fila.MetaCorte) : [],
         CHISPA,
       ),
       linea: lineas.semana,
-      detalle: `${formatear(avance.Operaciones, 0)} operaciones; monto promedio ${formatear(ticket, 1)} K`,
+      detalle: detalleSemana(semana, avance),
     }),
     tarjeta({
-      etiqueta: `Desembolsado en ${mes}, al ${fechaCorta(semana.FinMes)}`,
+      etiqueta: "Desembolsos del mes a la fecha",
       leyenda: "semanas del mes",
-      cifra: `${formatear(avance.MontoMes, 1)}<small>M</small>`,
+      cifra: `${formatear(avance.MontoMes)}<small>M</small>`,
       grafico: columnasMes(
         delMes.map(({ otra }) => otra),
         delMes.map(({ fila }) => fila),
         semana.ConMeta,
       ),
       linea: lineas.mes,
-      detalle: `${formatear(avance.OperacionesMes, 0)} operaciones`,
+      detalle: `${entero(avance.OperacionesMes)} operaciones al ${fechaCorta(semana.FinMes)}`,
     }),
     tarjeta({
-      etiqueta: "Solicitudes que entraron",
+      etiqueta: "Solicitudes recibidas",
       leyenda: "por semana",
-      cifra: formatear(solicitud.Ingresadas, 0),
+      cifra: entero(solicitud.Ingresadas),
       grafico: chispa(
         serie.solicitudes.map((fila) => fila.Ingresadas),
         [],
@@ -218,22 +231,22 @@ function dibujarTarjetas(datos, estado, { semana, avance, solicitud }) {
       ),
       linea: comparacion(
         semana,
-        variacionIngresadas,
-        `${formatear(Math.abs(variacionIngresadas ?? 0), 1)} % contra el año pasado: ${formatear(solicitud.IngresadasPy ?? 0, 0)}`,
+        solicitud.VariacionIngresadasPyPct,
+        `% ${VS_ANIO_PASADO}: ${entero(solicitud.IngresadasPy ?? 0)}`,
       ),
-      detalle: `${formatear(decididaPct, 0)} % ya tiene respuesta: ${formatear(solicitud.Decididas, 0)}`,
+      detalle: `${porcentaje(decididaPct)} ya tiene respuesta: ${entero(solicitud.Decididas)}`,
     }),
     tarjeta({
-      etiqueta: "Solicitudes aprobadas",
+      etiqueta: "Tasa de aprobación",
       leyenda: "por semana",
-      cifra: tasa === null ? "Sin respuestas" : `${formatear(tasa, 1)}<small>%</small>`,
+      cifra: tasa === null ? "Sin respuestas" : `${formatear(tasa)}<small>%</small>`,
       grafico: chispa(
         serie.solicitudes.map((fila) => fila.AprobacionPct ?? 0),
         [],
         CHISPA,
       ),
       linea: lineaAprobacion(semana, solicitud),
-      detalle: `${formatear(solicitud.Aprobadas, 0)} de ${formatear(solicitud.Decididas, 0)} con respuesta`,
+      detalle: `${entero(solicitud.Aprobadas)} de ${entero(solicitud.Decididas)} con respuesta`,
       atenuada: !esMadura,
     }),
   ];
@@ -252,21 +265,37 @@ function dibujarTarjetas(datos, estado, { semana, avance, solicitud }) {
 // Fotos de producto
 
 /**
+ * Lo que dice una tarjeta de producto de su meta y del año pasado, o por qué no puede decirlo.
+ * @param {object} semana - la semana elegida.
+ * @param {object} fila - la fila de avance del producto.
+ * @returns {{avance: string, variacion: string}} el texto del avance y el marcado de la variación.
+ */
+function compararFoto(semana, fila) {
+  return {
+    avance: semana.ConMeta ? `${porcentaje(fila.AvancePct)} de su meta` : "2025 no tiene meta",
+    variacion: semana.ConPy
+      ? `<span class="etq">${VS_ANIO_PASADO}</span>${chipVarianza(fila.VariacionPyPct, "%")}`
+      : '<span class="etq">2024 no está en el reporte</span>',
+  };
+}
+
+/**
  * La fila de fotos de producto: cada una filtra la página y otro clic lo quita.
  * @param {object} datos - datos.json.
  * @param {object} estado - estado de la URL.
  * @param {object} semana - la semana elegida.
+ * @param {string[]} foco - los nombres que van en color.
  * @returns {string} el encabezado y las 4 tarjetas.
  */
-function dibujarFotos(datos, estado, semana) {
+function dibujarFotos(datos, estado, semana, foco) {
   const filas = PRODUCTOS.map((producto) => celda(datos, "avance", semana.Clave, estado.zona, producto));
   const techo = semana.ConMeta
     ? Math.max(110, ...filas.map((fila) => fila.AvancePct + 4))
     : Math.max(...filas.map((fila) => fila.Monto)) * 1.05;
   const cabeza = caja(
     CABEZA_PRODUCTOS,
-    `<h2>Por producto${estado.zona ? `, ${escapar(estado.zona)}` : ""}</h2>` +
-      '<span class="etq" data-prosa>Un clic en la foto filtra la página; otro lo quita</span>',
+    `<h2>Desembolsos por producto${estado.zona ? `: ${escapar(estado.zona)}` : ""}</h2>` +
+      '<span class="etq">Clic en una foto para filtrar la página</span>',
     "cabeza-seccion",
   );
   const tarjetas = PRODUCTOS.map((producto, indice) => {
@@ -275,121 +304,190 @@ function dibujarFotos(datos, estado, semana) {
     const atenuada = estado.producto && !esElegida ? " atenuada" : "";
     const largo = semana.ConMeta ? fila.AvancePct : fila.Monto;
     const meta = semana.ConMeta ? `<span class="meta" style="left:${(100 / techo) * 100}%"></span>` : "";
-    const avance = semana.ConMeta ? `${porcentaje(fila.AvancePct)} de su meta` : "2025 no tiene meta";
-    const variacion = semana.ConPy
-      ? chipVarianza(fila.VariacionPyPct, `${formatear(Math.abs(fila.VariacionPyPct), 1)} %`)
-      : '<span class="etq">sin comparación</span>';
+    const { avance, variacion } = compararFoto(semana, fila);
     const href = enlace(estado, { producto: esElegida ? "" : producto }, "p1");
     const contenido =
       `<a class="tarjeta-foto" href="${href}" aria-pressed="${esElegida}">` +
       `<img src="fotos/recortes/${producto.toLowerCase()}.jpg" alt="">` +
       `<span class="cuerpo"><span class="nombre">${producto}<span class="casilla"></span></span>` +
-      `<span class="valor"><span class="cifra-media num">${formatear(fila.Monto, 1)}<small>M</small></span><span class="etq num">${avance}</span></span>` +
+      `<span class="valor"><span class="cifra-media num">${formatear(fila.Monto)}<small>M</small></span><span class="etq num">${avance}</span></span>` +
       `<span class="pista"><span class="barra" style="width:${Math.min(100, (largo / techo) * 100)}%"></span>${meta}</span>` +
-      `<span class="pie-foto"><span class="etq">contra el año pasado</span>${variacion}</span></span></a>`;
+      `<span class="pie-foto">${variacion}</span></span></a>`;
     return caja(
       { x: COLUMNAS[indice], y: FILA_FOTOS.y, w: ANCHO_COLUMNA, h: FILA_FOTOS.h },
       contenido,
-      `superficie categoria${esElegida ? " elegida" : ""}${atenuada}`,
+      `superficie categoria${esElegida ? " elegida" : ""}${foco.includes(producto) ? " en-foco" : ""}${atenuada}`,
       indice === 0 ? 'data-bloque="fotos"' : "",
     );
   }).join("");
   return cabeza + tarjetas;
 }
 
-// Avance por zona o por agencia
+// Brecha por zona o por agencia
 
 /**
- * Las filas del ranking: zonas por la semana o, con zona elegida, sus agencias por el mes a la fecha. Sin meta
- * (2025) ordena por el monto. El ranking de agencias no baja a producto.
+ * Una fila de la brecha: lo que dibuja la barra y sus dos avances.
+ * @param {string} nombre - la zona, la agencia o el total.
+ * @param {number} brecha - real menos meta, en millones; negativa si faltó.
+ * @param {number[]} avances - los dos porcentajes de avance, en el orden de las columnas.
+ * @returns {{nombre: string, barra: number, rotulo: string, cifras: string[]}} la fila.
+ */
+function filaBrecha(nombre, brecha, avances) {
+  return { nombre, barra: brecha, rotulo: conSigno(brecha), cifras: avances.map(porcentaje) };
+}
+
+/**
+ * Una fila de un año sin meta: el monto de la semana.
+ * @param {string} nombre - la zona, la agencia o el total.
+ * @param {number} monto - lo desembolsado, en millones.
+ * @returns {{nombre: string, barra: number, rotulo: string, cifras: string[]}} la fila, sin avances.
+ */
+function filaMonto(nombre, monto) {
+  return { nombre, barra: monto, rotulo: formatear(monto), cifras: [] };
+}
+
+/**
+ * Las zonas de la semana, de la que más le falta a la que más pasa su meta; sin meta, de mayor a menor monto.
  * @param {object} datos - datos.json.
  * @param {object} estado - estado de la URL.
  * @param {object} semana - la semana elegida.
- * @returns {{referencia: object, filas: object[], porAgencia: boolean}} la fila de referencia y las demás, de
- *   menor a mayor.
+ * @param {string[]} foco - las zonas que nombra el titular.
+ * @returns {object} título, subtítulo, columnas, fila de referencia y filas.
  */
-function filasRanking(datos, estado, semana) {
-  const conMeta = semana.ConMeta;
-  if (!estado.zona) {
-    const aFila = (fila, nombre) => ({
-      nombre,
-      barra: conMeta ? fila.AvancePct : fila.Monto,
-      punto: null,
-      cifras: conMeta ? [porcentaje(fila.AvancePct), porcentaje(fila.AvanceMesPct)] : [formatear(fila.Monto, 1), ""],
-    });
-    const filas = ZONAS.map((zona) => aFila(celda(datos, "avance", semana.Clave, zona, estado.producto), zona)).sort(
-      (a, b) => a.barra - b.barra,
-    );
-    return {
-      referencia: aFila(celda(datos, "avance", semana.Clave, "", estado.producto), "Toda la red"),
-      filas,
-      porAgencia: false,
-      resto: "",
-    };
-  }
-  const total = celda(datos, "avance", semana.Clave, estado.zona, "");
-  const filas = datos.consultas.agencias
-    .filter((agencia) => agencia.Clave === semana.Clave && agencia.Zona === estado.zona)
+function leerZonas(datos, estado, semana, foco) {
+  const aFila = (avance, nombre) =>
+    semana.ConMeta
+      ? filaBrecha(nombre, avance.Monto - avance.MetaCorte, [avance.AvancePct, avance.AvanceMesPct])
+      : filaMonto(nombre, avance.Monto);
+  const avances = ZONAS.map((zona) => ({
+    zona,
+    avance: celda(datos, "avance", semana.Clave, zona, estado.producto),
+  }));
+  const filas = avances
+    .map(({ zona, avance }) => ({ ...aFila(avance, zona), tipo: foco.includes(zona) ? "foco" : "" }))
+    .sort((a, b) => (semana.ConMeta ? a.barra - b.barra : b.barra - a.barra));
+  const atras = avances.filter(({ avance }) => semana.ConMeta && estaBajoMeta(avance)).length;
+  return {
+    titulo: semana.ConMeta ? "Brecha vs meta por zona" : "Desembolsos por zona",
+    sub: semana.ConMeta ? contarAtrasados(atras, ZONAS.length, "zonas", "su meta") : "2025 no tiene meta",
+    columnas: semana.ConMeta ? ["Semana", "Mes"] : [],
+    referencia: aFila(celda(datos, "avance", semana.Clave, "", estado.producto), "Toda la red"),
+    filas,
+    resto: "",
+  };
+}
+
+/**
+ * Cuántas zonas o agencias quedaron bajo su meta.
+ * @param {number} atras - cuántas.
+ * @param {number} total - de cuántas.
+ * @param {string} grupo - zonas o agencias.
+ * @param {string} meta - de qué meta se habla.
+ * @returns {string} el subtítulo.
+ */
+function contarAtrasados(atras, total, grupo, meta) {
+  return atras ? `${atras} de ${total} ${grupo} bajo ${meta}` : `Ninguna de las ${total} ${grupo} bajo ${meta}`;
+}
+
+/**
+ * Las agencias de la zona elegida por los millones que les faltan en el mes a la fecha: una sola operación grande
+ * mueve la semana de una agencia, y el mes no. Sin meta, por el monto de la semana. No baja a producto.
+ * @param {object} datos - datos.json.
+ * @param {object} estado - estado de la URL.
+ * @param {object} semana - la semana elegida.
+ * @returns {object} título, subtítulo, columnas, fila de referencia, filas a la vista y resumen de las demás.
+ */
+function leerAgencias(datos, estado, semana) {
+  const { ConMeta: conMeta } = semana;
+  const aFila = (fila, nombre) =>
+    conMeta
+      ? filaBrecha(nombre, fila.MontoMes - fila.MetaMes, [fila.AvanceMesPct, fila.AvanceSemanaPct])
+      : filaMonto(nombre, fila.Monto);
+  const agencias = datos.consultas.agencias.filter(
+    (agencia) => agencia.Clave === semana.Clave && agencia.Zona === estado.zona,
+  );
+  const filas = agencias
     .map((agencia) => ({
-      ...filaAgencia(agencia, conMeta),
-      nombre: agencia.CodigoAgencia,
-      esElegida: agencia.CodigoAgencia === estado.agencia,
+      ...aFila(agencia, agencia.CodigoAgencia),
+      tipo: agencia.CodigoAgencia === estado.agencia ? "elegida" : "",
     }))
-    .sort((a, b) => a.barra - b.barra);
-  // Las más atrás son las que se llaman: el resto se resume en una línea, y la elegida siempre se ve.
-  const elegida = filas.findIndex((fila) => fila.esElegida);
+    .sort((a, b) => (conMeta ? a.barra - b.barra : b.barra - a.barra));
+  // Las que más faltan son las que se llaman: el resto se resume en una línea, y la elegida siempre se ve.
+  const elegida = filas.findIndex((fila) => fila.tipo);
   const visibles = filas.slice(0, MAXIMO_AGENCIAS);
   if (elegida >= MAXIMO_AGENCIAS) {
     visibles[MAXIMO_AGENCIAS - 1] = filas[elegida];
   }
   const ocultas = filas.filter((fila) => !visibles.includes(fila));
-  const menor = Math.min(...ocultas.map((fila) => fila.barra));
-  const sobre = conMeta ? `${porcentaje(menor)} en el mes` : `${formatear(menor, 1)} M en la semana`;
-  const resto = ocultas.length ? `y ${ocultas.length} agencias más, todas sobre ${sobre}` : "";
-  const referencia = {
-    ...filaAgencia({ AvanceMesPct: total.AvanceMesPct, AvanceSemanaPct: total.AvancePct, Monto: total.Monto }, conMeta),
-    nombre: `Toda ${estado.zona}`,
+  const total = celda(datos, "avance", semana.Clave, estado.zona, "");
+  const atras = agencias.filter((agencia) => conMeta && estaBajoMeta({ AvancePct: agencia.AvanceMesPct })).length;
+  return {
+    titulo: conMeta ? `Brecha del mes por agencia: ${estado.zona}` : `Desembolsos por agencia: ${estado.zona}`,
+    sub: conMeta ? contarAtrasados(atras, agencias.length, "agencias", "su meta del mes") : "2025 no tiene meta",
+    columnas: conMeta ? ["Mes", "Semana"] : [],
+    referencia: aFila({ ...total, AvanceSemanaPct: total.AvancePct }, `Toda ${estado.zona}`),
+    filas: visibles,
+    resto: resumirOcultas(ocultas, conMeta),
   };
-  return { referencia, filas: visibles, porAgencia: true, resto };
 }
 
 /**
- * Una fila del ranking: nombre, barra con la meta punteada, punto de la semana si lo hay y sus cifras.
+ * La línea que resume las agencias que no se muestran, con la primera de ellas como tope.
+ * @param {{barra: number, rotulo: string}[]} ocultas - sus filas, en el orden del ranking.
+ * @param {boolean} conMeta - si el año tiene meta.
+ * @returns {string} el texto, vacío si se muestran todas.
+ */
+function resumirOcultas(ocultas, conMeta) {
+  if (!ocultas.length) {
+    return "";
+  }
+  const inicio = `y ${ocultas.length} agencias más`;
+  const [{ barra, rotulo }] = ocultas;
+  if (!conMeta) {
+    return `${inicio}, con ${rotulo} M o menos`;
+  }
+  return barra < 0 && !esCero(barra)
+    ? `${inicio}: a ninguna le faltan más de ${formatear(-barra)} M`
+    : `${inicio}, todas en su meta`;
+}
+
+/**
+ * El eje común de las barras: el cero va donde deja entrar a la que más falta y a la que más sobra.
+ * @param {{barra: number}[]} filas - las filas del ranking.
+ * @returns {{cero: number, escala: number}} la x del cero y los px por millón.
+ */
+function armarEje(filas) {
+  const falta = Math.max(0, ...filas.map((fila) => -fila.barra));
+  const sobra = Math.max(0, ...filas.map((fila) => fila.barra));
+  const escala = (ANCHO_BARRAS_ZONA - 2 * MARGEN_CIFRA_BARRA) / (falta + sobra || 1);
+  return { cero: MARGEN_CIFRA_BARRA + falta * escala, escala };
+}
+
+/**
+ * Una fila del ranking: nombre, barra desde el cero con su cifra, y sus avances.
  * @param {object} fila - fila del ranking.
- * @param {{escala: number, techo: number, alto: number, conMeta: boolean}} eje - escala del ranking.
+ * @param {{cero: number, escala: number}} eje - el eje común.
+ * @param {number} alto - el alto de la fila.
  * @param {string} tipo - referencia, foco, elegida o vacío.
- * @param {string} nota - anotación junto a la barra.
  * @returns {string} el marcado de la fila.
  */
-function filaRanking(fila, eje, tipo, nota) {
-  const largo = fila.barra === null ? 0 : Math.min(fila.barra, eje.techo) * eje.escala;
-  const grosor = Math.max(8, Math.min(20, eje.alto - 14));
-  const centro = eje.alto / 2;
-  const meta = eje.conMeta
-    ? `<line class="meta" x1="${100 * eje.escala}" x2="${100 * eje.escala}" y1="2" y2="${eje.alto - 2}"/>`
-    : "";
-  let punto = "";
-  if (fila.punto !== null) {
-    const x = Math.min(fila.punto, eje.techo) * eje.escala;
-    // Un punto fuera del eje se dibuja en el borde como triángulo: la cifra exacta va en la columna.
-    punto =
-      fila.punto > eje.techo
-        ? `<path class="punto" d="M${x - 8} ${centro - 5}L${x} ${centro}L${x - 8} ${centro + 5}Z"/>`
-        : `<circle class="punto" cx="${x}" cy="${centro}" r="4.5"/>`;
-  }
-  // La anotación va pasada la línea de la meta, para no cruzarla; si ahí no entra, va dentro de la barra.
-  const inicioNota = Math.max(largo, eje.conMeta ? 100 * eje.escala : 0) + 10;
-  const entraFuera = inicioNota + nota.length * ANCHO_LETRA_NOTA <= ANCHO_BARRAS_ZONA;
-  const anotacion = !nota
+function filaRanking(fila, eje, alto, tipo) {
+  const esReferencia = tipo === "referencia";
+  // El total va sin barra: su escala aplastaría la de sus partes.
+  const largo = esReferencia ? 0 : Math.max(1, Math.abs(fila.barra) * eje.escala);
+  const grosor = Math.max(8, Math.min(18, alto - 10));
+  const centro = alto / 2;
+  const haciaIzquierda = fila.barra < 0;
+  const x = haciaIzquierda ? eje.cero - largo : eje.cero;
+  const xRotulo = haciaIzquierda ? x - 6 : x + largo + 6;
+  const barra = esReferencia
     ? ""
-    : entraFuera
-      ? `<text class="anota" x="${inicioNota}" y="${centro + 4}">${escapar(nota)}</text>`
-      : `<text class="anota dentro" x="10" y="${centro + 4}">${escapar(nota)}</text>`;
-  const barras =
-    `<svg width="${ANCHO_BARRAS_ZONA}" height="${eje.alto}" aria-hidden="true">` +
-    `<rect class="barra-${tipo || "normal"}" x="0" y="${centro - grosor / 2}" width="${largo}" height="${grosor}" rx="3"/>${meta}${punto}${anotacion}</svg>`;
+    : `<rect class="barra-${tipo || "normal"}" x="${x}" y="${centro - grosor / 2}" width="${largo}" height="${grosor}" rx="2"/>`;
   return (
-    `<div class="fila-ranking ${tipo}" style="height:${eje.alto}px"><span class="nombre-ranking">${escapar(fila.nombre)}</span>${barras}` +
+    `<div class="fila-ranking ${tipo}" style="height:${alto}px"><span class="nombre-ranking">${escapar(fila.nombre)}</span>` +
+    `<svg width="${ANCHO_BARRAS_ZONA}" height="${alto}" aria-hidden="true">${barra}` +
+    `<line class="cero" x1="${eje.cero}" x2="${eje.cero}" y1="0" y2="${alto}"/>` +
+    `<text class="rotulo-barra" x="${xRotulo}" y="${centro + 4}" text-anchor="${haciaIzquierda ? "end" : "start"}">${fila.rotulo}</text></svg>` +
     fila.cifras
       .map((cifra, indice) => `<span class="cifra-ranking num${indice ? " suave" : ""}">${cifra}</span>`)
       .join("") +
@@ -398,116 +496,74 @@ function filaRanking(fila, eje, tipo, nota) {
 }
 
 /**
- * Barra, punto y cifras de una agencia: con meta, el mes a la fecha y la semana como punto; sin meta, el monto de
- * la semana, como en el ranking de zonas.
- * @param {{AvanceMesPct: number, AvanceSemanaPct: number, Monto: number}} agencia - su fila de avance.
- * @param {boolean} conMeta - si el año tiene meta.
- * @returns {{barra: number, punto: ?number, cifras: string[]}} lo que dibuja la fila.
+ * El encabezado del ranking: hacia dónde falta y hacia dónde sobra, y los dos avances.
+ * @param {string[]} columnas - los nombres de los avances.
+ * @param {{cero: number}} eje - el eje común.
+ * @returns {string} el marcado.
  */
-function filaAgencia(agencia, conMeta) {
-  if (!conMeta) {
-    return { barra: agencia.Monto, punto: null, cifras: [formatear(agencia.Monto, 1), ""] };
-  }
-  return {
-    barra: agencia.AvanceMesPct,
-    punto: agencia.AvanceSemanaPct,
-    cifras: [porcentaje(agencia.AvanceMesPct), porcentaje(agencia.AvanceSemanaPct)],
-  };
+function encabezadoRanking(columnas, eje) {
+  const sentidos = columnas.length
+    ? `<text class="eje" x="${eje.cero - 8}" y="13" text-anchor="end">Falta, en M</text><text class="eje" x="${eje.cero + 8}" y="13">Sobra</text>`
+    : `<text class="eje" x="${eje.cero}" y="13">En M</text>`;
+  return (
+    `<div class="fila-ranking encabezado"><span class="nombre-ranking"></span><svg width="${ANCHO_BARRAS_ZONA}" height="18">${sentidos}</svg>` +
+    columnas.map((columna) => `<span class="cifra-ranking">${columna}</span>`).join("") +
+    "</div>"
+  );
 }
 
 /**
- * Título, subtítulo y columnas del ranking, según muestre zonas o agencias y haya o no meta.
- * @param {object} estado - estado de la URL.
- * @param {object} semana - la semana elegida.
- * @param {boolean} porAgencia - si muestra las agencias de una zona.
- * @returns {{titulo: string, sub: string, columnas: string[]}} los textos.
+ * Las llamadas del lunes: qué cruce de zona y producto revisar, qué cambió y en cuántas semanas quedó atrás.
+ * @param {{titulo: string, motivo: string, bajoMeta: boolean[]}[]} llamadas - de armarLlamadas.
+ * @returns {string} el marcado del bloque.
  */
-function textosRanking(estado, semana, porAgencia) {
-  if (porAgencia && !semana.ConMeta) {
-    return {
-      titulo: `Desembolsado en la semana, agencias de ${estado.zona}`,
-      sub: "2025 no tiene meta: de menor a mayor monto",
-      columnas: ["Real", ""],
-    };
-  }
-  if (porAgencia) {
-    return {
-      titulo: `Avance del mes contra la meta, agencias de ${estado.zona}`,
-      sub: "Barra, el mes; punto, la semana; todos los productos",
-      columnas: ["Mes", "Semana"],
-    };
-  }
-  if (!semana.ConMeta) {
-    return {
-      titulo: "Desembolsado en la semana, por zona",
-      sub: "2025 no tiene meta: de menor a mayor monto",
-      columnas: ["Real", ""],
-    };
-  }
-  return {
-    titulo: "Avance contra la meta, por zona",
-    sub: "En color, la zona más lejos de la meta punteada",
-    columnas: ["Semana", "Mes"],
-  };
+function dibujarLlamadas(llamadas) {
+  const cuerpo = llamadas
+    .map(({ titulo, motivo, bajoMeta }) => {
+      const cuadros = bajoMeta.map((atras) => `<i class="${atras ? "atras" : ""}"></i>`).join("");
+      const cuenta = bajoMeta.filter(Boolean).length;
+      return (
+        `<li class="llamada" style="height:${ALTO_LLAMADA}px"><b class="num">${escapar(titulo)}</b>` +
+        `<span class="racha" aria-hidden="true">${cuadros}</span><span class="motivo num" data-prosa>${escapar(motivo)}</span>` +
+        `<span class="etq num cuenta">Bajo su meta: ${cuenta} de ${bajoMeta.length} semanas</span></li>`
+      );
+    })
+    .join("");
+  const vacio = '<li class="llamada etq">Ninguna: todos llegaron a su meta de la semana.</li>';
+  return `<div class="llamadas" data-bloque="llamadas"><h2>Llamadas del lunes</h2><ul>${cuerpo || vacio}</ul></div>`;
 }
 
 /**
- * Cómo se marca una fila: la agencia elegida, la más atrasada en foco o ninguna.
- * @param {object} fila - fila del ranking.
- * @param {boolean} esPrimera - si es la primera, la más atrasada.
- * @param {boolean} hayFoco - si la página pone en foco a la más atrasada.
- * @returns {string} elegida, foco o vacío.
- */
-function tipoFila(fila, esPrimera, hayFoco) {
-  if (fila.esElegida) {
-    return "elegida";
-  }
-  return esPrimera && hayFoco ? "foco" : "";
-}
-
-/**
- * El panel del avance por zona o por agencia. Solo recibe filtros: la zona se elige en el riel.
+ * El panel de la brecha por zona o por agencia, con las llamadas del lunes debajo. La zona se elige en el riel.
  * @param {object} datos - datos.json.
  * @param {object} estado - estado de la URL.
  * @param {object} semana - la semana elegida.
- * @returns {{marcado: string, peor: object}} el panel y la fila más atrás.
+ * @param {string[]} foco - los nombres que van en color.
+ * @returns {string} el marcado del panel.
  */
-function dibujarRanking(datos, estado, semana) {
-  const { referencia, filas, porAgencia, resto } = filasRanking(datos, estado, semana);
-  if (!semana.ConMeta) {
-    referencia.barra = null;
-  }
-  const maximo = Math.max(...filas.map((fila) => fila.barra), referencia.barra ?? 0);
-  const techo = semana.ConMeta
-    ? Math.min(TECHO_RANKING, Math.max(110, Math.ceil(maximo / 10) * 10 + 10))
-    : maximo * 1.15;
-  const alto = Math.min(ALTO_MAXIMO_FILA, Math.floor(ALTO_UTIL_RANKING / (filas.length + (resto ? 2 : 1))));
-  const eje = { escala: ANCHO_BARRAS_ZONA / techo, techo, alto, conMeta: semana.ConMeta };
-  const peor = filas[0];
-  const algunaAtras = semana.ConMeta && peor.barra < 100;
-  const { titulo, sub, columnas } = textosRanking(estado, semana, porAgencia);
-  const hayFoco = algunaAtras && !estado.agencia;
-  const cuerpo = filas
-    .map((fila, indice) => {
-      const tipo = tipoFila(fila, indice === 0, hayFoco);
-      const nota = tipo === "foco" && !porAgencia ? "la más lejos de su meta" : "";
-      return filaRanking(fila, eje, tipo, nota);
-    })
-    .join("");
+function dibujarRanking(datos, estado, semana, foco) {
+  const { titulo, sub, columnas, referencia, filas, resto } = estado.zona
+    ? leerAgencias(datos, estado, semana)
+    : leerZonas(datos, estado, semana, foco);
+  const llamadas = semana.ConMeta ? armarLlamadas(datos, estado, semana, semanasHasta(datos, semana)) : [];
+  const altoLlamadas = semana.ConMeta ? ALTO_CABEZA_LLAMADAS + ALTO_LLAMADA * Math.max(1, llamadas.length) : 0;
+  const lineas = filas.length + (resto ? 2 : 1);
+  const alto = Math.min(ALTO_MAXIMO_FILA, Math.floor((ALTO_UTIL_RANKING - altoLlamadas) / lineas));
+  const eje = armarEje(filas);
   const contenido =
     `<h2>${escapar(titulo)}</h2><p class="sub" data-prosa>${escapar(sub)}</p>` +
-    `<div class="ranking${porAgencia ? " agencias" : ""}"><div class="fila-ranking encabezado"><span class="nombre-ranking"></span><span style="width:${ANCHO_BARRAS_ZONA}px"></span>` +
-    columnas.map((columna) => `<span class="cifra-ranking">${columna}</span>`).join("") +
-    `</div>${filaRanking(referencia, eje, "referencia", "")}${cuerpo}` +
-    (resto ? `<p class="etq resto" style="height:${alto}px">${escapar(resto)}</p>` : "") +
-    "</div>";
-  return { marcado: caja(PANEL_ZONAS, contenido, "superficie panel", 'data-bloque="zonas"'), peor, algunaAtras };
+    `<div class="ranking${estado.zona ? " agencias" : ""}">${encabezadoRanking(columnas, eje)}` +
+    filaRanking(referencia, eje, alto, "referencia") +
+    filas.map((fila) => filaRanking(fila, eje, alto, fila.tipo)).join("") +
+    (resto ? `<p class="etq resto num" style="height:${alto}px">${escapar(resto)}</p>` : "") +
+    `</div>${semana.ConMeta ? dibujarLlamadas(llamadas) : ""}`;
+  return caja(PANEL_ZONAS, contenido, "superficie panel", 'data-bloque="zonas"');
 }
 
 // Solicitudes de la semana
 
 /**
- * Qué paso del recorrido va en color: la tasa que más cae contra el año pasado.
+ * Qué paso del recorrido va en color: la tasa que más cae frente al año pasado.
  * @param {object} solicitud - fila de solicitudes.
  * @param {boolean} seCompara - si ya se compara con el año pasado.
  * @returns {string} Aprobadas, Desembolsadas o vacío.
@@ -524,7 +580,7 @@ function pasoEnFoco(solicitud, seCompara) {
 }
 
 /**
- * La nota de una tasa: su base, y el chip contra el año pasado si ya se compara.
+ * La nota de una tasa: su base, y el chip con el año pasado si ya se compara.
  * @param {string} base - de qué paso sale el porcentaje.
  * @param {number|null} tasa - la tasa.
  * @param {number|null} previa - la del año pasado.
@@ -540,7 +596,7 @@ function notaTasa(base, tasa, previa, seCompara) {
     return texto;
   }
   const delta = tasa - previa;
-  return texto + chipVarianza(delta, `${formatear(Math.abs(delta), 1)} puntos contra el año pasado`);
+  return texto + chipVarianza(delta, `puntos ${VS_ANIO_PASADO}`);
 }
 
 /**
@@ -554,16 +610,16 @@ function dibujarSolicitudes(semana, solicitud) {
   const seCompara = esMadura && semana.ConPy;
   const foco = pasoEnFoco(solicitud, seCompara);
   const pasos = [
-    ["Entraron", solicitud.Ingresadas, '<span class="etq">en la semana</span>'],
+    ["Recibidas", solicitud.Ingresadas, '<span class="etq">en la semana</span>'],
     [
-      "Tienen respuesta",
+      "Con respuesta",
       solicitud.Decididas,
-      `<span class="etq num"><b>${formatear(decididaPct, 0)} %</b> de las que entraron</span>${esMadura ? "" : avisoMadurez(decididaPct)}`,
+      `<span class="etq num"><b>${porcentaje(decididaPct)}</b> de las recibidas</span>${esMadura ? "" : avisoMadurez(decididaPct)}`,
     ],
     [
       "Aprobadas",
       solicitud.Aprobadas,
-      notaTasa("de las que tienen respuesta", solicitud.AprobacionPct, solicitud.AprobacionPyPct, seCompara),
+      notaTasa("de las que ya tienen respuesta", solicitud.AprobacionPct, solicitud.AprobacionPyPct, seCompara),
     ],
     [
       "Desembolsadas",
@@ -575,85 +631,52 @@ function dibujarSolicitudes(semana, solicitud) {
   const filas = pasos
     .map(([paso, total, nota]) => {
       const clase = paso === foco ? "foco" : "contexto";
-      const atenuada = !esMadura && paso !== "Entraron" ? " atenuado" : "";
+      const atenuada = !esMadura && paso !== "Recibidas" ? " atenuado" : "";
       return (
         `<div class="paso${atenuada}"><span class="nombre-paso">${paso}</span>` +
         `<svg width="${ANCHO_BARRAS_SOLICITUD}" height="26" aria-hidden="true"><rect class="${clase}" x="0" y="2" width="${Math.max(2, total * escala)}" height="22" rx="3"/></svg>` +
-        `<span class="cifra-paso num">${formatear(total, 0)}</span><span class="nota-paso">${nota}</span></div>`
+        `<span class="cifra-paso num">${entero(total)}</span><span class="nota-paso">${nota}</span></div>`
       );
     })
     .join("");
   const contenido =
-    "<h2>Solicitudes de la semana, de la entrada al desembolso</h2>" +
-    `<p class="sub" data-prosa>Cada paso, sobre el anterior; estado al ${FECHA_CORTE}</p><div class="pasos">${filas}</div>`;
+    "<h2>Avance de las solicitudes</h2>" +
+    `<p class="sub">Las recibidas en la semana, según su estado al ${FECHA_CORTE}</p><div class="pasos">${filas}</div>`;
   return caja(PANEL_SOLICITUDES, contenido, "superficie panel", 'data-bloque="solicitudes"');
 }
 
 // Página
 
 /**
- * Quién es el sujeto del titular según los filtros.
- * @param {object} estado - estado de la URL.
- * @returns {string} la red, la zona, el producto o el producto en la zona.
- */
-function sujetoTitular(estado) {
-  if (estado.zona && estado.producto) {
-    return `${estado.producto} en ${estado.zona}`;
-  }
-  return estado.zona || estado.producto || "La red";
-}
-
-/**
- * Titular de hallazgo de la página 1: la primera variante que entra en 90 caracteres.
+ * El contexto de la página: la semana, con qué se compara y la unidad, dichos una sola vez.
  * @param {object} semana - la semana elegida.
- * @param {object} avance - fila de avance de los filtros.
- * @param {object} estado - estado de la URL.
- * @param {{peor: object, algunaAtras: boolean}} ranking - la fila más atrás y si alguna quedó bajo su meta.
- * @returns {string} el titular.
+ * @returns {string} el texto.
  */
-export function armarTitularMetas(semana, avance, estado, { peor, algunaAtras }) {
-  const sujeto = sujetoTitular(estado);
-  let variantes;
-  if (!semana.ConMeta) {
-    variantes = [
-      `${sujeto} desembolsó ${formatear(avance.Monto, 1)} M en la semana del ${rangoSemana(semana)}; 2025 no tiene meta`,
-      `${sujeto} desembolsó ${formatear(avance.Monto, 1)} M en la semana; 2025 no tiene meta`,
-    ];
-  } else {
-    const inicio = `${sujeto} llegó al ${porcentaje(avance.AvancePct)} de su meta de la semana`;
-    if (estado.zona) {
-      variantes = [
-        `${inicio}; ${peor.nombre} va más atrás en el mes, con ${peor.cifras[0]}`,
-        `${inicio}; ${peor.nombre} va más atrás en el mes`,
-        inicio,
-      ];
-    } else if (algunaAtras) {
-      variantes = [`${inicio}; ${peor.nombre}, al ${peor.cifras[0]}`, inicio];
-    } else {
-      variantes = [`${inicio}; todas las zonas pasaron su meta`, inicio];
-    }
-  }
-  return variantes.find((texto) => texto.length <= LARGO_MAXIMO_TITULAR) ?? variantes[variantes.length - 1];
+function armarContexto(semana) {
+  const rango = `Semana del ${fechaCorta(semana.Inicio)} al ${fechaCompleta(semana.Fin)}`;
+  return semana.ConMeta
+    ? `${rango} vs su meta y el año pasado. Montos en millones de soles.`
+    : `${rango}, sin meta ni año pasado para comparar. Montos en millones de soles.`;
 }
 
 /**
  * Dibuja la página 1.
  * @param {object} datos - datos.json.
  * @param {object} estado - estado de la URL.
- * @returns {{titular: string, bajada: string, contenido: string}} los textos y el marcado de la página.
+ * @returns {{titular: string, contexto: string, contenido: string}} los textos y el marcado de la página.
  */
 export function dibujarMetas(datos, estado) {
   const semana = leerSemana(datos, estado.semana);
   const avance = celda(datos, "avance", semana.Clave, estado.zona, estado.producto);
   const solicitud = celda(datos, "solicitudes", semana.Clave, estado.zona, estado.producto);
-  const ranking = dibujarRanking(datos, estado, semana);
+  const { titular, foco } = leerSemanaMetas(datos, estado, semana, avance);
   return {
-    titular: armarTitularMetas(semana, avance, estado, ranking),
-    bajada: `Semana del ${fechaCorta(semana.Inicio)} al ${fechaCompleta(semana.Fin)}, en millones de soles`,
+    titular,
+    contexto: armarContexto(semana),
     contenido:
       dibujarTarjetas(datos, estado, { semana, avance, solicitud }) +
-      dibujarFotos(datos, estado, semana) +
-      ranking.marcado +
+      dibujarFotos(datos, estado, semana, foco) +
+      dibujarRanking(datos, estado, semana, foco) +
       dibujarSolicitudes(semana, solicitud),
   };
 }

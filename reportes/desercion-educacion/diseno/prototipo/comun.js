@@ -9,8 +9,10 @@ const MENOS = "−";
 // Una probabilidad que redondea a 0.0 % o a 100.0 % se dice como cota: la del modelo nunca es 0 ni 1.
 const PROBABILIDAD_MAXIMA = 0.9995;
 const PROBABILIDAD_MINIMA = 0.0005;
-// Lo que sobra de la frase de una variable cuando el contexto ya lo dice: el corte, el año o el grupo de razones.
-const SOBRANTES = [" en el 1er semestre", " en el año de ingreso", " con más riesgo"];
+// Una cifra lleva un decimal bajo este tamaño y ninguno desde él, mirado después de redondear.
+const DESDE_SIN_DECIMALES = 100;
+// Una cifra se redondea antes a estos decimales: un empate no depende del error de punto flotante.
+const DECIMALES_ESTABLES = 6;
 
 /**
  * Lee los colores del modo oscuro de un archivo de tokens DTCG.
@@ -55,10 +57,10 @@ export function metrica(datos, modelo, codigo, muestra) {
  * La ventaja del modelo sobre la regla simple en abandonos encontrados, en puntos.
  * @param {object} datos - datos.json.
  * @param {string} muestra - prueba o media de validación.
- * @returns {string} el texto con 2 decimales, 6.16.
+ * @returns {string} el texto con un decimal, 6.2.
  */
 export function ventaja(datos, muestra) {
-  return formatear(100 * (metrica(datos, "logística", "K2", muestra) - metrica(datos, "regla", "K2", muestra)), 2);
+  return formatear(100 * (metrica(datos, "logística", "K2", muestra) - metrica(datos, "regla", "K2", muestra)));
 }
 
 /**
@@ -76,51 +78,57 @@ export function leerVariable(datos, variable) {
   return fila;
 }
 
-/**
- * La razón corta de una variable: su frase (D48) sin lo que el contexto ya dice.
- * @param {object} datos - datos.json.
- * @param {string} variable - nombre técnico.
- * @returns {string} la razón en minúscula, salvo las siglas: «pocas unidades aprobadas».
- */
-export function razonCorta(datos, variable) {
-  return SOBRANTES.reduce((texto, sobrante) => texto.replace(sobrante, ""), leerVariable(datos, variable).Frase);
-}
-
 // Formato
 
 /**
- * Formatea un número sin signo forzado.
- * @param {number} valor - la cifra.
+ * Escribe una cifra con el separador de miles y sin signo.
+ * @param {number} tamano - la cifra, sin signo.
  * @param {number} decimales - decimales a mostrar.
- * @returns {string} la cifra con coma de miles, punto decimal y menos tipográfico.
+ * @returns {string} el texto, 3,539.
  */
-export function formatear(valor, decimales) {
-  const texto = Math.abs(valor).toLocaleString(FORMATO, {
-    minimumFractionDigits: decimales,
-    maximumFractionDigits: decimales,
-  });
-  return valor < 0 && Number(texto.replace(/,/g, "")) !== 0 ? MENOS + texto : texto;
+function escribirNumero(tamano, decimales) {
+  return tamano.toLocaleString(FORMATO, { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
 }
 
 /**
- * Una fracción como porcentaje.
- * @param {number} fraccion - valor de 0 a 1.
- * @param {number} [decimales] - decimales a mostrar; 1 por defecto.
- * @returns {string} el texto, 44.4 %.
+ * Formatea una cifra según su tamaño: un decimal bajo 100 y ninguno desde 100, a la mitad hacia arriba.
+ * @param {number} valor - la cifra.
+ * @returns {string} la cifra con coma de miles, punto decimal y menos tipográfico: 47.6 o 129.
  */
-export function porcentaje(fraccion, decimales = 1) {
-  return `${formatear(100 * fraccion, decimales)} %`;
+export function formatear(valor) {
+  const tamano = Number(Math.abs(valor).toFixed(DECIMALES_ESTABLES));
+  const conDecimal = Math.floor(tamano * 10 + 0.5) / 10;
+  const texto =
+    conDecimal >= DESDE_SIN_DECIMALES ? escribirNumero(Math.floor(tamano + 0.5), 0) : escribirNumero(conDecimal, 1);
+  return valor < 0 && conDecimal !== 0 ? MENOS + texto : texto;
+}
+
+/**
+ * Formatea una cuenta: alumnos, llamadas o abandonos.
+ * @param {number} cuenta - un entero.
+ * @returns {string} la cuenta con coma de miles.
+ */
+export function entero(cuenta) {
+  return escribirNumero(cuenta, 0);
+}
+
+/**
+ * Una fracción como porcentaje, según su tamaño.
+ * @param {number} fraccion - valor de 0 a 1.
+ * @returns {string} el texto, 44.4 % o 100 %.
+ */
+export function porcentaje(fraccion) {
+  return `${formatear(100 * fraccion)} %`;
 }
 
 /**
  * Un dato que llega con 4 decimales (recall, tasa, probabilidad) como porcentaje, a la mitad hacia arriba sobre esos 4
  * decimales (D50): el producto en coma flotante daría 41.4 % para 0.4145 y el modelo semántico da 41.5 %.
  * @param {number} fraccion - valor de 0 a 1, con 4 decimales.
- * @param {number} [decimales] - decimales a mostrar; 1 por defecto.
  * @returns {string} el texto, 41.5 %.
  */
-export function porcentajeDato(fraccion, decimales = 1) {
-  return `${formatear(Math.round(fraccion * 10000) / 100, decimales)} %`;
+export function porcentajeDato(fraccion) {
+  return `${formatear(Math.round(fraccion * 10000) / 100)} %`;
 }
 
 /**
@@ -137,8 +145,7 @@ export function textoProbabilidad(probabilidad) {
   if (probabilidad < PROBABILIDAD_MINIMA) {
     return "menos de 0.1 %";
   }
-  const diezmilesimas = Math.round(probabilidad * 10000);
-  return `${formatear(Math.floor((diezmilesimas + 5) / 10) / 10, 1)} %`;
+  return porcentajeDato(probabilidad);
 }
 
 /**
