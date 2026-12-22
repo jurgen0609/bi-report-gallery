@@ -18,6 +18,8 @@ que Comercial en otro color: riel de 248 px, fila de tarjetas con foto y paneles
     riel es el ancho.
   - `riel: "iconos"` (2026-12-21): el compacto con un ícono y su nombre por página, y la cabecera con el nombre de la
     página, el del reporte debajo, un filete y el titular.
+  - `riel: "ancho-iconos"` (2026-12-21): el ancho, que conserva los filtros, con esos mismos íconos y cabecera. El contexto
+    va bajo el titular porque no hay una fila de filtros a su lado.
 - Con el riel compacto, la página activa y los botones van en `tinta`: el color de la marca queda para los datos. Con
   íconos, la página activa va en `accion`, con una barra de `tinta` contra el borde: se reconoce de un vistazo.
 - El contenedor explícito del ADR 0026 se sigue generando; en la superficie plana sale con `show` en `false`. Un overlay
@@ -33,5 +35,5 @@ que Comercial en otro color: riel de 248 px, fila de tarjetas con foto y paneles
 
 ## Consecuencias
 
-El marco necesita la versión de `layout-toolkit` que trae `geometria.rielCompacto`. Los marcos de los demás reportes no
-cambian. Las pruebas están en `pruebas/unitarias/test_generar_derivados.py` y `test_componer_tokens.py`.
+El marco necesita la versión de `layout-toolkit` que trae `geometria.rielCompacto`; `riel: "ancho-iconos"` pide la 1.11.0. Los marcos de los demás
+reportes no cambian. Las pruebas están en `pruebas/unitarias/test_generar_derivados.py` y `test_componer_tokens.py`.

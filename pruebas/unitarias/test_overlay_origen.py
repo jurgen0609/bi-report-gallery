@@ -174,9 +174,6 @@ def test_desercion_la_fila_c4_dice_lo_que_miden_sus_cifras(totales_desercion):
     # La frase afirma que ninguna carrera se dicta en dos turnos: vale mientras la cifra sea 0.
     assert Decimal(totales_desercion["c04_carreras_con_dos_turnos"]["valor"]) == 0
     assert FRASE_C4 in MEDIDAS_DESERCION.read_text(encoding="utf-8")
-    assert FRASE_C4 in (DESERCION / "diseno" / "prototipo" / "overlays.js").read_text(
-        encoding="utf-8"
-    )
 
 
 # Comercial escribe el contenido del prototipo (``overlays.js``): sin columnas en vivo ni semilla.

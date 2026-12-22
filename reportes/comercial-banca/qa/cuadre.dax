@@ -114,6 +114,9 @@ DEFINE
             , "Monto", [Agencias Desembolsos Semana]
             , "AvanceSemanaPct", [Agencias Avance Semana] * 100
             , "AvanceMesPct", [Agencias Avance Mes] * 100
+            // Sin producto en contexto, las medidas base dan el mes de la agencia.
+            , "MontoMes", [Desembolsos Mes a la Fecha]
+            , "MetaMes", [Meta Mes a la Fecha]
         )
 
     VAR _CeldasAgencias =
@@ -121,6 +124,8 @@ DEFINE
             SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/Monto", "Obtenido", [Monto], "Texto", "" )
             , SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/AvanceSemanaPct", "Obtenido", [AvanceSemanaPct], "Texto", "" )
             , SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/AvanceMesPct", "Obtenido", [AvanceMesPct], "Texto", "" )
+            , SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/MontoMes", "Obtenido", [MontoMes], "Texto", "" )
+            , SELECTCOLUMNS( _Agencias, "Codigo", "agencias/" & [@Codigo] & "/MetaMes", "Obtenido", [MetaMes], "Texto", "" )
         )
 
     VAR _Prorrateo =

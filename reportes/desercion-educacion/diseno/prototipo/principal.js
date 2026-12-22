@@ -1,9 +1,9 @@
-// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, filtros, corte, botones y pie),
+// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, contexto, filtros y botones),
 //             dibuja la página pedida con lo elegido, aplica cada clic y abre los overlays.
-// Entradas  : prototipo/datos.json, tokens.json, fotos/ y chrome/salida/ del reporte.
+// Entradas  : prototipo/datos.json, fotos/, y los tokens y el chrome de diseno/propuesta/.
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, y el estado inicial en la URL:
 //             ?carrera=<nombre>&via=foto|riel, ?turno=diurno|nocturno, ?tema=ambos|estudios|pagos, ?menu=carrera|turno,
-//             ?ayuda=leer|origen. ?captura=1 quita la escala, para el render, y ?revision=1 pinta los textos que no
+//             ?ayuda=leer. ?captura=1 quita la escala, para el render, y ?revision=1 pinta los textos que no
 //             entran en su caja.
 
 import { caja, escapar, leerColores, leerFotos, pulsador } from "./comun.js";
@@ -11,21 +11,19 @@ import { SIN_FILTROS, cambiarEstado, leerEstado } from "./estado.js";
 import { armarFiltros } from "./filtros.js";
 import { dibujarLista } from "./lista.js";
 import { dibujarModelo } from "./modelo.js";
-import { dibujarAyuda, dibujarOrigen } from "./overlays.js";
+import { dibujarAyuda } from "./overlays.js";
 
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "tokens.json",
-  zonas: "chrome/salida/zonas.json",
+  tokens: "propuesta/tokens.json",
+  zonas: "propuesta/chrome/salida/zonas.json",
   manifiesto: "fotos/fotos.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
 const PAGINAS = {
-  p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarLista },
-  p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarModelo },
+  p1: { indice: 0, svg: "propuesta/chrome/salida/svg/p1.svg", dibujar: dibujarLista },
+  p2: { indice: 1, svg: "propuesta/chrome/salida/svg/p2.svg", dibujar: dibujarModelo },
 };
-const ZONA_ORIGEN = { x: 136, y: 1046, w: 400, h: 26 };
-const CORTE = "Corte: cierre del 1er semestre";
 const TRAZOS = {
   restablecer: '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/><path d="M16 15l5 5M21 15l-5 5"/>',
   leer: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/>',
@@ -50,12 +48,12 @@ async function leerJson(ruta) {
  * El chrome que pinta el BI encima del SVG. La navegación va en botones transparentes, porque el riel ya está
  * dibujado: en Power BI llevan la acción de navegar, con la navegación nativa apagada.
  * @param {object} zonas - la página de zonas.json.
- * @param {string} titular - el titular de la página.
+ * @param {{titular: string, contexto: string}} textos - el titular y la línea de contexto de la página.
  * @param {object} estado - el estado.
  * @param {object} datos - datos.json.
  * @returns {string} el marcado del chrome.
  */
-function armarChrome(zonas, titular, estado, datos) {
+function armarChrome(zonas, { titular, contexto }, estado, datos) {
   const icono = (clave) => `<svg viewBox="0 0 24 24" aria-hidden="true">${TRAZOS[clave]}</svg>`;
   const paginas = zonas.navegacion.map((zona) =>
     caja(
@@ -64,12 +62,11 @@ function armarChrome(zonas, titular, estado, datos) {
     ),
   );
   return (
-    caja(zonas.titular, `<h1 class="vigilar" data-prosa>${escapar(titular)}</h1>`) +
-    caja(zonas.corte, `<p class="corte">${CORTE}</p>`) +
+    caja(zonas.titular, `<h1 class="titular vigilar" data-prosa>${escapar(titular)}</h1>`) +
+    caja(zonas.corte, `<p class="corte vigilar">${escapar(contexto)}</p>`) +
     paginas.join("") +
     caja(zonas.botonRestablecer, pulsador(SIN_FILTROS, `${icono("restablecer")}Restablecer filtros`, "boton")) +
     caja(zonas.botonComoLeer, pulsador({ ayuda: "leer" }, `${icono("leer")}¿Cómo leer?`, "boton")) +
-    caja(ZONA_ORIGEN, pulsador({ ayuda: "origen" }, "Origen y cifras de control", "enlace")) +
     armarFiltros(zonas.filtros, estado, datos)
   );
 }
@@ -114,14 +111,13 @@ function marcarCortados(lienzo) {
 function dibujar(recursos, estado) {
   const clave = location.hash.slice(1) in PAGINAS ? location.hash.slice(1) : "p1";
   const pagina = PAGINAS[clave];
-  const { titular, contenido } = pagina.dibujar(recursos.datos, estado, recursos);
-  const overlays = { leer: () => dibujarAyuda(clave), origen: () => dibujarOrigen(recursos.datos, recursos) };
-  const overlay = estado.ayuda ? pulsador({}, "", "velo") + overlays[estado.ayuda]() : "";
+  const { contenido, ...textos } = pagina.dibujar(recursos.datos, estado, recursos);
+  const overlay = estado.ayuda ? pulsador({}, "", "velo") + dibujarAyuda(clave, recursos.creditos) : "";
   const lienzo = document.getElementById("lienzo");
   lienzo.innerHTML =
     `<img class="fondo" src="${pagina.svg}" alt="">` +
     contenido +
-    armarChrome(recursos.zonas.paginas[pagina.indice], titular, estado, recursos.datos) +
+    armarChrome(recursos.zonas.paginas[pagina.indice], textos, estado, recursos.datos) +
     overlay;
   escalar(lienzo);
   marcarCortados(lienzo);

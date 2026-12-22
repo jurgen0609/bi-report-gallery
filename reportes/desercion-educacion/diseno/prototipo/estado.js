@@ -4,7 +4,7 @@
 // Salidas   : funciones puras que devuelven el estado y el recorte de datos que usa cada página.
 
 export const TURNOS = ["diurno", "nocturno"];
-const AYUDAS = ["leer", "origen"];
+const AYUDAS = ["leer"];
 const MENUS = ["carrera", "turno"];
 // Por dónde se eligió la carrera: el filtro recorta también la lista de fotos; un clic en una foto, no. La carrera de
 // una foto y el tema no se suman (D57): elegir uno suelta el otro. La del filtro convive con el tema.
@@ -131,12 +131,26 @@ export function temaDe(fila) {
 }
 
 /**
+ * El complemento del titular según lo elegido. El turno solo se nombra si distingue algo: en una carrera de un solo
+ * turno ya se lee en su filtro.
+ * @param {object} datos - datos.json.
+ * @param {object} estado - el estado.
+ * @returns {string} «de Gestión (nocturno)», «del turno diurno» o cadena vacía sin filtro.
+ */
+function nombrarAlcance(datos, { carrera, turno }) {
+  if (!carrera) {
+    return turno && `del turno ${turno}`;
+  }
+  return turno && turnosDe(datos, carrera).length > 1 ? `de ${carrera} (${turno})` : `de ${carrera}`;
+}
+
+/**
  * Lo que la página 1 necesita de lo elegido: sus alumnos, los que hay que llamar y los abandonos esperados entre
  * ellos. El tema no entra aquí: solo filtra los puntos y la lista.
  * @param {object} datos - datos.json.
  * @param {object} estado - el estado.
  * @returns {{filas: object[], aLlamar: object[], esperado: number, resumen: object, alcance: string}} el recorte;
- *   alcance es el complemento del titular, «de Gestión», o cadena vacía sin filtro.
+ *   alcance es el complemento del titular, «de Gestión (nocturno)», o cadena vacía sin filtro.
  */
 export function recortar(datos, estado) {
   const resumen = datos.consultas.resumen[0];
@@ -147,8 +161,7 @@ export function recortar(datos, estado) {
     aLlamar.length === resumen.Capacidad
       ? resumen.AbandonoEsperado
       : aLlamar.reduce((suma, fila) => suma + Math.round(fila.Probabilidad * 10000), 0) / 10000;
-  const partes = [estado.carrera && `de ${estado.carrera}`, estado.turno && `del turno ${estado.turno}`];
-  return { filas, aLlamar, esperado, resumen, alcance: partes.filter(Boolean).join(", ") };
+  return { filas, aLlamar, esperado, resumen, alcance: nombrarAlcance(datos, estado) };
 }
 
 /**

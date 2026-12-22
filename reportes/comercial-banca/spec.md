@@ -294,7 +294,8 @@ del embudo, C10 a C13 con su estado, la cita de HMDA y el corte).
 
 D1 a D10 son las del plan aprobado el 2026-12-10, con el resultado del paso 0. D11 a D17 son de esta spec, D18 a
 D20 de su enmienda de R2, D21 a D24 de su enmienda de R3, D25 y D26 de su enmienda de R5 y D27 a D33 del rediseño
-visual (R3b, firmadas el 2026-12-15 con el [wireframe](diseno/wireframe.md)).
+visual (R3b, firmadas el 2026-12-15 con el [wireframe](diseno/wireframe.md)). D34 a D38 son del rediseño que Jurgen firmó el
+2026-12-21.
 
 | # | Decisión | Alternativa descartada | Por qué |
 |---|---|---|---|
@@ -331,6 +332,11 @@ visual (R3b, firmadas el 2026-12-15 con el [wireframe](diseno/wireframe.md)).
 | D31 | La semana en curso aparece solo en la tendencia, rayada y contra su meta al corte | Abrir la página 1 en la semana en curso | La página 1 muestra la última semana cerrada (D5); 3 días de 5 no ordenan un ranking |
 | D32 | El ranking de agencias muestra las 12 más atrasadas en el mes y resume el resto («y N agencias más, todas sobre X %»); la agencia elegida reemplaza a la 12.ª si estaba fuera | Todas las agencias de la zona | Lima Centro tiene 26 agencias: en 330 px quedan filas de 12 px que no se leen |
 | D33 | Texto visible en lenguaje llano: semana por fechas, «contra el año pasado», «puntos», «monto promedio», «solicitudes que entraron», «con respuesta» y «Datos de ejemplo» | Número ISO de la semana, ΔPY, pp, cohorte, ticket y «datos sintéticos» | Decisión firmada del rediseño: el lector es de negocio y de otra área. Las definiciones de K1 a K7 no cambian |
+| D34 | Las zonas se ordenan por los millones que les faltan para su meta, no por el porcentaje. Las barras parten de cero: lo que falta a la izquierda y lo que sobra a la derecha | Ordenar por avance | El titular mandaba a Centro (61.0 % de su meta) cuando a Lima Centro le falta más: 20.5 M contra 15.1 M |
+| D35 | Las agencias se ordenan por los millones que faltan en el mes a la fecha, con 8 a la vista. Reemplaza el orden y la cantidad de D21 y D32; el mes sigue mandando, para que una operación grande no ordene la lista | Por porcentaje, con 12 a la vista | El porcentaje pone arriba a agencias chicas. Con las llamadas del lunes en el mismo panel, 12 filas no se leen |
+| D36 | «Llamadas del lunes»: los 2 cruces de zona y producto a los que más les faltó en la semana, con lo que cambió frente al año pasado (operaciones o monto promedio) y sus 12 semanas | Dejar que el lector cruce fotos y ranking | Es la acción que sale de la reunión: a quién llamar y qué preguntar |
+| D37 | El titular nombra a quien explica la falta: una zona si tiene la mitad o más, dos si la suman juntas, ninguna si está repartida. Con zona elegida, nombra productos | Nombrar siempre a la más atrasada | Una falta repartida no tiene un culpable, y decir uno manda la llamada equivocada |
+| D38 | Cabecera con página, reporte, filete, titular y contexto; riel ancho con ícono por página; un decimal bajo 100 y ninguno desde 100; «vs» en lugar de «contra»; sin «Origen y cifras de control» ni «Datos de ejemplo» en el reporte. Los créditos de las fotos van al final de «¿Cómo leer?» | Mantener la cabecera y el pie de R3b | Estándares de la vitrina del 2026-12-21. El origen y las cifras de control siguen en esta spec y en el README |
 
 ## 13. Fuentes consultadas el 2026-12-11
 

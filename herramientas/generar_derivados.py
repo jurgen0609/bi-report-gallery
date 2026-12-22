@@ -20,6 +20,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from herramientas.componer_tokens import (
+    RIEL_ANCHO_ICONOS,
     RIEL_COMPACTO,
     RIEL_ICONOS,
     componer_estilo,
@@ -80,8 +81,22 @@ COLORES_RIEL_ICONOS = COLORES_RIEL_COMPACTO | {
     "rielAcento": "tinta",
     "cabeceraFilete": "contexto",
 }
-COLORES_POR_RIEL = {RIEL_COMPACTO: COLORES_RIEL_COMPACTO, RIEL_ICONOS: COLORES_RIEL_ICONOS}
+COLORES_POR_RIEL = {
+    RIEL_COMPACTO: COLORES_RIEL_COMPACTO,
+    RIEL_ICONOS: COLORES_RIEL_ICONOS,
+    RIEL_ANCHO_ICONOS: {"rielAcento": "tinta", "cabeceraFilete": "contexto"},
+}
+CABECERA_CON_FILETE = {
+    "titulo": {"y": 40, "fontSize": 24, "fontWeight": 600},
+    "subtitulo": {"y": 61, "fontSize": 13, "fontWeight": 400},
+    "filete": {"y": 18, "h": 46},
+    "gap": 24,
+}
 ALTO_CABECERA_PX = 92
+# La línea de contexto dice período, unidad y de dónde sale el dato, junto a los filtros.
+ANCHO_CONTEXTO_PX = 560
+# Los botones se centran en el filete, de 18 a 64.
+ALTO_CABECERA_CON_FILETE_PX = 82
 ANCHO_RIEL_PX = 248
 ANCHO_RIEL_COMPACTO_PX = 88
 Y_FILTROS_COMPACTO_PX = 72
@@ -202,9 +217,12 @@ def armar_tema_chrome(tokens: dict, nivel: str, ruta_tokens: str) -> dict:
     riel = tokens["$extensions"]["galeria"].get("riel")
     if riel in COLORES_POR_RIEL:
         colores |= {ranura: color(rol) for ranura, rol in COLORES_POR_RIEL[riel].items()}
+    if riel in (RIEL_COMPACTO, RIEL_ICONOS):
         aplicar_riel_compacto(geometria, color, roles)
     if riel == RIEL_ICONOS:
         aplicar_iconos_y_cabecera(geometria)
+    if riel == RIEL_ANCHO_ICONOS:
+        aplicar_cabecera_ancha(geometria)
     return {
         "$comment": AVISO_GENERADO,
         "plantilla": PLANTILLAS_CHROME[nivel],
@@ -271,15 +289,30 @@ def aplicar_iconos_y_cabecera(geometria: dict) -> None:
                 "acento": {"w": 4},
             },
         },
-        "cabecera": {
-            "titulo": {"y": 40, "fontSize": 24, "fontWeight": 600},
-            "subtitulo": {"y": 61, "fontSize": 13, "fontWeight": 400},
-            "filete": {"y": 18, "h": 46},
-            "gap": 24,
-        },
+        "cabecera": CABECERA_CON_FILETE,
         "filtros": {"y": 80, "margenInferior": 16},
     }
     geometria["titular"]["y"] = 21
+    if "corte" in geometria:
+        geometria["corte"]["w"] = ANCHO_CONTEXTO_PX
+
+
+def aplicar_cabecera_ancha(geometria: dict) -> None:
+    """Suma al riel ancho la cabecera con sus dos nombres, el filete y el titular.
+
+    El contexto del período va bajo el titular, a la altura del nombre del reporte: los filtros
+    están en el riel y no hay una fila donde ponerlo. El área de contenido no se mueve.
+
+    Args:
+        geometria: la del tema con riel ancho; se modifica.
+    """
+    geometria["rielAncho"]["cabecera"] = CABECERA_CON_FILETE
+    geometria["cabecera"]["h"] = ALTO_CABECERA_CON_FILETE_PX
+    geometria["titular"] |= {
+        "y": 18,
+        "h": 78,
+        "lead": {"fontSize": 22, "fontWeight": 600, "lineHeight": 1.45},
+    }
 
 
 def armar_config_vega(tokens: dict) -> dict:

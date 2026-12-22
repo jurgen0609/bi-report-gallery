@@ -2,10 +2,10 @@
 --             agencias de la zona elegida.
 -- Entradas  : las vistas de banca de galeria.duckdb (fechas, agencias, rubros, plan y desembolsos).
 -- Salidas   : una fila por semana de cierre de julio, agosto y setiembre de 2026 y de setiembre de 2025,
---             y agencia, sin la sede central. El ranking ordena por el mes a la fecha y marca la semana
---             (decisión del pitch de R3); 2025 no tiene meta y ordena por el monto, con los avances en
---             NULL. Avances en puntos porcentuales. El mes a la fecha es el del último día hábil de la
---             semana, hasta ese día.
+--             y agencia, sin la sede central. El ranking ordena por los millones que faltan en el mes a
+--             la fecha; 2025 no tiene meta y ordena por el monto, con la meta y los avances en NULL.
+--             Montos en millones de soles y avances en puntos porcentuales. El mes a la fecha es el del
+--             último día hábil de la semana, hasta ese día.
 WITH Dia AS (
     SELECT
         Fecha
@@ -98,6 +98,8 @@ SELECT
     , age.NombreAgencia
     , age.Zona
     , agr.Monto
+    , agr.MontoMes
+    , IF(sem.ConMeta, agr.MetaMes, NULL) AS MetaMes
     , IF(sem.ConMeta, 100 * agr.Monto / NULLIF(agr.Meta, 0), NULL) AS AvanceSemanaPct
     , IF(sem.ConMeta, 100 * agr.MontoMes / NULLIF(agr.MetaMes, 0), NULL) AS AvanceMesPct
 FROM Agregado AS agr
