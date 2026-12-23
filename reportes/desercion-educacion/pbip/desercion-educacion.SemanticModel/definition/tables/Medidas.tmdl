@@ -1061,7 +1061,7 @@ table Medidas
 	measure 'HTML Corte' =
 				VAR _Html =
 				    "<div style='height:32px;font-family:Segoe UI;font-size:14px;line-height:32px;white-space:nowrap;color:"
-				        & [CO Tinta Suave] & "'>Corte: cierre del 1er semestre</div>"
+				        & [CO Tinta Suave] & "'>Corte al cierre del 1er semestre. Riesgo de abandono estimado por el modelo.</div>"
 				
 				RETURN _Html
 		isHidden
@@ -1437,26 +1437,29 @@ table Medidas
 				VAR _A3 =
 				    [Lista Razón 3 Atendible]
 				
+				VAR _C1 =
+				    UPPER( LEFT( _R1, 1 ) ) & MID( _R1, 2, LEN( _R1 ) )
+				
+				VAR _C2 =
+				    UPPER( LEFT( _R2, 1 ) ) & MID( _R2, 2, LEN( _R2 ) )
+				
+				VAR _C3 =
+				    UPPER( LEFT( _R3, 1 ) ) & MID( _R3, 2, LEN( _R3 ) )
+				
 				// Una razón sin marca de atendible no existe: BLANK = 0 sería verdadero.
 				VAR _ConversarBruto =
-				    IF( _A1 = 1, _R1 & "; " ) & IF( _A2 = 1, _R2 & "; " ) & IF( _A3 = 1, _R3 & "; " )
+				    IF( _A1 = 1, _C1 & ". " ) & IF( _A2 = 1, _C2 & ". " ) & IF( _A3 = 1, _C3 & ". " )
 				
 				VAR _ContextoBruto =
-				    IF( NOT ISBLANK( _A1 ) && _A1 = 0, _R1 & "; " )
-				        & IF( NOT ISBLANK( _A2 ) && _A2 = 0, _R2 & "; " )
-				        & IF( NOT ISBLANK( _A3 ) && _A3 = 0, _R3 & "; " )
-				
-				VAR _ConversarSinCola =
-				    IF( LEN( _ConversarBruto ) > 0, LEFT( _ConversarBruto, LEN( _ConversarBruto ) - 2 ), "" )
-				
-				VAR _ContextoSinCola =
-				    IF( LEN( _ContextoBruto ) > 0, LEFT( _ContextoBruto, LEN( _ContextoBruto ) - 2 ), "" )
+				    IF( NOT ISBLANK( _A1 ) && _A1 = 0, _C1 & ". " )
+				        & IF( NOT ISBLANK( _A2 ) && _A2 = 0, _C2 & ". " )
+				        & IF( NOT ISBLANK( _A3 ) && _A3 = 0, _C3 & ". " )
 				
 				VAR _Conversar =
-				    UPPER( LEFT( _ConversarSinCola, 1 ) ) & MID( _ConversarSinCola, 2, LEN( _ConversarSinCola ) )
+				    IF( LEN( _ConversarBruto ) > 0, LEFT( _ConversarBruto, LEN( _ConversarBruto ) - 2 ), "" )
 				
 				VAR _Contexto =
-				    UPPER( LEFT( _ContextoSinCola, 1 ) ) & MID( _ContextoSinCola, 2, LEN( _ContextoSinCola ) )
+				    IF( LEN( _ContextoBruto ) > 0, LEFT( _ContextoBruto, LEN( _ContextoBruto ) - 2 ), "" )
 				
 				VAR _UltimoPuesto =
 				    CALCULATE(
@@ -1521,8 +1524,8 @@ table Medidas
 				VAR _Texto =
 				    SWITCH(
 				        TRUE()
-				        , _HayTema, "Tema «" & SELECTEDVALUE( Tema[Nombre] ) & "»: " & _ConTema & " de los " & _ATodos & " a llamar"
-				        , _HayFiltro, _ATodos & " a llamar de sus " & FORMAT( _Alumnos, "#,0", _Locale ) & " alumnos"
+				        , _HayTema, "Tema «" & SELECTEDVALUE( Tema[Nombre] ) & "»: " & _ConTema & " de los " & _ATodos & " por llamar"
+				        , _HayFiltro, _ATodos & " por llamar de sus " & FORMAT( _Alumnos, "#,0", _Locale ) & " alumnos"
 				        , "Los " & _ATodos & " primeros de " & FORMAT( _Alumnos, "#,0", _Locale ) & ", en orden de riesgo"
 				    )
 				
@@ -1538,7 +1541,7 @@ table Medidas
 				VAR _Html =
 				    "<div style='font-family:Segoe UI;color:" & [CO Tinta] & "'>"
 				        & "<div style='display:flex;align-items:baseline;gap:14px'>"
-				        & "<span style='font-size:17px;font-weight:600;line-height:24px'>A quién llamar</span>"
+				        & "<span style='font-size:17px;font-weight:600;line-height:24px'>Lista de llamadas</span>"
 				        & "<span style='font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'>" & [LA Alcance Lista] & "</span>"
 				        & "</div>"
 				        & "<div style='display:flex;align-items:center;gap:14px;height:32px;margin-top:4px;padding-right:12px;"
@@ -1599,32 +1602,10 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : frase de la razón más común sin lo que el contexto ya dice, en minúscula (D48).
-	measure 'LA Razón Corta' =
-				VAR _Frase =
-				    LOOKUPVALUE( Variable[Frase], Variable[Variable], [PA Razón Corta Variable] )
-				
-				VAR _Texto =
-				    SUBSTITUTE(
-				        SUBSTITUTE( SUBSTITUTE( _Frase, " en el 1er semestre", "" ), " en el año de ingreso", "" )
-				        , " con más riesgo"
-				        , ""
-				    )
-				
-				RETURN _Texto
-		isHidden
-		displayFolder: Titular Lista
-		lineageTag: 70f532f3-67fa-5295-8397-46c463d90699
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : dónde cae el titular: esta semana, de una carrera, de un turno o de las dos cosas.
+	/// Propósito : complemento del titular según lo elegido: de una carrera, de un turno o vacío sin elegir.
 	measure 'LA Alcance Titular' =
 				VAR _HayCarrera =
 				    ISFILTERED( Carrera[Carrera] ) || ISFILTERED( Carrera[CodigoCarrera] )
-				
-				VAR _HayTurno =
-				    ISFILTERED( Carrera[Turno] )
 				
 				VAR _Carrera =
 				    SELECTEDVALUE( Carrera[Carrera], "las carreras elegidas" )
@@ -1632,17 +1613,20 @@ table Medidas
 				VAR _Turno =
 				    SELECTEDVALUE( Carrera[Turno] )
 				
-				VAR _ParteCarrera =
-				    IF( _HayCarrera, "de " & _Carrera, "" )
+				VAR _HayTurno =
+				    ISFILTERED( Carrera[Turno] ) && NOT ISBLANK( _Turno )
 				
-				VAR _ParteTurno =
-				    IF( _HayTurno && NOT ISBLANK( _Turno ), "del turno " & _Turno, "" )
-				
-				VAR _Unida =
-				    IF( _ParteCarrera <> "" && _ParteTurno <> "", _ParteCarrera & ", " & _ParteTurno, _ParteCarrera & _ParteTurno )
+				// El turno de la carrera solo se nombra si la carrera se dicta en los dos.
+				VAR _Turnos =
+				    CALCULATE( DISTINCTCOUNT( Carrera[Turno] ), ALL( Carrera ), VALUES( Carrera[Carrera] ) )
 				
 				VAR _Alcance =
-				    IF( _Unida = "", "esta semana", _Unida )
+				    SWITCH(
+				        TRUE()
+				        , NOT _HayCarrera, IF( _HayTurno, "del turno " & _Turno, "" )
+				        , _HayTurno && _Turnos > 1, "de " & _Carrera & " (" & _Turno & ")"
+				        , "de " & _Carrera
+				    )
 				
 				RETURN _Alcance
 		isHidden
@@ -1662,33 +1646,98 @@ table Medidas
 				VAR _Alcance =
 				    [LA Alcance Titular]
 				
+				VAR _Alumnos =
+				    FORMAT( _ALlamar, "#,0", _Locale ) & IF( _ALlamar = 1, " alumno", " alumnos" )
+				
 				VAR _Sujeto =
-				    FORMAT( _ALlamar, "#,0", _Locale ) & IF( _ALlamar = 1, " alumno", " alumnos" ) & " a llamar " & _Alcance
+				    IF( _Alcance = "", _Alumnos & " por llamar esta semana", _Alumnos & " " & _Alcance & " por llamar" )
 				
 				VAR _Variable =
 				    [PA Razón Corta Variable]
 				
-				VAR _Texto =
-				    [LA Razón Corta]
+				VAR _DeUno =
+				    SWITCH(
+				        _Variable
+				        , "unidades_aprobadas_s1", "aprobó pocas unidades"
+				        , "unidades_inscritas_s1", "inscribió muchas unidades"
+				        , "unidades_acreditadas_s1", "tiene unidades acreditadas"
+				        , "evaluaciones_s1", "rindió pocas evaluaciones"
+				        , "unidades_sin_evaluacion_s1", "tiene unidades sin evaluación"
+				        , "nota_s1", "tiene una nota media baja"
+				        , "pension_al_dia", "no tiene la pensión al día"
+				        , "deudor", "tiene una deuda"
+				        , "becario", "no tiene beca"
+				        , "desplazado", "vive lejos de su lugar de origen"
+				        , "necesidades_especiales", "tiene necesidades especiales"
+				    )
+				
+				VAR _DeVarios =
+				    SWITCH(
+				        _Variable
+				        , "unidades_aprobadas_s1", "aprobaron pocas unidades"
+				        , "unidades_inscritas_s1", "inscribieron muchas unidades"
+				        , "unidades_acreditadas_s1", "tienen unidades acreditadas"
+				        , "evaluaciones_s1", "rindieron pocas evaluaciones"
+				        , "unidades_sin_evaluacion_s1", "tienen unidades sin evaluación"
+				        , "nota_s1", "tienen una nota media baja"
+				        , "pension_al_dia", "no tienen la pensión al día"
+				        , "deudor", "tienen una deuda"
+				        , "becario", "no tienen beca"
+				        , "desplazado", "viven lejos de su lugar de origen"
+				        , "necesidades_especiales", "tienen necesidades especiales"
+				    )
+				
+				VAR _Breve =
+				    SWITCH(
+				        _Variable
+				        , "unidades_aprobadas_s1", "con pocas unidades aprobadas"
+				        , "unidades_inscritas_s1", "con muchas unidades inscritas"
+				        , "unidades_acreditadas_s1", "con unidades acreditadas"
+				        , "evaluaciones_s1", "con pocas evaluaciones"
+				        , "unidades_sin_evaluacion_s1", "con unidades sin evaluación"
+				        , "nota_s1", "con nota media baja"
+				        , "pension_al_dia", "sin la pensión al día"
+				        , "deudor", "con deuda"
+				        , "becario", "sin beca"
+				        , "desplazado", "lejos de su lugar de origen"
+				        , "necesidades_especiales", "con necesidades especiales"
+				    )
 				
 				VAR _AlumnosRazon =
 				    CALCULATE( [Razón Alumnos], Variable[Variable] = _Variable )
 				
-				VAR _Parte =
-				    IF( _AlumnosRazon = _ALlamar, "todos ", FORMAT( _AlumnosRazon, "#,0", _Locale ) & " " )
+				VAR _Cuantos =
+				    FORMAT( _AlumnosRazon, "#,0", _Locale )
 				
-				VAR _Union =
-				    IF( _ALlamar = 1, ", ", "; " & _Parte )
+				// Lo que a todos les falta se dice con «ninguno»: «todos no tienen» se lee mal.
+				VAR _DeTodos =
+				    IF( LEFT( _DeUno, 3 ) = "no ", "ninguno " & MID( _DeUno, 4, LEN( _DeUno ) ), "todos " & _DeVarios )
 				
 				VAR _Completo =
-				    _Sujeto & _Union & IF( LEFT( _Texto, 4 ) = "sin ", "", "con " ) & _Texto
+				    _Sujeto
+				        & SWITCH(
+				            TRUE()
+				            , _ALlamar = 1, ", y " & _DeUno
+				            , _AlumnosRazon = _ALlamar, ", y " & _DeTodos
+				            , ", y " & _Cuantos & " de ellos " & IF( _AlumnosRazon = 1, _DeUno, _DeVarios )
+				        )
+				
+				VAR _Corto =
+				    _Sujeto
+				        & SWITCH(
+				            TRUE()
+				            , _ALlamar = 1, ", " & _Breve
+				            , _AlumnosRazon = _ALlamar, ", todos " & _Breve
+				            , ", " & _Cuantos & " " & _Breve
+				        )
 				
 				VAR _Titular =
 				    SWITCH(
 				        TRUE()
-				        , _ALlamar = 0, "Ningún alumno a llamar " & _Alcance
+				        , _ALlamar = 0, "Ningún alumno" & IF( _Alcance <> "", " " & _Alcance ) & " por llamar esta semana"
 				        , ISBLANK( _Variable ), _Sujeto
 				        , LEN( _Completo ) <= [PA Largo Titular], _Completo
+				        , LEN( _Corto ) <= [PA Largo Titular], _Corto
 				        , _Sujeto
 				    )
 				
@@ -1703,7 +1752,7 @@ table Medidas
 	measure 'HTML Titular Lista' =
 				VAR _Html =
 				    "<div style='display:table;width:100%;height:40px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
-				        & "<div style='font-size:28px;font-weight:600;line-height:36px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:"
+				        & "<div style='font-size:22px;font-weight:600;line-height:40px;letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:"
 				        & [CO Tinta] & "'>" & [LA Titular Lista] & "</div></div></div>"
 				
 				RETURN _Html
@@ -1721,23 +1770,42 @@ table Medidas
 				VAR _Esperado =
 				    [Cifra Abandono Esperado]
 				
+				VAR _ALlamar =
+				    [Cifra A Llamar]
+				
 				VAR _Estilo =
 				    "margin:0 0 10px;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'>"
 				
 				VAR _Cifra =
 				    "<b style='font-weight:700;color:" & [CO Tinta] & "'>"
 				
-				VAR _Esperado_Texto =
-				    IF(
-				        NOT ISBLANK( _Esperado )
-				        , "<p style='" & _Estilo & "De los " & _Cifra & FORMAT( [Cifra A Llamar], "#,0", _Locale ) & "</b>, el modelo espera que abandonen "
-				            & _Cifra & FORMAT( _Esperado, "#,0.0", _Locale ) & "</b></p>"
+				// Con un solo alumno, lo esperado es su riesgo.
+				VAR _Riesgo =
+				    SWITCH(
+				        TRUE()
+				        , _Esperado >= 0.9995, "más de 99.9 %"
+				        , _Esperado < 0.0005, "menos de 0.1 %"
+				        , FORMAT( _Esperado * 100, IF( ABS( ROUND( ROUND( _Esperado * 100, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] ) & " %"
 				    )
 				
+				VAR _Frase =
+				    IF(
+				        _ALlamar = 1
+				        , "Su riesgo de abandono es de " & _Cifra & _Riesgo & "</b>."
+				        , "De los " & _Cifra & FORMAT( _ALlamar, "#,0", [PA Locale] ) & "</b>, el modelo espera que abandonen "
+				            & _Cifra & FORMAT( _Esperado, IF( ABS( ROUND( ROUND( _Esperado, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] ) & "</b>."
+				    )
+				
+				VAR _Esperado_Texto =
+				    IF( NOT ISBLANK( _Esperado ) && _ALlamar > 0, "<p style='" & _Estilo & _Frase & "</p>" )
+				
+				VAR _Diferencia =
+				    [Cifra Hallados Modelo] - [Cifra Hallados Regla]
+				
 				VAR _Hallados =
-				    "<p style='" & _Estilo & "Con " & FORMAT( [PA Capacidad], "#,0", _Locale ) & " llamadas, la lista encuentra "
-				        & FORMAT( [Cifra Hallados Modelo], "#,0", _Locale ) & " abandonos; una regla simple, "
-				        & FORMAT( [Cifra Hallados Regla], "#,0", _Locale ) & "</p>"
+				    "<p style='" & _Estilo & "Con " & FORMAT( [PA Capacidad], "#,0", [PA Locale] ) & " llamadas, la lista encuentra "
+				        & FORMAT( [Cifra Hallados Modelo], "#,0", [PA Locale] ) & " abandonos, " & FORMAT( _Diferencia, "#,0", [PA Locale] )
+				        & " más que una regla simple.</p>"
 				
 				VAR _Html =
 				    "<div style='font-family:Segoe UI;box-sizing:border-box;border-top:1px solid " & [CO Borde] & ";padding-top:12px'>"
@@ -1781,7 +1849,7 @@ table Medidas
 				
 				VAR _Texto =
 				    "Las otras " & FORMAT( _Otras, "#,0", _Locale ) & " suman " & FORMAT( _SumaOtras, "#,0", _Locale )
-				        & ": están en el filtro Carrera"
+				        & " y están en el filtro Carrera."
 				
 				VAR _Html =
 				    IF(
@@ -1840,6 +1908,95 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
+	/// Propósito : texto del corte y de con quiénes se midió el modelo, en la página 2.
+	measure 'HTML Corte Modelo' =
+				VAR _Alumnos =
+				    FORMAT( [PA Cohorte], "#,0", [PA Locale] )
+				
+				VAR _Html =
+				    "<div style='height:32px;font-family:Segoe UI;font-size:14px;line-height:32px;white-space:nowrap;color:"
+				        & [CO Tinta Suave] & "'>Corte al cierre del 1er semestre. Medido con " & _Alumnos
+				        & " alumnos que el modelo nunca vio.</div>"
+				
+				RETURN _Html
+		isHidden
+		displayFolder: Cabecera
+		lineageTag: a47599a2-ae20-53e7-b21b-4f7cf6e7a6f3
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : abandonos que le faltan al grupo para encontrarse al ritmo del total; vacío en los grupos chicos (D11).
+	measure 'Grupo Faltantes' =
+				VAR _Abandonos =
+				    SELECTEDVALUE( Grupo[Abandonos] )
+				
+				VAR _Chico =
+				    SELECTEDVALUE( Grupo[GrupoChico] )
+				
+				VAR _Hallados =
+				    CALCULATE( [Grupo Hallados], REMOVEFILTERS( Carrera ), REMOVEFILTERS( Tema ) )
+				
+				VAR _Faltantes =
+				    IF(
+				        NOT ISBLANK( _Abandonos ) && _Chico = FALSE()
+				        , DIVIDE( _Abandonos * [Cifra Hallados Modelo], [PA Abandonos] ) - _Hallados
+				    )
+				
+				RETURN _Faltantes
+		formatString: #,0.0
+		isHidden
+		displayFolder: Cómo decide
+		lineageTag: 721c0598-3542-5be4-b12f-8e3f59f528be
+
+	/// Propósito : rasgo y grupo al que más abandonos le faltan, separados por una barra.
+	measure 'LA Grupo Foco' =
+				VAR _Grupos =
+				    FILTER( ALL( Grupo ), Grupo[Rasgo] IN { "Género", "Nacionalidad", "Estado civil", "Edad al ingresar", "Beca" } && Grupo[GrupoChico] = FALSE() )
+				
+				VAR _Primero =
+				    TOPN( 1, _Grupos, [Grupo Faltantes], DESC, Grupo[Rasgo], ASC, Grupo[Grupo], ASC )
+				
+				VAR _Clave =
+				    MAXX( _Primero, Grupo[Rasgo] & "|" & Grupo[Grupo] )
+				
+				RETURN _Clave
+		isHidden
+		displayFolder: Cómo decide
+		lineageTag: 7189c8c4-0ba1-572d-bdb4-6147e216d762
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : cómo se nombra el grupo en foco dentro de una frase.
+	measure 'LA Frase Foco' =
+				VAR _Clave =
+				    [LA Grupo Foco]
+				
+				VAR _Grupo =
+				    MID( _Clave, SEARCH( "|", _Clave ) + 1, LEN( _Clave ) )
+				
+				VAR _Frase =
+				    SWITCH(
+				        _Grupo
+				        , "hombre", "hombres"
+				        , "mujer", "mujeres"
+				        , "otra", "de otra nacionalidad"
+				        , "portuguesa", "de nacionalidad portuguesa"
+				        , "otro", "con otro estado civil"
+				        , "soltero", "solteros"
+				        , "19 o menos", "de 19 años o menos"
+				        , "20 a 24", "de 20 a 24 años"
+				        , "25 o más", "de 25 años o más"
+				        , "no", "sin beca"
+				        , "sí", "con beca"
+				    )
+				
+				RETURN _Frase
+		isHidden
+		displayFolder: Cómo decide
+		lineageTag: e3a569ef-32fa-5c54-98be-49c44fb4b937
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
 	/// Propósito : colores de los gráficos de Deneb de la página 2, separados por punto y coma: principal, tinta, tinta suave, contexto, borde y lienzo.
 	measure 'CO Paleta Modelo' =
 				VAR _Paleta =
@@ -1853,7 +2010,7 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : titular de hallazgo de la página 2: lo que encuentra el modelo con las llamadas de la semana, contra la regla simple (D51).
+	/// Propósito : titular de hallazgo de la página 2: lo que encuentra la lista y el grupo que queda fuera (D58).
 	measure 'LA Titular Modelo' =
 				VAR _Locale =
 				    [PA Locale]
@@ -1862,12 +2019,24 @@ table Medidas
 				    FORMAT( [PA Umbral Entrada] * 100, "#,0", _Locale )
 				
 				VAR _DeLaRegla =
-				    "El modelo no superó a la regla por " & _Umbral & " puntos: la lista es de la regla simple"
+				    "El modelo no superó a la regla simple por " & _Umbral & " puntos y la lista usa la regla"
+				
+				VAR _Clave =
+				    [LA Grupo Foco]
+				
+				VAR _Fila =
+				    FILTER( ALL( Grupo ), Grupo[Rasgo] & "|" & Grupo[Grupo] = _Clave )
+				
+				VAR _Abandonos =
+				    MAXX( _Fila, Grupo[Abandonos] )
+				
+				VAR _Hallados =
+				    MAXX( _Fila, CALCULATE( [Grupo Hallados], REMOVEFILTERS( Carrera ), REMOVEFILTERS( Tema ) ) )
 				
 				VAR _DelModelo =
-				    "Con " & FORMAT( [PA Capacidad], "#,0", _Locale ) & " llamadas, el modelo encuentra "
-				        & FORMAT( [Cifra Hallados Modelo], "#,0", _Locale ) & " de " & FORMAT( [PA Abandonos], "#,0", _Locale )
-				        & " abandonos; la regla simple, " & FORMAT( [Cifra Hallados Regla], "#,0", _Locale )
+				    "De los " & FORMAT( [PA Abandonos], "#,0", [PA Locale] ) & " abandonos, la lista encuentra "
+				        & FORMAT( [Cifra Hallados Modelo], "#,0", [PA Locale] ) & ", pero solo " & FORMAT( _Hallados, "#,0", [PA Locale] ) & " de los "
+				        & FORMAT( _Abandonos, "#,0", [PA Locale] ) & " " & [LA Frase Foco]
 				
 				VAR _Titular =
 				    IF( [PA Es Regla] = 1, _DeLaRegla, _DelModelo )
@@ -1883,7 +2052,7 @@ table Medidas
 	measure 'HTML Titular Modelo' =
 				VAR _Html =
 				    "<div style='display:table;width:100%;height:40px;font-family:Segoe UI'><div style='display:table-cell;vertical-align:middle'>"
-				        & "<div style='font-size:28px;font-weight:600;line-height:36px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:"
+				        & "<div style='font-size:22px;font-weight:600;line-height:40px;letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:"
 				        & [CO Tinta] & "'>" & [LA Titular Modelo] & "</div></div></div>"
 				
 				RETURN _Html
@@ -1909,23 +2078,17 @@ table Medidas
 
 	/// Propósito : bajo las franjas: la ventaja del modelo sobre la regla al elegirlo y en la prueba final, en puntos (D34).
 	measure 'HTML Ventaja' =
-				VAR _Locale =
-				    [PA Locale]
-				
-				VAR _Formato =
-				    "#,0.00;−#,0.00;0.00"
-				
 				VAR _Cifra =
 				    "<b style='font-weight:600;color:" & [CO Tinta] & "'>"
 				
 				VAR _Umbral =
-				    FORMAT( [PA Umbral Entrada] * 100, "#,0", _Locale )
+				    FORMAT( [PA Umbral Entrada] * 100, "#,0", [PA Locale] )
 				
 				VAR _Html =
 				    "<div style='font-family:Segoe UI;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'>"
-				        & "Ventaja sobre la regla: " & _Cifra & FORMAT( [Métrica K7 Validación] * 100, _Formato, _Locale )
-				        & " puntos</b> al elegirlo, se pedían " & _Umbral & "; "
-				        & _Cifra & FORMAT( [Métrica K7 Prueba] * 100, _Formato, _Locale ) & "</b> en la prueba final</div>"
+				        & "Al elegirlo superó a la regla por " & _Cifra & FORMAT( [Métrica K7 Validación] * 100, IF( ABS( ROUND( ROUND( [Métrica K7 Validación] * 100, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] )
+				        & " puntos</b> y se pedían " & _Umbral & ". En la prueba final, por " & _Cifra
+				        & FORMAT( [Métrica K7 Prueba] * 100, IF( ABS( ROUND( ROUND( [Métrica K7 Prueba] * 100, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] ) & "</b>.</div>"
 				
 				RETURN _Html
 		isHidden
@@ -1934,11 +2097,8 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : grupos de alumnos: un punto por grupo sobre una línea de 0 a 100 %, con la raya de lo que encuentra el modelo en el total (D42).
+	/// Propósito : grupos de alumnos: un punto por grupo sobre una línea de 0 a 100 %, con la raya de lo que encuentra el modelo en el total, el grupo en foco en color y su acción (D42, D59).
 	measure 'HTML Grupos' =
-				VAR _Locale =
-				    [PA Locale]
-				
 				VAR _Total =
 				    CALCULATE(
 				        [Métrica Valor]
@@ -1950,13 +2110,28 @@ table Medidas
 				VAR _Rasgos =
 				    { ( "Género", 1 ), ( "Nacionalidad", 2 ), ( "Estado civil", 3 ), ( "Edad al ingresar", 4 ), ( "Beca", 5 ) }
 				
-				VAR _Estilo =
-				    "style='margin:0;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'"
+				VAR _Foco =
+				    [LA Grupo Foco]
+				
+				VAR _Frase =
+				    [LA Frase Foco]
+				
+				VAR _Sujeto =
+				    IF( LEFT( _Frase, 3 ) = "de ", MID( _Frase, 4, LEN( _Frase ) ), _Frase )
+				
+				VAR _FilaFoco =
+				    FILTER( ALL( Grupo ), Grupo[Rasgo] & "|" & Grupo[Grupo] = _Foco )
+				
+				VAR _RecallFoco =
+				    MAXX( _FilaFoco, Grupo[Recall] )
 				
 				VAR _Cabeza =
 				    "<h2 style='margin:0;font-size:17px;font-weight:600;line-height:24px;color:" & [CO Tinta] & "'>"
-				        & "¿Encuentra igual a cada grupo de alumnos?</h2><p " & _Estilo & ">La raya es el total, "
-				        & FORMAT( _Total * 100, "#,0.0", _Locale ) & " %</p>"
+				        & "Abandonos encontrados por grupo</h2><div style='display:flex;justify-content:space-between;font-size:13.5px;"
+				        & "line-height:20px;color:" & [CO Tinta Suave] & "'><span>" & UPPER( LEFT( _Sujeto, 1 ) )
+				        & MID( _Sujeto, 2, LEN( _Sujeto ) ) & ": " & FORMAT( _RecallFoco * 100, IF( ABS( ROUND( ROUND( _RecallFoco * 100, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] ) & " % vs "
+				        & FORMAT( _Total * 100, IF( ABS( ROUND( ROUND( _Total * 100, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] ) & " % del total.</span><span><span style='display:inline-block;width:2px;"
+				        & "height:14px;vertical-align:-2px;margin-right:8px;background:" & [CO Tinta Suave] & "'></span>Total</span></div>"
 				
 				VAR _Filas =
 				    CONCATENATEX(
@@ -1974,19 +2149,24 @@ table Medidas
 				                    VAR _Hallados =
 				                        CALCULATE( [Grupo Hallados], REMOVEFILTERS( Carrera ), REMOVEFILTERS( Tema ) )
 				                    VAR _EsPrimero = Grupo[Grupo] = _Primero
+				                    VAR _EnFoco = Grupo[Rasgo] & "|" & Grupo[Grupo] = _Foco
+				                    VAR _Color = IF( _EnFoco, [CO Accion], [CO Tinta] )
+				                    VAR _ColorCuenta = IF( _EnFoco, [CO Accion], [CO Tinta Suave] )
+				                    VAR _Peso = IF( _EnFoco, "font-weight:600;", "" )
 				                    RETURN
 				                        "<div style='display:flex;align-items:center;gap:12px;box-sizing:border-box;height:40px;font-size:14px;"
 				                            & IF( _EsPrimero, "border-top:1px solid " & [CO Borde] & ";", "" ) & "'>"
 				                            & "<div style='flex:none;width:112px;color:" & [CO Tinta Suave] & "'>"
 				                            & IF( _EsPrimero, Grupo[Rasgo], "" ) & "</div>"
-				                            & "<div style='flex:none;width:124px;color:" & [CO Tinta] & "'>" & Grupo[Grupo] & _Chico & "</div>"
+				                            & "<div style='flex:none;width:124px;" & _Peso & "color:" & _Color & "'>"
+				                            & Grupo[Grupo] & _Chico & "</div>"
 				                            & "<div style='flex:1;position:relative;height:100%'>" & "<i style='position:absolute;left:0;right:0;top:50%;height:1px;background:" & [CO Borde] & "'></i>"
 				                            & "<i style='position:absolute;top:0;bottom:0;left:" & FORMAT( _Total * 100, "0.00", "en-US" ) & "%;width:2px;margin-left:-1px;background:" & [CO Tinta Suave] & "'></i>"
-				                            & "<i style='position:absolute;top:50%;left:" & FORMAT( _Recall * 100, "0.00", "en-US" ) & "%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:" & [CO Principal] & "'></i>" & "</div>"
-				                            & "<div style='flex:none;width:56px;text-align:right;color:" & [CO Tinta] & "'>"
-				                            & FORMAT( _Recall * 100, "#,0.0", _Locale ) & " %</div>"
-				                            & "<div style='flex:none;width:74px;text-align:right;color:" & [CO Tinta Suave] & "'>"
-				                            & FORMAT( _Hallados, "#,0", _Locale ) & " de " & FORMAT( Grupo[Abandonos], "#,0", _Locale ) & "</div></div>"
+				                            & "<i style='position:absolute;top:50%;left:" & FORMAT( _Recall * 100, "0.00", "en-US" ) & "%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:" & IF( _EnFoco, [CO Principal], [CO Contexto] ) & "'></i>" & "</div>"
+				                            & "<div style='flex:none;width:56px;text-align:right;" & _Peso & "color:" & _Color & "'>"
+				                            & FORMAT( _Recall * 100, IF( ABS( ROUND( ROUND( _Recall * 100, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] ) & " %</div>"
+				                            & "<div style='flex:none;width:74px;text-align:right;" & _Peso & "color:" & _ColorCuenta & "'>"
+				                            & FORMAT( _Hallados, "#,0", [PA Locale] ) & " de " & FORMAT( Grupo[Abandonos], "#,0", [PA Locale] ) & "</div></div>"
 				                  , ""
 				                  , Grupo[Grupo]
 				                  , ASC
@@ -1996,9 +2176,13 @@ table Medidas
 				        , ASC
 				    )
 				
+				VAR _Accion =
+				    "<p style='margin:10px 0 0;font-size:14px;font-weight:600;line-height:20px;color:" & [CO Tinta] & "'>"
+				        & "Dar un seguimiento aparte a este grupo.</p>"
+				
 				VAR _Html =
 				    "<div style='font-family:Segoe UI;color:" & [CO Tinta] & "'>" & _Cabeza
-				        & "<div style='margin-top:12px'>" & _Filas & "</div></div>"
+				        & "<div style='margin-top:12px'>" & _Filas & "</div>" & _Accion & "</div>"
 				
 				RETURN _Html
 		isHidden
@@ -2009,21 +2193,21 @@ table Medidas
 
 	/// Propósito : los pesos mayores del modelo (D35): un punto por variable sobre una línea, y lo que encuentra sin los datos de fecha dudosa.
 	measure 'HTML Pesos' =
-				VAR _Locale =
-				    [PA Locale]
-				
 				VAR _Maximo =
 				    [Peso Máximo]
 				
 				VAR _Estilo =
 				    "style='margin:0;font-size:13.5px;line-height:20px;color:" & [CO Tinta Suave] & "'"
 				
+				VAR _Mayor =
+				    LOWER( SUBSTITUTE( MAXX( FILTER( ALL( Variable ), [Peso Puesto] = 1 ), Variable[Etiqueta] ), " en el 1er semestre", "" ) )
+				
 				VAR _Llave =
 				    "<span style='display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:"
 				
 				VAR _Cabeza =
 				    "<h2 style='margin:0;font-size:17px;font-weight:600;line-height:24px;color:" & [CO Tinta] & "'>"
-				        & "¿Qué pesa más en el puntaje?</h2><p " & _Estilo & ">"
+				        & "Datos con más peso en el puntaje</h2><p " & _Estilo & ">Primero, las " & _Mayor & ".</p><p " & _Estilo & ">"
 				        & "<span style='display:inline-block;margin-right:24px'>" & _Llave & [CO Principal] & "'></span>Se puede conversar</span>"
 				        & "<span>" & _Llave & [CO Contexto] & "'></span>Contexto</span></p>"
 				
@@ -2042,7 +2226,7 @@ table Medidas
 				                  & "<div style='flex:1;position:relative;height:100%'>" & "<i style='position:absolute;left:0;right:0;top:50%;height:1px;background:" & [CO Borde] & "'></i>"
 				                  & "<i style='position:absolute;top:50%;left:" & FORMAT( DIVIDE( _Peso, _Maximo ) * 100, "0.00", "en-US" ) & "%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:" & IF( Variable[Atendible], [CO Principal], [CO Contexto] ) & "'></i>" & "</div>"
 				                  & "<div style='flex:none;width:40px;text-align:right;color:" & [CO Tinta] & "'>"
-				                  & FORMAT( _Peso, "#,0.00", _Locale ) & "</div></div>"
+				                  & FORMAT( _Peso, IF( ABS( ROUND( ROUND( _Peso, 6 ), 1 ) ) < 100, "#,0.0;−#,0.0;0.0", "#,0;−#,0;0" ), [PA Locale] ) & "</div></div>"
 				        , ""
 				        , [Peso Puesto]
 				        , ASC
@@ -2050,7 +2234,7 @@ table Medidas
 				
 				VAR _Nota =
 				    "<p style='margin:10px 0 0;font-size:13px;line-height:18px;color:" & [CO Tinta Suave] & "'>"
-				        & "* Sin pensión, deuda ni beca, encuentra " & FORMAT( [Sensibilidad Hallados Sin], "#,0", _Locale ) & "</p>"
+				        & "* Sin pensión, deuda ni beca, el modelo encuentra " & FORMAT( [Sensibilidad Hallados Sin], "#,0", [PA Locale] ) & " abandonos.</p>"
 				
 				VAR _Html =
 				    "<div style='font-family:Segoe UI;color:" & [CO Tinta] & "'>" & _Cabeza

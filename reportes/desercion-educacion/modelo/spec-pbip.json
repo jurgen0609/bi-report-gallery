@@ -157,7 +157,7 @@
     },
     {
       "id": "p2modelo",
-      "displayName": "02 Cómo decide el modelo",
+      "displayName": "02 Desempeño del modelo",
       "fondo": "p2.svg",
       "slicers": []
     }
