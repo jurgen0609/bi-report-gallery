@@ -1,87 +1,58 @@
 # Validación en el servicio: desercion-educacion
 
-Prueba del reporte publicado, en la vista de lectura de Power BI y en el enlace público.
+Prueba del reporte publicado, por su enlace público.
 
 ## Publicación
 
 | Dato | Valor |
 |---|---|
-| Fecha | 2026-12-15 |
-| Commit publicado | `b8a519d` (PR 37), con el marcador de restablecer corregido; antes, `7126093` |
-| Destino | Mi área de trabajo, informe `desercion-educacion` |
+| Fecha | 2026-12-23 |
+| Commit publicado | `69f2f2a` (`main`, PR #49, mejoras de las 2 páginas); antes, `b8a519d` |
+| Destino | Mi área de trabajo, informe `desercion-educacion`, reemplazado con el mismo nombre |
 | Vía | `.pbix` generado desde el PBIP del commit y cargado con «Importar» |
 | Cuadre previo | 9,746 de 9,746 cifras |
-| Guardas previas | CI de `main` en verde; capa `datos` del gate en GO, con la huella de predicciones sin cambio; capa `seguridad` en GO |
+| Guardas previas | Suite completa (`pase-a-prod`) en verde en el PR y CI de `main` en verde |
 | Publish to Web | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiMjc0M2JiY2UtZGIyOS00ODgxLWJkZDMtZDhmNjU5ZjU3ZjZlIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
+
+Reemplazar el informe conservó el código de Publish to Web: el mismo enlace sirve el diseño nuevo.
 
 ## Pruebas funcionales
 
-En la vista de lectura del servicio, con mouse real, el navegador en es-ES.
-
-| Prueba | Resultado |
-|---|---|
-| Estado por defecto (133 alumnos a llamar, paneles cerrados, «Restablecer valores predeterminados» apagado) | Pasa |
-| Los 5 segundos: el titular dice cuántos alumnos llamar y la lista muestra a quiénes, sin un clic | Pasa |
-| Lista de 885 filas: el corte «Hasta aquí, las llamadas de esta semana» queda entre el puesto 133 y el 134, y el final llega al 885 | Pasa |
-| Foto de Gestión: los 885 puntos siguen y solo 25 se encienden; la lista se filtra | Pasa |
-| Ctrl+clic en «Estudios y pagos» conserva la foto: «14 de los 25 a llamar» | Pasa |
-| Desplegables Carrera y Turno abiertos: panel oscuro y texto legible | Pasa |
-| «Restablecer filtros»: vuelve al estado inicial, 0 píxeles de diferencia | Pasa |
-| Riel a la página 2 y vuelta; la página 2 no cambia con los filtros de la 1 | Pasa |
-| «¿Cómo leer?» y «Origen y cifras de control» en las 2 páginas: al cerrar, la página queda igual píxel a píxel | Pasa |
-| El origen dice «138 de 138 cuadran con Python» | Pasa |
-| Tooltips de los 4 gráficos Deneb que lo declaran (puntos, carreras, temas y cumplimiento) | Pasa |
-
-## Enlace público
-
-Abierto en Chrome con un perfil vacío, sin sesión: no pide cuenta. Cada comparación mide el lienzo píxel a píxel; los
-estados filtrados sí difieren (de 124 mil a 200 mil píxeles), así que las pruebas miden algo.
+En el enlace público, con Chrome sin sesión (no pide cuenta) y mouse real. Las comparaciones son por píxeles sobre el
+lienzo.
 
 | Prueba | es-ES | en-US |
 |---|---|---|
-| Estado por defecto, con la lista completa | Pasa | Pasa |
-| Foto de Gestión y Ctrl+clic en «Estudios y pagos»: «14 de los 25 a llamar» | Pasa | Pasa |
-| Foto, tema y Turno «nocturno», y luego «Restablecer filtros»: 0 píxeles | Pasa | Pasa |
-| Carrera «Enfermería» y «Solo estudios», y luego «Todas las carreras»: 0 píxeles | Pasa | Pasa |
-| Página 2 sin filtro, con la foto elegida en la 1 y tras restablecer: 0 píxeles las tres veces | Pasa | Pasa |
-| «¿Cómo leer?» y «Origen y cifras de control» de las 2 páginas: abren y cierran con 0 píxeles | Pasa | Pasa |
+| Estado por defecto (133 alumnos por llamar, paneles cerrados) | Pasa | Pasa, cifras idénticas |
+| Foto de Gestión y Ctrl+clic en «Estudios y pagos»: «14 de los 25 por llamar» | Pasa | Pasa |
+| Sobre esa selección, Turno «nocturno» y luego «Restablecer filtros»: 0 píxeles de diferencia | Pasa | Pasa |
+| Carrera «Enfermería» y «Solo estudios», y luego la foto de todas las carreras: 0 píxeles | Pasa | Pasa |
+| Página 2 sin filtro, con la foto elegida en la 1 y tras restablecer: 0 píxeles | Pasa | Pasa |
+| «¿Cómo leer?», con 4 marcadores en la página 1 y 5 en la 2: cierra con 0 píxeles | Pasa, con «Cerrar» y con el velo en las 2 | Pasa, con «Cerrar» en la 2 y con el velo en la 1 |
+| Tooltips de puntos, carreras, temas y riesgo estimado vs abandono real | Pasa | No se probó |
+| Segmentadores nativos | «Todas» | «All» |
 
-Las cifras son iguales en los dos idiomas («4,424 filas», «44.37 %» y «138 de 138 cuadran con Python»): solo cambian
-«Todas» y «All».
+La página 2 y su ayuda son idénticas píxel a píxel en los dos idiomas.
+
+La misma versión del PBIP se probó antes en la vista de lectura, como informe de prueba. Ahí se vio además que el corte
+«Hasta aquí, las llamadas de esta semana» queda entre el puesto 133 y el 134 y que la lista termina en el 885; que un
+clic simple en un tema suelta la foto elegida (D57); que otra foto la reemplaza, y que otro clic o la foto de todas la
+limpian.
 
 ## Tiempos de carga
 
-Carga en frío del enlace, por Chrome headless de 1920 x 1140, con la caché limpia desde `about:blank`. «Lista» es un
-fotograma idéntico durante 2 segundos seguidos. El tope de la página 1 es de 15 s (decisión 6 del plan de R6).
+Carga en frío de la página 1 con Chrome headless de 1920 x 1140 y la caché limpia, 4 cargas por idioma, el mismo día.
+«Lista» es un fotograma idéntico durante 2 segundos seguidos. `finanzas-banca` sirve de control. El tope es de 15 s.
 
-| Medida | es-ES (s) | en-US (s) |
+| Informe | es-ES (s) | en-US (s) |
 |---|---|---|
-| Página 1, primera carga tras publicar | 27.3, 5.5 | 9.5, 11.2 |
-| Página 2, primera carga tras publicar | 5.5, 7.4 | 5.5, 4.5 |
-| Página 1, 4 cargas el mismo día | 6.8, 6.6, 5.5, 6.8 | 11.5, 5.5, 5.5, 7.2 |
-| Página 1, 4 cargas, 10 minutos sin tráfico | 10.0, 6.5, 13.7, 6.5 | 8.5, 5.4, 6.0, 6.5 |
-| Página 1, una carga al documentar | 8.5 | 7.5 |
+| `desercion-educacion` | 6.8, 6.6, 4.9, 4.1 | 6.4, 4.3, 4.1, 5.1 |
+| `finanzas-banca` (control) | 8.4, 7.1, 6.4, 4.5 | 5.5, 5.0, 5.9, 11.0 |
 
-**La primera carga de 27.3 s no es propia de este reporte.** De las 20 cargas de la página 1 medidas el día de la
-publicación, 19 van de 5.4 a 13.7 s. Contra los otros informes públicos, medidos con el mismo método:
+## Observación abierta
 
-| Informe | es-ES (s) | en-US (s) | Peor |
-|---|---|---|---|
-| `desercion-educacion`, página 1 | 10.0, 6.5, 13.7, 6.5 | 8.5, 5.4, 6.0, 6.5 | 13.7 |
-| `finanzas-banca` | 13.6, 6.5 | 7.4, 6.4 | 13.6 |
-| `operaciones-mineria` | 10.8, 5.2 | 8.3, 5.6 | 10.8 |
-| `comercial-banca` | 9.4, 8.3 | 28.0, 7.5 | 28.0 |
-| Observatorio de servicio TI (P1) | 17.4, 6.5 | 14.3, 6.2 | 17.4 |
+En el filtro Turno, de 120 px, la opción «Seleccionar todo» sale cortada. La versión anterior también la tenía así.
 
-`comercial-banca`, publicado 3 días antes y sin una lista de 885 filas, también dio un pico de 28.0 s. La causa probable
-es el servicio compartido; no se midió por dentro. Se decidió mantener el código y no contar ese pico como condición
-de parada. Una carga aislada sobre 15 s se vuelve a medir antes de culpar al reporte.
+## No probado en esta publicación
 
-## Corregido tras la primera prueba
-
-La primera prueba, sobre `7126093`, encontró 1 defecto. Se corrigió y se volvió a publicar el mismo informe desde
-`b8a519d`; las pruebas de arriba son las de esa versión.
-
-| Observación | Corrección |
-|---|---|
-| «Restablecer filtros» abría a la vez «Origen y cifras de control» y «¿Cómo leer esta página?»: el marcador no declaraba los visuales de los paneles y el servicio los deja visibles | `RestablecerP1` declara los 10 visuales de overlay en `display.mode: hidden`; una prueba lo vigila ([ADR 0025](../../../docs/adr/0025-lo-que-filtra-va-en-deneb.md)) |
+Pantallas táctiles o de teléfono, otro navegador distinto de Chrome y el tiempo de carga de la página 2.
