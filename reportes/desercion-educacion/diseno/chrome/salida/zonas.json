@@ -1,5 +1,5 @@
 {
-  "reporte": "Alumnos en riesgo del Instituto Politécnico Brezania",
+  "reporte": "Alumnos en riesgo de Brezania",
   "generadoDe": "reportes\\desercion-educacion\\diseno\\chrome\\spec.json",
   "paginas": [
     {
@@ -109,27 +109,27 @@
         {
           "etiqueta": "Carrera",
           "x": 194.8,
-          "y": 72,
-          "w": 260,
+          "y": 80,
+          "w": 320,
           "h": 32,
           "anchoEtiqueta": 50.8,
           "slicer": {
             "x": 194.8,
-            "y": 72,
-            "w": 260,
+            "y": 80,
+            "w": 320,
             "h": 32
           }
         },
         {
           "etiqueta": "Turno",
-          "x": 536.8,
-          "y": 72,
+          "x": 596.8,
+          "y": 80,
           "w": 120,
           "h": 32,
           "anchoEtiqueta": 42,
           "slicer": {
-            "x": 536.8,
-            "y": 72,
+            "x": 596.8,
+            "y": 80,
             "w": 120,
             "h": 32
           }
@@ -149,9 +149,9 @@
         "h": 44
       },
       "titular": {
-        "x": 136,
-        "y": 24,
-        "w": 1405.2,
+        "x": 459.8,
+        "y": 21,
+        "w": 1081.4,
         "h": 40
       },
       "riel": {
@@ -163,27 +163,28 @@
       "navegacion": [
         {
           "pagina": "p1",
-          "texto": "Lista de acción",
-          "x": 0,
-          "y": 120,
-          "w": 88,
-          "h": 78,
+          "texto": "Lista",
+          "x": 8,
+          "y": 128,
+          "w": 72,
+          "h": 62,
           "activa": true
         },
         {
           "pagina": "p2",
-          "texto": "Cómo decide",
-          "x": 0,
-          "y": 218,
-          "w": 88,
+          "texto": "Modelo",
+          "x": 8,
+          "y": 206,
+          "w": 72,
           "h": 62,
           "activa": false
         }
       ],
+      "fileteX": 435.8,
       "corte": {
-        "x": 688.8,
-        "y": 72,
-        "w": 216,
+        "x": 748.8,
+        "y": 80,
+        "w": 560,
         "h": 32
       }
     },
@@ -305,9 +306,9 @@
         "h": 44
       },
       "titular": {
-        "x": 136,
-        "y": 24,
-        "w": 1405.2,
+        "x": 459.8,
+        "y": 21,
+        "w": 1081.4,
         "h": 40
       },
       "riel": {
@@ -319,27 +320,28 @@
       "navegacion": [
         {
           "pagina": "p1",
-          "texto": "Lista de acción",
-          "x": 0,
-          "y": 120,
-          "w": 88,
-          "h": 78,
+          "texto": "Lista",
+          "x": 8,
+          "y": 128,
+          "w": 72,
+          "h": 62,
           "activa": false
         },
         {
           "pagina": "p2",
-          "texto": "Cómo decide",
-          "x": 0,
-          "y": 218,
-          "w": 88,
+          "texto": "Modelo",
+          "x": 8,
+          "y": 206,
+          "w": 72,
           "h": 62,
           "activa": true
         }
       ],
+      "fileteX": 435.8,
       "corte": {
         "x": 136,
-        "y": 72,
-        "w": 216,
+        "y": 80,
+        "w": 560,
         "h": 32
       }
     }

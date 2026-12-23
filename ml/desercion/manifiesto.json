@@ -62,7 +62,7 @@
         "IdAlumno",
         "Orden"
       ],
-      "sha256": "68d59f3f13f41c980916792a11481c61168de3449e98a649f03193087cc0d8a6"
+      "sha256": "0bb334ef2ed3c68a0c6709a12acce81d7b6d0d45b6c769c57446e113a42ff290"
     },
     {
       "nombre": "variable.parquet",

@@ -5,6 +5,7 @@ Salidas   : por variable de la lista blanca, su etiqueta, su frase, su familia, 
             razón de un alumno y si el tutor puede atenderla.
 """
 
+import math
 from collections.abc import Mapping
 from typing import NamedTuple
 
@@ -246,14 +247,18 @@ BINARIAS = {
 # UCI dice que el orden 0 es la primera opción y los datos no lo confirman: se muestra el valor.
 NUMERICAS = {
     "orden_postulacion": "orden de postulación {:.0f}",
-    "nota_calificacion_previa": "nota de estudios previos {:.1f}",
-    "nota_admision": "nota de admisión {:.1f}",
+    "nota_calificacion_previa": "nota de estudios previos {}",
+    "nota_admision": "nota de admisión {}",
     "edad_ingreso": "ingresó con {:.0f} años",
     "nota_s1": "nota media del 1er semestre {:.1f}",
     "tasa_desempleo": "desempleo del año de ingreso {:.1f} %",
     "tasa_inflacion": "inflación del año de ingreso {:.1f} %",
-    "variacion_pib": "PIB del año de ingreso {:.2f}",
+    "variacion_pib": "PIB del año de ingreso {}",
 }
+# Las que reciben la cifra ya escrita con la regla del reporte (D62).
+CIFRAS_DEL_REPORTE = ("nota_calificacion_previa", "nota_admision", "variacion_pib")
+# Desde este tamaño, ya redondeado a 1 decimal, una cifra va sin decimales.
+DESDE_SIN_DECIMALES = 100
 # Por variable de conteo: el texto en singular y en plural.
 CONTEOS = {
     "unidades_acreditadas_s1": (
@@ -270,6 +275,26 @@ CONTEOS = {
         "{} unidades sin evaluación en el 1er semestre",
     ),
 }
+
+
+def escribir_cifra(valor: float) -> str:
+    """Escribe una cifra con 1 decimal por debajo de 100 y sin decimales desde 100.
+
+    El corte se mide después de redondear, a la mitad hacia arriba, igual que ``formatear``
+    del prototipo: 99.96 es «100» y 102.5 es «103».
+
+    Args:
+        valor: la cifra.
+
+    Returns:
+        El texto, con punto decimal.
+    """
+    # A 6 decimales primero: la suma binaria no debe decidir un empate.
+    tamano = round(abs(valor), 6)
+    con_decimal = math.floor(tamano * 10 + 0.5) / 10
+    entera = con_decimal >= DESDE_SIN_DECIMALES
+    texto = str(math.floor(tamano + 0.5)) if entera else f"{con_decimal:.1f}"
+    return f"-{texto}" if valor < 0 and con_decimal != 0 else texto
 
 
 def describir(variable: str, valores: Mapping, carreras: Mapping[int, str]) -> str:
@@ -293,7 +318,8 @@ def describir(variable: str, valores: Mapping, carreras: Mapping[int, str]) -> s
     if variable in BINARIAS:
         return BINARIAS[variable][int(valor)]
     if variable in NUMERICAS:
-        return NUMERICAS[variable].format(valor)
+        cifra = escribir_cifra(valor) if variable in CIFRAS_DEL_REPORTE else valor
+        return NUMERICAS[variable].format(cifra)
     if variable in CONTEOS:
         singular, plural = CONTEOS[variable]
         return singular if valor == 1 else plural.format(int(valor))

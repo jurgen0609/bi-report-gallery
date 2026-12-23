@@ -106,15 +106,15 @@ def restablecer() -> dict:
 
 def test_un_visual_quitado_del_marcador_se_reporta(restablecer: dict):
     contenedores = restablecer["explorationState"]["sections"]["p1lista"]["visualContainers"]
-    del contenedores["p1_pnl_origen"]
+    del contenedores["p1_pnl_ayuda"]
     assert revisar_marcador(REPORTE_RESTABLECER, restablecer) == [
-        "RestablecerP1: no declara oculto a p1_pnl_origen de p1lista"
+        "RestablecerP1: no declara oculto a p1_pnl_ayuda de p1lista"
     ]
 
 
-def test_un_marcador_sin_visuales_declarados_reporta_los_diez(restablecer: dict):
+def test_un_marcador_sin_visuales_declarados_reporta_los_siete(restablecer: dict):
     restablecer["explorationState"]["sections"]["p1lista"]["visualContainers"] = {}
-    assert len(revisar_marcador(REPORTE_RESTABLECER, restablecer)) == 10
+    assert len(revisar_marcador(REPORTE_RESTABLECER, restablecer)) == 7
 
 
 def test_un_marcador_de_visuales_elegidos_no_se_revisa(restablecer: dict):

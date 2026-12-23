@@ -9,7 +9,7 @@ Con esta firma la spec suma D51 a D56; D57 se sumó en R5.
 
 ## Rediseño firmado por Jurgen el 2026-12-21
 
-El [prototipo](prototipo.html) ya la dibuja, con el marco de [propuesta/](propuesta/). Lo que sigue a esta sección describe el
+El [prototipo](prototipo.html) ya la dibuja, con el marco de [chrome/](chrome/spec.json). Lo que sigue a esta sección describe el
 reporte publicado, vigente hasta la reconstrucción. Decisiones D58 a D62 de la spec. Los puntos, las fotos, los temas y la lista
 conservan su diseño.
 

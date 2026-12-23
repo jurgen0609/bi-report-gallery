@@ -1797,17 +1797,18 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : contenido del overlay «¿Cómo leer?» de la página 1: 4 marcadores numerados y el cierre, sin cifras que dependan de los filtros.
+	/// Propósito : contenido del overlay «¿Cómo leer?» de la página 1: 4 marcadores numerados, el cierre y los créditos, sin cifras que dependan de los filtros.
 	measure 'HTML Ayuda Lista' =
 				VAR _Html =
 				    "<div style='box-sizing:border-box;width:440px;height:1080px;padding:28px;overflow:hidden;font-family:Segoe UI;background:" & [CO Panel] & ";color:" & [CO Tinta] & "'>"
-				        & "<div style='display:flex;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer esta página?</div></div>"
+				        & "<div style='display:flex;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer?</div></div>"
 				        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Los números coinciden con los de la página.</div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>1</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Un punto por alumno</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Están los 885, del mayor riesgo a la izquierda al menor a la derecha. Los encendidos son el 15 % de mayor riesgo: las 133 llamadas que alcanzan en la semana. Al filtrar, los demás se apagan sin moverse.</div></div></div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>2</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Carreras</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Cuántos de sus alumnos hay que llamar. Un clic en la foto filtra la página; otro clic, o la foto de todas, la limpia. Filtrar no reparte las llamadas de nuevo: muestra cuántas de las 133 le tocan.</div></div></div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>3</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>De qué trata la llamada</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Cada alumno está en un solo tema, según lo que más sube su riesgo. Un clic en un tema deja encendidos sus puntos y solo sus alumnos en la lista. Para verlo dentro de una carrera, elígela en el filtro Carrera: un clic en una foto suelta el tema. Con Ctrl, el clic en un tema conserva la foto.</div></div></div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>4</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>La lista</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Un riesgo de 97 % quiere decir que, de cada 100 alumnos así, unos 97 abandonan. Primero va lo que se puede conversar; al final, lo que explica el riesgo y no se puede cambiar en una llamada.</div></div></div>"
-				        & "<div style='padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='font-size:14px;line-height:20px;font-weight:700'>Por qué no dice quién abandonó</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>La lista se arma al cierre del primer semestre, cuando todavía no se sabe. El resultado real solo se usa en la página 2, para medir al modelo.</div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>1</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Alumnos por riesgo</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Están los 885, del mayor riesgo a la izquierda al menor a la derecha. Los encendidos son el 15 % de mayor riesgo: las 133 llamadas que alcanzan en la semana. Al filtrar, los demás se apagan sin moverse.</div></div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>2</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Llamadas por carrera</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Cuántos de sus alumnos hay que llamar. Un clic en la foto filtra la página. Otro clic, o la foto de todas, la limpia. Filtrar no reparte las llamadas de nuevo: muestra cuántas de las 133 le tocan.</div></div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>3</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Temas de la llamada</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Cada alumno está en un solo tema, según lo que más sube su riesgo. Un clic en un tema deja encendidos sus puntos y solo sus alumnos en la lista. Para verlo dentro de una carrera, elígela en el filtro Carrera: un clic en una foto suelta el tema. Con Ctrl, el clic en un tema conserva la foto.</div></div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>4</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Lista de llamadas</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Un riesgo de 97 % quiere decir que, de cada 100 alumnos así, unos 97 abandonan. Primero va lo que se puede conversar. Al final, lo que explica el riesgo y no se puede cambiar en una llamada.</div></div></div>"
+				        & "<div style='padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='font-size:14px;line-height:20px;font-weight:700'>Resultado real</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>La lista se arma al cierre del primer semestre, cuando todavía no se sabe quién abandonará. El resultado real solo se usa en la página 2, para medir al modelo.</div></div>"
+				        & "<div style='padding-top:14px;border-top:1px solid " & [CO Borde] & ";font-size:12px;line-height:17px;color:" & [CO Tinta Suave] & "'><div>Fotos: DaveFayram, ToGa Wanderings y speedoflife (CC BY 2.0), jasleen_kaur (CC BY-SA 2.0). El mosaico, CC BY-SA 2.0.</div><div>Datos: Realinho, Vieira Martins, Machado y Baptista (2021), UCI, doi.org/10.24432/C5MC89 (CC BY 4.0).</div></div>"
 				        & "</div>"
 				
 				RETURN _Html
@@ -1817,348 +1818,25 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : contenido del overlay «¿Cómo leer?» de la página 2: 5 marcadores numerados y el cierre, sin cifras que dependan de los filtros.
+	/// Propósito : contenido del overlay «¿Cómo leer?» de la página 2: 5 marcadores numerados, el cierre y la cita de los datos, sin cifras que dependan de los filtros.
 	measure 'HTML Ayuda Modelo' =
 				VAR _Html =
 				    "<div style='box-sizing:border-box;width:440px;height:1080px;padding:28px;overflow:hidden;font-family:Segoe UI;background:" & [CO Panel] & ";color:" & [CO Tinta] & "'>"
-				        & "<div style='display:flex;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer esta página?</div></div>"
+				        & "<div style='display:flex;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>¿Cómo leer?</div></div>"
 				        & "<div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Los números coinciden con los de la página.</div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>1</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Los 284 que abandonaron</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Hay un punto por cada abandono. Los encendidos son cuántos encuentra cada método con 133 llamadas. La regla simple marca a quien aprobó menos de la mitad de sus unidades o no tiene la pensión al día.</div></div></div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>2</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Si se llama a más alumnos</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Hacia la derecha se llama a más; hacia arriba se encuentran más abandonos. Cuanto antes sube la línea, mejor ordena el método. La raya vertical son las 133 llamadas de la semana.</div></div></div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>3</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Si se cumple lo que dice</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Los alumnos se juntan en 10 grupos por riesgo. Un punto sobre la línea: abandonó la parte que el modelo dijo. Con unos 89 alumnos por grupo, un desvío de 10 puntos puede ser azar.</div></div></div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>4</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Grupos de alumnos</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>De los abandonos de cada grupo, cuántos están entre los 133. Baja en los grupos que abandonan poco, como los becarios, porque las llamadas van primero a los de mayor riesgo.</div></div></div>"
-				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>5</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Qué pesa más</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Cuánto mueve cada dato el puntaje. De la pensión, la deuda y la beca no se sabe cuándo se midieron; por eso se probó el modelo sin ellas: encuentra 120 abandonos en vez de 126.</div></div></div>"
-				        & "<div style='padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='font-size:14px;line-height:20px;font-weight:700'>Con qué alumnos se midió</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>El modelo aprendió con 3,539 alumnos y se mide con otros 885 que nunca vio. Esta página los usa a todos: no cambia con los filtros de la lista.</div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>1</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Abandonos encontrados por método</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Hay un punto por cada abandono. Los encendidos son cuántos encuentra cada método con 133 llamadas. La regla simple marca a quien aprobó menos de la mitad de sus unidades o no tiene la pensión al día.</div></div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>2</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Abandonos encontrados según llamadas</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Hacia la derecha se llama a más alumnos y hacia arriba se encuentran más abandonos. Cuanto antes sube la línea, mejor ordena el método.</div></div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>3</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Riesgo estimado vs abandono real</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Los alumnos se juntan en 10 grupos por riesgo. Un punto sobre la línea: abandonó la parte que el modelo dijo. Con unos 89 alumnos por grupo, un desvío de 10 puntos puede ser azar.</div></div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>4</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Abandonos encontrados por grupo</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>De los abandonos de cada grupo, cuántos están entre los 133. En color, el grupo con más abandonos por encontrar para llegar al ritmo del total. En la lista entran primero los de mayor riesgo.</div></div></div>"
+				        & "<div style='display:flex;gap:14px;padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:" & [CO Accion] & ";color:" & [CO Sobre Accion] & "'>5</div><div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700'>Datos con más peso en el puntaje</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>Cuánto mueve cada dato el puntaje. De la pensión, la deuda y la beca no se sabe cuándo se midieron. Por eso se probó el modelo sin ellas: encuentra 120 abandonos en vez de 126.</div></div></div>"
+				        & "<div style='padding:14px 0;margin-top:2px;border-top:1px solid " & [CO Borde] & "'><div style='font-size:14px;line-height:20px;font-weight:700'>Alumnos de la medición</div><div style='font-size:13px;line-height:19px;margin-top:2px;color:" & [CO Tinta Suave] & "'>El modelo aprendió con 3,539 alumnos y se mide con otros 885 que nunca vio. Esta página los usa a todos y no cambia con los filtros de la lista.</div></div>"
+				        & "<div style='padding-top:14px;border-top:1px solid " & [CO Borde] & ";font-size:12px;line-height:17px;color:" & [CO Tinta Suave] & "'><div>Datos: Realinho, Vieira Martins, Machado y Baptista (2021), UCI, doi.org/10.24432/C5MC89 (CC BY 4.0).</div></div>"
 				        & "</div>"
 				
 				RETURN _Html
 		isHidden
 		displayFolder: Ayuda
 		lineageTag: 99f47881-b2a1-5ecc-912f-f896628f746d
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
-
-	/// Propósito : contenido del overlay «Origen y cifras de control»: origen, cita, medidas técnicas, grupos, créditos de las fotos y C1 a C16 con su valor y su estado, medido en vivo en el modelo.
-	measure 'HTML Origen Desercion' =
-				VAR _Locale =
-				    [PA Locale]
-				
-				VAR _Td =
-				    "<td style='font-size:13px;padding:6px 8px 6px 0;border-top:1px solid " & [CO Borde] & "'>"
-				
-				VAR _TdNum =
-				    "<td style='font-size:13px;padding:6px 8px 6px 0;border-top:1px solid " & [CO Borde] & ";text-align:right'>"
-				
-				// Cada cifra lleva el valor de Python, sus decimales y la expresión que la mide en el modelo.
-				VAR _Cifras =
-				    {
-				        ( "c04_carreras", 17, 0, [Control Carreras] ),
-				        ( "c04_carreras_con_dos_turnos", 0, 0, [Control Carreras Con Dos Turnos] ),
-				        ( "c05_prueba", 885, 0, [PA Cohorte] ),
-				        ( "c05_prueba_abandonos", 284, 0, [PA Abandonos] ),
-				        ( "c06_capacidad", 133, 0, [PA Capacidad] ),
-				        ( "c07_variables", 26, 0, [Control Variables] ),
-				        ( "c07_variables_sensibilidad", 23, 0, [Control Variables Sensibilidad] ),
-				        ( "c13_abandono_esperado", 128.8157, 4, CALCULATE( [Cifra Abandono Esperado], REMOVEFILTERS( Carrera ), REMOVEFILTERS( Tema ) ) ),
-				        ( "c15_azar_k1_media_de_validacion", 0.3213, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_azar_k1_pliegue_1", 0.3220, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_azar_k1_pliegue_2", 0.3220, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_azar_k1_pliegue_3", 0.3206, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_azar_k1_pliegue_4", 0.3206, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_azar_k1_pliegue_5", 0.3211, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_azar_k1_prueba", 0.3209, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_azar_k2_media_de_validacion", 0.1511, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_azar_k2_pliegue_1", 0.1511, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_azar_k2_pliegue_2", 0.1511, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_azar_k2_pliegue_3", 0.1511, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_azar_k2_pliegue_4", 0.1511, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_azar_k2_pliegue_5", 0.1513, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_azar_k2_prueba", 0.1503, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_azar_k3_media_de_validacion", 0.3213, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K3", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_azar_k3_pliegue_1", 0.3220, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_azar_k3_pliegue_2", 0.3220, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_azar_k3_pliegue_3", 0.3206, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_azar_k3_pliegue_4", 0.3206, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_azar_k3_pliegue_5", 0.3211, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_azar_k3_prueba", 0.3209, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K3", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_azar_k5_media_de_validacion", 0.2180, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_azar_k5_pliegue_1", 0.2183, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_azar_k5_pliegue_2", 0.2183, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_azar_k5_pliegue_3", 0.2178, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_azar_k5_pliegue_4", 0.2178, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_azar_k5_pliegue_5", 0.2180, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_azar_k5_prueba", 0.2179, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_boosting_k1_media_de_validacion", 0.8504, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K1", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_boosting_k1_pliegue_1", 0.8518, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_boosting_k1_pliegue_2", 0.8584, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_boosting_k1_pliegue_3", 0.8385, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_boosting_k1_pliegue_4", 0.8792, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_boosting_k1_pliegue_5", 0.8240, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_boosting_k2_media_de_validacion", 0.4468, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K2", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_boosting_k2_pliegue_1", 0.4474, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_boosting_k2_pliegue_2", 0.4474, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_boosting_k2_pliegue_3", 0.4493, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_boosting_k2_pliegue_4", 0.4493, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_boosting_k2_pliegue_5", 0.4405, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_boosting_k3_media_de_validacion", 0.9496, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K3", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_boosting_k3_pliegue_1", 0.9533, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_boosting_k3_pliegue_2", 0.9533, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_boosting_k3_pliegue_3", 0.9533, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_boosting_k3_pliegue_4", 0.9533, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_boosting_k3_pliegue_5", 0.9346, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_boosting_k5_media_de_validacion", 0.1094, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K5", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_boosting_k5_pliegue_1", 0.1105, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_boosting_k5_pliegue_2", 0.1048, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_boosting_k5_pliegue_3", 0.1181, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_boosting_k5_pliegue_4", 0.0929, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_boosting_k5_pliegue_5", 0.1207, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "boosting", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_logistica_k1_media_de_validacion", 0.8602, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_logistica_k1_pliegue_1", 0.8572, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_logistica_k1_pliegue_2", 0.8577, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_logistica_k1_pliegue_3", 0.8448, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_logistica_k1_pliegue_4", 0.8879, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_logistica_k1_pliegue_5", 0.8536, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_logistica_k1_prueba", 0.8498, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_logistica_k2_media_de_validacion", 0.4477, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_logistica_k2_pliegue_1", 0.4430, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_logistica_k2_pliegue_2", 0.4430, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_logistica_k2_pliegue_3", 0.4405, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_logistica_k2_pliegue_4", 0.4581, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_logistica_k2_pliegue_5", 0.4537, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_logistica_k2_prueba", 0.4437, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_logistica_k3_media_de_validacion", 0.9514, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K3", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_logistica_k3_pliegue_1", 0.9439, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_logistica_k3_pliegue_2", 0.9439, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_logistica_k3_pliegue_3", 0.9346, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_logistica_k3_pliegue_4", 0.9720, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_logistica_k3_pliegue_5", 0.9626, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_logistica_k3_prueba", 0.9474, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K3", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_logistica_k5_media_de_validacion", 0.1050, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_logistica_k5_pliegue_1", 0.1053, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_logistica_k5_pliegue_2", 0.1056, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_logistica_k5_pliegue_3", 0.1136, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_logistica_k5_pliegue_4", 0.0935, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_logistica_k5_pliegue_5", 0.1072, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_logistica_k5_prueba", 0.1078, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_regla_k1_media_de_validacion", 0.7410, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_regla_k1_pliegue_1", 0.7213, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_regla_k1_pliegue_2", 0.7514, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_regla_k1_pliegue_3", 0.7305, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_regla_k1_pliegue_4", 0.7713, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_regla_k1_pliegue_5", 0.7303, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_regla_k1_prueba", 0.7603, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_regla_k2_media_de_validacion", 0.3861, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_regla_k2_pliegue_1", 0.3772, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_regla_k2_pliegue_2", 0.3860, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_regla_k2_pliegue_3", 0.3789, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_regla_k2_pliegue_4", 0.3965, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_regla_k2_pliegue_5", 0.3921, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_regla_k2_prueba", 0.4049, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_regla_k3_media_de_validacion", 0.8205, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K3", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_regla_k3_pliegue_1", 0.8037, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_regla_k3_pliegue_2", 0.8224, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_regla_k3_pliegue_3", 0.8037, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_regla_k3_pliegue_4", 0.8411, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_regla_k3_pliegue_5", 0.8318, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_regla_k3_prueba", 0.8647, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K3", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_sensibilidad_k1_media_de_validacion", 0.8227, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K1", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_sensibilidad_k1_pliegue_1", 0.8260, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_sensibilidad_k1_pliegue_2", 0.8249, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_sensibilidad_k1_pliegue_3", 0.7964, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_sensibilidad_k1_pliegue_4", 0.8516, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_sensibilidad_k1_pliegue_5", 0.8146, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K1", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_sensibilidad_k1_prueba", 0.7952, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K1", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_sensibilidad_k2_media_de_validacion", 0.4345, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K2", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_sensibilidad_k2_pliegue_1", 0.4342, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_sensibilidad_k2_pliegue_2", 0.4298, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_sensibilidad_k2_pliegue_3", 0.4097, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_sensibilidad_k2_pliegue_4", 0.4581, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_sensibilidad_k2_pliegue_5", 0.4405, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K2", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_sensibilidad_k2_prueba", 0.4225, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K2", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_sensibilidad_k3_media_de_validacion", 0.9234, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K3", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_sensibilidad_k3_pliegue_1", 0.9252, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_sensibilidad_k3_pliegue_2", 0.9159, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_sensibilidad_k3_pliegue_3", 0.8692, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_sensibilidad_k3_pliegue_4", 0.9720, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_sensibilidad_k3_pliegue_5", 0.9346, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K3", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_sensibilidad_k3_prueba", 0.9023, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K3", Metrica[Muestra] = "prueba" ) ),
-				        ( "c15_sensibilidad_k5_media_de_validacion", 0.1213, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K5", Metrica[Muestra] = "media de validación" ) ),
-				        ( "c15_sensibilidad_k5_pliegue_1", 0.1208, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 1" ) ),
-				        ( "c15_sensibilidad_k5_pliegue_2", 0.1177, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 2" ) ),
-				        ( "c15_sensibilidad_k5_pliegue_3", 0.1324, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 3" ) ),
-				        ( "c15_sensibilidad_k5_pliegue_4", 0.1091, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 4" ) ),
-				        ( "c15_sensibilidad_k5_pliegue_5", 0.1263, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K5", Metrica[Muestra] = "pliegue 5" ) ),
-				        ( "c15_sensibilidad_k5_prueba", 0.1243, 4, CALCULATE( [Métrica Valor], Metrica[Modelo] = "sensibilidad", Metrica[Metrica] = "K5", Metrica[Muestra] = "prueba" ) ),
-				        ( "c16_recall_azar", 0.1503, 4, [Control Recall Azar] )
-				    }
-				
-				VAR _Evaluadas =
-				    ADDCOLUMNS( _Cifras, "@Cuadra", IF( ROUND( [Value4], [Value3] ) = [Value2], 1, 0 ) )
-				
-				VAR _TotalCuadran =
-				    SUMX( _Evaluadas, [@Cuadra] )
-				
-				VAR _TotalMedidas =
-				    COUNTROWS( _Evaluadas )
-				
-				VAR _Estado04 =
-				    (
-				    VAR _Filas =
-				        FILTER( _Evaluadas, LEFT( [Value1], 3 ) = "c04" )
-				    VAR _Cuadran =
-				        SUMX( _Filas, [@Cuadra] )
-				    VAR _Total =
-				        COUNTROWS( _Filas )
-				    RETURN
-				        IF(
-				            _Cuadran = _Total
-				            , "<span style='color:" & [CO Bien] & "'>Cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				            , "<span style='color:" & [CO Falla] & "'>No cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				        )
-				    )
-				
-				VAR _Estado05 =
-				    (
-				    VAR _Filas =
-				        FILTER( _Evaluadas, LEFT( [Value1], 3 ) = "c05" )
-				    VAR _Cuadran =
-				        SUMX( _Filas, [@Cuadra] )
-				    VAR _Total =
-				        COUNTROWS( _Filas )
-				    RETURN
-				        IF(
-				            _Cuadran = _Total
-				            , "<span style='color:" & [CO Bien] & "'>Cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				            , "<span style='color:" & [CO Falla] & "'>No cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				        )
-				    )
-				
-				VAR _Estado06 =
-				    (
-				    VAR _Filas =
-				        FILTER( _Evaluadas, LEFT( [Value1], 3 ) = "c06" )
-				    VAR _Cuadran =
-				        SUMX( _Filas, [@Cuadra] )
-				    VAR _Total =
-				        COUNTROWS( _Filas )
-				    RETURN
-				        IF(
-				            _Cuadran = _Total
-				            , "<span style='color:" & [CO Bien] & "'>Cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				            , "<span style='color:" & [CO Falla] & "'>No cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				        )
-				    )
-				
-				VAR _Estado07 =
-				    (
-				    VAR _Filas =
-				        FILTER( _Evaluadas, LEFT( [Value1], 3 ) = "c07" )
-				    VAR _Cuadran =
-				        SUMX( _Filas, [@Cuadra] )
-				    VAR _Total =
-				        COUNTROWS( _Filas )
-				    RETURN
-				        IF(
-				            _Cuadran = _Total
-				            , "<span style='color:" & [CO Bien] & "'>Cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				            , "<span style='color:" & [CO Falla] & "'>No cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				        )
-				    )
-				
-				VAR _Estado13 =
-				    (
-				    VAR _Filas =
-				        FILTER( _Evaluadas, LEFT( [Value1], 3 ) = "c13" )
-				    VAR _Cuadran =
-				        SUMX( _Filas, [@Cuadra] )
-				    VAR _Total =
-				        COUNTROWS( _Filas )
-				    RETURN
-				        IF(
-				            _Cuadran = _Total
-				            , "<span style='color:" & [CO Bien] & "'>Cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				            , "<span style='color:" & [CO Falla] & "'>No cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				        )
-				    )
-				
-				VAR _Estado15 =
-				    (
-				    VAR _Filas =
-				        FILTER( _Evaluadas, LEFT( [Value1], 3 ) = "c15" )
-				    VAR _Cuadran =
-				        SUMX( _Filas, [@Cuadra] )
-				    VAR _Total =
-				        COUNTROWS( _Filas )
-				    RETURN
-				        IF(
-				            _Cuadran = _Total
-				            , "<span style='color:" & [CO Bien] & "'>Cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				            , "<span style='color:" & [CO Falla] & "'>No cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				        )
-				    )
-				
-				VAR _Estado16 =
-				    (
-				    VAR _Filas =
-				        FILTER( _Evaluadas, LEFT( [Value1], 3 ) = "c16" )
-				    VAR _Cuadran =
-				        SUMX( _Filas, [@Cuadra] )
-				    VAR _Total =
-				        COUNTROWS( _Filas )
-				    RETURN
-				        IF(
-				            _Cuadran = _Total
-				            , "<span style='color:" & [CO Bien] & "'>Cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				            , "<span style='color:" & [CO Falla] & "'>No cuadra, " & FORMAT( _Cuadran, "#,0", _Locale ) & " de " & FORMAT( _Total, "#,0", _Locale ) & "</span>"
-				        )
-				    )
-				
-				VAR _LogisticaK2 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K2", Metrica[Muestra] = "prueba" )
-				
-				VAR _LogisticaK1 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K1", Metrica[Muestra] = "prueba" )
-				
-				VAR _LogisticaK5 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "logística", Metrica[Metrica] = "K5", Metrica[Muestra] = "prueba" )
-				
-				VAR _ReglaK2 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K2", Metrica[Muestra] = "prueba" )
-				
-				VAR _ReglaK1 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "regla", Metrica[Metrica] = "K1", Metrica[Muestra] = "prueba" )
-				
-				VAR _AzarK2 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K2", Metrica[Muestra] = "prueba" )
-				
-				VAR _AzarK1 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K1", Metrica[Muestra] = "prueba" )
-				
-				VAR _AzarK5 =
-				    CALCULATE( [Métrica Valor], Metrica[Modelo] = "azar", Metrica[Metrica] = "K5", Metrica[Muestra] = "prueba" )
-				
-				VAR _Grupos =
-				    CONCATENATEX(
-				        Calibracion
-				        , "<tr>" & _TdNum & "" & Calibracion[Decil] & "</td>" & _TdNum & "" & Calibracion[Alumnos] & "</td>" & _TdNum & "" & FORMAT( [Calibración Probabilidad] * 100, "#,0.0", _Locale ) & " %</td>" & _TdNum & "" & FORMAT( [Calibración Tasa Real] * 100, "#,0.0", _Locale ) & " %</td></tr>"
-				        , ""
-				        , Calibracion[Decil]
-				        , ASC
-				    )
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;width:1736px;height:720px;padding:24px 28px;overflow:hidden;font-family:Segoe UI;background:" & [CO Panel] & ";color:" & [CO Tinta] & "'>"
-				        & "<div style='display:flex;align-items:center;height:36px'><div style='font-size:20px;line-height:28px;font-weight:600'>Origen y cifras de control</div></div>"
-				        & "<div style='display:flex;gap:40px;margin-top:12px'>"
-				        & "<div style='flex:none;width:420px'><div style='font-size:14px;line-height:20px;font-weight:700;margin:14px 0 4px;margin-top:0'>Datos reales, institución con otro nombre</div><div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Alumnos reales y anónimos de un politécnico de Portugal que ingresaron entre 2008/09 y 2018/19. El Instituto Politécnico Brezania no existe. Cada alumno lleva un código propio, sin nombre.</div><div style='font-size:14px;line-height:20px;font-weight:700;margin:14px 0 4px'>Cita y licencia</div><div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Realinho, V., Vieira Martins, M., Machado, J., &amp; Baptista, L. (2021). Predict Students' Dropout and Academic Success [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5MC89. Licencia CC BY 4.0.</div><div style='font-size:14px;line-height:20px;font-weight:700;margin:14px 0 4px'>El modelo</div><div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'>Regresión logística con 26 datos conocidos al cierre del primer semestre. Supuestos y límites, en la ficha del modelo (ml/desercion/model_card.md en el repositorio bi-report-gallery).</div><div style='font-size:14px;line-height:20px;font-weight:700;margin:14px 0 4px'>Fotos</div><div style='padding:2px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'><b style='font-weight:600;color:" & [CO Tinta] & "'>Todas</b> Mosaico de las 4 fotos de carrera, CC BY-SA 2.0</div><div style='padding:2px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'><b style='font-weight:600;color:" & [CO Tinta] & "'>Gestión</b> «My New Desk», de DaveFayram, CC BY 2.0</div><div style='padding:2px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'><b style='font-weight:600;color:" & [CO Tinta] & "'>Servicio Social</b> Foto de rawpixel, dominio público, CC0 1.0</div><div style='padding:2px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'><b style='font-weight:600;color:" & [CO Tinta] & "'>Enfermería</b> «stethoscope», de jasleen_kaur, CC BY-SA 2.0</div><div style='padding:2px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'><b style='font-weight:600;color:" & [CO Tinta] & "'>Educación Básica</b> «Village School Classroom», de ToGa Wanderings, CC BY 2.0</div><div style='padding:2px 0;font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & "'><b style='font-weight:600;color:" & [CO Tinta] & "'>Otras carreras</b> «Books», de speedoflife, CC BY 2.0</div></div>"
-				        & "<div style='flex:none;width:400px'><div style='font-size:14px;line-height:20px;font-weight:700;margin:14px 0 4px;margin-top:0'>Medidas técnicas, en la prueba</div><table style='width:100%;border-collapse:collapse'><thead><tr><th style='font-size:12.5px;font-weight:400;text-align:left;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'></th><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Recall</th><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>PR-AUC</th><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Brier</th></tr></thead><tbody><tr>" & _Td & "Modelo</td>" & _TdNum & "" & FORMAT( _LogisticaK2 * 100, "#,0.00", _Locale ) & " %</td>" & _TdNum & "" & FORMAT( _LogisticaK1, "#,0.0000", _Locale ) & "</td>" & _TdNum & "" & FORMAT( _LogisticaK5, "#,0.0000", _Locale ) & "</td></tr><tr>" & _Td & "Regla simple</td>" & _TdNum & "" & FORMAT( _ReglaK2 * 100, "#,0.00", _Locale ) & " %</td>" & _TdNum & "" & FORMAT( _ReglaK1, "#,0.0000", _Locale ) & "</td>" & _TdNum & "no aplica</td></tr><tr>" & _Td & "Al azar</td>" & _TdNum & "" & FORMAT( _AzarK2 * 100, "#,0.00", _Locale ) & " %</td>" & _TdNum & "" & FORMAT( _AzarK1, "#,0.0000", _Locale ) & "</td>" & _TdNum & "" & FORMAT( _AzarK5, "#,0.0000", _Locale ) & "</td></tr></tbody></table><div style='font-size:14px;line-height:20px;font-weight:700;margin:14px 0 4px'>Lo que dice contra lo que pasó</div><table style='width:100%;border-collapse:collapse'><thead><tr><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Grupo</th><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Alumnos</th><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Dice</th><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Abandonan</th></tr></thead><tbody>" & _Grupos & "</tbody></table></div>"
-				        & "<div style='flex:1;min-width:0'><div style='font-size:14px;line-height:20px;font-weight:700;margin:14px 0 4px;margin-top:0'>Cifras de control: " & FORMAT( _TotalCuadran, "#,0", _Locale ) & " de " & FORMAT( _TotalMedidas, "#,0", _Locale ) & " cuadran con Python</div><table style='width:100%;border-collapse:collapse'><thead><tr><th style='font-size:12.5px;font-weight:400;text-align:left;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Cifra</th><th style='font-size:12.5px;font-weight:400;text-align:left;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Valor</th><th style='font-size:12.5px;font-weight:400;text-align:right;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Python</th><th style='font-size:12.5px;font-weight:400;text-align:left;padding:4px 8px 4px 0;color:" & [CO Tinta Suave] & "'>Este reporte</th></tr></thead><tbody><tr>" & _Td & "C1 Archivo</td>" & _Td & "ZIP y data.csv con su sha256</td>" & _TdNum & "</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Prueba del CI</span></td></tr><tr>" & _Td & "C2 Forma</td>" & _Td & "4,424 filas, 37 columnas</td>" & _TdNum & "2</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Python y SQL</span></td></tr><tr>" & _Td & "C3 Clases</td>" & _Td & "Abandona 1,421, no abandona 3,003</td>" & _TdNum & "5</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Python y SQL</span></td></tr><tr>" & _Td & "C4 Carreras</td>" & _Td & "17, cada una en un solo turno</td>" & _TdNum & "19</td>" & _Td & "" & _Estado04 & "</td></tr><tr>" & _Td & "C5 Partición</td>" & _Td & "Prueba 885 (284 abandonos), entrenamiento 3,539</td>" & _TdNum & "4</td>" & _Td & "" & _Estado05 & "</td></tr><tr>" & _Td & "C6 Capacidad</td>" & _Td & "133</td>" & _TdNum & "1</td>" & _Td & "" & _Estado06 & "</td></tr><tr>" & _Td & "C7 Datos permitidos</td>" & _Td & "26 variables; 23 sin los 3 de fecha dudosa</td>" & _TdNum & "2</td>" & _Td & "" & _Estado07 & "</td></tr><tr>" & _Td & "C8 Regla simple</td>" & _Td & "Marca a 1,270 de 4,424</td>" & _TdNum & "5</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Python y SQL</span></td></tr><tr>" & _Td & "C9 Grupos</td>" & _Td & "14 conteos de grupo</td>" & _TdNum & "14</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Python y SQL</span></td></tr><tr>" & _Td & "C10 Prueba de fuga</td>" & _Td & "Solo las 26 permitidas</td>" & _TdNum & "</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Prueba de ML</span></td></tr><tr>" & _Td & "C11 Partición estable</td>" & _Td & "Huella de los 885 ids</td>" & _TdNum & "</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Prueba de ML</span></td></tr><tr>" & _Td & "C12 Sumas de control</td>" & _Td & "Grupos y capacidad</td>" & _TdNum & "</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Gate de datos</span></td></tr><tr>" & _Td & "C13 Abandono esperado</td>" & _Td & "128.8157</td>" & _TdNum & "1</td>" & _Td & "" & _Estado13 & "</td></tr><tr>" & _Td & "C14 Predicciones</td>" & _Td & "La misma en Linux y Windows</td>" & _TdNum & "</td>" & _Td & "<span style='color:" & [CO Tinta Suave] & "'>Gate de datos</span></td></tr><tr>" & _Td & "C15 Métricas del modelo</td>" & _Td & "129 métricas a 4 decimales</td>" & _TdNum & "129</td>" & _Td & "" & _Estado15 & "</td></tr><tr>" & _Td & "C16 Azar</td>" & _Td & "Encontrados con 133 llamadas: 15.03 %</td>" & _TdNum & "1</td>" & _Td & "" & _Estado16 & "</td></tr></tbody></table><div style='font-size:13px;line-height:19px;color:" & [CO Tinta Suave] & ";margin-top:8px'>El modelo no carga los 4,424 alumnos ni el entrenamiento: las demás cifras de C2 a C5, C8 y C9 se prueban en Python y SQL.</div></div>"
-				        & "</div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Origen
-		lineageTag: d061b84d-90ec-5d33-a54d-a8ca1589fb19
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 

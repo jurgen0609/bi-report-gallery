@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_btn_pagina_p2",
   "position": {
-    "x": 0,
-    "y": 218,
+    "x": 8,
+    "y": 206,
     "z": 3020,
     "height": 62,
-    "width": 88,
+    "width": 72,
     "tabOrder": 3020
   },
   "visual": {
@@ -205,7 +205,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ir a Cómo decide'"
+                  "Value": "'Ir a Modelo'"
                 }
               }
             },

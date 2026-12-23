@@ -1,7 +1,7 @@
 {
   "plantilla": "operativo",
   "tema": "reportes/desercion-educacion/diseno/chrome/tema.json",
-  "reporte": "Alumnos en riesgo del Instituto Politécnico Brezania",
+  "reporte": "Alumnos en riesgo de Brezania",
   "salidaDir": "reportes/desercion-educacion/diseno/chrome/salida",
   "riel": {
     "nombre": "Brezania",
@@ -10,18 +10,20 @@
   "botonComoLeer": true,
   "botonRestablecer": true,
   "pie": {
-    "derecha": "Datos públicos anonimizados. Fuente: UCI 697, CC BY 4.0"
+    "derecha": "Información al cierre del 1er semestre"
   },
   "paginas": [
     {
       "id": "p1",
       "archivo": "p1.svg",
       "titulo": "Lista de acción",
-      "subtitulo": "Alumnos en riesgo",
+      "nombreNavegacion": "Lista",
+      "icono": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 5.5l1.5 1.5L7 4.5M3 12l1.5 1.5L7 11M3 18.5L4.5 20 7 17.5M11 6h10M11 12.5h10M11 19h10\"/>",
+      "subtitulo": "Alumnos en riesgo de Brezania",
       "filtros": [
         {
           "etiqueta": "Carrera",
-          "ancho": 260
+          "ancho": 320
         },
         {
           "etiqueta": "Turno",
@@ -32,9 +34,10 @@
     {
       "id": "p2",
       "archivo": "p2.svg",
-      "titulo": "Cómo decide el modelo",
-      "nombreNavegacion": "Cómo decide",
-      "subtitulo": "Alumnos en riesgo",
+      "titulo": "Desempeño del modelo",
+      "nombreNavegacion": "Modelo",
+      "icono": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 18a9 9 0 1 1 16 0M12 15l4.5-5.5M8 20.5h8\"/>",
+      "subtitulo": "Alumnos en riesgo de Brezania",
       "filtros": []
     }
   ]

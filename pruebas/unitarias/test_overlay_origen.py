@@ -2,16 +2,12 @@
 
 Entradas  : la medida del overlay de origen del PBIP, ``generadores/<sector>/manifiesto.json`` y
             la consulta de cifras de ``diseno/prototipo/datos.json``, de ``operaciones-mineria``
-            (``finanzas-banca`` no lleva el overlay desde R8: D28). De ``desercion-educacion``:
-            la medida del origen,
-            ``qa/cuadre.json`` y los manifiestos de ``generadores/educacion`` y de
-            ``ml/desercion``.
-            De ``comercial-banca``, que no lleva el overlay desde R9 (D38): la medida de su ayuda y
-            ``diseno/fotos/fotos.json``.
+            (``finanzas-banca`` no lleva el overlay desde R8: D28).
+            De ``comercial-banca`` y ``desercion-educacion``, que ya no lo llevan (D38 y D61):
+            las medidas de su ayuda y ``diseno/fotos/fotos.json``.
 Salidas   : una prueba por columna escrita en la medida y por reporte: Python, SQL y la semilla.
-            Para ``desercion-educacion``, que mide en vivo y solo escribe el valor de Python: las
-            cifras que declara, su valor con los decimales y la frase de la fila C4. Para
-            ``comercial-banca``: el autor de cada foto cuya licencia pide nombrarlo.
+            Para los reportes sin overlay de origen: el autor de cada foto cuya licencia pide
+            nombrarlo y, en ``desercion-educacion``, la cita de los datos en sus 2 ayudas.
 """
 
 import json
@@ -115,65 +111,6 @@ def test_la_semilla_citada_es_la_del_manifiesto(medidas, manifiesto):
     assert re.findall(r"semilla (\d+)", medidas) == [str(manifiesto["semilla"])]
 
 
-# Deserción escribe una fila por cifra, ``( "codigo", python, decimales, DAX )``, sin la columna
-# SQL ni la semilla: el SQL lo prueba el cuadre del modelo y las cifras salen de dos manifiestos.
-DESERCION = RAIZ / "reportes" / "desercion-educacion"
-MEDIDAS_DESERCION = (
-    DESERCION
-    / "pbip"
-    / "desercion-educacion.SemanticModel"
-    / "definition"
-    / "tables"
-    / "Medidas.tmdl"
-)
-PATRON_CIFRA_DESERCION = re.compile(
-    r'\(\s*"(?P<codigo>[a-z0-9_]+)",\s*(?P<python>-?[\d.]+),\s*(?P<decimales>\d+),'
-)
-FRASE_C4 = "cada una en un solo turno"
-
-
-@pytest.fixture(scope="module")
-def cifras_desercion() -> list[dict[str, str]]:
-    texto = MEDIDAS_DESERCION.read_text(encoding="utf-8")
-    inicio = texto.index("measure 'HTML Origen Desercion'")
-    fin = texto.find("\n\tmeasure ", inicio + 1)
-    cuerpo = texto[inicio : fin if fin != -1 else len(texto)]
-    return [c.groupdict() for c in PATRON_CIFRA_DESERCION.finditer(cuerpo)]
-
-
-@pytest.fixture(scope="module")
-def totales_desercion() -> dict[str, dict]:
-    cuadre = leer_json(DESERCION / "qa" / "cuadre.json")
-    manifiestos = [cuadre["manifiesto"], *(x["manifiesto"] for x in cuadre["adicionales"])]
-    return {
-        codigo: total
-        for ruta in manifiestos
-        for codigo, total in leer_json(RAIZ / ruta)["totales"].items()
-    }
-
-
-def test_desercion_la_medida_declara_las_cifras_que_cuadran(cifras_desercion):
-    declaradas = [c["codigo"] for c in cifras_desercion]
-
-    assert declaradas == sorted(set(declaradas))
-    assert declaradas == sorted(leer_json(DESERCION / "qa" / "cuadre.json")["cifras"])
-
-
-def test_desercion_el_valor_y_los_decimales_son_los_de_los_manifiestos(
-    cifras_desercion, totales_desercion
-):
-    for cifra in cifras_desercion:
-        total = totales_desercion[cifra["codigo"]]
-        assert Decimal(cifra["python"]) == Decimal(total["valor"]), cifra["codigo"]
-        assert int(cifra["decimales"]) == total["decimales"], cifra["codigo"]
-
-
-def test_desercion_la_fila_c4_dice_lo_que_miden_sus_cifras(totales_desercion):
-    # La frase afirma que ninguna carrera se dicta en dos turnos: vale mientras la cifra sea 0.
-    assert Decimal(totales_desercion["c04_carreras_con_dos_turnos"]["valor"]) == 0
-    assert FRASE_C4 in MEDIDAS_DESERCION.read_text(encoding="utf-8")
-
-
 # Comercial no lleva overlay de origen: la licencia CC BY pide nombrar al autor en su ayuda.
 COMERCIAL = RAIZ / "reportes" / "comercial-banca"
 MEDIDAS_COMERCIAL = (
@@ -192,3 +129,41 @@ def test_comercial_la_ayuda_nombra_a_cada_autor_que_lo_pide():
     for autor in autores:
         assert autor in ayuda, autor
     assert "(CC BY 2.0)" in ayuda
+
+
+# Deserción tampoco: los autores de las fotos y la cita de UCI cierran su «¿Cómo leer?» (D61).
+DESERCION = RAIZ / "reportes" / "desercion-educacion"
+MEDIDAS_DESERCION = (
+    DESERCION
+    / "pbip"
+    / "desercion-educacion.SemanticModel"
+    / "definition"
+    / "tables"
+    / "Medidas.tmdl"
+)
+CITA_DATOS = "doi.org/10.24432/C5MC89 (CC BY 4.0)"
+
+
+def leer_medida(ruta: Path, nombre: str) -> str:
+    texto = ruta.read_text(encoding="utf-8")
+    inicio = texto.index(f"measure '{nombre}'")
+    return texto[inicio : texto.index("\n\tmeasure ", inicio + 1)]
+
+
+@pytest.mark.parametrize("medida", ["HTML Ayuda Lista", "HTML Ayuda Modelo"])
+def test_desercion_cada_ayuda_cita_el_origen_de_los_datos(medida):
+    assert CITA_DATOS in leer_medida(MEDIDAS_DESERCION, medida)
+
+
+def test_desercion_la_ayuda_de_las_fotos_nombra_a_cada_autor_que_lo_pide():
+    ayuda = leer_medida(MEDIDAS_DESERCION, "HTML Ayuda Lista")
+    fotos = leer_json(DESERCION / "diseno" / "fotos" / "fotos.json")["fotos"]
+    autores = [
+        f["credito"].split(", de ")[-1]
+        for f in fotos
+        if f["licencia"] in {"by 2.0", "by-sa 2.0"} and f["id"] != "todas"
+    ]
+
+    assert autores
+    for autor in autores:
+        assert autor in ayuda, autor

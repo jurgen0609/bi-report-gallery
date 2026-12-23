@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_seg_turno",
   "position": {
-    "x": 536.8,
-    "y": 72,
+    "x": 596.8,
+    "y": 80,
     "z": 2010,
     "height": 30,
     "width": 120,
