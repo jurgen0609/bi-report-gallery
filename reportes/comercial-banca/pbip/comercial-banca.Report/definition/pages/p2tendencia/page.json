@@ -91,11 +91,6 @@
     },
     {
       "source": "p2_grf_selector",
-      "target": "p2_txt_pie",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2_grf_selector",
       "target": "p2_txt_respuesta",
       "type": "NoFilter"
     },
@@ -146,11 +141,6 @@
     },
     {
       "source": "p2_grf_tendencia",
-      "target": "p2_txt_pie",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2_grf_tendencia",
       "target": "p2_txt_respuesta",
       "type": "NoFilter"
     },
@@ -201,11 +191,6 @@
     },
     {
       "source": "p2_grf_colocaciones",
-      "target": "p2_txt_pie",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2_grf_colocaciones",
       "target": "p2_txt_respuesta",
       "type": "NoFilter"
     },
@@ -252,11 +237,6 @@
     {
       "source": "p2_grf_ejecutivos",
       "target": "p2_txt_como_leer",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2_grf_ejecutivos",
-      "target": "p2_txt_pie",
       "type": "NoFilter"
     },
     {

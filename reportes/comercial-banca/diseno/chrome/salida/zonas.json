@@ -1,5 +1,5 @@
 {
-  "reporte": "Seguimiento comercial",
+  "reporte": "Seguimiento comercial de Plenabank",
   "generadoDe": "reportes\\comercial-banca\\diseno\\chrome\\spec.json",
   "paginas": [
     {
@@ -166,21 +166,21 @@
       "zonas": [],
       "botonComoLeer": {
         "x": 1749.2,
-        "y": 24,
+        "y": 19,
         "w": 146.8,
         "h": 44
       },
       "botonRestablecer": {
         "x": 1553.2,
-        "y": 24,
+        "y": 19,
         "w": 184,
         "h": 44
       },
       "titular": {
-        "x": 272,
-        "y": 24,
-        "w": 1257.2,
-        "h": 72
+        "x": 550.2,
+        "y": 18,
+        "w": 979,
+        "h": 78
       },
       "riel": {
         "x": 0,
@@ -207,7 +207,8 @@
           "h": 44,
           "activa": false
         }
-      ]
+      ],
+      "fileteX": 526.2
     },
     {
       "id": "p2",
@@ -373,21 +374,21 @@
       "zonas": [],
       "botonComoLeer": {
         "x": 1749.2,
-        "y": 24,
+        "y": 19,
         "w": 146.8,
         "h": 44
       },
       "botonRestablecer": {
         "x": 1553.2,
-        "y": 24,
+        "y": 19,
         "w": 184,
         "h": 44
       },
       "titular": {
-        "x": 272,
-        "y": 24,
-        "w": 1257.2,
-        "h": 72
+        "x": 550.2,
+        "y": 18,
+        "w": 979,
+        "h": 78
       },
       "riel": {
         "x": 0,
@@ -414,7 +415,8 @@
           "h": 44,
           "activa": true
         }
-      ]
+      ],
+      "fileteX": 526.2
     }
   ]
 }

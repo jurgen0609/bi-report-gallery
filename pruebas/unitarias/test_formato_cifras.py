@@ -68,7 +68,7 @@ REPORTES = [
         "comercial-banca",
         graficos_deneb=7,
         unidades="M|K|%|pp|solicitudes",
-        sin_tooltip=frozenset({"p2_grf_colocaciones", "p2_grf_selector"}),
+        sin_tooltip=frozenset({"p1_grf_ranking", "p2_grf_colocaciones", "p2_grf_selector"}),
     ),
     # Los porcentajes de la calibración son los únicos con format() en un tooltip; la curva y las
     # franjas de la página 2 no llevan tooltip, igual que el prototipo.

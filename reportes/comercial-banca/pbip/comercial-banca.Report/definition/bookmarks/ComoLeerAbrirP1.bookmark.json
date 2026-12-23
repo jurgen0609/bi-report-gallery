@@ -11,6 +11,7 @@
       "p1_btn_marca_3",
       "p1_btn_marca_4",
       "p1_btn_marca_5",
+      "p1_btn_marca_6",
       "p1_pnl_leer",
       "p1_btn_cerrar_leer"
     ],
@@ -38,6 +39,9 @@
             "singleVisual": {}
           },
           "p1_btn_marca_5": {
+            "singleVisual": {}
+          },
+          "p1_btn_marca_6": {
             "singleVisual": {}
           },
           "p1_pnl_leer": {

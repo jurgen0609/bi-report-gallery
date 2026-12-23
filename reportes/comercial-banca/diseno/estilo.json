@@ -4,6 +4,7 @@
   "direccion": {
     "modo": "claro",
     "superficie": "flotante",
-    "radio": "suave"
+    "radio": "suave",
+    "riel": "ancho-iconos"
   }
 }

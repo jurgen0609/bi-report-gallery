@@ -1,15 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_pnl_origen",
+  "name": "p1_txt_llamadas",
   "position": {
-    "x": 272,
-    "y": 96,
-    "z": 41010,
-    "height": 872,
-    "width": 1624,
-    "tabOrder": 41010
+    "x": 296,
+    "y": 872,
+    "z": 1021,
+    "height": 160,
+    "width": 758,
+    "tabOrder": 1021
   },
-  "parentGroupName": "p1_grp_origen",
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
     "query": {
@@ -24,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Origen Comercial"
+                  "Property": "HTML Llamadas Metas"
                 }
               },
-              "queryRef": "Medidas.HTML Origen Comercial",
-              "nativeQueryRef": "HTML Origen Comercial"
+              "queryRef": "Medidas.HTML Llamadas Metas",
+              "nativeQueryRef": "HTML Llamadas Metas"
             }
           ]
         }
@@ -95,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PNL Origen'"
+                  "Value": "'TXT Llamadas del lunes'"
                 }
               }
             }
@@ -121,25 +120,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -152,25 +133,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "false"
                 }
               }
             }
@@ -183,67 +146,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Outer'"
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Custom'"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "93D"
-                }
-              }
-            },
-            "angle": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
-                }
-              }
-            },
-            "shadowDistance": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
-                }
-              }
-            },
-            "shadowBlur": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "shadowSpread": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -252,6 +155,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "isHidden": true
+  }
 }

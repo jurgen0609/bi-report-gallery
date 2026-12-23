@@ -16,13 +16,6 @@
               }
             }
           },
-          "p1_btn_cerrar_origen": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
           "p1_btn_marca_1": {
             "singleVisual": {
               "display": {
@@ -58,6 +51,13 @@
               }
             }
           },
+          "p1_btn_marca_6": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
           "p1_btn_velo_leer": {
             "singleVisual": {
               "display": {
@@ -65,21 +65,7 @@
               }
             }
           },
-          "p1_btn_velo_origen": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
           "p1_pnl_leer": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "p1_pnl_origen": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"

@@ -28,25 +28,44 @@
     "filtrosCajaBorde": "{color.claro.contexto}",
     "pieTexto": "{color.claro.tintaSuave}",
     "titularTexto": "{color.claro.tinta}",
-    "rielBorde": "{color.claro.borde}"
+    "rielBorde": "{color.claro.borde}",
+    "rielAcento": "{color.claro.tinta}",
+    "cabeceraFilete": "{color.claro.contexto}"
   },
   "geometria": {
     "margenContenido": "{dimension.margen}",
     "canaleta": "{dimension.canaleta}",
     "bandaPie": "{dimension.bandaPie}",
     "cabecera": {
-      "h": 92
+      "h": 82
     },
     "rielAncho": {
-      "w": 248
+      "w": 248,
+      "cabecera": {
+        "titulo": {
+          "y": 40,
+          "fontSize": 24,
+          "fontWeight": 600
+        },
+        "subtitulo": {
+          "y": 61,
+          "fontSize": 13,
+          "fontWeight": 400
+        },
+        "filete": {
+          "y": 18,
+          "h": 46
+        },
+        "gap": 24
+      }
     },
     "titular": {
-      "y": 24,
-      "h": 72,
+      "y": 18,
+      "h": 78,
       "lead": {
-        "fontSize": "{tipo.tamano.titular}",
+        "fontSize": 22,
         "fontWeight": 600,
-        "lineHeight": 1.2
+        "lineHeight": 1.45
       }
     },
     "pie": {
