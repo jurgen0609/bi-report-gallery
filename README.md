@@ -152,8 +152,9 @@ synthetic fleet data. The model ties out on 12,804 of 12,804 control figures.*
 
 Dos páginas de nivel operativo para el tutor o coordinador de bienestar estudiantil del Instituto Politécnico Brezania,
 una institución ficticia: una lista de 885 alumnos ordenada por riesgo de abandono al cierre del primer semestre, con las
-tres razones de cada uno y los 133 que caben en la semana encendidos. La segunda página muestra cómo decide el modelo y
-cuánto creerle. El reporte se filtra por carrera y turno y por la foto de cada carrera.
+tres razones de cada uno y los 133 que caben en la semana encendidos. La segunda, «Desempeño del modelo», mide cuántos
+abandonos encuentra la lista vs una regla simple y vs el azar, y en qué grupos falla. La primera se filtra por carrera,
+turno, la foto de cada carrera y el tema de la llamada.
 
 [![Página 1, Lista de acción: titular con a cuántos llamar, un punto por alumno, carreras con foto, temas de la llamada y lista de alumnos con sus razones](docs/img/desercion-educacion-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiMjc0M2JiY2UtZGIyOS00ODgxLWJkZDMtZDhmNjU5ZjU3ZjZlIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
 
@@ -164,11 +165,11 @@ institución de Portugal):
 |---|---|
 | Alumnos a llamar esta semana, con una capacidad del 15 % | 133 de 885 |
 | Alumnos de la lista con pocas unidades aprobadas | 124 |
-| Abandonos que encuentra la lista con 133 llamadas, contra una regla simple de dos condiciones | 126 de 284, contra 115 |
-| Abandonos que el modelo espera entre los 133 | 128.8 |
+| Abandonos que encuentra la lista con 133 llamadas, vs una regla simple de dos condiciones | 126 de 284, vs 115 |
+| Abandonos que el modelo espera entre los 133 | 129 |
 | Precisión de la lista (PR-AUC) y error de la probabilidad (Brier) en la prueba | 0.8498 y 0.1078 |
 
-**La historia del dato:** la ventaja del modelo sobre la regla es de 6.16 puntos en validación y de 3.88 en la prueba,
+**La historia del dato:** la ventaja del modelo sobre la regla es de 6.2 puntos en validación y de 3.9 en la prueba,
 bajo el umbral de 5 que se fijó antes de abrirla. El reporte lo dice: la lista sale del modelo porque así se decidió con
 la validación, y la página 2 muestra que la ventaja es real pero de tamaño incierto. Lo que el tutor puede conversar
 (estudios, pagos) va aparte de lo que solo es contexto, y el desempeño por grupo se publica para todos.
@@ -179,7 +180,7 @@ la validación, y la página 2 muestra que la ventaja es real pero de tamaño in
 - El modelo carga solo la cohorte de prueba y cuadra sus 138 cifras con Python ([ADR 0023](docs/adr/0023-modelo-de-desercion.md)).
 - Cada reporte usa su modelo ([ADR 0017](docs/adr/0017-un-modelo-por-reporte.md)) y su paleta ([ADR 0024](docs/adr/0024-tokens-en-capas-y-paleta-por-empresa.md)).
 - Lo que filtra va en Deneb, y el restablecer es un marcador que declara ocultos los paneles ([ADR 0025](docs/adr/0025-lo-que-filtra-va-en-deneb.md)).
-- Un solo plano y un riel compacto ([ADR 0027](docs/adr/0027-superficie-plana-y-riel-compacto.md)).
+- Un solo plano y un riel compacto, con ícono y nombre de cada página ([ADR 0027](docs/adr/0027-superficie-plana-y-riel-compacto.md)).
 - Lo que se publica de cada reporte sale de `main` ([ADR 0011](docs/adr/0011-lo-publicado-sale-de-main.md)).
 
 **Cómo se verificó:** Python, dbt y DAX calculan las cifras de control por separado y el modelo cuadra en
@@ -189,9 +190,9 @@ documenta su uso y sus límites; un [gate de calidad](docs/qa/gate.md) recorre e
 [spec](reportes/desercion-educacion/spec.md) y en el [diccionario de datos](docs/diccionario/educacion.md).
 
 *Dropout-risk call list for a fictional polytechnic institute: who should a tutor call first, and why? An operational,
-two-page Power BI report (a ranked list of 885 students with three reasons each, plus how the model decides) on public
-anonymised data (UCI 697). The list finds 126 of 284 dropouts within 133 calls, against 115 for a simple rule. The model
-ties out on 9,746 of 9,746 control figures.*
+two-page Power BI report (a ranked list of 885 students with three reasons each, plus how well the model performs) on
+public anonymised data (UCI 697). The list finds 126 of 284 dropouts within 133 calls, against 115 for a simple rule.
+The model ties out on 9,746 of 9,746 control figures.*
 
 ## Estructura
 

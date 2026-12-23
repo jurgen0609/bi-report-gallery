@@ -7,8 +7,10 @@ de respaldo). **D33, firmada el 2026-12-13** con el código escrito y la prueba 
 en `hecho_grupo`. **Enmienda R3 firmada por Jurgen** (2026-12-13): D38 a D47, sobre el prototipo publicado, con el
 [wireframe](diseno/wireframe.md); ninguna mueve una predicción. **D48, firmada por Jurgen** (2026-12-14) al aprobar el
 plan de R4: las frases de `dim_variable`; tampoco mueve una predicción. **Enmienda R3b firmada por Jurgen** (2026-12-14):
-D51 a D56, el rediseño de las 2 páginas sobre el prototipo nuevo; ninguna cifra cambia. **D57, decidida en R5** (2026-12-15): la foto de una carrera y el tema no se suman, como en Power BI. Es el único reporte de la vitrina con datos reales: UCI 697, con un modelo de clasificación
-entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
+D51 a D56, el rediseño de las 2 páginas sobre el prototipo nuevo; ninguna cifra cambia. **D57, decidida en R5**
+(2026-12-15): la foto de una carrera y el tema no se suman, como en Power BI. **Enmienda del 2026-12-21 firmada por
+Jurgen**: D58 a D62, las mejoras de impacto de las 2 páginas; ninguna predicción ni cifra cambia. Es el único reporte
+de la vitrina con datos reales: UCI 697, con un modelo de clasificación entrenado y evaluado en el repo. Las cifras medidas salen del archivo descargado de UCI el 2026-12-13 (sección 10) y
 se recalcularon por script. Esta spec fija, antes de entrenar, qué ve el modelo, cómo se elige, contra qué se mide y
 cuándo entra al reporte. El plan aprobado con el pitch corto está en `docs/planes/v4-desercion.md` del cuartel.
 
@@ -62,9 +64,9 @@ Lista de términos prohibidos del autor sobre los tres que quedan: 0 coincidenci
 **Origen real.** Los datos son de alumnos de un politécnico de Portugal que ingresaron entre 2008/09 y 2018/19,
 publicados por UCI con licencia CC BY 4.0. Cita de UCI: Realinho, V., Vieira Martins, M., Machado, J., & Baptista,
 L. (2021). Predict Students' Dropout and Academic Success [Dataset]. UCI Machine Learning Repository.
-https://doi.org/10.24432/C5MC89. El nombre ficticio es la etiqueta de la demo; el pie y el overlay de origen dicen
-de dónde salen los datos y que la institución está renombrada. No hay nombres de alumnos: cada uno tiene un id
-sintético (D13).
+https://doi.org/10.24432/C5MC89. El nombre ficticio es la etiqueta de la demo; el README y esta spec dicen de dónde
+salen los datos y que la institución está renombrada, y la cita de UCI va al final de «¿Cómo leer?» (D61). No hay
+nombres de alumnos: cada uno tiene un id sintético (D13).
 
 ## 3. Audiencia, nivel y ritmo
 
@@ -82,10 +84,10 @@ sintético (D13).
 |---|---|---|---|---|
 | P1 | ¿A qué alumnos llamo primero? | El orden de las llamadas de la semana, dentro de la capacidad | K3, K4 | Lista de acción |
 | P2 | ¿Por qué está en riesgo cada uno? | Qué ofrecer en la llamada: tutoría académica, bienestar o apoyo económico | razones (sección 8) | Lista de acción |
-| P3 | Si llamo al 15 % de mayor riesgo, ¿cuántos abandonos encuentro, contra la regla simple y el azar? | Usar el modelo o quedarse con la regla | K1, K2, K7 | Cómo decide el modelo |
-| P4 | Cuando el modelo dice 40 %, ¿abandonan 4 de cada 10? | Cuánto creerle a la probabilidad de un alumno | K5, K6 | Cómo decide el modelo |
-| P5 | ¿Encuentra igual de bien a los abandonos de cada grupo? | Si la lista deja de lado a un grupo y hay que compensarlo | K8 | Cómo decide el modelo |
-| P6 | ¿Cuánto depende de las variables que no se sabe cuándo se midieron? | Cuánto confiar en las razones económicas | K1, K2 del modelo de sensibilidad | Cómo decide el modelo |
+| P3 | Si llamo al 15 % de mayor riesgo, ¿cuántos abandonos encuentro, contra la regla simple y el azar? | Usar el modelo o quedarse con la regla | K1, K2, K7 | Desempeño del modelo |
+| P4 | Cuando el modelo dice 40 %, ¿abandonan 4 de cada 10? | Cuánto creerle a la probabilidad de un alumno | K5, K6 | Desempeño del modelo |
+| P5 | ¿Encuentra igual de bien a los abandonos de cada grupo? | Si la lista deja de lado a un grupo y hay que compensarlo | K8 | Desempeño del modelo |
+| P6 | ¿Cuánto depende de las variables que no se sabe cuándo se midieron? | Cuánto confiar en las razones económicas | K1, K2 del modelo de sensibilidad | Desempeño del modelo |
 
 ## 5. KPIs
 
@@ -388,39 +390,45 @@ corrida; las **medidas en M1** salen del modelo: M1 las congela en el manifiesto
 
 ## 11. Páginas
 
-Marca Brezania en oscuro, superficie plana y riel compacto (ADR 0027), lienzo de 1920 × 1080. El riel lleva el monograma
-«B» y las 2 páginas numeradas; la navegación de Power BI va apagada (ADR 0016). Bajo el titular van los filtros Carrera y
-Turno, solo en la página 1 (D44, D52), y el corte («Cierre del 1er semestre»). Arriba a la derecha, «Restablecer filtros» y
-«¿Cómo leer?». Cifras con coma de miles y punto decimal; la probabilidad, con 1 decimal (D41). Pie: «Origen y cifras de
-control», el número de página y «Datos públicos anonimizados. Fuente: UCI 697, CC BY 4.0»; el origen completo, con
-Portugal, va en el panel de origen. Posiciones, titulares y cifras de referencia: el [wireframe](diseno/wireframe.md).
+Marca Brezania en oscuro, superficie plana y riel compacto con ícono y nombre por página («Lista» y «Modelo», ADR 0027),
+lienzo de 1920 × 1080; la navegación de Power BI va apagada (ADR 0016). La cabecera lleva el nombre de la página y el
+del reporte, un filete y el titular. Debajo, los filtros Carrera y Turno, solo en la página 1 (D44, D52), y el corte.
+Arriba a la derecha, «¿Cómo leer?» y, en la página 1, «Restablecer filtros». Pie: «Página N de 2» e «Información al
+cierre del 1er semestre» (D61). Cifras con coma de miles y punto decimal, un decimal como máximo bajo 100 y ninguno desde
+100 (D62); la probabilidad, con 1 decimal (D41). Cada título nombra lo que muestra y la conclusión va en el subtítulo
+(D60). Posiciones, titulares y cifras de referencia: el [wireframe](diseno/wireframe.md).
 
 **Página 1. Lista de acción (D54).** El tutor trabaja en su escritorio y su decisión es a quién llamar, alumno por alumno.
 
-- Titular de hallazgo con a cuántos llamar y la razón más común que se puede conversar, en 90 caracteres como máximo
-  (D51): «133 alumnos a llamar esta semana; 124 con pocas unidades aprobadas».
-- Un punto por alumno, los 885 en orden de riesgo, con los 133 a llamar encendidos. Al filtrar, los demás se apagan sin
-  moverse.
-- Las carreras con foto: todas y las 4 con más alumnos a llamar (D52).
-- De qué trata la llamada: los 133 en 3 temas que no se cruzan (D53); un tema y una foto no se suman (D57). Debajo, el abandono esperado (K4) y los abandonos
-  que encuentra la lista contra la regla, 126 contra 115 (D34).
-- La lista en orden de riesgo: puesto, id, carrera, riesgo, qué conversar y, aparte y en gris, el contexto (D36).
+- Titular de hallazgo con cuántos llamar y la razón más común que se puede conversar, como frase, en 90 caracteres como
+  máximo (D51): «133 alumnos por llamar esta semana, y 124 de ellos aprobaron pocas unidades».
+- «Alumnos por riesgo»: un punto por alumno, los 885 en orden de riesgo, con los 133 a llamar encendidos. Al filtrar,
+  los demás se apagan sin moverse.
+- «Llamadas por carrera»: con foto, todas y las 4 con más alumnos a llamar (D52), y la nota de las otras.
+- «Temas de la llamada»: los 133 en 3 temas que no se cruzan (D53); un tema y una foto no se suman (D57). Debajo, el
+  abandono esperado (K4) y los abandonos que encuentra la lista frente a la regla simple, 126 contra 115 (D34).
+- «Lista de llamadas»: en orden de riesgo, con puesto, id, carrera, riesgo, qué conversar y, aparte y en gris, el
+  contexto (D36).
 - Sin el resultado real (D12).
 
-**Página 2. Cómo decide el modelo (D56).** Responde P3 a P6 con toda la muestra de prueba, sin filtros (D44), en 5 bloques:
+**Página 2. Desempeño del modelo (D56, D60).** Responde P3 a P6 con toda la muestra de prueba, sin filtros (D44). El
+titular dice qué grupo queda fuera (D58): «De los 284 abandonos, la lista encuentra 126, pero solo 18 de los 70 de 19
+años o menos».
 
-- Cuántos de los 284 abandonos encuentra cada método con 133 llamadas (K2), un punto por abandono, y la ventaja sobre la
-  regla en las dos muestras (K7, D34).
-- Qué pasa si se llama a más: la curva de captura completa.
-- Si se cumple lo que dice: el riesgo que dijo contra lo que pasó, en 10 grupos (K6).
-- Si encuentra igual a cada grupo: género, nacionalidad, estado civil, edad y beca (K8, D42), con la marca de grupo chico
-  y los encontrados sobre los del grupo («3 de 16»).
-- Los 12 pesos mayores del modelo (D35), con las variables de fecha dudosa marcadas y lo que encuentra sin ellas.
+- «Abandonos encontrados por método»: cuántos de los 284 encuentra cada método con 133 llamadas (K2), un punto por
+  abandono, y la ventaja sobre la regla en las dos muestras (K7, D34).
+- «Abandonos encontrados según llamadas»: la curva de captura completa.
+- «Riesgo estimado vs abandono real»: en 10 grupos (K6).
+- «Abandonos encontrados por grupo»: género, nacionalidad, estado civil, edad y beca (K8, D42), con la marca de grupo
+  chico y los encontrados sobre los del grupo («3 de 16»). El grupo al que más abandonos le faltan para llegar al ritmo
+  del total va en color y con su acción (D59).
+- «Datos con más peso en el puntaje»: los 12 pesos mayores del modelo (D35), con las variables de fecha dudosa marcadas y
+  lo que encuentra sin ellas.
 
-**Overlays.** «¿Cómo leer?», con marcadores numerados por página (D55), y «Origen y cifras de control»: cita de UCI y
-licencia, origen real y nombre ficticio, la ficha del modelo por su ruta, créditos de las fotos, las medidas técnicas (recall,
-PR-AUC, Brier) con la tabla de los 10 grupos, y C1 a C16 con su estado. La cita, la ficha y los créditos van como texto,
-no como enlaces: el HTML Content no abre pestañas nuevas en el servicio (verificado en R5).
+**Overlays.** Solo «¿Cómo leer?», con marcadores numerados por página (D55); al final, la cita de UCI con su licencia y,
+en la página 1, los créditos de las fotos (D61). Van como texto, no como enlaces: el HTML Content no abre pestañas nuevas
+en el servicio (verificado en R5). No hay panel de origen ni cifras de control en el reporte: viven en la spec, en la
+model card y en `qa/`.
 
 Si el modelo no pasa el umbral de entrada, las dos páginas quedan con la regla como método de la lista y el titular
 de la página 2 lo dice.
