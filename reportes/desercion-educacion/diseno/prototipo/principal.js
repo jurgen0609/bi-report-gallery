@@ -1,6 +1,6 @@
 // Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, contexto, filtros y botones),
 //             dibuja la página pedida con lo elegido, aplica cada clic y abre los overlays.
-// Entradas  : prototipo/datos.json, fotos/, y los tokens y el chrome de diseno/propuesta/.
+// Entradas  : prototipo/datos.json, fotos/, y los tokens y el chrome de diseno/.
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, y el estado inicial en la URL:
 //             ?carrera=<nombre>&via=foto|riel, ?turno=diurno|nocturno, ?tema=ambos|estudios|pagos, ?menu=carrera|turno,
 //             ?ayuda=leer. ?captura=1 quita la escala, para el render, y ?revision=1 pinta los textos que no
@@ -15,14 +15,14 @@ import { dibujarAyuda } from "./overlays.js";
 
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "propuesta/tokens.json",
-  zonas: "propuesta/chrome/salida/zonas.json",
+  tokens: "tokens.json",
+  zonas: "chrome/salida/zonas.json",
   manifiesto: "fotos/fotos.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
 const PAGINAS = {
-  p1: { indice: 0, svg: "propuesta/chrome/salida/svg/p1.svg", dibujar: dibujarLista },
-  p2: { indice: 1, svg: "propuesta/chrome/salida/svg/p2.svg", dibujar: dibujarModelo },
+  p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarLista },
+  p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarModelo },
 };
 const TRAZOS = {
   restablecer: '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/><path d="M16 15l5 5M21 15l-5 5"/>',
@@ -65,7 +65,10 @@ function armarChrome(zonas, { titular, contexto }, estado, datos) {
     caja(zonas.titular, `<h1 class="titular vigilar" data-prosa>${escapar(titular)}</h1>`) +
     caja(zonas.corte, `<p class="corte vigilar">${escapar(contexto)}</p>`) +
     paginas.join("") +
-    caja(zonas.botonRestablecer, pulsador(SIN_FILTROS, `${icono("restablecer")}Restablecer filtros`, "boton")) +
+    // Sin filtros en la página no hay nada que restablecer.
+    (zonas.filtros.length
+      ? caja(zonas.botonRestablecer, pulsador(SIN_FILTROS, `${icono("restablecer")}Restablecer filtros`, "boton"))
+      : "") +
     caja(zonas.botonComoLeer, pulsador({ ayuda: "leer" }, `${icono("leer")}¿Cómo leer?`, "boton")) +
     armarFiltros(zonas.filtros, estado, datos)
   );

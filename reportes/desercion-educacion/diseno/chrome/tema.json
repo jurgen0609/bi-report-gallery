@@ -18,8 +18,8 @@
     "riel": "{color.oscuro.lienzo}",
     "rielTexto": "{color.oscuro.tinta}",
     "rielTextoSuave": "{color.oscuro.tintaSuave}",
-    "rielPaginaActiva": "{color.oscuro.tinta}",
-    "rielPaginaActivaTexto": "{color.oscuro.lienzo}",
+    "rielPaginaActiva": "{color.oscuro.accion}",
+    "rielPaginaActivaTexto": "{color.oscuro.sobreAccion}",
     "rielNumeroFondo": "{color.oscuro.lienzo}",
     "rielNumeroTexto": "{color.oscuro.tintaSuave}",
     "filtrosEtiqueta": "{color.oscuro.tintaSuave}",
@@ -31,7 +31,9 @@
     "rielBorde": "{color.oscuro.borde}",
     "rielNumeroBorde": "{color.oscuro.contexto}",
     "monogramaFondo": "{color.oscuro.accion}",
-    "monogramaTexto": "{color.oscuro.sobreAccion}"
+    "monogramaTexto": "{color.oscuro.sobreAccion}",
+    "rielAcento": "{color.oscuro.tinta}",
+    "cabeceraFilete": "{color.oscuro.contexto}"
   },
   "geometria": {
     "margenContenido": "{dimension.margen}",
@@ -41,7 +43,7 @@
       "h": 92
     },
     "titular": {
-      "y": 24,
+      "y": 21,
       "h": 40,
       "lead": {
         "fontSize": "{tipo.tamano.titular}",
@@ -84,7 +86,7 @@
       "margenMinimoContraFiltros": 0
     },
     "corte": {
-      "w": 216,
+      "w": 560,
       "h": 48,
       "margenDerecho": 24,
       "gapAntes": 16
@@ -95,12 +97,44 @@
         "rx": "{dimension.radio}"
       },
       "pagina": {
-        "numero": {
-          "rx": "{dimension.radio}"
+        "y": 128,
+        "fontWeightActiva": 700,
+        "icono": {
+          "lado": 26,
+          "y": 9,
+          "base": 52,
+          "paso": 78,
+          "bloque": {
+            "x": 8,
+            "w": 72,
+            "h": 62,
+            "rx": "{dimension.radio}"
+          },
+          "acento": {
+            "w": 4
+          }
         }
       },
       "filtros": {
-        "y": 72
+        "y": 80,
+        "margenInferior": 16
+      },
+      "cabecera": {
+        "titulo": {
+          "y": 40,
+          "fontSize": 24,
+          "fontWeight": 600
+        },
+        "subtitulo": {
+          "y": 61,
+          "fontSize": 13,
+          "fontWeight": 400
+        },
+        "filete": {
+          "y": 18,
+          "h": 46
+        },
+        "gap": 24
       }
     }
   }

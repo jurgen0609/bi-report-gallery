@@ -246,7 +246,22 @@ def test_cada_variable_tiene_su_texto_con_el_valor(alumnos):
     assert describir("unidades_aprobadas_s1", ejemplo, CARRERAS) == (
         "aprobó 2 de 6 unidades del 1er semestre"
     )
-    assert describir("nota_admision", ejemplo, CARRERAS) == "nota de admisión 102.0"
+    assert describir("nota_admision", ejemplo, CARRERAS) == "nota de admisión 102"
+
+
+@pytest.mark.parametrize(
+    ("variable", "valor", "texto"),
+    [
+        ("nota_admision", 99.94, "nota de admisión 99.9"),
+        ("nota_admision", 99.96, "nota de admisión 100"),
+        ("nota_admision", 102.5, "nota de admisión 103"),
+        ("nota_calificacion_previa", 95.0, "nota de estudios previos 95.0"),
+        ("variacion_pib", -4.06, "PIB del año de ingreso -4.1"),
+        ("variacion_pib", 0.32, "PIB del año de ingreso 0.3"),
+    ],
+)
+def test_la_cifra_de_la_razon_sigue_la_regla_del_reporte(variable, valor, texto):
+    assert describir(variable, {variable: valor}, CARRERAS) == texto
 
 
 def test_sin_unidades_inscritas_no_dice_0_de_0():

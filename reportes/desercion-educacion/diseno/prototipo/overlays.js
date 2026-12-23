@@ -7,7 +7,7 @@ import { caja, escapar, pulsador } from "./comun.js";
 
 const ZONA_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
 const LADO_MARCADOR = 28;
-const CREDITO_DATOS =
+export const CREDITO_DATOS =
   "Datos: Realinho, Vieira Martins, Machado y Baptista (2021), UCI, doi.org/10.24432/C5MC89 (CC BY 4.0).";
 // Las licencias que piden nombrar al autor, con el nombre que se muestra. El mosaico hereda la más estricta de sus
 // fotos.

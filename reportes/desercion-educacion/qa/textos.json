@@ -1,0 +1,11 @@
+{
+  "ancho": {
+    "LA Titular Lista": 90,
+    "LA Titular Modelo": 90
+  },
+  "titulares": [
+    "LA Titular Lista",
+    "LA Titular Modelo"
+  ],
+  "omitir": []
+}

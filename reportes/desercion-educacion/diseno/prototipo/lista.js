@@ -80,8 +80,6 @@ const MARCAS_RIESGO = [
 const OPACIDAD = { fuera: 0.13, esperaMinima: 0.3, esperaRango: 0.6 };
 // La lista es del cierre del 1er semestre y ya lo dice la fila de filtros.
 const PATRON_SEMESTRE = / (?:del|en el) 1er semestre/g;
-// Una nota o un indicador dentro de una razón, que se escribe con los decimales de toda cifra del reporte.
-const PATRON_CIFRA = /\d+\.\d+/g;
 
 /**
  * Las dos formas de sumar al titular la razón más común: la frase completa y la breve.
@@ -320,7 +318,7 @@ function separarRazones(fila) {
   const unir = (esAtendible) =>
     razones
       .filter(([, atendible]) => atendible === esAtendible)
-      .map(([texto]) => texto.replace(PATRON_SEMESTRE, "").replace(PATRON_CIFRA, (cifra) => formatear(Number(cifra))))
+      .map(([texto]) => texto.replace(PATRON_SEMESTRE, ""))
       .map(iniciarMayuscula)
       .join(". ");
   return { conversar: unir(true), contexto: unir(false) };

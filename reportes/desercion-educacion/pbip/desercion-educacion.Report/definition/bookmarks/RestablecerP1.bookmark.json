@@ -57,27 +57,6 @@
                 "mode": "hidden"
               }
             }
-          },
-          "p1_btn_velo_origen": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "p1_pnl_origen": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "p1_btn_cerrar_origen": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
           }
         }
       }

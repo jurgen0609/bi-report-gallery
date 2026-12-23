@@ -3,10 +3,10 @@
   "name": "p1_seg_carrera",
   "position": {
     "x": 194.8,
-    "y": 72,
+    "y": 80,
     "z": 2000,
     "height": 30,
-    "width": 260,
+    "width": 320,
     "tabOrder": 2000
   },
   "visual": {

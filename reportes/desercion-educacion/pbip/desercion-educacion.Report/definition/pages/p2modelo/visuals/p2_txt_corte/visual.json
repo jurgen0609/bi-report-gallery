@@ -1,15 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p2_pnl_origen",
+  "name": "p2_txt_corte",
   "position": {
     "x": 136,
-    "y": 96,
-    "z": 41020,
-    "height": 720,
-    "width": 1736,
-    "tabOrder": 41020
+    "y": 80,
+    "z": 2020,
+    "height": 32,
+    "width": 560,
+    "tabOrder": 2020
   },
-  "parentGroupName": "p2_grp_origen",
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
     "query": {
@@ -24,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Origen Desercion"
+                  "Property": "HTML Corte Modelo"
                 }
               },
-              "queryRef": "Medidas.HTML Origen Desercion",
-              "nativeQueryRef": "HTML Origen Desercion"
+              "queryRef": "Medidas.HTML Corte Modelo",
+              "nativeQueryRef": "HTML Corte Modelo"
             }
           ]
         }
@@ -121,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PNL Origen'"
+                  "Value": "'TXT Corte'"
                 }
               }
             }
@@ -156,6 +155,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "isHidden": true
+  }
 }
