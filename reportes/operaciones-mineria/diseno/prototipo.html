@@ -1,11 +1,11 @@
 <!doctype html>
 <!--
-Propósito : prototipo del reporte de carguío y acarreo de Minera Cuprandes, en la plantilla operativa, para firmar el
-            diseño y las cifras antes del PBIP.
-Entradas  : prototipo/datos.json (herramientas/extraer_prototipo.py), diseno/operativo/tokens.json del nivel,
-            chrome/salida/ (SVG y zonas.json) y los módulos de prototipo/.
-Salidas   : las 2 páginas en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?corte=8 a ?corte=19,
-            ?ayuda=leer, ?ayuda=origen y ?captura=1.
+Propósito : prototipo del reporte de carguío y acarreo de Minera Cuprandes, para una sala de control, con el fin de
+            firmar el diseño y las cifras antes del PBIP.
+Entradas  : prototipo/datos.json (herramientas/extraer_prototipo.py), propuesta/ (tokens y chrome) y los módulos de
+            prototipo/.
+Salidas   : las 2 páginas en un lienzo de 1920x1080 escalado a la ventana; los parámetros de la URL están en
+            prototipo/principal.js.
 Ejecución : python -m http.server 8765 desde la raíz del repo y abrir
             http://localhost:8765/reportes/operaciones-mineria/diseno/prototipo.html.
 -->
@@ -13,122 +13,115 @@ Ejecución : python -m http.server 8765 desde la raíz del repo y abrir
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototipo: carguío y acarreo de Minera Cuprandes</title>
+<title>Carguío y acarreo de Cuprandes, prototipo</title>
 <style>
-* { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
-body { background: #0E1013; font-family: "Segoe UI", system-ui, sans-serif; color: var(--tinta); overflow: hidden; }
-body.captura { background: var(--lienzo); }
-p { margin: 0; }
-a { color: inherit; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--lienzo, #17110E); color: var(--tinta); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
 .lienzo { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: top left; overflow: hidden; background: var(--lienzo); }
 .fondo { position: absolute; inset: 0; width: 1920px; height: 1080px; }
 .abs { position: absolute; }
-.suave { color: var(--tintaSuave); }
-.fuerte { font-weight: 600; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+.suave, .sub { color: var(--tintaSuave); }
+.fuerte { font-weight: 600; }
 .error-carga { padding: 40px; font-size: 20px; }
 
-/* Chrome que pinta el BI */
-.titular p { font-size: 28px; font-weight: 600; line-height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.corte { display: flex; justify-content: flex-end; gap: 28px; height: 64px; }
-.dato-corte { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; height: 64px; }
-.rotulo-corte { font-size: 13px; color: var(--cabeceraSuave); line-height: 16px; }
-.valor-turno { font-size: 24px; font-weight: 600; line-height: 32px; padding-bottom: 5px; }
-.selector-corte { position: relative; cursor: pointer; }
-.valor-corte { font-size: 44px; font-weight: 600; line-height: 46px; font-variant-numeric: tabular-nums; }
-.flecha { font-size: 18px; margin-left: 8px; color: var(--cabeceraSuave); vertical-align: middle; }
-.selector-corte select { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 16px; }
-.boton-ayuda { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 18px; background: var(--accion); color: var(--sobreAccion); font-size: 13px; font-weight: 600; text-decoration: none; }
-.pestana { display: block; width: 100%; height: 100%; font-size: 0; color: transparent; }
-.pestana:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; }
-.pie-derecho { display: flex; justify-content: flex-end; align-items: center; gap: 24px; font-size: 13px; color: var(--tintaSuave); }
-.enlace-pie { color: var(--accion); font-weight: 600; }
+/* Chrome que pinta el BI. */
+.titular { font-size: 28px; font-weight: 600; line-height: 40px; letter-spacing: -0.005em; white-space: nowrap; }
+.contexto { font-size: 16px; line-height: 32px; color: var(--tintaSuave); white-space: nowrap; }
+.pagina { display: block; height: 100%; }
+.boton { height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.boton:hover { color: var(--accion); }
+.boton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.campo { display: flex; align-items: center; justify-content: space-between; padding-right: 6px; font-size: 18px; font-weight: 600; }
+.hora-corte { margin-top: -5px; font-size: 28px; font-weight: 700; line-height: 28px; font-variant-numeric: tabular-nums; }
+.campo select { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+.flecha { width: 8px; height: 8px; border: solid var(--tintaSuave); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); }
 
-/* Página 1 */
-.panel { background: var(--panel); border: 1px solid var(--bordePanel); }
-.tarjeta-grande { border-width: 2px; padding: 18px 28px; display: flex; flex-direction: column; gap: 4px; }
-.etiqueta-grande { font-size: 20px; color: var(--tintaSuave); line-height: 26px; }
-.cifra-grande { font-size: 88px; font-weight: 600; line-height: 92px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-/* Con el alto de línea de la cifra, la unidad más chica agrandaría la línea unos 23 px. */
-.unidad-grande { font-size: 32px; line-height: 1; font-weight: 400; color: var(--tintaSuave); letter-spacing: 0; }
-.linea-grande { font-size: 30px; font-weight: 600; line-height: 40px; white-space: nowrap; }
-.nota-grande { font-size: 18px; line-height: 24px; color: var(--tintaSuave); white-space: nowrap; }
-.titulo-barra { left: 0; top: 0; font-size: 18px; color: var(--tintaSuave); }
-.plan-turno { right: 0; top: 0; font-size: 18px; color: var(--tintaSuave); }
-.plan-turno b, .rotulo-plan b { color: var(--tinta); font-weight: 600; }
-.rotulo-real { top: 51px; font-size: 22px; font-weight: 600; line-height: 26px; text-align: right; white-space: nowrap; }
-.rotulo-plan { top: 104px; font-size: 18px; color: var(--tintaSuave); text-align: center; white-space: nowrap; }
-.cabeza-lista { display: flex; justify-content: space-between; align-items: center; height: 28px; margin-bottom: 8px; font-size: 18px; color: var(--tintaSuave); }
-.leyenda-prioridad { display: flex; gap: 20px; font-size: 15px; color: var(--tintaSuave); }
+/* Paneles: uno manda, con otro fondo, y los demás comparten el suyo. */
+.panel { background: var(--panel); }
+.protagonista { background: var(--accionSuave); }
+.filete { top: 24px; bottom: 24px; width: 1px; background: var(--contexto); }
+h2 { font-size: 20px; font-weight: 600; line-height: 28px; white-space: nowrap; }
+.sub { font-size: 20px; line-height: 28px; white-space: nowrap; }
+.cabeza-panel, .cabeza-avisos { display: flex; justify-content: space-between; align-items: center; }
+.leyenda-prioridad { display: flex; gap: 20px; font-size: 16px; color: var(--tintaSuave); }
 .leyenda-prioridad span { display: inline-flex; align-items: center; gap: 8px; }
-.fila-accion { display: flex; align-items: center; gap: 24px; padding: 0 24px; background: var(--panel); }
-.fila-accion svg { flex-shrink: 0; }
-.equipo-accion { width: 96px; font-size: 28px; font-weight: 600; }
-.que-pasa { width: 900px; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.accion-sugerida { flex: 1; font-size: 24px; color: var(--tintaSuave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fila-accion.vacia { font-size: 24px; color: var(--tintaSuave); }
 
-/* Página 2 */
-.cifra-fila { display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 20px 12px; }
+/* Página 1: se lee a 4 m. */
+.bloque-toneladas, .bloque-avance, .bloque-ritmo { padding-top: 18px; }
+.cifra-grande { font-size: 80px; font-weight: 700; line-height: 88px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unidad-grande { margin-left: 10px; font-size: 30px; line-height: 1; font-weight: 400; letter-spacing: 0; color: var(--tintaSuave); }
+.protagonista ~ .bloque-toneladas .unidad-grande, .protagonista ~ .bloque-ritmo .unidad-grande { color: var(--marcaTinta); }
+.nota-grande { font-size: 20px; line-height: 26px; white-space: nowrap; }
+.bloque-toneladas .nota-grande { font-size: 30px; font-weight: 600; line-height: 40px; }
+.rotulo-desvio { top: 40px; font-size: 30px; font-weight: 700; line-height: 32px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rotulo-plan { font-size: 20px; line-height: 26px; text-align: center; white-space: nowrap; }
+.rotulo-plan b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bloque-palas { padding: 16px 24px; }
+.sub-palas { right: 24px; top: 16px; }
+.fila-pala::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; background: var(--borde); }
+.fila-pala > * { position: absolute; top: 0; line-height: 62px; white-space: nowrap; }
+.codigo { font-size: 28px; font-weight: 700; }
+.fila-pala .codigo { left: 24px; }
+.estado-pala { left: 136px; font-size: 22px; }
+.toneladas-pala { left: 1096px; width: 180px; font-size: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+.foco .codigo, .foco .toneladas-pala { color: var(--accion); }
+.fila-pala .camiones-pala { left: 1316px; height: 62px; display: flex; align-items: center; gap: 4px; }
+.bloque-avisos { padding: 16px 24px; }
+.cabeza-avisos { height: 28px; margin-bottom: 6px; }
+.aviso { display: grid; grid-template-columns: 34px 84px 1fr auto; gap: 18px; align-items: center; border-top: 1px solid var(--borde); }
+.hacer { font-size: 24px; font-weight: 600; line-height: 30px; white-space: nowrap; }
+.motivo { font-size: 20px; line-height: 26px; color: var(--tintaSuave); white-space: nowrap; }
+.toneladas-aviso { font-size: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sin-aviso { padding-top: 52px; }
+.calma { font-size: 40px; font-weight: 600; line-height: 52px; }
+.sin-aviso .motivo { font-size: 24px; line-height: 34px; margin-top: 6px; }
+.bloque-camiones { padding: 16px 24px; }
+.flota { display: flex; flex-wrap: wrap; gap: 16px 5px; margin: 12px 0 18px; }
+.camion { display: block; flex: none; }
+.desglose { display: flex; flex-wrap: wrap; column-gap: 24px; list-style: none; font-size: 24px; line-height: 34px; color: var(--tintaSuave); }
+
+/* Página 2. */
+.cifra-fila { display: flex; justify-content: space-between; align-items: flex-end; padding: 12px 20px 14px; }
 .etiqueta-compacta { font-size: 16px; color: var(--tintaSuave); line-height: 22px; white-space: nowrap; }
-.cifra-compacta { font-size: 40px; font-weight: 600; line-height: 48px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.unidad-compacta { font-size: 18px; font-weight: 400; color: var(--tintaSuave); }
-.lineas-compacta { text-align: right; font-size: 15px; line-height: 21px; font-weight: 600; padding-bottom: 4px; white-space: nowrap; }
-.encabezado-tabla { font-size: 14px; color: var(--tintaSuave); border-bottom: 1px solid var(--borde); }
-.encabezado-tabla span { top: 8px; white-space: nowrap; }
-.fila-equipo { font-size: 16px; line-height: 24px; border-bottom: 1px solid var(--borde); }
+.cifra-compacta { font-size: 42px; font-weight: 700; line-height: 52px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unidad-compacta { font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--tintaSuave); }
+.lineas-compacta { text-align: right; font-size: 15px; line-height: 21px; font-weight: 600; padding-bottom: 6px; white-space: nowrap; }
+.tabla-equipos, .bloque-horas { padding: 14px 16px; }
+.tabla-equipos .leyenda-prioridad { font-size: 14px; }
+.nota-tabla { left: 280px; top: 18px; }
+.nota-tabla, .sub-horas { font-size: 15px; line-height: 22px; }
+.bloque-horas { padding: 14px 20px; }
+.encabezado-tabla { font-size: 14px; color: var(--tintaSuave); }
+.encabezado-tabla span { top: 5px; white-space: nowrap; }
+.fila-equipo { font-size: 15px; line-height: 23px; border-top: 1px solid var(--borde); }
 .fila-equipo span { white-space: nowrap; }
-.eje-desvio { top: 2px; width: 1px; height: 20px; }
-.nota-tabla { display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 14px; color: var(--tintaSuave); }
-.nota-tabla .leyenda-prioridad { font-size: 14px; gap: 16px; flex-shrink: 0; }
-.panel-horas, .panel-eventos { padding: 16px 20px; }
-.titulo-panel { font-size: 18px; font-weight: 600; line-height: 24px; }
-.panel-horas .titulo-panel { left: 20px; top: 16px; }
-.leyenda-grafico { position: absolute; left: 20px; top: 44px; display: flex; gap: 20px; font-size: 14px; color: var(--tintaSuave); }
-.leyenda-grafico span { display: inline-flex; align-items: center; gap: 8px; }
-.leyenda-grafico i { display: inline-block; width: 14px; height: 14px; }
-.leyenda-grafico i.raya { height: 3px; width: 20px; }
-.lista-eventos { margin-top: 8px; }
-.fila-evento { display: flex; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--borde); font-size: 16px; line-height: 22px; }
-.hora-evento { width: 48px; flex-shrink: 0; color: var(--tintaSuave); font-variant-numeric: tabular-nums; }
+.eje-desvio { top: 1px; width: 1px; height: 20px; }
 
-/* Overlays */
-.velo { position: absolute; inset: 84px 0 0 0; background: rgba(0, 0, 0, 0.55); }
-.overlay { background: var(--panel); border: 1px solid var(--borde); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); overflow: hidden; }
-.overlay.lateral { padding: 24px 32px; }
-.overlay.modal { padding: 28px 36px; }
-.cabeza-overlay { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-.overlay .titulo-overlay { font-size: 24px; font-weight: 600; }
-.cerrar { font-size: 15px; color: var(--accion); font-weight: 600; }
-.overlay h3 { font-size: 16px; margin: 14px 0 4px; }
-.overlay p, .overlay li { font-size: 15px; line-height: 22px; }
-.overlay ul { margin: 0; padding-left: 0; list-style: none; }
-.overlay li { display: grid; grid-template-columns: 52px 1fr; }
-.overlay li b { font-weight: 600; }
-.reglas { border-collapse: collapse; margin-top: 6px; font-size: 14px; line-height: 20px; }
-.reglas td { padding: 5px 8px 5px 0; vertical-align: top; border-bottom: 1px solid var(--borde); }
-.origen { display: grid; grid-template-columns: 400px 1fr; gap: 36px; }
-.dos-tablas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.origen table { border-collapse: collapse; width: 100%; font-size: 13px; }
-.origen th { text-align: left; font-weight: 600; color: var(--tintaSuave); border-bottom: 1px solid var(--tinta); padding: 4px 6px; white-space: nowrap; }
-.origen td { padding: 3px 6px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
-
-/* Navegación del prototipo, fuera del lienzo */
-.navegacion { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 2; }
-.navegacion a { padding: 8px 14px; border-radius: 8px; background: rgba(46, 54, 66, 0.92); color: #FFFFFF; font-size: 14px; text-decoration: none; }
-.navegacion a.activa { background: var(--accion); color: var(--sobreAccion); }
-body.captura .navegacion, body.enmarcado .navegacion { display: none; }
+/* Overlay. */
+.velo { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
+.overlay { background: var(--panel); overflow: hidden; }
+.lateral { padding: 24px 28px; }
+.cabeza-overlay { display: flex; align-items: center; justify-content: space-between; }
+.cerrar { padding: 6px 16px; border: 1px solid var(--contexto); font-weight: 600; }
+.overlay h2 { font-size: 22px; }
+.overlay h3 { font-size: 16px; line-height: 22px; }
+.overlay p, .overlay li { font-size: 14px; line-height: 20px; color: var(--tintaSuave); }
+.marcador { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accion); color: var(--sobreAccion); font-size: 16px; font-weight: 700; }
+.marcador.sobre { box-shadow: 0 0 0 3px var(--lienzo); }
+.entrada { display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--borde); }
+.cabeza-overlay + .entrada { margin-top: 14px; }
+.entrada.cierre { grid-template-columns: 1fr; }
+.entrada p { margin-top: 2px; }
+.reglas { list-style: none; margin-top: 8px; }
+.reglas li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 3px 0; }
 </style>
 </head>
 <body>
-<div id="lienzo" class="lienzo"></div>
-<nav class="navegacion" aria-label="Páginas del prototipo">
-  <a href="#p1" data-pagina="p1">1. Turno en curso</a>
-  <a href="#p2" data-pagina="p2">2. Equipos</a>
-  <a href="?ayuda=leer" data-ayuda="leer">¿Cómo leer?</a>
-  <a href="?ayuda=origen" data-ayuda="origen">Origen</a>
-</nav>
+<main class="lienzo" id="lienzo"></main>
 <script type="module" src="prototipo/principal.js"></script>
 </body>
 </html>

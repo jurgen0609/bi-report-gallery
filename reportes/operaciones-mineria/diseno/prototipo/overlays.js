@@ -1,202 +1,134 @@
-// Propósito : dibuja los dos overlays del reporte: «¿Cómo leer?» (el corte, cómo se cuenta una tonelada, la prioridad
-//             y el modelo de tiempos de GMG) y «Origen y cifras de control» (semilla, guion y C1 a C13).
-// Entradas  : datos.json (reglas, control, cuadre y origen) y los colores de los tokens.
-// Salidas   : el marcado de cada overlay, en coordenadas del lienzo de 1920x1080.
+// Propósito : dibuja «¿Cómo leer?», con marcadores numerados sobre la página y un panel lateral con la misma numeración y
+//             los mismos títulos.
+// Entradas  : la página activa, las reglas de datos.json y los colores de los tokens.
+// Salidas   : el marcado del overlay, en coordenadas del lienzo de 1920x1080.
 
-import { caja, escapar, formatear, marcaPrioridad } from "./comun.js";
+import { caja, escapar, marcaPrioridad } from "./comun.js";
 
-const ZONA_LEER = { x: 1300, y: 84, w: 620, h: 996 };
-const ZONA_ORIGEN = { x: 110, y: 130, w: 1700, h: 740 };
-const LADO_MARCA = 22;
-const SECCIONES_LEER = [
-  {
-    titulo: "La hora de corte",
-    texto:
-      "Cada cifra mira el turno hasta la hora de corte; lo de después queda fuera. Un evento sin cerrar se ve en " +
-      "curso; uno programado, con su fin previsto.",
+const ZONA_AYUDA = { x: 1480, y: 0, w: 440, h: 1080 };
+const LADO_MARCADOR = 32;
+const LADO_MARCA = 20;
+// Cada entrada lleva el punto donde se dibuja su marcador, sobre la esquina de lo que explica.
+const AYUDA = {
+  p1: {
+    entradas: [
+      {
+        x: 120,
+        y: 112,
+        titulo: "Toneladas al corte",
+        texto:
+          "Una tonelada cuenta en la hora en que se descarga. El plan al corte suma el de las horas ya cerradas. Lo que " +
+          "pasa después de la hora de corte queda fuera.",
+      },
+      {
+        x: 572,
+        y: 112,
+        titulo: "Avance vs plan",
+        texto:
+          "La barra es lo movido y el tramo rayado, lo que separa al turno de su plan al corte. El ritmo requerido, a la " +
+          "derecha, es lo que falta para el plan del turno entre las horas que quedan.",
+      },
+      {
+        x: 120,
+        y: 328,
+        titulo: "Variación por pala vs plan",
+        texto:
+          "Se lee de arriba abajo: parte del plan, cada pala suma o resta y termina en el real. La primera es la que más " +
+          "pierde. Camión y pala mueven las mismas toneladas: sus desvíos no se suman.",
+      },
+      {
+        x: 120,
+        y: 700,
+        titulo: "Avisos por prioridad",
+        texto: "Un aviso aparece solo si se cumple una de estas reglas en el minuto del corte:",
+        reglas: true,
+      },
+      {
+        x: 1264,
+        y: 700,
+        titulo: "Camiones produciendo",
+        texto: "Un ícono por camión de la flota. Los de solo contorno están en cola, detenidos o en taller.",
+      },
+    ],
+    cierre: {
+      titulo: "Tres lecturas normales",
+      texto:
+        "En la primera hora casi nadie ha descargado todavía. La última hora tiene menos plan por el cambio de turno, y " +
+        "el turno suele cerrar sobre él. Un mantenimiento que termina con el turno da aviso en la última hora.",
+    },
   },
-  {
-    titulo: "Cómo se cuenta una tonelada",
-    texto:
-      "Una tonelada cuenta en la hora en que se descarga. El plan al corte suma el de las horas cerradas: el de una " +
-      "pala, de su plan horario; el de un camión, el de la mina entre los camiones programados, sin sumarse.",
+  p2: {
+    entradas: [
+      {
+        x: 558,
+        y: 112,
+        titulo: "Disponibilidad, uso y espera",
+        texto:
+          "Siguen la guía de GMG (2020), solo en camiones y hasta el corte. Disponibilidad: tiempo disponible sobre el " +
+          "programado. Uso: tiempo operativo sobre el disponible. Eficiencia: tiempo de trabajo sobre el operativo. No " +
+          "tienen plan, por eso se comparan con los otros turnos de la misma letra. La espera es la del camión que más " +
+          "lleva en cola.",
+      },
+      {
+        x: 120,
+        y: 232,
+        titulo: "Desvío por equipo vs plan",
+        texto:
+          "Del más atrasado al más adelantado. El plan de una pala es su plan horario. El de un camión reparte el de la " +
+          "mina entre los camiones programados, así que los desvíos de palas y camiones no se suman. El ciclo medio usa " +
+          "las vueltas completas.",
+      },
+      {
+        x: 1248,
+        y: 232,
+        titulo: "Toneladas por hora y eventos",
+        texto:
+          "Cada trazo va del plan de la hora a lo que se movió: en cobre si quedó abajo. Los eventos usan el mismo eje, " +
+          "así se ve cuáles coinciden. Coincidir no prueba que sean la causa. La franja marca un evento de más de 3 " +
+          "equipos, y el tramo gris al final de una barra, lo que falta hasta su fin previsto.",
+      },
+    ],
+    cierre: {
+      titulo: "Eventos en curso",
+      texto: "Un evento abierto llega hasta la hora de corte. Su duración final todavía no se conoce.",
+    },
   },
-  {
-    titulo: "Ritmo para cerrar en plan",
-    texto:
-      "Lo que falta para el plan del turno, dividido entre las horas que quedan. Se compara con la mejor hora cerrada " +
-      "hasta el corte: si pide más que esa hora, va en ámbar.",
-  },
-  {
-    titulo: "Disponibilidad, uso y eficiencia",
-    texto:
-      "Según GMG (2020), en los camiones y del inicio del turno al corte: disponibilidad física, Tiempo Disponible " +
-      "sobre Programado; uso, Operativo sobre Disponible; eficiencia, de Trabajo sobre Operativo. Van en gris porque " +
-      "no tienen plan: la referencia son los otros turnos de la misma letra al mismo corte.",
-  },
-  {
-    titulo: "Espera en cola y ciclo",
-    texto:
-      "Espera más larga: la del camión que más lleva en cola al corte. Media: por ciclo, de la hora anterior al " +
-      "corte. Ciclo medio: las vueltas completas de cada camión.",
-  },
-  {
-    titulo: "Tres lecturas que no son errores",
-    texto:
-      "La última hora tiene menos plan por el cambio de turno, pero la flota no frena: el turno suele cerrar sobre " +
-      "el plan. Un mantenimiento programado que termina con el turno entra en A4 en la última hora. En la primera " +
-      "hora, la mejor hora es la única cerrada y casi ningún camión ha descargado todavía.",
-  },
-];
-const DESCRIPCIONES_CIFRA = {
-  c01_plan_turno_t: "C1 Plan del turno (t)",
-  c01_plan_turno_p01_t: "C1 Plan del turno, P-01 (t)",
-  c01_plan_turno_p02_t: "C1 Plan del turno, P-02 (t)",
-  c01_plan_turno_p03_t: "C1 Plan del turno, P-03 (t)",
-  c01_plan_turno_p04_t: "C1 Plan del turno, P-04 (t)",
-  c02_plan_corte_t: "C2 Plan al corte de las 14:00 (t)",
-  c02_plan_corte_p01_t: "C2 Plan al corte, P-01 (t)",
-  c02_plan_corte_p02_t: "C2 Plan al corte, P-02 (t)",
-  c02_plan_corte_p03_t: "C2 Plan al corte, P-03 (t)",
-  c02_plan_corte_p04_t: "C2 Plan al corte, P-04 (t)",
-  c03_calendario_mayor_min: "C3 Calendario, máximo por equipo (min)",
-  c03_calendario_menor_min: "C3 Calendario, mínimo por equipo (min)",
-  c03_calendario_periodo_min: "C3 Calendario del período (min)",
-  c04_plan_periodo_t: "C4 Plan del período (t)",
-  c05_toneladas_periodo_t: "C5 Toneladas del período",
-  c05_toneladas_turno_t: "C5 Toneladas del turno",
-  c05_toneladas_turno_p01_t: "C5 Toneladas del turno, P-01",
-  c05_toneladas_turno_p02_t: "C5 Toneladas del turno, P-02",
-  c05_toneladas_turno_p03_t: "C5 Toneladas del turno, P-03",
-  c05_toneladas_turno_p04_t: "C5 Toneladas del turno, P-04",
-  c05_toneladas_turno_destino1_t: "C5 Toneladas a la chancadora",
-  c05_toneladas_turno_destino2_t: "C5 Toneladas al Botadero Este",
-  c05_toneladas_turno_destino3_t: "C5 Toneladas al Botadero Oeste",
-  c06_equipos_turno_incompletos: "C6 Equipos y turnos sin 720 min",
-  c07_voladura_min: "C7 Voladura (min)",
-  c07_detencion_corte_min: "C7 C-14 detenido al corte (min)",
-  c07_cambio_frente_corte_min: "C7 P-04 en cambio de frente (min)",
-  c07_limpieza_min: "C7 Limpieza de P-03 (min)",
-  c07_mantenimiento_min: "C7 Mantenimiento de C-19 (min)",
-  c07_refrigerio_min: "C7 Refrigerio (min)",
-  c08_disponibilidad_corte_pct: "C8 Disponibilidad física (%)",
-  c09_uso_corte_pct: "C9 Uso de la disponibilidad (%)",
-  c10_filas: "C10 Filas de la lista de acción",
-  c10_a1_id_equipo: "C10 A1, id del equipo (C-14)",
-  c10_a2_id_equipo: "C10 A2, id del equipo (P-03)",
-  c10_a2_camiones_en_cola: "C10 A2, camiones en cola",
-  c10_a2_espera_mayor_min: "C10 A2, espera mayor (min)",
-  c10_a3_id_equipo: "C10 A3, id del equipo (C-07)",
-  c10_a3_desvio_pct: "C10 A3, acarreo sobre el estándar (%)",
-  c10_a4_id_equipo: "C10 A4, id del equipo (P-04)",
-  c11_toneladas_corte_t: "C11 Toneladas al corte de las 14:00",
-  c12_cumplimiento_pct: "C12 Cumplimiento sin guion (%)",
-  c12_disponibilidad_pct: "C12 Disponibilidad sin guion (%)",
-  c12_uso_pct: "C12 Uso sin guion (%)",
-  c13_ritmo_requerido_tph: "C13 Ritmo requerido a las 14:00 (t/h)",
 };
-const GUION = [
-  ["07:00", "C-19 en mantenimiento programado todo el turno"],
-  ["09:40", "Voladura en el banco 3, hasta las 10:20"],
-  ["10:30", "C-07 hace el acarreo cargado 30 % sobre el estándar"],
-  ["12:00", "Refrigerio escalonado de los camiones, hasta las 13:00"],
-  ["13:12", "C-14 se detiene sin registrar causa"],
-  ["13:30", "P-04 empieza un cambio de frente, fin previsto 14:30"],
-  ["13:35", "P-03 limpia el frente hasta las 13:55"],
-  ["14:12", "C-14 registra la causa: falla, hasta las 15:42"],
-];
 
 /**
- * Tabla de las reglas de la lista de acción, con su marca.
- * @param {object} datos - datos.json.
+ * Las reglas de los avisos, cada una con la marca de su prioridad.
+ * @param {object[]} reglas - la consulta reglas.
  * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el marcado de la tabla.
+ * @returns {string} el marcado de la lista.
  */
-function tablaReglas(datos, colores) {
-  const filas = datos.consultas.reglas
-    .map(
-      (regla) =>
-        `<tr><td>${marcaPrioridad(regla.Prioridad, LADO_MARCA, colores)}</td><td class="fuerte">${regla.CodigoRegla}</td>` +
-        `<td>${escapar(regla.Condicion)}. <span class="suave">${escapar(regla.Accion)}.</span></td></tr>`,
-    )
-    .join("");
-  return `<table class="reglas">${filas}</table>`;
-}
-
-/**
- * Dibuja el overlay «¿Cómo leer?» como un panel lateral.
- * @param {object} datos - datos.json.
- * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el marcado del overlay.
- */
-export function dibujarComoLeer(datos, colores) {
-  const secciones = SECCIONES_LEER.map(
-    (seccion) => `<h3>${escapar(seccion.titulo)}</h3><p>${escapar(seccion.texto)}</p>`,
+function listarReglas(reglas, colores) {
+  const lineas = reglas.map(
+    (regla) =>
+      `<li>${marcaPrioridad(regla.Prioridad, LADO_MARCA, colores)}<span>${escapar(regla.Condicion)}</span></li>`,
   );
-  const prioridad =
-    `<h3>Prioridad: forma y color</h3><p>Gris para lo que va en plan; ámbar y rojo solo en lo que pide acción, ` +
-    `siempre con su forma. Las reglas se evalúan en el minuto del corte:</p>${tablaReglas(datos, colores)}`;
-  const contenido =
-    `<div class="cabeza-overlay"><p class="titulo-overlay">Cómo leer este reporte</p>` +
-    `<a class="cerrar" href="#" data-cerrar>Cerrar</a></div>` +
-    secciones.slice(0, 3).join("") +
-    prioridad +
-    secciones.slice(3).join("");
-  return caja(ZONA_LEER, contenido, "overlay lateral");
+  return `<ul class="reglas">${lineas.join("")}</ul>`;
 }
 
 /**
- * Filas de la tabla de control: Python, SQL, este reporte y DAX de cada cifra.
- * @param {object} datos - datos.json.
- * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string[]} una fila de tabla por cifra, en orden de código.
- */
-function filasControl(datos, colores) {
-  const deDbt = Object.fromEntries(datos.consultas.control.map((cifra) => [cifra.Codigo, cifra.Valor]));
-  const delPrototipo = Object.fromEntries(datos.cuadre.map((entrada) => [entrada.cifra, entrada]));
-  return Object.entries(datos.origen.totales)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([cifra, valor]) => {
-      // Cada cálculo se muestra con los decimales que fija el manifiesto para esa cifra.
-      const decimales = valor.includes(".") ? valor.split(".")[1].length : 0;
-      const sql = Number(deDbt[cifra]);
-      const prototipo = delPrototipo[cifra];
-      const cuadra = sql === Number(valor) && (prototipo === undefined || prototipo.cuadra);
-      const delReporte = prototipo ? formatear(Number(prototipo.obtenido), decimales) : "no se muestra";
-      return (
-        `<tr><td>${escapar(DESCRIPCIONES_CIFRA[cifra] ?? cifra)}</td><td class="num">${formatear(Number(valor), decimales)}</td>` +
-        `<td class="num">${formatear(sql, decimales)}</td><td class="num ${prototipo ? "" : "suave"}">${delReporte}</td>` +
-        `<td class="num suave">en R4</td>` +
-        `<td class="fuerte" style="color:${cuadra ? colores.tinta : colores.falla}">${cuadra ? "Cuadra" : "No cuadra"}</td></tr>`
-      );
-    });
-}
-
-/**
- * Dibuja el overlay «Origen y cifras de control», con los tres cálculos de cada cifra en dos tablas.
+ * Dibuja el overlay «¿Cómo leer?» de una página.
+ * @param {string} pagina - la clave de la página, p1 o p2.
  * @param {object} datos - datos.json.
  * @param {Record<string, string>} colores - colores de los tokens.
  * @returns {string} el marcado del overlay.
  */
-export function dibujarOrigen(datos, colores) {
-  const filas = filasControl(datos, colores);
-  const mitad = Math.ceil(filas.length / 2);
-  const cabeza =
-    "<thead><tr><th>Cifra</th><th>Python</th><th>SQL (dbt)</th><th>Este reporte</th><th>DAX</th><th>Estado</th></tr></thead>";
-  const tabla = (parte) => `<table>${cabeza}<tbody>${parte.join("")}</tbody></table>`;
-  const guion = GUION.map(([hora, texto]) => `<li><b>${hora}</b> ${escapar(texto)}</li>`).join("");
-  const contenido =
-    `<div class="cabeza-overlay"><p class="titulo-overlay">Origen y cifras de control</p>` +
-    `<a class="cerrar" href="#" data-cerrar>Cerrar</a></div>` +
-    `<div class="origen"><div class="origen-texto">` +
-    `<h3>De dónde sale cada cifra</h3><p>Minera Cuprandes es una mina ficticia. Sus datos salen de una simulación ` +
-    `de flota con semilla ${datos.origen.semilla}: dos corridas dan los mismos bytes. Los parámetros son supuestos ` +
-    `escritos, del orden de un tajo grande de cobre; ninguno viene de una mina real.</p>` +
-    `<h3>Guion del turno de referencia, 30/09 A</h3><ul>${guion}</ul>` +
-    `<h3>Modelo de tiempos</h3><p>Disponibilidad, uso y eficiencia siguen la guía de GMG «Marco normalizado de ` +
-    `clasificación del tiempo para equipos móviles en la minería a cielo abierto» (2020), en su versión oficial en ` +
-    `español.</p></div>` +
-    `<div class="origen-tabla"><h3>Cifras de control: tres cálculos que tienen que coincidir, sin tolerancia</h3>` +
-    `<div class="dos-tablas">${tabla(filas.slice(0, mitad))}${tabla(filas.slice(mitad))}</div></div></div>`;
-  return caja(ZONA_ORIGEN, contenido, "overlay modal");
+export function dibujarAyuda(pagina, datos, colores) {
+  const { entradas, cierre } = AYUDA[pagina];
+  const marcadores = entradas.map(({ x, y }, indice) =>
+    caja({ x, y, w: LADO_MARCADOR, h: LADO_MARCADOR }, String(indice + 1), "marcador sobre"),
+  );
+  const explicaciones = entradas.map(
+    ({ titulo, texto, reglas }, indice) =>
+      `<div class="entrada"><span class="marcador">${indice + 1}</span><div><h3>${escapar(titulo)}</h3>` +
+      `<p>${escapar(texto)}</p>${reglas ? listarReglas(datos.consultas.reglas, colores) : ""}</div></div>`,
+  );
+  const panel =
+    `<div class="cabeza-overlay"><h2>¿Cómo leer?</h2><a class="cerrar" href="#" data-cerrar>Cerrar</a></div>` +
+    explicaciones.join("") +
+    `<div class="entrada cierre"><div><h3>${escapar(cierre.titulo)}</h3><p>${escapar(cierre.texto)}</p></div></div>`;
+  return marcadores.join("") + caja(ZONA_AYUDA, panel, "overlay lateral");
 }

@@ -1,0 +1,10 @@
+{
+  "nivel": "operativo",
+  "marca": "cuprandes",
+  "direccion": {
+    "modo": "oscuro",
+    "superficie": "plana",
+    "radio": "recto",
+    "riel": "iconos"
+  }
+}

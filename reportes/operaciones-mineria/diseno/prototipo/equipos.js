@@ -1,57 +1,51 @@
-// Propósito : dibuja la página 2, equipos por desvío (dirección O3, lista de acción primero): cuatro cifras, la tabla
-//             de los 28 equipos contra su plan al corte, las toneladas por hora y los eventos del turno.
+// Propósito : dibuja la página 2, desvío por equipo: cuatro cifras, la tabla de los 28 equipos vs su plan al corte, y las
+//             toneladas por hora con los eventos del turno sobre el mismo eje de 12 horas.
 // Entradas  : datos.json (turno, cortes, equipos, equipos_hora, horas, acciones y eventos), los colores de los
 //             tokens y la fila del corte elegido.
-// Salidas   : el titular de hallazgo y el marcado del contenido, en coordenadas del lienzo de 1920x1080.
+// Salidas   : el titular y el marcado del contenido, en coordenadas del lienzo de 1920x1080.
 
+import { dibujarHoras } from "./horas.js";
 import {
   caja,
   colorPrioridad,
   conSigno,
+  conSignoCifra,
   escapar,
   filas,
   formatear,
+  formatearCifra,
   leyendaPrioridad,
   marcaPrioridad,
-  minutosAlCorte,
 } from "./comun.js";
 
-// Columnas de 4 de zonas.json para las cifras; la tabla ocupa dos tercios y los paneles, el tercio derecho.
-const COLUMNAS_CIFRAS = [48, 510, 972, 1434];
-const CIFRA = { y: 156, w: 438, h: 96 };
-const TABLA = { x: 48, y: 276, w: 1208, h: 756 };
-const ALTO_ENCABEZADO = 32;
+const COLUMNAS_CIFRAS = [136, 574, 1012, 1450];
+const CIFRA = { y: 128, w: 422, h: 104 };
+const TABLA = { x: 136, y: 248, w: 1112, h: 784 };
+const Y_ENCABEZADO = 50;
+const ALTO_ENCABEZADO = 30;
 const ALTO_FILA = 24;
-const PANEL_HORAS = { x: 1280, y: 276, w: 592, h: 340 };
-const PANEL_EVENTOS = { x: 1280, y: 640, w: 592, h: 392 };
 // Posición de cada columna de la tabla, relativa a su borde izquierdo.
 const COL = {
-  marca: 8,
-  regla: 32,
-  equipo: 70,
-  estado: 138,
-  lugar: 356,
-  desde: 524,
-  toneladas: { x: 584, w: 76 },
-  desvio: { x: 668, w: 76 },
-  barra: { x: 760, w: 180 },
-  ciclo: { x: 956, w: 84 },
-  linea: { x: 1064, w: 132, h: 18 },
+  marca: 16,
+  equipo: 44,
+  estado: 112,
+  lugar: 322,
+  desde: 484,
+  toneladas: { x: 532, w: 76 },
+  desvio: { x: 612, w: 76 },
+  barra: { x: 704, w: 164 },
+  ciclo: { x: 880, w: 84 },
+  linea: { x: 984, w: 112, h: 18 },
 };
 const LADO_MARCA_TABLA = 18;
 const ALTO_BARRA = 12;
-const GRAFICO_HORAS = { x: 56, y: 76, w: 496, h: 214 };
-const ANCHO_BARRA_HORA = 24;
-const ANCHO_PLAN_HORA = 34;
-const PASO_EJE_HORAS = 5000;
 const HORAS_DEL_TURNO = 12;
-const EQUIPOS_PARA_NOMBRAR = 3;
 
 /**
  * Cifra compacta de la fila superior.
  * @param {number} columna - índice de la columna, de 0 a 3.
- * @param {{etiqueta: string, cifra: string, unidad: string, lineas: Array<{texto: string, color: string}>}} cifra
- *   - textos y colores.
+ * @param {{etiqueta: string, cifra: string, unidad: string, lineas: Array<{texto: string, color: string}>}} cifra -
+ *   textos y colores.
  * @returns {string} la cifra posicionada.
  */
 function cifraCompacta(columna, cifra) {
@@ -76,41 +70,41 @@ function cifras(datos, corte, colores) {
   const media =
     corte.EsperaMediaUltimaHoraMin === null
       ? "sin ciclos en la última hora"
-      : `media última hora ${formatear(corte.EsperaMediaUltimaHoraMin, 1)} min`;
+      : `media última hora ${formatearCifra(corte.EsperaMediaUltimaHoraMin)} min`;
   const espera =
     corte.EsperaMayorMin === null
-      ? { cifra: "Sin cola", unidad: "", lugar: "ningún camión en cola al corte" }
-      : { cifra: formatear(corte.EsperaMayorMin, 1), unidad: "min", lugar: corte.LugarEsperaMayor };
+      ? { cifra: "Sin cola", unidad: "", lugar: "ningún camión al corte" }
+      : { cifra: formatearCifra(corte.EsperaMayorMin), unidad: "min", lugar: corte.LugarEsperaMayor };
   return (
     cifraCompacta(0, {
       etiqueta: "Toneladas al corte",
       cifra: formatear(corte.RealCorteT, 0),
       unidad: "t",
       lineas: [
-        { texto: `${conSigno(corte.DesvioT, 0)} t`, color: corte.DesvioT < 0 ? colores.aviso : colores.bien },
-        { texto: `${conSigno(corte.DesvioPct, 1)} % del plan al corte`, color: colores.tintaSuave },
+        { texto: `${conSigno(corte.DesvioT, 0)} t`, color: corte.DesvioT < 0 ? colores.principal : colores.tinta },
+        { texto: `${conSignoCifra(corte.DesvioPct)} % vs plan`, color: colores.tintaSuave },
       ],
     }) +
     cifraCompacta(1, {
-      etiqueta: "Disponibilidad física, camiones",
-      cifra: formatear(corte.DisponibilidadPct, 1),
+      etiqueta: "Disponibilidad física",
+      cifra: formatearCifra(corte.DisponibilidadPct),
       unidad: "%",
       lineas: [
-        { texto: `${formatear(corte.DisponibilidadMismaLetraPct, 1)} % en los`, color: colores.tintaSuave },
-        { texto: `otros turnos ${letra} al corte`, color: colores.tintaSuave },
+        { texto: `${formatearCifra(corte.DisponibilidadMismaLetraPct)} % en los`, color: colores.tintaSuave },
+        { texto: `otros turnos ${letra}`, color: colores.tintaSuave },
       ],
     }) +
     cifraCompacta(2, {
       etiqueta: "Uso de la disponibilidad",
-      cifra: formatear(corte.UsoPct, 1),
+      cifra: formatearCifra(corte.UsoPct),
       unidad: "%",
       lineas: [
-        { texto: `${formatear(corte.UsoMismaLetraPct, 1)} % en los otros ${letra}`, color: colores.tintaSuave },
-        { texto: `eficiencia ${formatear(corte.EficienciaPct, 1)} %`, color: colores.tintaSuave },
+        { texto: `${formatearCifra(corte.UsoMismaLetraPct)} % en los otros ${letra}`, color: colores.tintaSuave },
+        { texto: `eficiencia ${formatearCifra(corte.EficienciaPct)} %`, color: colores.tintaSuave },
       ],
     }) +
     cifraCompacta(3, {
-      etiqueta: "Espera en cola, la más larga",
+      etiqueta: "Espera más larga en cola",
       cifra: espera.cifra,
       unidad: espera.unidad,
       lineas: [
@@ -148,20 +142,19 @@ function lineaPorHora(toneladas, tope) {
  */
 function filaEquipo(equipo, escala, colores) {
   const conAccion = equipo.Prioridad !== null;
-  const colorBarra = conAccion ? colorPrioridad(equipo.Prioridad, colores) : colores.principal;
+  const colorBarra = conAccion ? colorPrioridad(equipo.Prioridad, colores) : colores.contexto;
   const medio = COL.barra.x + COL.barra.w / 2;
   const largo = equipo.DesvioT === null ? 0 : (Math.abs(equipo.DesvioT) / escala.desvioTope) * (COL.barra.w / 2 - 4);
   const barra =
     equipo.DesvioT === null
-      ? `<span class="abs suave" style="left:${COL.barra.x}px;width:${COL.barra.w}px;text-align:center">sin plan, en taller</span>`
+      ? `<span class="abs suave" style="left:${COL.barra.x}px;width:${COL.barra.w}px;text-align:center">sin plan</span>`
       : `<span class="abs" style="left:${equipo.DesvioT < 0 ? medio - largo : medio}px;top:6px;width:${Math.max(largo, 2)}px;height:${ALTO_BARRA}px;background:${colorBarra}"></span>`;
   const linea =
     `<svg class="abs" style="left:${COL.linea.x}px;top:3px;color:${colores.serieSecundaria}" width="${COL.linea.w}" ` +
     `height="${COL.linea.h}" aria-hidden="true">${lineaPorHora(escala.horas, escala.topes[equipo.Tipo])}</svg>`;
   const contenido =
     (conAccion
-      ? `<span class="abs" style="left:${COL.marca}px;top:3px">${marcaPrioridad(equipo.Prioridad, LADO_MARCA_TABLA, colores)}</span>` +
-        `<span class="abs fuerte" style="left:${COL.regla}px;color:${colorBarra}">${escapar(equipo.Reglas)}</span>`
+      ? `<span class="abs" style="left:${COL.marca}px;top:3px">${marcaPrioridad(equipo.Prioridad, LADO_MARCA_TABLA, colores)}</span>`
       : "") +
     `<span class="abs fuerte" style="left:${COL.equipo}px">${escapar(equipo.CodigoEquipo)}</span>` +
     `<span class="abs ${conAccion ? "" : "suave"}" style="left:${COL.estado}px">${escapar(equipo.Estado)}</span>` +
@@ -173,13 +166,13 @@ function filaEquipo(equipo, escala, colores) {
       ? ""
       : `<span class="abs eje-desvio" style="left:${medio}px;background:${colores.tintaSuave}"></span>`) +
     barra +
-    `<span class="abs num suave" style="left:${COL.ciclo.x}px;width:${COL.ciclo.w}px">${equipo.CicloMedioMin === null ? "" : `${formatear(equipo.CicloMedioMin, 1)} min`}</span>` +
+    `<span class="abs num suave" style="left:${COL.ciclo.x}px;width:${COL.ciclo.w}px">${equipo.CicloMedioMin === null ? "" : `${formatearCifra(equipo.CicloMedioMin)} min`}</span>` +
     linea;
   return caja({ x: 0, y: escala.y, w: TABLA.w, h: ALTO_FILA }, contenido, "fila-equipo");
 }
 
 /**
- * Tabla de los equipos ordenada por desvío contra su plan al corte; el que no tiene plan va al final.
+ * Tabla de los equipos ordenada por desvío vs su plan al corte; el que no tiene plan va al final.
  * @param {object} datos - datos.json.
  * @param {object} corte - fila de cortes.
  * @param {Record<string, string>} colores - colores de los tokens.
@@ -204,183 +197,56 @@ function tablaEquipos(datos, corte, colores) {
   }
   const desvioTope = Math.max(...equipos.map((equipo) => Math.abs(equipo.DesvioT ?? 0)), 1);
   const encabezado =
-    `<div class="abs encabezado-tabla" style="left:0;top:0;width:${TABLA.w}px;height:${ALTO_ENCABEZADO}px">` +
+    `<div class="abs encabezado-tabla" style="left:0;top:${Y_ENCABEZADO}px;width:${TABLA.w}px;height:${ALTO_ENCABEZADO}px">` +
     `<span class="abs" style="left:${COL.equipo}px">Equipo</span>` +
     `<span class="abs" style="left:${COL.estado}px">Estado al corte</span>` +
     `<span class="abs" style="left:${COL.lugar}px">Dónde</span>` +
     `<span class="abs" style="left:${COL.desde}px">Desde</span>` +
     `<span class="abs num" style="left:${COL.toneladas.x}px;width:${COL.toneladas.w}px">t al corte</span>` +
     `<span class="abs num" style="left:${COL.desvio.x}px;width:${COL.desvio.w}px">Desvío</span>` +
-    `<span class="abs" style="left:${COL.barra.x}px;width:${COL.barra.w}px;text-align:center">contra su plan al corte</span>` +
+    `<span class="abs" style="left:${COL.barra.x}px;width:${COL.barra.w}px;text-align:center">vs su plan al corte</span>` +
     `<span class="abs num" style="left:${COL.ciclo.x}px;width:${COL.ciclo.w}px">Ciclo medio</span>` +
-    `<span class="abs" style="left:${COL.linea.x}px">t por hora, 07:00 a 19:00</span></div>`;
+    `<span class="abs" style="left:${COL.linea.x}px">t por hora</span></div>`;
   const cuerpo = equipos
     .map((equipo, indice) =>
       filaEquipo(
         equipo,
-        { y: ALTO_ENCABEZADO + indice * ALTO_FILA, desvioTope, topes, horas: toneladasPorEquipo(equipo.IdEquipo) },
+        {
+          y: Y_ENCABEZADO + ALTO_ENCABEZADO + indice * ALTO_FILA,
+          desvioTope,
+          topes,
+          horas: toneladasPorEquipo(equipo.IdEquipo),
+        },
         colores,
       ),
     )
     .join("");
-  const yNota = ALTO_ENCABEZADO + equipos.length * ALTO_FILA + 14;
-  const nota =
-    `<div class="abs nota-tabla" style="left:0;top:${yNota}px;width:${TABLA.w}px">` +
-    `<p>Desvío en toneladas contra el plan al corte de cada equipo. Rojo y ámbar solo en las filas con acción; ` +
-    `ciclo medio de las vueltas completas antes del corte.</p>${leyendaPrioridad(16, colores)}</div>`;
-  return caja(TABLA, encabezado + cuerpo + nota, "tabla-equipos");
+  const cabeza =
+    `<div class="cabeza-panel"><h2>Desvío por equipo vs plan</h2>${leyendaPrioridad(16, colores)}</div>` +
+    `<p class="sub abs nota-tabla" data-prosa>Rojo y ámbar solo donde hay un aviso.</p>`;
+  return caja(TABLA, cabeza + encabezado + cuerpo, "panel tabla-equipos");
 }
 
 /**
- * Panel de toneladas por hora: el real de las horas cerradas y el plan de las 12 horas del turno.
- * @param {object} datos - datos.json.
- * @param {object} corte - fila de cortes.
- * @param {Record<string, string>} colores - colores de los tokens.
- * @returns {string} el panel posicionado.
- */
-function panelHoras(datos, corte, colores) {
-  const horas = datos.consultas.horas;
-  const cerradas = horas.filter((hora) => hora.IdHora <= corte.IdHora);
-  const maximo = Math.max(...horas.map((hora) => hora.PlanT), ...cerradas.map((hora) => hora.RealT));
-  const tope = Math.ceil(maximo / PASO_EJE_HORAS) * PASO_EJE_HORAS;
-  const { x: x0, y: y0, w, h } = GRAFICO_HORAS;
-  const paso = w / HORAS_DEL_TURNO;
-  const y = (toneladas) => y0 + h - (toneladas / tope) * h;
-  const centro = (hora) => x0 + (hora.IdHora - 0.5) * paso;
-  const ejes = [];
-  for (let valor = 0; valor <= tope; valor += PASO_EJE_HORAS) {
-    ejes.push(
-      `<line x1="${x0}" x2="${x0 + w}" y1="${y(valor)}" y2="${y(valor)}" stroke="${colores.borde}" stroke-width="1"/>` +
-        `<text x="${x0 - 8}" y="${y(valor) + 4}" text-anchor="end" font-size="12" fill="${colores.tintaSuave}">${formatear(valor, 0)}</text>`,
-    );
-  }
-  const barras = cerradas
-    .map(
-      (hora) =>
-        `<rect x="${centro(hora) - ANCHO_BARRA_HORA / 2}" y="${y(hora.RealT)}" width="${ANCHO_BARRA_HORA}" ` +
-        `height="${y(0) - y(hora.RealT)}" fill="${colores.principal}"><title>${hora.HoraInicio} a ${hora.HoraFin}: ` +
-        `${formatear(hora.RealT, 0)} t, plan ${formatear(hora.PlanT, 0)} t</title></rect>`,
-    )
-    .join("");
-  // El plan va encima de la barra, con un borde del color del panel que lo separa de la barra que lo cruza.
-  const planes = horas
-    .map((hora) =>
-      [
-        [colores.panel, 7],
-        [colores.serieSecundaria, 3],
-      ]
-        .map(
-          ([color, grosor]) =>
-            `<line x1="${centro(hora) - ANCHO_PLAN_HORA / 2}" x2="${centro(hora) + ANCHO_PLAN_HORA / 2}" ` +
-            `y1="${y(hora.PlanT)}" y2="${y(hora.PlanT)}" stroke="${color}" stroke-width="${grosor}"/>`,
-        )
-        .join(""),
-    )
-    .join("");
-  const rotulosHora = horas
-    .filter((hora) => hora.IdHora % 2 === 1)
-    .map(
-      (hora) =>
-        `<text x="${centro(hora)}" y="${y0 + h + 18}" text-anchor="middle" font-size="12" fill="${colores.tintaSuave}">${hora.HoraInicio}</text>`,
-    )
-    .join("");
-  const ultima = cerradas[cerradas.length - 1];
-  const rotuloUltima =
-    `<text x="${centro(ultima)}" y="${y(Math.max(ultima.RealT, ultima.PlanT)) - 8}" text-anchor="middle" font-size="13" ` +
-    `font-weight="600" fill="${colores.tinta}">${formatear(ultima.RealT, 0)}</text>`;
-  const leyenda =
-    `<div class="leyenda-grafico"><span><i style="background:${colores.principal}"></i>Real de cada hora cerrada</span>` +
-    `<span><i class="raya" style="background:${colores.serieSecundaria}"></i>Plan de la hora</span></div>`;
-  const svg =
-    `<svg class="abs" style="left:0;top:0" width="${PANEL_HORAS.w}" height="${PANEL_HORAS.h}" role="img" ` +
-    `aria-label="Toneladas por hora contra el plan horario">${ejes.join("")}${barras}${planes}${rotuloUltima}${rotulosHora}</svg>`;
-  return caja(
-    PANEL_HORAS,
-    `${svg}<p class="abs titulo-panel">Toneladas por hora contra el plan horario</p>${leyenda}`,
-    "panel panel-horas",
-  );
-}
-
-/**
- * Texto de un evento del turno, con lo que se sabía a la hora de corte.
- * @param {object} evento - fila de eventos.
- * @param {number} minutoCorte - minutos del turno al corte.
- * @returns {{hora: string, texto: string, enCurso: boolean}} la fila de la lista.
- */
-function textoEvento(evento, minutoCorte) {
-  const sujeto =
-    evento.Equipos > EQUIPOS_PARA_NOMBRAR
-      ? `${evento.Causa}: ${evento.Equipos} equipos`
-      : `${evento.CodigosEquipo}: ${evento.Causa.toLowerCase()}`;
-  // Un evento sin cerrar al corte no muestra su fin real, que todavía no se sabe; el programado, su fin previsto.
-  if (evento.MinutoFin <= minutoCorte) {
-    return {
-      hora: evento.HoraInicio,
-      texto: `${sujeto}, ${evento.MinutoFin - evento.MinutoInicio} min`,
-      enCurso: false,
-    };
-  }
-  const estado =
-    evento.HoraFinPrevisto === null
-      ? `en curso hace ${minutoCorte - evento.MinutoInicio} min`
-      : `hasta las ${evento.HoraFinPrevisto}`;
-  return { hora: evento.HoraInicio, texto: `${sujeto}, ${estado}`, enCurso: true };
-}
-
-/**
- * Panel de eventos del turno hasta el corte: el inicio y las paradas fuera del ciclo.
- * @param {object} datos - datos.json.
- * @param {object} corte - fila de cortes.
- * @returns {string} el panel posicionado.
- */
-function panelEventos(datos, corte) {
-  const turno = datos.consultas.turno[0];
-  const minutoCorte = minutosAlCorte(corte);
-  const eventos = datos.consultas.eventos
-    .filter((evento) => evento.MinutoInicio < minutoCorte)
-    .sort((a, b) => a.MinutoInicio - b.MinutoInicio || a.Causa.localeCompare(b.Causa))
-    .map((evento) => textoEvento(evento, minutoCorte));
-  const lista = [
-    {
-      hora: turno.HoraInicio,
-      texto: `Inicio del turno ${turno.Letra}, flota de ${turno.Palas} palas y ${turno.Camiones} camiones`,
-      enCurso: false,
-    },
-    ...eventos,
-  ]
-    .map(
-      (evento) =>
-        `<div class="fila-evento ${evento.enCurso ? "" : "suave"}"><span class="hora-evento">${evento.hora}</span>` +
-        `<span>${escapar(evento.texto)}</span></div>`,
-    )
-    .join("");
-  return caja(
-    PANEL_EVENTOS,
-    `<p class="titulo-panel">Eventos del turno hasta las ${corte.HoraCorte}</p><div class="lista-eventos">${lista}</div>`,
-    "panel panel-eventos",
-  );
-}
-
-/**
- * Titular de hallazgo de la página 2: cuántos equipos piden acción y cuál lleva el mayor desvío.
+ * Titular de la página 2: cuántos camiones van bajo su plan y cuál es el más atrasado.
  * @param {object} datos - datos.json.
  * @param {object} corte - fila de cortes.
  * @returns {string} el titular.
  */
 function titularEquipos(datos, corte) {
-  const conAccion = new Set(filas(datos, "acciones", "IdHora", corte.IdHora).map((accion) => accion.IdEquipo)).size;
-  const mayor = filas(datos, "equipos", "IdHora", corte.IdHora)
-    .filter((equipo) => equipo.DesvioT !== null)
-    .reduce((menor, equipo) => (equipo.DesvioT < menor.DesvioT ? equipo : menor));
-  const desvio =
-    mayor.DesvioT < 0
-      ? `el mayor desvío es de ${mayor.CodigoEquipo}, ${formatear(-mayor.DesvioT, 0)} t bajo su plan al corte`
-      : `todos van sobre su plan al corte; el más justo es ${mayor.CodigoEquipo}`;
-  if (conAccion === 0) {
-    return `Ningún equipo pide acción a las ${corte.HoraCorte}; ${desvio}`;
+  const camiones = filas(datos, "equipos", "IdHora", corte.IdHora)
+    .filter((equipo) => equipo.Tipo !== "Pala" && equipo.DesvioT !== null)
+    .sort((a, b) => a.DesvioT - b.DesvioT || a.CodigoEquipo.localeCompare(b.CodigoEquipo));
+  const [total, bajo] = [camiones.length, camiones.filter((camion) => camion.DesvioT < 0).length];
+  if (bajo === 0) {
+    return `Los ${total} camiones con plan van en su plan o sobre él`;
   }
-  const sujeto = conAccion === 1 ? "1 equipo pide" : `${conAccion} equipos piden`;
-  return `${sujeto} acción a las ${corte.HoraCorte}; ${desvio}`;
+  const falta = `${formatear(-camiones[0].DesvioT, 0)} t`;
+  if (bajo === 1) {
+    return `Solo 1 de ${total} camiones va bajo su plan: ${camiones[0].CodigoEquipo}, con ${falta}`;
+  }
+  const sujeto = bajo === total ? `Los ${bajo}` : `${bajo} de ${total}`;
+  return `${sujeto} camiones van bajo su plan y el más atrasado es ${camiones[0].CodigoEquipo}, con ${falta}`;
 }
 
 /**
@@ -394,9 +260,6 @@ export function dibujarEquipos(datos, colores, corte) {
   return {
     titular: titularEquipos(datos, corte),
     contenido:
-      cifras(datos, corte, colores) +
-      tablaEquipos(datos, corte, colores) +
-      panelHoras(datos, corte, colores) +
-      panelEventos(datos, corte),
+      cifras(datos, corte, colores) + tablaEquipos(datos, corte, colores) + dibujarHoras(datos, corte, colores),
   };
 }
