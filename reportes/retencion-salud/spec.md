@@ -1,6 +1,6 @@
 # Spec V5: Retención del personal de enfermería del Hospital Arvenia
 
-Estado: **por firmar** (2026-12-25). Es el bloque 1 de 9. El siguiente es el origen de datos, que congela los valores que aquí van
+Estado: **firmada por Jurgen** (2026-12-25). Es el bloque 1 de 9. El siguiente es el origen de datos, que congela los valores que aquí van
 con rango. Nada de lo que sigue está construido, salvo la [marca](../../diseno/marcas/arvenia/marca.json).
 
 ## 1. Problema y alcance
