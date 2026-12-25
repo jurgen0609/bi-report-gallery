@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_kpi_ritmo",
+  "name": "p1_kpi_protagonista",
   "position": {
-    "x": 664,
-    "y": 156,
-    "z": 1020,
-    "height": 232,
-    "width": 592,
-    "tabOrder": 1020
+    "x": 136,
+    "y": 128,
+    "z": 1010,
+    "height": 200,
+    "width": 1736,
+    "tabOrder": 1010
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta Ritmo"
+                  "Property": "HTML Protagonista"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta Ritmo",
-              "nativeQueryRef": "HTML Tarjeta Ritmo"
+              "queryRef": "Medidas.HTML Protagonista",
+              "nativeQueryRef": "HTML Protagonista"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Ritmo'"
+                  "Value": "'KPI Turno'"
                 }
               }
             }

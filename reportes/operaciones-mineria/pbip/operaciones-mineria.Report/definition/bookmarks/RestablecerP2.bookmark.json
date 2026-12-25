@@ -81,6 +81,27 @@
               }
             }
           },
+          "p2_btn_marca1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_btn_marca2": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_btn_marca3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
           "p2_pnl_leer": {
             "singleVisual": {
               "display": {

@@ -6,6 +6,11 @@
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "p1_btn_velo_leer",
+      "p1_btn_marca1",
+      "p1_btn_marca2",
+      "p1_btn_marca3",
+      "p1_btn_marca4",
+      "p1_btn_marca5",
       "p1_pnl_leer",
       "p1_btn_cerrar_leer"
     ],
@@ -18,6 +23,41 @@
       "p1turno": {
         "visualContainers": {
           "p1_btn_velo_leer": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_btn_marca1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_btn_marca2": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_btn_marca3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_btn_marca4": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p1_btn_marca5": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"

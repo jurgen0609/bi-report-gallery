@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_kpi_toneladas",
+  "name": "p1_grf_palas",
   "position": {
-    "x": 48,
-    "y": 156,
-    "z": 1010,
-    "height": 232,
-    "width": 592,
-    "tabOrder": 1010
+    "x": 136,
+    "y": 344,
+    "z": 1020,
+    "height": 356,
+    "width": 1736,
+    "tabOrder": 1020
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta Toneladas"
+                  "Property": "HTML Palas"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta Toneladas",
-              "nativeQueryRef": "HTML Tarjeta Toneladas"
+              "queryRef": "Medidas.HTML Palas",
+              "nativeQueryRef": "HTML Palas"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Toneladas corte'"
+                  "Value": "'GRF Variacion pala'"
                 }
               }
             }

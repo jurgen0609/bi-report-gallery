@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_pnl_leer",
   "position": {
-    "x": 1300,
+    "x": 1480,
     "y": 0,
-    "z": 40002,
-    "height": 996,
-    "width": 620,
-    "tabOrder": 40002
+    "z": 40020,
+    "height": 1080,
+    "width": 440,
+    "tabOrder": 40020
   },
   "parentGroupName": "p2_grp_leer",
   "visual": {
@@ -24,11 +24,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Ayuda Como Leer"
+                  "Property": "HTML Ayuda Equipos"
                 }
               },
-              "queryRef": "Medidas.HTML Ayuda Como Leer",
-              "nativeQueryRef": "HTML Ayuda Como Leer"
+              "queryRef": "Medidas.HTML Ayuda Equipos",
+              "nativeQueryRef": "HTML Ayuda Equipos"
             }
           ]
         }

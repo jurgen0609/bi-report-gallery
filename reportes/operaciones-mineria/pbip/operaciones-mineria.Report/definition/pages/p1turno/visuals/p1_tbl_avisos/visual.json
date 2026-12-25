@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "p1_grf_barra",
+  "name": "p1_tbl_avisos",
   "position": {
-    "x": 48,
-    "y": 412,
-    "z": 1040,
-    "height": 132,
-    "width": 1824,
-    "tabOrder": 1040
+    "x": 136,
+    "y": 716,
+    "z": 1030,
+    "height": 316,
+    "width": 1128,
+    "tabOrder": 1030
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Barra Turno"
+                  "Property": "HTML Avisos"
                 }
               },
-              "queryRef": "Medidas.HTML Barra Turno",
-              "nativeQueryRef": "HTML Barra Turno"
+              "queryRef": "Medidas.HTML Avisos",
+              "nativeQueryRef": "HTML Avisos"
             }
           ]
         }
@@ -133,7 +133,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'GRF Barra turno'"
+                  "Value": "'TBL Avisos'"
                 }
               }
             }

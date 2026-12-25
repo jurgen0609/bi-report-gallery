@@ -6,6 +6,9 @@
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "p2_btn_velo_leer",
+      "p2_btn_marca1",
+      "p2_btn_marca2",
+      "p2_btn_marca3",
       "p2_pnl_leer",
       "p2_btn_cerrar_leer"
     ],
@@ -18,6 +21,15 @@
       "p2equipos": {
         "visualContainers": {
           "p2_btn_velo_leer": {
+            "singleVisual": {}
+          },
+          "p2_btn_marca1": {
+            "singleVisual": {}
+          },
+          "p2_btn_marca2": {
+            "singleVisual": {}
+          },
+          "p2_btn_marca3": {
             "singleVisual": {}
           },
           "p2_pnl_leer": {
