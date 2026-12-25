@@ -1809,7 +1809,7 @@ table Medidas
 				    "<div style='position:absolute;left:1332px;top:18px;white-space:nowrap;margin:0;font-size:20px;font-weight:600;line-height:28px'>" & IF( _Cerrado, "Mejor hora", "Ritmo requerido" ) & "</div>"
 				        & "<div style='position:absolute;left:1332px;top:46px;white-space:nowrap;margin:0;font-size:80px;font-weight:700;line-height:88px;letter-spacing:-0.025em;font-variant-numeric:tabular-nums'>" & IF( _Cerrado, _MejorTexto, FORMAT( MAX( COALESCE( [Ritmo Requerido], 0 ), 0 ), "#,0", [PA Locale] ) ) & "<span style='margin-left:10px;font-size:30px;line-height:1;font-weight:400;letter-spacing:0;color:" & [CO Marca Tinta] & "'>" & IF( _Cerrado, "t", "t/h" ) & "</span>" & "</div>"
 				        & "<div style='position:absolute;left:1332px;top:134px;white-space:nowrap;margin:0;font-size:20px;line-height:26px'>" & IF( _Cerrado, _Tramo, "Mejor hora: " & _MejorTexto & " t, " & _Tramo ) & "</div>"
-				        & "<div style='position:absolute;left:1332px;top:160px;white-space:nowrap;margin:0;font-size:20px;line-height:26px'>" & IF( _Cerrado, "Turno cerrado", "Faltan " & FORMAT( MAX( _PlanTurno - _Real, 0 ), "#,0", [PA Locale] ) & " t en " & _Restantes & " h" ) & "</div>"
+				        & "<div style='position:absolute;left:1332px;top:160px;white-space:nowrap;margin:0;font-size:20px;line-height:26px'>" & IF( _Cerrado, "Turno cerrado", IF( _Real >= _PlanTurno, "El plan del turno ya se cumplió", "Faltan " & FORMAT( _PlanTurno - _Real, "#,0", [PA Locale] ) & " t en " & _Restantes & " h" ) ) & "</div>"
 				
 				VAR _Html =
 				    "<div style='position:relative;overflow:hidden;width:1736px;height:200px;font-family:Segoe UI;background:"
