@@ -14,7 +14,7 @@
 <g transform="translate(31 215) scale(1.0833333333333333)"><path fill="none" stroke="#17110E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 7h11v9H2zM13 10h4.5L21 13.5V16h-8M6 19a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 6 19M17 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6"/></g>
 <text x="44" y="258" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#17110E">Equipos</text>
 <text x="136" y="40" text-anchor="start" font-family="Segoe UI Semibold" font-size="24" font-weight="600" fill="#F3EDEA">Desvío por equipo</text>
-<text x="136" y="61" text-anchor="start" font-family="Segoe UI" font-size="13" font-weight="400" fill="#B9AFA9">Carguío y acarreo de Cuprandes</text>
+<text x="136" y="61" text-anchor="start" font-family="Segoe UI" font-size="13" font-weight="400" fill="#B9AFA9">Producción de mina, Cuprandes</text>
 <rect x="374.3" y="18" width="1" height="46" fill="#7B736E"/>
 <text x="136" y="100.9" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#B9AFA9">Turno</text>
 <rect x="186" y="111" width="150" height="1" fill="#7B736E"/>

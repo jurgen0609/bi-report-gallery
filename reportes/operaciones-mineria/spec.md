@@ -480,9 +480,9 @@ sigue en 12,804 de 12,804.
 selección y con `29/09 B` a las 22:00, y sus 45 filas dicen «Cuadra». Las alternativas descartadas del selector están en
 el [ADR 0015](../../docs/adr/0015-selector-en-panel-y-navegacion-propia.md).
 
-## 19. Enmienda 5 (propuesta, 2026-12-24)
+## 19. Enmienda 5 (firmada, 2026-12-24)
 
-Rediseño con la marca de Cuprandes y el estándar de la vitrina. **Por firmar.** No cambia ninguna definición de cálculo,
+Rediseño con la marca de Cuprandes y el estándar de la vitrina. **Firmada por Jurgen.** No cambia ninguna definición de cálculo,
 cifra de control, regla de acción ni umbral.
 
 **Qué cambia**
@@ -496,6 +496,9 @@ cifra de control, regla de acción ni umbral.
 - **Horas y eventos comparten eje** ([ADR 0030](../../docs/adr/0030-horas-y-eventos-en-un-eje.md)). El texto dice que un
   evento coincide con horas bajo el plan, nunca que las causó.
 - **Navegación en el riel** en lugar de pestañas, y dos filtros bajo la cabecera, Turno y Corte.
+- **Nombre y vocabulario llanos.** «Carguío y acarreo» pasa a «Producción de mina, Cuprandes» y el estado «Acarreo» se
+  muestra como «Viaje cargado». Son términos correctos en operaciones, pero no todo lector los conoce. El modelo, sus
+  datos y sus reglas conservan los nombres.
 - **Sale el overlay «Origen y cifras de control».** El cuadre sigue en las pruebas y en el README.
 
 El detalle por bloque está en el [wireframe](diseno/wireframe.md), sección «Rediseño R8».

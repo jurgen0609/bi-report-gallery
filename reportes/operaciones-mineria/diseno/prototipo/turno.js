@@ -237,7 +237,7 @@ function quePasa(accion) {
     A1: () => `Detenido sin causa hace ${minutos} min, en ${accion.Lugar}`,
     A2: () => `${accion.Camiones} camiones en cola, y el que más espera lleva ${minutos} min`,
     A3: () =>
-      `Acarreo ${formatearCifra(accion.DesvioAcarreoPct)} % más lento que los ` +
+      `Viaje cargado ${formatearCifra(accion.DesvioAcarreoPct)} % más lento que los ` +
       `${formatearMinutos(accion.AcarreoEstandarMin)} min estándar de ${accion.Rampa}`,
     A4: () => `${accion.Estado} hasta las ${accion.HoraFinPrevisto}, faltan ${minutos} min`,
   };

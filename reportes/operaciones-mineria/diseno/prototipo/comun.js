@@ -12,6 +12,8 @@ const DESDE_SIN_DECIMALES = 100;
 const CAJA_CAMION = { w: 44, h: 28 };
 // Forma de cada prioridad, para no depender del color (spec, sección 5).
 const FORMAS = { 1: "cuadrado", 2: "circulo", 3: "triangulo" };
+// Estados que en pantalla llevan otro nombre: «acarreo» es un término de operaciones que no todo lector conoce.
+const ESTADOS_EN_PANTALLA = { Acarreo: "Viaje cargado" };
 
 /**
  * Lee los colores del modo oscuro de un archivo de tokens DTCG.
@@ -167,6 +169,15 @@ export function marcaPrioridad(prioridad, lado, colores) {
     // El fondo no se pinta en un texto SVG: declara el color de la figura, para medir el contraste sobre ella.
     `fill="${colores.lienzo}" style="background-color:${color}">${prioridad}</text></svg>`
   );
+}
+
+/**
+ * Nombre con que se muestra el estado de un equipo.
+ * @param {string} estado - estado del modelo.
+ * @returns {string} el nombre en pantalla.
+ */
+export function nombrarEstado(estado) {
+  return ESTADOS_EN_PANTALLA[estado] ?? estado;
 }
 
 /**

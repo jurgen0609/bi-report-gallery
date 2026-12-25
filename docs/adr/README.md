@@ -35,4 +35,4 @@ agrega un ADR que la reemplaza.
 | [0027](0027-superficie-plana-y-riel-compacto.md) | Un reporte puede ir sobre un solo plano y con el riel compacto | Rediseño visual, V4 R3b | 2026-12-14 | aceptada |
 | [0028](0028-la-accion-lleva-tamano-y-responsable.md) | La acción lleva tamaño y responsable, y el foco se elige por tamaño | V1 Finanzas, R8 | 2026-12-21 | aceptada |
 | [0029](0029-la-explicacion-sigue-al-medio.md) | La explicación sigue al medio, y el reverso es un detalle para el mouse | V1 Finanzas, R8 | 2026-12-21 | aceptada |
-| [0030](0030-horas-y-eventos-en-un-eje.md) | Las toneladas por hora y los eventos comparten un eje | V2 Operaciones, R8 | 2026-12-24 | propuesta |
+| [0030](0030-horas-y-eventos-en-un-eje.md) | Las toneladas por hora y los eventos comparten un eje | V2 Operaciones, R8 | 2026-12-24 | aceptada |

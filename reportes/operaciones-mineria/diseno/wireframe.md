@@ -6,8 +6,8 @@ la [spec](../spec.md) y cada KPI de la sección 5 tiene una casa. Las cifras de 
 tolerancia con el manifiesto del generador (28 de 28 cifras de control que muestra). Lo que la firma cambió de la
 spec está en su enmienda 3 (sección 17).
 
-El rediseño con la marca de Cuprandes está al final, en «Rediseño R8». Es una **propuesta por firmar**: hasta la firma, el
-reporte publicado sigue las secciones de abajo.
+El rediseño con la marca de Cuprandes está al final, en «Rediseño R8», **firmado por Jurgen el 2026-12-24**. Hasta la
+reconstrucción, el reporte publicado sigue las secciones de abajo.
 
 ## Lienzo y chrome comunes
 
@@ -152,7 +152,7 @@ Una sola convención en textos, tablas, gráficos y tooltips:
 - **El tooltip de detalle de equipo** que dejaba abierto la sección 13 de la spec no entra: la tabla de la página 2
   ya da estado, lugar, ciclo y la línea de toneladas por hora de cada equipo.
 
-## Rediseño R8 (propuesta, 2026-12-24)
+## Rediseño R8 (firmado por Jurgen el 2026-12-24)
 
 Mismos datos, medidas, reglas de aviso y umbrales. Cambian la marca, la composición y los textos. El prototipo es
 [prototipo.html](prototipo.html) y su marco (tokens y chrome) está en [propuesta/](propuesta/). Lo lee el supervisor de
@@ -162,6 +162,9 @@ turno en la sala de control, a unos 4 m: en la página 1 las cifras principales 
 leer?». Debajo, Turno, Corte y la línea de contexto «Toneladas métricas secas vs plan al corte». El pie lleva la página y
 la fecha de la información. Superficie plana, en oscuro, con el cobre como único acento. El ámbar y el rojo quedan para los
 avisos, siempre con su forma.
+
+**Vocabulario.** El reporte se llama «Producción de mina, Cuprandes», y el estado «Acarreo» se muestra como «Viaje
+cargado». El dato de origen conserva su nombre: solo cambia el texto en pantalla.
 
 ### Página 1. Turno en curso
 

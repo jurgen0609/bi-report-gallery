@@ -16,6 +16,7 @@ import {
   formatearCifra,
   leyendaPrioridad,
   marcaPrioridad,
+  nombrarEstado,
 } from "./comun.js";
 
 const COLUMNAS_CIFRAS = [136, 574, 1012, 1450];
@@ -157,7 +158,7 @@ function filaEquipo(equipo, escala, colores) {
       ? `<span class="abs" style="left:${COL.marca}px;top:3px">${marcaPrioridad(equipo.Prioridad, LADO_MARCA_TABLA, colores)}</span>`
       : "") +
     `<span class="abs fuerte" style="left:${COL.equipo}px">${escapar(equipo.CodigoEquipo)}</span>` +
-    `<span class="abs ${conAccion ? "" : "suave"}" style="left:${COL.estado}px">${escapar(equipo.Estado)}</span>` +
+    `<span class="abs ${conAccion ? "" : "suave"}" style="left:${COL.estado}px">${escapar(nombrarEstado(equipo.Estado))}</span>` +
     `<span class="abs suave" style="left:${COL.lugar}px">${escapar(equipo.Lugar)}</span>` +
     `<span class="abs suave" style="left:${COL.desde}px">${equipo.HoraInicioEstado}</span>` +
     `<span class="abs num" style="left:${COL.toneladas.x}px;width:${COL.toneladas.w}px">${formatear(equipo.ToneladasCorteT, 0)}</span>` +

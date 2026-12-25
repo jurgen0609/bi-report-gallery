@@ -1,6 +1,6 @@
 # ADR 0030: las toneladas por hora y los eventos comparten un eje
 
-- Estado: propuesta
+- Estado: aceptada
 - Fecha: 2026-12-24
 - Tramo: V2 Operaciones, R8
 
