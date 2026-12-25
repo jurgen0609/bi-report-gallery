@@ -1,6 +1,6 @@
 // Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, contexto, turno, hora de corte y
 //             botones), dibuja la página pedida en el corte elegido y abre «¿Cómo leer?».
-// Entradas  : prototipo/datos.json, y los tokens y el chrome de propuesta/.
+// Entradas  : prototipo/datos.json, y tokens.json y el chrome de chrome/.
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?corte=8 a ?corte=19, ?ayuda=leer,
 //             y ?captura=1 para el render sin escala.
 
@@ -11,13 +11,13 @@ import { dibujarTurno } from "./turno.js";
 
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "propuesta/tokens.json",
-  zonas: "propuesta/chrome/salida/zonas.json",
+  tokens: "tokens.json",
+  zonas: "chrome/salida/zonas.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
 const PAGINAS = {
-  p1: { indice: 0, svg: "propuesta/chrome/salida/svg/p1.svg", dibujar: dibujarTurno },
-  p2: { indice: 1, svg: "propuesta/chrome/salida/svg/p2.svg", dibujar: dibujarEquipos },
+  p1: { indice: 0, svg: "chrome/salida/svg/p1.svg", dibujar: dibujarTurno },
+  p2: { indice: 1, svg: "chrome/salida/svg/p2.svg", dibujar: dibujarEquipos },
 };
 // Hora de corte con que abre el reporte (spec, sección 6).
 const CORTE_POR_DEFECTO = "14:00";

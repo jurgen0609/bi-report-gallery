@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_btn_selector",
   "position": {
-    "x": 1512,
-    "y": 10,
+    "x": 136,
+    "y": 80,
     "z": 38030,
-    "height": 64,
-    "width": 360,
+    "height": 32,
+    "width": 409.5,
     "tabOrder": 38030
   },
   "visual": {

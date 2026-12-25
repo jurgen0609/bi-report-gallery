@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_seg_corte",
   "position": {
-    "x": 1524,
-    "y": 168,
+    "x": 198,
+    "y": 204,
     "z": 42003,
     "height": 516,
     "width": 336,

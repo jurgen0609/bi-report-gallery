@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
-  "displayName": "Como leer Turno, abrir",
+  "displayName": "Como leer Turno en curso, abrir",
   "name": "ComoLeerAbrirP1",
   "options": {
     "applyOnlyToTargetVisuals": true,
