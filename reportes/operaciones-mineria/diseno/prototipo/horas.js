@@ -13,9 +13,11 @@ const Y_HORAS = TONELADAS.y + TONELADAS.h + 22;
 const EVENTOS = { y: 424, h: 340, altoMaximo: 58, barra: 10, rotulo: 13 };
 const RADIO = 6;
 const LETRA_BRECHA = 13;
-// Un evento con más equipos que estos detiene a la mina y se marca con una franja sobre las dos partes.
+// Un evento con más equipos que estos detiene a la mina y se marca con una franja sobre las dos partes. Al corte, las
+// paradas abiertas de una misma causa e inicio son un solo evento: todavía no se sabe cuál termina antes.
 const EQUIPOS_PARA_NOMBRAR = 3;
 const ANCHO_LETRA = 7;
+const MINUTOS_DEL_DIA = 1440;
 const CAUSAS_CORTAS = { "Mantenimiento programado": "Mantenimiento" };
 
 /**
@@ -28,25 +30,71 @@ function xMinuto(minuto) {
 }
 
 /**
+ * Minuto del turno en que se espera que termine una parada abierta, con tope en el fin del turno.
+ * @param {object} evento - una fila de eventos con «HoraFinPrevisto».
+ * @returns {number} los minutos desde el inicio del turno.
+ */
+function minutoPrevisto(evento) {
+  const [previsto, inicio] = [evento.HoraFinPrevisto, evento.HoraInicio].map(
+    (hora) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3)),
+  );
+  // El turno de noche cruza la medianoche: la duración se cuenta dentro de un día.
+  const duracion = (previsto - inicio + MINUTOS_DEL_DIA) % MINUTOS_DEL_DIA;
+  return Math.min(EJE.minutos, evento.MinutoInicio + duracion);
+}
+
+/**
+ * Los equipos de una parada, por sus códigos o, si son muchos, por cuántos son.
+ * @param {number} equipos - cuántos equipos.
+ * @param {string} codigos - sus códigos separados por coma.
+ * @returns {string} el texto.
+ */
+function nombrarEquipos(equipos, codigos) {
+  return equipos > EQUIPOS_PARA_NOMBRAR ? `${equipos} equipos` : codigos;
+}
+
+/**
+ * Suma a un evento abierto otra parada de la misma causa e inicio.
+ * @param {object} evento - el evento al corte, que se modifica.
+ * @param {object} parada - la parada que se suma.
+ */
+function unirParada(evento, parada) {
+  const previstos = [evento.previsto, parada.previsto].filter((minuto) => minuto !== null);
+  evento.previsto = previstos.length ? Math.min(...previstos) : null;
+  evento.Equipos += parada.Equipos;
+  evento.CodigosEquipo = `${evento.CodigosEquipo}, ${parada.CodigosEquipo}`.split(", ").sort().join(", ");
+}
+
+/**
  * Los eventos que ya empezaron al corte, sin mostrar un fin que todavía no se sabe.
  * @param {object} datos - datos.json.
  * @param {number} minutoCorte - minutos del turno al corte.
- * @returns {object[]} los eventos con «hasta», «enCurso» y «previsto».
+ * @returns {object[]} los eventos con «hasta», «enCurso», «previsto» y «quien», por inicio y causa.
  */
 function eventosAlCorte(datos, minutoCorte) {
-  return datos.consultas.eventos
-    .filter((evento) => evento.MinutoInicio < minutoCorte)
+  const eventos = [];
+  const abiertos = new Map();
+  for (const parada of datos.consultas.eventos.filter((candidata) => candidata.MinutoInicio < minutoCorte)) {
+    const enCurso = parada.MinutoFin > minutoCorte;
+    const evento = {
+      ...parada,
+      enCurso,
+      hasta: enCurso ? minutoCorte : parada.MinutoFin,
+      previsto: enCurso && parada.HoraFinPrevisto !== null ? minutoPrevisto(parada) : null,
+    };
+    const clave = `${parada.Causa}|${parada.MinutoInicio}`;
+    if (enCurso && abiertos.has(clave)) {
+      unirParada(abiertos.get(clave), evento);
+      continue;
+    }
+    if (enCurso) {
+      abiertos.set(clave, evento);
+    }
+    eventos.push(evento);
+  }
+  return eventos
     .sort((a, b) => a.MinutoInicio - b.MinutoInicio || a.Causa.localeCompare(b.Causa))
-    .map((evento) => {
-      const enCurso = evento.MinutoFin > minutoCorte;
-      return {
-        ...evento,
-        enCurso,
-        hasta: enCurso ? minutoCorte : evento.MinutoFin,
-        previsto: enCurso && evento.HoraFinPrevisto !== null ? evento.MinutoFin : null,
-        quien: evento.Equipos > EQUIPOS_PARA_NOMBRAR ? `${evento.Equipos} equipos` : evento.CodigosEquipo,
-      };
-    });
+    .map((evento) => ({ ...evento, quien: nombrarEquipos(evento.Equipos, evento.CodigosEquipo) }));
 }
 
 /**
@@ -151,30 +199,46 @@ function ubicarRotulo(texto, desde, xCorte) {
 }
 
 /**
- * Las barras de una causa y el rótulo del evento, si es el único de su fila o si sigue en curso.
+ * Las barras de un evento, con su tooltip.
  * @param {object} evento - un evento al corte.
- * @param {{y: number, esUnico: boolean, xCorte: number}} fila - su fila en la línea de tiempo.
+ * @param {{y: number, rotulo: string}} fila - su fila en la línea de tiempo y, si es suyo, el rótulo.
  * @param {Record<string, string>} colores - colores de los tokens.
  * @returns {string} el marcado SVG.
  */
-function barraEvento(evento, { y, esUnico, xCorte }, colores) {
+function barraEvento(evento, { y, rotulo }, colores) {
   const [desde, hasta] = [xMinuto(evento.MinutoInicio), xMinuto(evento.hasta)];
   const color = evento.Equipos > EQUIPOS_PARA_NOMBRAR ? colores.principal : colores.tintaSuave;
   const barra = (x, ancho, relleno) =>
     `<rect x="${x}" y="${y + EVENTOS.rotulo + 6}" width="${Math.max(ancho, 3)}" height="${EVENTOS.barra}" fill="${relleno}"/>`;
   const previsto = evento.previsto === null ? "" : barra(hasta, xMinuto(evento.previsto) - hasta, colores.contexto);
-  const texto = evento.enCurso ? `${evento.quien}, en curso` : evento.quien;
-  const lugar = ubicarRotulo(texto, desde, xCorte);
-  const rotulo =
-    esUnico || evento.enCurso
-      ? `<text x="${lugar.x}" y="${y + EVENTOS.rotulo}" text-anchor="${lugar.ancla}" ` +
-        `font-size="14" fill="${colores.tinta}">${escapar(texto)}</text>`
-      : "";
   const minutos = evento.hasta - evento.MinutoInicio;
   return (
     `<g class="evento"><title>${escapar(evento.Causa)}, ${escapar(evento.quien)}: desde las ${evento.HoraInicio}, ` +
     `${minutos} min${evento.enCurso ? " y sigue" : ""}</title>${barra(desde, hasta - desde, color)}${previsto}${rotulo}</g>`
   );
+}
+
+/**
+ * El rótulo de una fila: todo lo que sigue en curso o, si no hay nada, el único evento de la causa.
+ * @param {object[]} propios - los eventos de la causa, por inicio.
+ * @param {{y: number, xCorte: number}} fila - la fila en la línea de tiempo.
+ * @param {Record<string, string>} colores - colores de los tokens.
+ * @returns {{marcado: string, dueno: object|null}} el rótulo y el evento, si es uno solo.
+ */
+function rotularFila(propios, { y, xCorte }, colores) {
+  const abiertos = propios.filter((evento) => evento.enCurso);
+  const rotulados = abiertos.length || propios.length > 1 ? abiertos : propios;
+  if (!rotulados.length) {
+    return { marcado: "", dueno: null };
+  }
+  const equipos = rotulados.reduce((suma, evento) => suma + evento.Equipos, 0);
+  const quien = nombrarEquipos(equipos, rotulados.map((evento) => evento.CodigosEquipo).join(", "));
+  const texto = abiertos.length ? `${quien}, en curso` : quien;
+  const lugar = ubicarRotulo(texto, xMinuto(rotulados[0].MinutoInicio), xCorte);
+  const marcado =
+    `<text x="${lugar.x}" y="${y + EVENTOS.rotulo}" text-anchor="${lugar.ancla}" ` +
+    `font-size="14" fill="${colores.tinta}">${escapar(texto)}</text>`;
+  return { marcado, dueno: rotulados.length === 1 ? rotulados[0] : null };
 }
 
 /**
@@ -190,10 +254,16 @@ function lineaDeTiempo(eventos, { alto, xCorte }, colores) {
     .map((causa, indice) => {
       const y = EVENTOS.y + indice * alto;
       const propios = eventos.filter((evento) => evento.Causa === causa);
+      const { marcado, dueno } = rotularFila(propios, { y, xCorte }, colores);
+      const barras = propios.map((evento) =>
+        barraEvento(evento, { y, rotulo: evento === dueno ? marcado : "" }, colores),
+      );
       return (
         `<text x="20" y="${y + EVENTOS.rotulo + 15}" font-size="14" fill="${colores.tintaSuave}">` +
         `${escapar(CAUSAS_CORTAS[causa] ?? causa)}</text>` +
-        propios.map((evento) => barraEvento(evento, { y, esUnico: propios.length === 1, xCorte }, colores)).join("")
+        barras.join("") +
+        // Un rótulo de varios eventos no es de ninguno: va fuera de sus grupos y no lleva tooltip.
+        (dueno ? "" : marcado)
       );
     })
     .join("");
