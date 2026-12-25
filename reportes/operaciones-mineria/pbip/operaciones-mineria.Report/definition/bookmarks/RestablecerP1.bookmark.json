@@ -26,6 +26,21 @@
           "p1_seg_corte": {
             "singleVisual": {
               "visualType": "slicer",
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Corte"
+                        }
+                      },
+                      "Property": "NombreTurno"
+                    }
+                  }
+                }
+              ],
               "objects": {
                 "merge": {
                   "data": [
