@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_kpi_toneladas",
   "position": {
-    "x": 48,
-    "y": 156,
+    "x": 136,
+    "y": 128,
     "z": 1010,
-    "height": 96,
-    "width": 438,
+    "height": 104,
+    "width": 422,
     "tabOrder": 1010
   },
   "visual": {

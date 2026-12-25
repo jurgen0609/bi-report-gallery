@@ -2293,47 +2293,39 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : titular de hallazgo de la página 2 en texto plano: equipos con acción y mayor desvío.
+	/// Propósito : titular de hallazgo de la página 2: cuántos camiones van bajo su plan y cuál es el más atrasado.
 	measure 'TX Titular Equipos' =
-				VAR _Equipos =
-				    ADDCOLUMNS(
-				        ALL( Equipo )
-				        , "@Desvio", [Desvío del Equipo]
-				        , "@Prioridad", [Prioridad de Acción]
-				    )
-				
-				VAR _ConAccion =
-				    COUNTROWS( FILTER( _Equipos, NOT ISBLANK( [@Prioridad] ) ) )
+				VAR _Camiones =
+				    ADDCOLUMNS( CALCULATETABLE( Equipo, Equipo[Tipo] <> "Pala" ), "@Desvio", [Desvío del Equipo] )
 				
 				VAR _ConPlan =
-				    FILTER( _Equipos, NOT ISBLANK( [@Desvio] ) )
+				    FILTER( _Camiones, NOT ISBLANK( [@Desvio] ) )
+				
+				VAR _Total =
+				    COUNTROWS( _ConPlan )
+				
+				VAR _Bajo =
+				    COUNTROWS( FILTER( _ConPlan, [@Desvio] < 0 ) )
 				
 				VAR _Menor =
 				    MINX( _ConPlan, [@Desvio] )
 				
-				// Ante un empate queda el de menor identificador, como en la consulta firmada.
-				VAR _IdMayor =
-				    MINX( FILTER( _ConPlan, [@Desvio] = _Menor ), Equipo[IdEquipo] )
+				// Ante un empate queda el de menor código.
+				VAR _Codigo =
+				    MINX( FILTER( _ConPlan, [@Desvio] = _Menor ), Equipo[CodigoEquipo] )
 				
-				VAR _CodigoMayor =
-				    CALCULATE( MIN( Equipo[CodigoEquipo] ), REMOVEFILTERS( Equipo ), Equipo[IdEquipo] = _IdMayor )
-				
-				VAR _Desvio =
-				    IF(
-				        _Menor < 0
-				        , "el mayor desvío es de " & _CodigoMayor & ", " & FORMAT( -_Menor, "#,0", [PA Locale] )
-				            & " t bajo su plan al corte"
-				        , "todos van sobre su plan al corte; el más justo es " & _CodigoMayor
-				    )
+				VAR _Falta =
+				    FORMAT( -_Menor, "#,0", [PA Locale] ) & " t"
 				
 				VAR _Sujeto =
-				    IF( _ConAccion = 1, "1 equipo pide", FORMAT( _ConAccion, "#,0", [PA Locale] ) & " equipos piden" )
+				    IF( _Bajo = _Total, "Los " & _Bajo, _Bajo & " de " & _Total )
 				
 				VAR _Titular =
-				    IF(
-				        _ConAccion = 0
-				        , "Ningún equipo pide acción a las " & [LA Hora Corte] & "; " & _Desvio
-				        , _Sujeto & " acción a las " & [LA Hora Corte] & "; " & _Desvio
+				    SWITCH(
+				        TRUE()
+				        , COALESCE( _Bajo, 0 ) = 0, "Los " & _Total & " camiones con plan van en su plan o sobre él"
+				        , _Bajo = 1, "Solo 1 de " & _Total & " camiones va bajo su plan: " & _Codigo & ", con " & _Falta
+				        , _Sujeto & " camiones van bajo su plan y el más atrasado es " & _Codigo & ", con " & _Falta
 				    )
 				
 				RETURN _Titular
@@ -2359,42 +2351,22 @@ table Medidas
 
 	/// Propósito : cifra compacta de toneladas al corte con su desvío en t y en % del plan al corte.
 	measure 'HTML Compacta Toneladas' =
-				VAR _BajoPlan =
-				    [Desvío al Corte] < 0
-				
-				VAR _Etiqueta =
-				    "Toneladas al corte"
-				
-				VAR _Cifra =
-				    [LA Real al Corte]
-				
-				VAR _Unidad =
-				    "t"
-				
 				VAR _Linea1 =
 				    [LA Desvío al Corte] & " t"
 				
-				VAR _Color1 =
-				    IF( _BajoPlan, [CO Aviso], [CO Bien] )
-				
-				VAR _Linea2 =
-				    [LA Desvío % al Corte] & " % del plan al corte"
-				
-				VAR _Color2 =
-				    [CO Tinta Suave]
-				
 				VAR _Html =
 				    "<div style='box-sizing:border-box;display:flex;justify-content:space-between;align-items:flex-end;overflow:hidden;"
-				        & "width:438px;height:96px;padding:10px 20px 12px;border:1px solid " & [CO Borde] & ";background:" & [CO Panel]
-				        & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
-				        & _Etiqueta & "</div>"
-				        & "<div style='font-size:40px;font-weight:600;line-height:48px;white-space:nowrap;"
-				        & "font-variant-numeric:tabular-nums'>" & _Cifra
-				        & "<span style='font-size:18px;font-weight:400;color:" & [CO Tinta Suave] & "'> " & _Unidad & "</span></div></div>"
-				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:4px;"
-				        & "white-space:nowrap'><div style='color:" & _Color1 & "'>" & _Linea1 & "</div>"
-				        & "<div style='color:" & _Color2 & "'>" & _Linea2 & "</div></div></div>"
+				        & "width:422px;height:104px;padding:12px 20px 14px;background:" & [CO Panel] & ";font-family:Segoe UI;color:"
+				        & [CO Tinta] & "'>"
+				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;margin:0;color:" & [CO Tinta Suave] & "'>"
+				        & "Toneladas al corte" & "</div>"
+				        & "<div style='font-size:42px;font-weight:700;line-height:52px;letter-spacing:-0.02em;white-space:nowrap;margin:0;"
+				        & "font-variant-numeric:tabular-nums'>" & [LA Real al Corte]
+				        & "<span style='font-size:18px;font-weight:400;letter-spacing:0;color:" & [CO Tinta Suave] & "'> "
+				        & "t" & "</span></div></div>"
+				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:6px;"
+				        & "white-space:nowrap'><div style='color:" & IF( [Desvío al Corte] < 0, [CO Principal], [CO Tinta] ) & "'>" & _Linea1 & "</div>"
+				        & "<div style='color:" & [CO Tinta Suave] & "'>" & [LA Desvío % al Corte] & " % vs plan" & "</div></div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -2405,39 +2377,28 @@ table Medidas
 
 	/// Propósito : cifra compacta de disponibilidad física, con los otros turnos de la misma letra al mismo corte.
 	measure 'HTML Compacta Disponibilidad' =
-				VAR _Etiqueta =
-				    "Disponibilidad física, camiones"
+				VAR _Actual =
+				    [Disponibilidad al Corte] * 100
 				
-				VAR _Cifra =
-				    FORMAT( [Disponibilidad al Corte] * 100, "#,0.0", [PA Locale] )
-				
-				VAR _Unidad =
-				    "%"
+				VAR _Misma =
+				    [Disponibilidad Misma Letra] * 100
 				
 				VAR _Linea1 =
-				    FORMAT( [Disponibilidad Misma Letra] * 100, "#,0.0", [PA Locale] ) & " % en los"
-				
-				VAR _Color1 =
-				    [CO Tinta Suave]
-				
-				VAR _Linea2 =
-				    "otros turnos " & [LA Letra Turno] & " al corte"
-				
-				VAR _Color2 =
-				    [CO Tinta Suave]
+				    FORMAT( _Misma, IF( ROUND( ABS( _Misma ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % en los"
 				
 				VAR _Html =
 				    "<div style='box-sizing:border-box;display:flex;justify-content:space-between;align-items:flex-end;overflow:hidden;"
-				        & "width:438px;height:96px;padding:10px 20px 12px;border:1px solid " & [CO Borde] & ";background:" & [CO Panel]
-				        & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
-				        & _Etiqueta & "</div>"
-				        & "<div style='font-size:40px;font-weight:600;line-height:48px;white-space:nowrap;"
-				        & "font-variant-numeric:tabular-nums'>" & _Cifra
-				        & "<span style='font-size:18px;font-weight:400;color:" & [CO Tinta Suave] & "'> " & _Unidad & "</span></div></div>"
-				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:4px;"
-				        & "white-space:nowrap'><div style='color:" & _Color1 & "'>" & _Linea1 & "</div>"
-				        & "<div style='color:" & _Color2 & "'>" & _Linea2 & "</div></div></div>"
+				        & "width:422px;height:104px;padding:12px 20px 14px;background:" & [CO Panel] & ";font-family:Segoe UI;color:"
+				        & [CO Tinta] & "'>"
+				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;margin:0;color:" & [CO Tinta Suave] & "'>"
+				        & "Disponibilidad física" & "</div>"
+				        & "<div style='font-size:42px;font-weight:700;line-height:52px;letter-spacing:-0.02em;white-space:nowrap;margin:0;"
+				        & "font-variant-numeric:tabular-nums'>" & FORMAT( _Actual, IF( ROUND( ABS( _Actual ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] )
+				        & "<span style='font-size:18px;font-weight:400;letter-spacing:0;color:" & [CO Tinta Suave] & "'> "
+				        & "%" & "</span></div></div>"
+				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:6px;"
+				        & "white-space:nowrap'><div style='color:" & [CO Tinta Suave] & "'>" & _Linea1 & "</div>"
+				        & "<div style='color:" & [CO Tinta Suave] & "'>" & "otros turnos " & [LA Letra Turno] & "</div></div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -2448,39 +2409,31 @@ table Medidas
 
 	/// Propósito : cifra compacta de uso de la disponibilidad, con los otros turnos de la letra y la eficiencia.
 	measure 'HTML Compacta Uso' =
-				VAR _Etiqueta =
-				    "Uso de la disponibilidad"
+				VAR _Actual =
+				    [Uso al Corte] * 100
 				
-				VAR _Cifra =
-				    FORMAT( [Uso al Corte] * 100, "#,0.0", [PA Locale] )
+				VAR _Misma =
+				    [Uso Misma Letra] * 100
 				
-				VAR _Unidad =
-				    "%"
+				VAR _Eficiencia =
+				    [Eficiencia al Corte] * 100
 				
 				VAR _Linea1 =
-				    FORMAT( [Uso Misma Letra] * 100, "#,0.0", [PA Locale] ) & " % en los otros " & [LA Letra Turno]
-				
-				VAR _Color1 =
-				    [CO Tinta Suave]
-				
-				VAR _Linea2 =
-				    "eficiencia " & FORMAT( [Eficiencia al Corte] * 100, "#,0.0", [PA Locale] ) & " %"
-				
-				VAR _Color2 =
-				    [CO Tinta Suave]
+				    FORMAT( _Misma, IF( ROUND( ABS( _Misma ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " % en los otros " & [LA Letra Turno]
 				
 				VAR _Html =
 				    "<div style='box-sizing:border-box;display:flex;justify-content:space-between;align-items:flex-end;overflow:hidden;"
-				        & "width:438px;height:96px;padding:10px 20px 12px;border:1px solid " & [CO Borde] & ";background:" & [CO Panel]
-				        & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
-				        & _Etiqueta & "</div>"
-				        & "<div style='font-size:40px;font-weight:600;line-height:48px;white-space:nowrap;"
-				        & "font-variant-numeric:tabular-nums'>" & _Cifra
-				        & "<span style='font-size:18px;font-weight:400;color:" & [CO Tinta Suave] & "'> " & _Unidad & "</span></div></div>"
-				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:4px;"
-				        & "white-space:nowrap'><div style='color:" & _Color1 & "'>" & _Linea1 & "</div>"
-				        & "<div style='color:" & _Color2 & "'>" & _Linea2 & "</div></div></div>"
+				        & "width:422px;height:104px;padding:12px 20px 14px;background:" & [CO Panel] & ";font-family:Segoe UI;color:"
+				        & [CO Tinta] & "'>"
+				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;margin:0;color:" & [CO Tinta Suave] & "'>"
+				        & "Uso de la disponibilidad" & "</div>"
+				        & "<div style='font-size:42px;font-weight:700;line-height:52px;letter-spacing:-0.02em;white-space:nowrap;margin:0;"
+				        & "font-variant-numeric:tabular-nums'>" & FORMAT( _Actual, IF( ROUND( ABS( _Actual ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] )
+				        & "<span style='font-size:18px;font-weight:400;letter-spacing:0;color:" & [CO Tinta Suave] & "'> "
+				        & "%" & "</span></div></div>"
+				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:6px;"
+				        & "white-space:nowrap'><div style='color:" & [CO Tinta Suave] & "'>" & _Linea1 & "</div>"
+				        & "<div style='color:" & [CO Tinta Suave] & "'>" & "eficiencia " & FORMAT( _Eficiencia, IF( ROUND( ABS( _Eficiencia ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " %" & "</div></div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -2507,39 +2460,22 @@ table Medidas
 				        )
 				    ) > 0
 				
-				VAR _Etiqueta =
-				    "Espera en cola, la más larga"
-				
-				VAR _Cifra =
-				    IF( ISBLANK( _Espera ), "Sin cola", FORMAT( _Espera, "#,0.0", [PA Locale] ) )
-				
-				VAR _Unidad =
-				    IF( ISBLANK( _Espera ), "", "min" )
-				
 				VAR _Linea1 =
-				    IF( ISBLANK( _Espera ), "ningún camión en cola al corte", [LA Lugar Espera Mayor] )
-				
-				VAR _Color1 =
-				    IF( _ColaConAccion, [CO Aviso], [CO Tinta Suave] )
-				
-				VAR _Linea2 =
-				    IF( ISBLANK( _Media ), "sin ciclos en la última hora", "media última hora " & FORMAT( _Media, "#,0.0", [PA Locale] ) & " min" )
-				
-				VAR _Color2 =
-				    [CO Tinta Suave]
+				    IF( ISBLANK( _Espera ), "ningún camión al corte", [LA Lugar Espera Mayor] )
 				
 				VAR _Html =
 				    "<div style='box-sizing:border-box;display:flex;justify-content:space-between;align-items:flex-end;overflow:hidden;"
-				        & "width:438px;height:96px;padding:10px 20px 12px;border:1px solid " & [CO Borde] & ";background:" & [CO Panel]
-				        & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
-				        & _Etiqueta & "</div>"
-				        & "<div style='font-size:40px;font-weight:600;line-height:48px;white-space:nowrap;"
-				        & "font-variant-numeric:tabular-nums'>" & _Cifra
-				        & "<span style='font-size:18px;font-weight:400;color:" & [CO Tinta Suave] & "'> " & _Unidad & "</span></div></div>"
-				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:4px;"
-				        & "white-space:nowrap'><div style='color:" & _Color1 & "'>" & _Linea1 & "</div>"
-				        & "<div style='color:" & _Color2 & "'>" & _Linea2 & "</div></div></div>"
+				        & "width:422px;height:104px;padding:12px 20px 14px;background:" & [CO Panel] & ";font-family:Segoe UI;color:"
+				        & [CO Tinta] & "'>"
+				        & "<div><div style='font-size:16px;line-height:22px;white-space:nowrap;margin:0;color:" & [CO Tinta Suave] & "'>"
+				        & "Espera más larga en cola" & "</div>"
+				        & "<div style='font-size:42px;font-weight:700;line-height:52px;letter-spacing:-0.02em;white-space:nowrap;margin:0;"
+				        & "font-variant-numeric:tabular-nums'>" & IF( ISBLANK( _Espera ), "Sin cola", FORMAT( _Espera, IF( ROUND( ABS( _Espera ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] ) )
+				        & "<span style='font-size:18px;font-weight:400;letter-spacing:0;color:" & [CO Tinta Suave] & "'> "
+				        & IF( ISBLANK( _Espera ), "", "min" ) & "</span></div></div>"
+				        & "<div style='text-align:right;font-size:15px;line-height:21px;font-weight:600;padding-bottom:6px;"
+				        & "white-space:nowrap'><div style='color:" & IF( _ColaConAccion, [CO Aviso], [CO Tinta Suave] ) & "'>" & _Linea1 & "</div>"
+				        & "<div style='color:" & [CO Tinta Suave] & "'>" & IF( ISBLANK( _Media ), "sin ciclos en la última hora", "media última hora " & FORMAT( _Media, IF( ROUND( ABS( _Media ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " min" ) & "</div></div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -2548,7 +2484,22 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
-	/// Propósito : tabla de los 28 equipos ordenada por desvío contra su plan al corte, con barra y línea de toneladas por hora.
+	/// Propósito : nombre con que se muestra el estado del equipo: el acarreo se lee como viaje cargado.
+	measure 'LA Estado en Pantalla' =
+				VAR _Estado =
+				    [LA Estado del Equipo]
+				
+				VAR _Texto =
+				    IF( _Estado = "Acarreo", "Viaje cargado", _Estado )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Equipos por desvío
+		lineageTag: f9bf7528-9d29-575b-a6dd-15b562634153
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tabla de los 28 equipos ordenada por desvío vs su plan al corte, con barra y línea de toneladas por hora.
 	measure 'HTML Tabla Equipos' =
 				VAR _Hora =
 				    [PA Hora]
@@ -2556,14 +2507,13 @@ table Medidas
 				VAR _Base =
 				    ADDCOLUMNS(
 				        ALL( Equipo )
-				        , "@Estado", [LA Estado del Equipo]
+				        , "@Estado", [LA Estado en Pantalla]
 				        , "@Lugar", [LA Lugar del Equipo]
 				        , "@Desde", [LA Inicio de Estado]
 				        , "@Toneladas", [Toneladas del Equipo al Corte]
 				        , "@Desvio", [Desvío del Equipo]
 				        , "@Ciclo", [Ciclo Medio]
 				        , "@Prioridad", [Prioridad de Acción]
-				        , "@Reglas", [LA Reglas del Equipo]
 				    )
 				
 				// Sin plan, el equipo va al final de la lista.
@@ -2592,109 +2542,96 @@ table Medidas
 				            VAR _Prioridad = [@Prioridad]
 				            VAR _ConAccion = NOT ISBLANK( _Prioridad )
 				            VAR _Color =
-				                IF(
-				                    _ConAccion
-				                    , SWITCH( _Prioridad, 1, [CO Falla], 2, [CO Aviso], [CO Tinta Suave] )
-				                    , [CO Principal]
-				                )
+				                IF( _ConAccion, SWITCH( _Prioridad, 1, [CO Falla], 2, [CO Aviso], [CO Tinta Suave] ), [CO Contexto] )
 				            VAR _Desvio = [@Desvio]
 				            VAR _SinPlan = ISBLANK( _Desvio )
-				            VAR _Redondeado = ROUND( COALESCE( _Desvio, 0 ), 0 )
-				            VAR _Signo = IF( _Redondeado > 0, "+", IF( _Redondeado < 0, "−", "" ) )
-				            VAR _Largo = IF( _SinPlan, 0, ABS( _Desvio ) / _DesvioTope * ( 180 / 2 - 4 ) )
-				            VAR _Medio = 760 + 180 / 2
+				            VAR _Largo = IF( _SinPlan, 0, DIVIDE( ABS( _Desvio ), _DesvioTope ) * 78 )
+				            VAR _Medio = 786
 				            VAR _Izquierda = IF( _Desvio < 0, _Medio - _Largo, _Medio )
 				            VAR _Tope = MAX( 1, MAXX( FILTER( _PorHora, [@Tipo] = _Tipo ), [@T] ) )
 				            VAR _Serie = FILTER( _PorHora, Equipo[IdEquipo] = _Id )
-				            VAR _Puntos = COUNTROWS( _Serie )
-				            VAR _YPunto = FORMAT( 18 - 2 - DIVIDE( MAXX( _Serie, [@T] ), _Tope ) * 14, "0.0", "en-US" )
+				            VAR _YPunto = FORMAT( 16 - DIVIDE( MAXX( _Serie, [@T] ), _Tope ) * 14, "0.0", "en-US" )
 				            VAR _Trayecto =
 				                CONCATENATEX(
 				                    _Serie
 				                    , IF( Hora[IdHora] = 1, "M", "L" )
-				                        & FORMAT( ( Hora[IdHora] - 1 ) / 11 * 128 + 2, "0.0", "en-US" )
-				                        & " " & FORMAT( 18 - 2 - DIVIDE( [@T], _Tope ) * 14, "0.0", "en-US" )
+				                        & FORMAT( DIVIDE( Hora[IdHora] - 1, 11 ) * 108 + 2, "0.0", "en-US" )
+				                        & " " & FORMAT( 16 - DIVIDE( [@T], _Tope ) * 14, "0.0", "en-US" )
 				                    , ""
 				                    , Hora[IdHora], ASC
 				                )
 				            VAR _Linea =
 				                IF(
-				                    _Puntos = 1
-				                    , "<circle cx='2' cy='" & _YPunto & "' r='2.5' fill='currentColor'/>"
+				                    COUNTROWS( _Serie ) = 1
+				                    , "<circle cx='2.0' cy='" & _YPunto & "' r='2.5' fill='currentColor'/>"
 				                    , "<path d='" & _Trayecto & "' fill='none' stroke='currentColor' stroke-width='1.5'/>"
 				                )
-				            RETURN "<div style='position:relative;box-sizing:border-box;width:1208px;height:24px;"
-				                & "border-bottom:1px solid " & [CO Borde] & ";font-size:16px;line-height:24px'>"
+				            VAR _Fila = "<div style='position:absolute;top:1px;white-space:nowrap;margin:0;"
+				            RETURN "<div style='position:relative;box-sizing:border-box;width:1112px;height:24px;"
+				                & "border-top:1px solid " & [CO Borde] & ";font-size:15px;line-height:23px'>"
 				                & IF(
 				                    _ConAccion
-				                    , "<span style='position:absolute;left:8px;top:3px;display:flex'>"
+				                    , "<div style='position:absolute;left:16px;top:3px;line-height:0'>"
 				                        & "<svg width='18' height='18' viewBox='0 0 18 18' style='flex-shrink:0'>"
 				                        & SWITCH( _Prioridad, 1, "<rect x='1' y='1' width='16' height='16' fill='", 2, "<circle cx='9' cy='9' r='8' fill='", "<path d='M9 1L17 17H1Z' fill='" ) & _Color & "'/>"
 				                        & "<text x='9' y='" & IF( _Prioridad = 3, "14.04", "12.24" ) & "' text-anchor='middle' font-size='9' font-weight='600' fill='" & [CO Lienzo] & "'>" & _Prioridad & "</text></svg>"
-				                        & "</span>"
-				                        & "<span style='position:absolute;left:32px;font-weight:600;white-space:nowrap;color:"
-				                        & _Color & "'>" & [@Reglas] & "</span>"
+				                        & "</div>"
 				                    , ""
 				                )
-				                & "<span style='position:absolute;left:70px;font-weight:600;white-space:nowrap'>" & Equipo[CodigoEquipo] & "</span>"
-				                & "<span style='position:absolute;left:138px;white-space:nowrap;color:"
-				                & IF( _ConAccion, [CO Tinta], [CO Tinta Suave] ) & "'>" & [@Estado] & "</span>"
-				                & "<span style='position:absolute;left:356px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>" & [@Lugar] & "</span>"
-				                & "<span style='position:absolute;left:524px;white-space:nowrap;color:" & [CO Tinta Suave] & "'>" & [@Desde] & "</span>"
-				                & "<span style='position:absolute;left:584px;width:76px;text-align:right;font-variant-numeric:tabular-nums;"
-				                & "white-space:nowrap'>" & FORMAT( [@Toneladas], "#,0", [PA Locale] ) & "</span>"
-				                & "<span style='position:absolute;left:668px;width:76px;text-align:right;font-variant-numeric:tabular-nums;"
-				                & "white-space:nowrap'>" & IF( _SinPlan, "", _Signo & FORMAT( ABS( _Redondeado ), "#,0", [PA Locale] ) ) & "</span>"
+				                & _Fila & "top:0;left:44px;font-weight:600'>" & Equipo[CodigoEquipo] & "</div>"
+				                & _Fila & "top:0;left:112px;color:" & IF( _ConAccion, [CO Tinta], [CO Tinta Suave] ) & "'>"
+				                & [@Estado] & "</div>"
+				                & _Fila & "top:0;left:322px;color:" & [CO Tinta Suave] & "'>" & [@Lugar] & "</div>"
+				                & _Fila & "top:0;left:484px;color:" & [CO Tinta Suave] & "'>" & [@Desde] & "</div>"
+				                & _Fila & "top:0;left:532px;width:76px;text-align:right;font-variant-numeric:tabular-nums'>"
+				                & FORMAT( COALESCE( [@Toneladas], 0 ), "#,0", [PA Locale] ) & "</div>"
 				                & IF(
 				                    _SinPlan
-				                    , "<span style='position:absolute;left:760px;width:180px;text-align:center;"
-				                        & "white-space:nowrap;color:" & [CO Tinta Suave] & "'>sin plan, en taller</span>"
-				                    , "<span style='position:absolute;left:" & FORMAT( _Medio, "0.0", "en-US" )
-				                        & "px;top:2px;width:1px;height:20px;background:" & [CO Tinta Suave] & "'></span>"
-				                        & "<span style='position:absolute;left:" & FORMAT( _Izquierda, "0.0", "en-US" ) & "px;top:6px;width:"
-				                        & FORMAT( MAX( _Largo, 2 ), "0.0", "en-US" ) & "px;height:12px;background:" & _Color & "'></span>"
+				                    , _Fila & "top:0;left:704px;width:164px;text-align:center;color:" & [CO Tinta Suave] & "'>sin plan</div>"
+				                    , _Fila & "top:0;left:612px;width:76px;text-align:right;font-variant-numeric:tabular-nums'>"
+				                        & IF( ROUND( _Desvio, 0 ) > 0, "+", IF( ROUND( _Desvio, 0 ) < 0, "−", "" ) ) & FORMAT( ABS( _Desvio ), "#,0", [PA Locale] ) & "</div>"
+				                        & "<div style='position:absolute;left:" & FORMAT( _Medio, "0.0", "en-US" )
+				                        & "px;top:1px;width:1px;height:20px;background:" & [CO Tinta Suave] & "'></div>"
+				                        & "<div class='barra' style='position:absolute;left:" & FORMAT( _Izquierda, "0.0", "en-US" )
+				                        & "px;top:6px;width:" & FORMAT( MAX( _Largo, 2 ), "0.0", "en-US" )
+				                        & "px;height:12px;background:" & _Color & "'></div>"
 				                )
-				                & "<span style='position:absolute;left:956px;width:84px;text-align:right;font-variant-numeric:tabular-nums;"
-				                & "white-space:nowrap;color:" & [CO Tinta Suave] & "'>"
-				                & IF( ISBLANK( [@Ciclo] ), "", FORMAT( [@Ciclo], "#,0.0", [PA Locale] ) & " min" ) & "</span>"
-				                & "<svg style='position:absolute;left:1064px;top:3px;color:" & [CO Serie Secundaria] & "' width='132' "
-				                & "height='18'>" & _Linea & "</svg></div>"
+				                & _Fila & "top:0;left:880px;width:84px;text-align:right;font-variant-numeric:tabular-nums;color:" & [CO Tinta Suave] & "'>"
+				                & IF( ISBLANK( [@Ciclo] ), "", FORMAT( [@Ciclo], IF( ROUND( ABS( [@Ciclo] ), 1 ) < 100, "#,0.0", "#,0" ), [PA Locale] ) & " min" ) & "</div>"
+				                & "<svg style='position:absolute;left:984px;top:3px;color:" & [CO Serie Secundaria]
+				                & "' width='112' height='18'>" & _Linea & "</svg></div>"
 				        , ""
 				        , [@Clave], ASC
 				        , Equipo[CodigoEquipo], ASC
 				    )
 				
-				VAR _AltoNota =
-				    32 + COUNTROWS( _Equipos ) * 24 + 14
-				
-				VAR _Encabezado =
-				    "<div style='position:relative;box-sizing:border-box;width:1208px;height:32px;"
-				        & "border-bottom:1px solid " & [CO Borde] & ";font-size:14px;color:" & [CO Tinta Suave] & "'>"
-				        & "<span style='position:absolute;left:70px;top:8px;white-space:nowrap'>" & "Equipo" & "</span>" & "<span style='position:absolute;left:138px;top:8px;white-space:nowrap'>" & "Estado al corte" & "</span>" & "<span style='position:absolute;left:356px;top:8px;white-space:nowrap'>" & "Dónde" & "</span>" & "<span style='position:absolute;left:524px;top:8px;white-space:nowrap'>" & "Desde" & "</span>" & "<span style='position:absolute;left:584px;width:76px;text-align:right;font-variant-numeric:tabular-nums;top:8px;white-space:nowrap'>" & "t al corte" & "</span>" & "<span style='position:absolute;left:668px;width:76px;text-align:right;font-variant-numeric:tabular-nums;top:8px;white-space:nowrap'>" & "Desvío" & "</span>" & "<span style='position:absolute;left:760px;width:180px;top:8px;text-align:center;white-space:nowrap'>" & "contra su plan al corte" & "</span>" & "<span style='position:absolute;left:956px;width:84px;text-align:right;font-variant-numeric:tabular-nums;top:8px;white-space:nowrap'>" & "Ciclo medio" & "</span>" & "<span style='position:absolute;left:1052px;top:8px;white-space:nowrap'>" & "t por hora, " & [LA Inicio Turno] & " a " & [LA Fin Turno] & "</span>" & "</div>"
-				
-				VAR _Nota =
-				    "<div style='position:absolute;left:0;top:" & _AltoNota & "px;width:1208px;display:flex;"
-				        & "justify-content:space-between;align-items:center;gap:24px;font-size:14px;color:" & [CO Tinta Suave] & "'>"
-				        & "<p style='margin:0'>Desvío en toneladas contra el plan al corte de cada equipo. Rojo y ámbar solo en las filas con "
-				        & "acción; ciclo medio de las vueltas completas antes del corte.</p>"
-				        & "<div style='display:flex;gap:16px;flex-shrink:0;font-size:14px'>"
+				VAR _Leyenda =
+				    "<div style='display:flex;gap:20px;font-size:14px;color:" & [CO Tinta Suave] & "'>"
 				        & "<span style='display:inline-flex;align-items:center;gap:8px'>"
-				        & "<svg width='16' height='16' viewBox='0 0 16 16' style='flex-shrink:0'>"
-				        & "<rect x='1' y='1' width='14' height='14' fill='" & [CO Falla] & "'/>"
-				        & "<text x='8' y='" & "10.88" & "' text-anchor='middle' font-size='8' font-weight='600' fill='" & [CO Lienzo] & "'>" & 1 & "</text></svg>" & "Prioridad 1</span>"
-				        & "<span style='display:inline-flex;align-items:center;gap:8px'>"
-				        & "<svg width='16' height='16' viewBox='0 0 16 16' style='flex-shrink:0'>"
-				        & "<circle cx='8' cy='8' r='7' fill='" & [CO Aviso] & "'/>"
-				        & "<text x='8' y='" & "10.88" & "' text-anchor='middle' font-size='8' font-weight='600' fill='" & [CO Lienzo] & "'>" & 2 & "</text></svg>" & "Prioridad 2</span>"
-				        & "<span style='display:inline-flex;align-items:center;gap:8px'>"
-				        & "<svg width='16' height='16' viewBox='0 0 16 16' style='flex-shrink:0'>"
-				        & "<path d='M8 1L15 15H1Z' fill='" & [CO Tinta Suave] & "'/>"
-				        & "<text x='8' y='" & "12.48" & "' text-anchor='middle' font-size='8' font-weight='600' fill='" & [CO Lienzo] & "'>" & 3 & "</text></svg>" & "Prioridad 3</span>"
-				        & "</div></div>"
+				            & "<svg width='16' height='16' viewBox='0 0 16 16' style='flex-shrink:0'>"
+				            & "<rect x='1' y='1' width='14' height='14' fill='" & [CO Falla] & "'/>"
+				            & "<text x='8' y='" & "10.88" & "' text-anchor='middle' font-size='8' font-weight='600' fill='" & [CO Lienzo] & "'>" & 1 & "</text></svg>" & "Prioridad 1</span>"
+				            & "<span style='display:inline-flex;align-items:center;gap:8px'>"
+				            & "<svg width='16' height='16' viewBox='0 0 16 16' style='flex-shrink:0'>"
+				            & "<circle cx='8' cy='8' r='7' fill='" & [CO Aviso] & "'/>"
+				            & "<text x='8' y='" & "10.88" & "' text-anchor='middle' font-size='8' font-weight='600' fill='" & [CO Lienzo] & "'>" & 2 & "</text></svg>" & "Prioridad 2</span>"
+				            & "<span style='display:inline-flex;align-items:center;gap:8px'>"
+				            & "<svg width='16' height='16' viewBox='0 0 16 16' style='flex-shrink:0'>"
+				            & "<path d='M8 1L15 15H1Z' fill='" & [CO Tinta Suave] & "'/>"
+				            & "<text x='8' y='" & "12.48" & "' text-anchor='middle' font-size='8' font-weight='600' fill='" & [CO Lienzo] & "'>" & 3 & "</text></svg>" & "Prioridad 3</span>"
+				        & "</div>"
 				
 				VAR _Html =
-				    "<div style='position:relative;overflow:hidden;width:1208px;height:756px;font-family:Segoe UI;color:"
-				        & [CO Tinta] & "'>" & _Encabezado & _Filas & _Nota & "</div>"
+				    "<div style='position:relative;overflow:hidden;width:1112px;height:784px;font-family:Segoe UI;"
+				        & "background:" & [CO Panel] & ";color:" & [CO Tinta] & "'>"
+				        & "<div style='display:flex;justify-content:space-between;align-items:center;position:absolute;left:16px;"
+				        & "right:16px;top:14px;height:28px'><div style='font-size:20px;font-weight:600;white-space:nowrap;margin:0'>"
+				        & "Desvío por equipo vs plan</div>" & _Leyenda & "</div>"
+				        & "<div style='position:absolute;left:280px;top:18px;font-size:15px;line-height:22px;white-space:nowrap;margin:0;color:" & [CO Tinta Suave] & "'>"
+				        & "Rojo y ámbar solo donde hay un aviso.</div>"
+				        & "<div style='position:absolute;left:0;top:50px;width:1112px;height:30px;"
+				        & "font-size:14px;line-height:20px;color:" & [CO Tinta Suave] & "'>" & "<div style='position:absolute;left:44px;white-space:nowrap;margin:0;top:5px;'>" & "Equipo" & "</div>" & "<div style='position:absolute;left:112px;white-space:nowrap;margin:0;top:5px;'>" & "Estado al corte" & "</div>" & "<div style='position:absolute;left:322px;white-space:nowrap;margin:0;top:5px;'>" & "Dónde" & "</div>" & "<div style='position:absolute;left:484px;white-space:nowrap;margin:0;top:5px;'>" & "Desde" & "</div>" & "<div style='position:absolute;left:532px;width:76px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0;top:5px;'>" & "t al corte" & "</div>" & "<div style='position:absolute;left:612px;width:76px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0;top:5px;'>" & "Desvío" & "</div>" & "<div style='position:absolute;left:704px;width:164px;white-space:nowrap;margin:0;top:5px;text-align:center;'>" & "vs su plan al corte" & "</div>" & "<div style='position:absolute;left:880px;width:84px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0;top:5px;'>" & "Ciclo medio" & "</div>" & "<div style='position:absolute;left:984px;white-space:nowrap;margin:0;top:5px;'>" & "t por hora" & "</div>" & "</div>"
+				        & "<div style='position:absolute;left:0;top:80px'>" & _Filas & "</div></div>"
 				
 				RETURN _Html
 		isHidden
@@ -2702,86 +2639,6 @@ table Medidas
 		lineageTag: e4f04419-46ff-55e3-b36c-34924040dcdd
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES","USE_THE_DIVIDE_FUNCTION_FOR_DIVISION","AVOID_USING_'1-(X/Y)'_SYNTAX"]}
-
-	/// Propósito : eventos del turno hasta el corte: inicio, voladuras, detenciones, cambios de frente, mantenimientos y limpiezas.
-	measure 'HTML Eventos Turno' =
-				VAR _Turno =
-				    [PA Turno]
-				
-				VAR _MinutoCorte =
-				    [PA Hora] * 60
-				
-				VAR _Paradas =
-				    CALCULATETABLE(
-				        Estado
-				        , TREATAS( { _Turno }, Turno[IdTurno] )
-				        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
-				    )
-				
-				VAR _Eventos =
-				    ADDCOLUMNS(
-				        SUMMARIZE( _Paradas, Causa[NombreCausa], Estado[FechaHoraInicio], Estado[FechaHoraFin] )
-				        , "@Equipos", [Equipos en Parada]
-				        , "@Codigos", [LA Equipos de la Parada]
-				        , "@FinPrevisto", [LA Fin Previsto de Parada]
-				        , "@MinutoInicio", [Minuto de Inicio de Parada]
-				        , "@MinutoFin", [Minuto de Fin de Parada]
-				    )
-				
-				// Un evento que empieza antes del corte entra con lo que se sabía a esa hora.
-				VAR _Antes =
-				    FILTER( _Eventos, [@MinutoInicio] < _MinutoCorte )
-				
-				VAR _Fila =
-				    "<div style='display:flex;gap:16px;padding:8px 0;border-bottom:1px solid " & [CO Borde]
-				        & ";font-size:16px;line-height:22px;color:"
-				
-				VAR _Lista =
-				    CONCATENATEX(
-				        _Antes
-				        , VAR _Sujeto =
-				                IF(
-				                    [@Equipos] > 3
-				                    , Causa[NombreCausa] & ": " & [@Equipos] & " equipos"
-				                    , [@Codigos] & ": " & LOWER( Causa[NombreCausa] )
-				                )
-				            VAR _Cerrado = [@MinutoFin] <= _MinutoCorte
-				            VAR _Estado =
-				                IF(
-				                    _Cerrado
-				                    , ( [@MinutoFin] - [@MinutoInicio] ) & " min"
-				                    , IF(
-				                        [@FinPrevisto] = ""
-				                        , "en curso hace " & ( _MinutoCorte - [@MinutoInicio] ) & " min"
-				                        , "hasta las " & [@FinPrevisto]
-				                    )
-				                )
-				            RETURN _Fila & IF( _Cerrado, [CO Tinta Suave], [CO Tinta] ) & "'>"
-				                & "<span style='width:48px;flex-shrink:0;color:" & [CO Tinta Suave] & ";font-variant-numeric:tabular-nums'>"
-				                & FORMAT( Estado[FechaHoraInicio], "hh:nn", [PA Locale] ) & "</span>"
-				                & "<span>" & _Sujeto & ", " & _Estado & "</span></div>"
-				        , ""
-				        , [@MinutoInicio], ASC
-				        , Causa[NombreCausa], ASC
-				    )
-				
-				VAR _Inicio =
-				    _Fila & [CO Tinta Suave] & "'><span style='width:48px;flex-shrink:0;color:" & [CO Tinta Suave]
-				        & ";font-variant-numeric:tabular-nums'>" & [LA Inicio Turno] & "</span><span>Inicio del turno " & [LA Letra Turno]
-				        & ", flota de " & [Cantidad de Palas] & " palas y " & [Cantidad de Camiones] & " camiones</span></div>"
-				
-				VAR _Html =
-				    "<div style='box-sizing:border-box;position:relative;overflow:hidden;width:592px;height:392px;padding:16px 20px;"
-				        & "border:1px solid " & [CO Borde] & ";background:" & [CO Panel] & ";font-family:Segoe UI;color:" & [CO Tinta] & "'>"
-				        & "<div style='font-size:18px;font-weight:600;line-height:24px'>Eventos del turno hasta las " & [LA Hora Corte]
-				        & "</div><div style='margin-top:8px'>" & _Inicio & _Lista & "</div></div>"
-				
-				RETURN _Html
-		isHidden
-		displayFolder: Equipos por desvío
-		lineageTag: 45caeb50-2390-5b4f-b5b1-d9c67791d64d
-
-		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : toneladas reales de la hora del contexto; vacío después del corte.
 	measure 'DN Real Hora' =
@@ -2803,10 +2660,135 @@ table Medidas
 
 		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MEASURES_SHOULD_NOT_BE_DIRECT_REFERENCES_OF_OTHER_MEASURES"]}
 
-	/// Propósito : colores del gráfico de toneladas por hora en un texto separado por punto y coma: tinta, suave, principal, serie, panel y borde.
+	/// Propósito : eventos hasta el corte en un solo texto: causa, inicio, hasta, equipos, quién, abierto, fin previsto y hora.
+	measure 'DN Eventos Turno' =
+				VAR _Turno =
+				    [PA Turno]
+				
+				VAR _MinutoCorte =
+				    [PA Hora] * 60
+				
+				VAR _Paradas =
+				    CALCULATETABLE(
+				        Estado
+				        , REMOVEFILTERS( Hora )
+				        , TREATAS( { _Turno }, Turno[IdTurno] )
+				        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+				    )
+				
+				VAR _Eventos =
+				    CALCULATETABLE(
+				        ADDCOLUMNS(
+				            SUMMARIZE( _Paradas, Causa[NombreCausa], Estado[FechaHoraInicio], Estado[FechaHoraFin] )
+				            , "@Equipos", [Equipos en Parada]
+				            , "@Codigos", [LA Equipos de la Parada]
+				            , "@FinPrevisto", [LA Fin Previsto de Parada]
+				            , "@Inicio", [Minuto de Inicio de Parada]
+				            , "@Fin", [Minuto de Fin de Parada]
+				        )
+				        , REMOVEFILTERS( Hora )
+				    )
+				
+				VAR _AlCorte =
+				    FILTER( _Eventos, [@Inicio] < _MinutoCorte )
+				
+				VAR _Texto =
+				    CONCATENATEX(
+				        _AlCorte
+				        , VAR _Abierto = [@Fin] > _MinutoCorte
+				            RETURN Causa[NombreCausa] & "|" & [@Inicio] & "|" & IF( _Abierto, _MinutoCorte, [@Fin] ) & "|" & [@Equipos]
+				                & "|" & IF( [@Equipos] > 3, [@Equipos] & " equipos", [@Codigos] )
+				                & "|" & IF( _Abierto, 1, 0 ) & "|" & IF( _Abierto && [@FinPrevisto] <> "", [@Fin], "" )
+				                & "|" & FORMAT( Estado[FechaHoraInicio], "hh:nn", [PA Locale] )
+				        , "~"
+				        , [@Inicio], ASC
+				        , Causa[NombreCausa], ASC
+				    )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Equipos por desvío
+		lineageTag: 6c26e80a-680b-5956-a965-eb87a0fa1ad8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : con cuántas horas bajo el plan coincide el primer evento que detuvo a más de 3 equipos.
+	measure 'DN Lectura Horas' =
+				VAR _Turno =
+				    [PA Turno]
+				
+				VAR _MinutoCorte =
+				    [PA Hora] * 60
+				
+				VAR _Paradas =
+				    CALCULATETABLE(
+				        Estado
+				        , REMOVEFILTERS( Hora )
+				        , TREATAS( { _Turno }, Turno[IdTurno] )
+				        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
+				    )
+				
+				VAR _Eventos =
+				    CALCULATETABLE(
+				        ADDCOLUMNS(
+				            SUMMARIZE( _Paradas, Causa[NombreCausa], Estado[FechaHoraInicio], Estado[FechaHoraFin] )
+				            , "@Equipos", [Equipos en Parada]
+				            , "@Codigos", [LA Equipos de la Parada]
+				            , "@FinPrevisto", [LA Fin Previsto de Parada]
+				            , "@Inicio", [Minuto de Inicio de Parada]
+				            , "@Fin", [Minuto de Fin de Parada]
+				        )
+				        , REMOVEFILTERS( Hora )
+				    )
+				
+				VAR _AlCorte =
+				    FILTER( _Eventos, [@Inicio] < _MinutoCorte )
+				
+				VAR _Generales =
+				    FILTER( _AlCorte, [@Equipos] > 3 )
+				
+				VAR _Primero =
+				    TOPN( 1, _Generales, [@Inicio], ASC, Causa[NombreCausa], ASC )
+				
+				VAR _Inicio =
+				    MAXX( _Primero, [@Inicio] )
+				
+				VAR _Hasta =
+				    MIN( MAXX( _Primero, [@Fin] ), _MinutoCorte )
+				
+				VAR _Bajas =
+				    COUNTROWS(
+				        FILTER(
+				            ALL( Hora[IdHora] )
+				            , Hora[IdHora] >= 1 && Hora[IdHora] <= DIVIDE( _MinutoCorte, 60 )
+				                && _Inicio < Hora[IdHora] * 60 && _Hasta > ( Hora[IdHora] - 1 ) * 60
+				                && CALCULATE( [Toneladas del Turno] < [Plan del Turno] )
+				        )
+				    )
+				
+				VAR _Cuantas =
+				    SWITCH( COALESCE( _Bajas, 0 ), 0, "ninguna hora", 1, "1 hora", _Bajas & " horas" )
+				
+				VAR _Texto =
+				    IF(
+				        ISEMPTY( _Generales )
+				        , "Cada trazo va del plan de la hora a lo que se movió."
+				        , MAXX( _Primero, Causa[NombreCausa] ) & " de las " & MAXX( _Primero, FORMAT( Estado[FechaHoraInicio], "hh:nn", [PA Locale] ) )
+				            & ": coincide con " & _Cuantas & " bajo el plan."
+				    )
+				
+				RETURN _Texto
+		isHidden
+		displayFolder: Equipos por desvío
+		lineageTag: 17bea4c5-9abd-5a29-a794-619f036a92a0
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : colores del gráfico en un texto separado por punto y coma: tinta, suave, principal, contexto, acento suave, panel y borde.
 	measure 'CO Paleta Horas' =
 				VAR _Paleta =
-				    [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Principal] & ";" & [CO Serie Secundaria] & ";" & [CO Panel] & ";" & [CO Borde]
+				    [CO Tinta] & ";" & [CO Tinta Suave] & ";" & [CO Principal] & ";" & [CO Contexto] & ";" & [CO Accion Suave]
+				        & ";" & [CO Panel] & ";" & [CO Borde]
 				
 				RETURN _Paleta
 		isHidden

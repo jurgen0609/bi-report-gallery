@@ -93,7 +93,7 @@ function trazosPorHora(cerradas, y, colores) {
         : "";
       return (
         `<g class="hora-real"><title>${hora.HoraInicio} a ${hora.HoraFin}: ${formatear(hora.RealT, 0)} t vs ` +
-        `${formatear(hora.PlanT, 0)} de plan</title><line x1="${x}" x2="${x}" y1="${y(hora.PlanT)}" y2="${y(hora.RealT)}" ` +
+        `${formatear(hora.PlanT, 0)} t de plan</title><line x1="${x}" x2="${x}" y1="${y(hora.PlanT)}" y2="${y(hora.RealT)}" ` +
         `stroke="${color}" stroke-width="4"/><circle cx="${x}" cy="${y(hora.RealT)}" r="${RADIO}" fill="${color}"/>${rotulo}</g>`
       );
     })
