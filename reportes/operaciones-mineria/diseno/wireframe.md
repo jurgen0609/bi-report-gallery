@@ -6,6 +6,9 @@ la [spec](../spec.md) y cada KPI de la sección 5 tiene una casa. Las cifras de 
 tolerancia con el manifiesto del generador (28 de 28 cifras de control que muestra). Lo que la firma cambió de la
 spec está en su enmienda 3 (sección 17).
 
+El rediseño con la marca de Cuprandes está al final, en «Rediseño R8». Es una **propuesta por firmar**: hasta la firma, el
+reporte publicado sigue las secciones de abajo.
+
 ## Lienzo y chrome comunes
 
 Plantilla `operativo` de layout-toolkit 1.6.0, modo oscuro, 1920x1080 con grilla de 12 px. El chrome sale de
@@ -148,3 +151,60 @@ Una sola convención en textos, tablas, gráficos y tooltips:
   `prototipo/datos.json` en las 12 horas de corte del turno de referencia, y los de dbt en los otros 26 turnos.
 - **El tooltip de detalle de equipo** que dejaba abierto la sección 13 de la spec no entra: la tabla de la página 2
   ya da estado, lugar, ciclo y la línea de toneladas por hora de cada equipo.
+
+## Rediseño R8 (propuesta, 2026-12-24)
+
+Mismos datos, medidas, reglas de aviso y umbrales. Cambian la marca, la composición y los textos. El prototipo es
+[prototipo.html](prototipo.html) y su marco (tokens y chrome) está en [propuesta/](propuesta/). Lo lee el supervisor de
+turno en la sala de control, a unos 4 m: en la página 1 las cifras principales miden 80 px y ninguna frase baja de 20 px.
+
+**Marco común.** Riel de íconos de 88 px, nombre de página y de reporte, filete, titular, «Restablecer filtros» y «¿Cómo
+leer?». Debajo, Turno, Corte y la línea de contexto «Toneladas métricas secas vs plan al corte». El pie lleva la página y
+la fecha de la información. Superficie plana, en oscuro, con el cobre como único acento. El ámbar y el rojo quedan para los
+avisos, siempre con su forma.
+
+### Página 1. Turno en curso
+
+| Bloque | Posición | Qué muestra | A las 14:00 |
+|---|---|---|---|
+| Toneladas al corte | bloque protagonista, x 136, y 128, 1736 x 200 | toneladas y desvío en % | 42,450 t; −5.2 % |
+| Avance vs plan | mismo bloque, al centro | real, tramo que falta o sobra con su corchete, plan al corte y plan del turno | −2,350 t; 44,800; 76,800 |
+| Ritmo requerido | mismo bloque, a la derecha | t/h que faltan, mejor hora y lo que falta; con el turno cerrado, «Mejor hora» | 6,870 t/h |
+| Variación por pala vs plan | x 136, y 344, 1736 x 356 | cascada horizontal del plan al real, una fila por pala, con su estado, sus toneladas y un ícono por camión en su frente | P-03 −1,435; P-04 −979; P-02 −146; P-01 +210 |
+| Avisos por prioridad | x 136, y 716, 1128 x 316 | acción, motivo y toneladas del equipo; sin avisos, lo dice y nombra la pala que más pierde | C-14, P-03, C-07 y P-04 |
+| Camiones produciendo | x 1280, y 716, 592 x 316 | cifra, un ícono por camión y el desglose de los que no producen | 15 de 24 |
+
+Titular, según el caso (90 caracteres como máximo; el más largo de los 324 cortes mide 68):
+
+| Caso | Texto |
+|---|---|
+| Bajo el plan | Faltan 2,350 t para ir en plan, y 1,435 son de P-03 |
+| Una pala pierde más que el total | P-04 va 2,679 t bajo su plan y las demás palas recuperan 762 |
+| Sobre el plan, con una pala atrás | El turno va 969 t sobre el plan, aunque a P-04 le faltan 2,210 |
+| Sobre el plan, sin palas atrás | El turno va {t} t sobre el plan y ninguna pala está atrasada |
+| Cerrado | El turno cerró 6,528 t sobre el plan, aunque P-04 quedó 1,445 abajo |
+
+El caso cerrado bajo el plan y el cerrado con las 4 palas en plan tienen su propia frase en `prototipo/turno.js`. Si dos
+palas pierden lo mismo, va la de código menor.
+
+### Página 2. Desvío por equipo
+
+| Bloque | Posición | Qué muestra |
+|---|---|---|
+| Cuatro cifras | y 128, 422 x 104 cada una | toneladas, disponibilidad física, uso de la disponibilidad y espera más larga en cola |
+| Desvío por equipo vs plan | x 136, y 248, 1112 x 784 | los 28 equipos, del más atrasado al más adelantado; la marca de prioridad reemplaza al código de la regla |
+| Toneladas por hora y eventos | x 1264, y 248, 608 x 784 | un trazo del plan al real por hora y, sobre el mismo eje, una fila por causa ([ADR 0030](../../../docs/adr/0030-horas-y-eventos-en-un-eje.md)) |
+
+Titular: «20 de 23 camiones van bajo su plan y el más atrasado es C-14, con 341 t». Tiene variantes para todos, uno o
+ninguno bajo su plan.
+
+### Lo que sale
+
+- El overlay «Origen y cifras de control»: el origen y el cuadre quedan en el README y en la ficha.
+- Los códigos A1 a A4 a la vista. Las reglas se explican en «¿Cómo leer?», con su marca.
+- El color ámbar del ritmo cuando pide más que la mejor hora: la mejor hora queda escrita al lado para comparar.
+
+### Cómo se verifica
+
+`verificar_v2.py`, en el cuartel, calcula los textos desde el gold y los compara con el prototipo en los 12 cortes de cada
+página.

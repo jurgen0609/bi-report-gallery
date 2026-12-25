@@ -26,7 +26,7 @@ const AYUDA = {
         titulo: "Avance vs plan",
         texto:
           "La barra es lo movido y el tramo rayado, lo que separa al turno de su plan al corte. El ritmo requerido, a la " +
-          "derecha, es lo que falta para el plan del turno entre las horas que quedan.",
+          "derecha, reparte entre las horas que quedan lo que falta para el plan del turno.",
       },
       {
         x: 120,
@@ -34,7 +34,7 @@ const AYUDA = {
         titulo: "Variación por pala vs plan",
         texto:
           "Se lee de arriba abajo: parte del plan, cada pala suma o resta y termina en el real. La primera es la que más " +
-          "pierde. Camión y pala mueven las mismas toneladas: sus desvíos no se suman.",
+          "pierde. Las toneladas de un camión ya están en las de su pala, así que sus desvíos no se suman.",
       },
       {
         x: 120,
@@ -51,7 +51,7 @@ const AYUDA = {
       },
     ],
     cierre: {
-      titulo: "Tres lecturas normales",
+      titulo: "Casos normales",
       texto:
         "En la primera hora casi nadie ha descargado todavía. La última hora tiene menos plan por el cambio de turno, y " +
         "el turno suele cerrar sobre él. Un mantenimiento que termina con el turno da aviso en la última hora.",
@@ -64,10 +64,10 @@ const AYUDA = {
         y: 112,
         titulo: "Disponibilidad, uso y espera",
         texto:
-          "Siguen la guía de GMG (2020), solo en camiones y hasta el corte. Disponibilidad: tiempo disponible sobre el " +
-          "programado. Uso: tiempo operativo sobre el disponible. Eficiencia: tiempo de trabajo sobre el operativo. No " +
-          "tienen plan, por eso se comparan con los otros turnos de la misma letra. La espera es la del camión que más " +
-          "lleva en cola.",
+          "Siguen la guía de GMG (2020) y se miden en los camiones, hasta el corte. La disponibilidad es la parte del " +
+          "tiempo programado en que el camión está disponible, el uso es la parte de ese tiempo en que opera, y la " +
+          "eficiencia, la parte de la operación en que trabaja. Como no tienen plan, se comparan con los otros turnos de " +
+          "la misma letra. La espera es la del camión que más lleva en cola.",
       },
       {
         x: 120,

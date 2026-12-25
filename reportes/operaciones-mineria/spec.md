@@ -479,3 +479,27 @@ sigue en 12,804 de 12,804.
 **Comprobación.** `cuadre_modelo` da 12,804 de 12,804 cifras con Desktop; la medida del origen da el mismo HTML sin
 selección y con `29/09 B` a las 22:00, y sus 45 filas dicen «Cuadra». Las alternativas descartadas del selector están en
 el [ADR 0015](../../docs/adr/0015-selector-en-panel-y-navegacion-propia.md).
+
+## 19. Enmienda 5 (propuesta, 2026-12-24)
+
+Rediseño con la marca de Cuprandes y el estándar de la vitrina. **Por firmar.** No cambia ninguna definición de cálculo,
+cifra de control, regla de acción ni umbral.
+
+**Qué cambia**
+
+- **La página 1 explica la brecha.** Suma una cascada por pala, del plan al corte al real, que cierra exacta en los 324
+  cortes del período. Antes, 279 de esos cortes no tenían avisos y la mitad inferior quedaba vacía, y en 299 de los 314 con
+  una pala atrasada, la que más perdía no tenía aviso propio.
+- **Cada aviso lleva las toneladas de su equipo.** Las de un camión y las de su pala son las mismas toneladas vistas dos
+  veces: no se suman, y «¿Cómo leer?» lo dice.
+- **K4 deja de ponerse en ámbar.** El ámbar y el rojo quedan solo para los avisos. La mejor hora sigue escrita al lado.
+- **Horas y eventos comparten eje** ([ADR 0030](../../docs/adr/0030-horas-y-eventos-en-un-eje.md)). El texto dice que un
+  evento coincide con horas bajo el plan, nunca que las causó.
+- **Navegación en el riel** en lugar de pestañas, y dos filtros bajo la cabecera, Turno y Corte.
+- **Sale el overlay «Origen y cifras de control».** El cuadre sigue en las pruebas y en el README.
+
+El detalle por bloque está en el [wireframe](diseno/wireframe.md), sección «Rediseño R8».
+
+**Por resolver en la reconstrucción.** La enmienda 4 descartó dos segmentadores sobre `Corte` porque Power BI no limpia una
+selección que el otro deja fuera. Los dos filtros de la cabecera se dibujan sobre el selector jerárquico único ya probado, y no
+con dos segmentadores.
