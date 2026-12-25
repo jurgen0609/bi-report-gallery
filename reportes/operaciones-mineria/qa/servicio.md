@@ -53,6 +53,6 @@ Content, Deneb, botones y segmentadores.
 
 | Observación | Efecto | Estado |
 |---|---|---|
-| Dos o más eventos abiertos con la misma causa y hora de inicio dibujan sus rótulos uno sobre otro en «Toneladas por hora y eventos» (`29/09 B` a las 22:00 se lee «C-0B, en curso»). Pasa en 84 de los 324 cortes, en 23 turnos, con hasta 3 rótulos | El rótulo no se lee; la tabla y las barras son correctas. El estado inicial no lo tiene | Pendiente de una decisión de diseño |
+| Dos o más eventos abiertos de una misma causa dibujaban sus rótulos uno sobre otro en «Toneladas por hora y eventos» (`29/09 B` a las 22:00 se leía «C-0B, en curso»). Pasaba en 243 de los 324 cortes (la primera medición, 84, contaba solo los de igual hora de inicio). Además, el tramo gris de un programado abierto llegaba al fin real y no al previsto en 32 casos | El rótulo no se leía y el tramo adelantaba un fin que no se conocía | Corregido el 2026-12-25 en el prototipo, el modelo y el spec; en Desktop, 324 de 324 cortes iguales al prototipo y 0 rótulos pisados. Pendiente de republicar |
 | La lista del selector abre desplegada en la primera visita y contraída tras «Restablecer filtros» | La primera vez se ven las horas de cada turno | Se anota |
 | La página 2 se alcanza también por enlace directo con `pageName` | Quien conozca el nombre de la página la abre sin pasar por el riel | Se anota: su contenido es parte de lo publicado |

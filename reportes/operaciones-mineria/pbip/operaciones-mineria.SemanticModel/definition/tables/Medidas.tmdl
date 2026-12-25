@@ -2668,6 +2668,9 @@ table Medidas
 				VAR _MinutoCorte =
 				    [PA Hora] * 60
 				
+				VAR _InicioTurno =
+				    CALCULATE( MIN( Turno[FechaHoraInicio] ), REMOVEFILTERS( Turno ), Turno[IdTurno] = _Turno )
+				
 				VAR _Paradas =
 				    CALCULATETABLE(
 				        Estado
@@ -2676,33 +2679,91 @@ table Medidas
 				        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
 				    )
 				
-				VAR _Eventos =
+				VAR _PorFin =
 				    CALCULATETABLE(
 				        ADDCOLUMNS(
 				            SUMMARIZE( _Paradas, Causa[NombreCausa], Estado[FechaHoraInicio], Estado[FechaHoraFin] )
 				            , "@Equipos", [Equipos en Parada]
 				            , "@Codigos", [LA Equipos de la Parada]
-				            , "@FinPrevisto", [LA Fin Previsto de Parada]
 				            , "@Inicio", [Minuto de Inicio de Parada]
 				            , "@Fin", [Minuto de Fin de Parada]
 				        )
 				        , REMOVEFILTERS( Hora )
 				    )
 				
+				VAR _Cerrados =
+				    SELECTCOLUMNS(
+				        FILTER( _PorFin, [@Inicio] < _MinutoCorte && [@Fin] <= _MinutoCorte )
+				        , "@Causa", Causa[NombreCausa]
+				        , "@Inicio", [@Inicio]
+				        , "@Hasta", [@Fin]
+				        , "@Equipos", [@Equipos]
+				        , "@Codigos", [@Codigos]
+				        , "@Abierto", 0
+				        , "@Previsto", BLANK()
+				        , "@Desde", Estado[FechaHoraInicio]
+				    )
+				
+				// Al corte, lo abierto de una causa que empezó en el mismo minuto es un solo evento: no se sabe cuál termina antes.
+				VAR _ParadasAbiertas =
+				    FILTER(
+				        ADDCOLUMNS(
+				            _Paradas
+				            , "@Causa", RELATED( Causa[NombreCausa] )
+				            , "@Codigo", RELATED( Equipo[CodigoEquipo] )
+				            , "@Inicio", DATEDIFF( _InicioTurno, Estado[FechaHoraInicio], MINUTE )
+				            , "@Fin", DATEDIFF( _InicioTurno, Estado[FechaHoraFin], MINUTE )
+				            , "@FechaInicio", Estado[FechaHoraInicio]
+				            , "@FechaPrevista", Estado[FechaHoraFinPrevisto]
+				        )
+				        , [@Inicio] < _MinutoCorte && [@Fin] > _MinutoCorte
+				    )
+				
+				VAR _PorInicio =
+				    GENERATE(
+				        DISTINCT( SELECTCOLUMNS( _ParadasAbiertas, "@Clave", [@Causa] & "|" & [@Inicio] ) )
+				        , VAR _Clave = [@Clave]
+				            VAR _Grupo = FILTER( _ParadasAbiertas, [@Causa] & "|" & [@Inicio] = _Clave )
+				            RETURN ROW(
+				                "@Causa", MAXX( _Grupo, [@Causa] )
+				                , "@Inicio", MAXX( _Grupo, [@Inicio] )
+				                , "@Equipos", COUNTROWS( _Grupo )
+				                , "@Codigos", CONCATENATEX( _Grupo, [@Codigo], ", ", [@Codigo], ASC )
+				                , "@FinPrevisto", MINX( _Grupo, [@FechaPrevista] )
+				                , "@Desde", MINX( _Grupo, [@FechaInicio] )
+				            )
+				    )
+				
+				// El fin previsto llega como mucho al fin del turno.
+				VAR _Abiertos =
+				    SELECTCOLUMNS(
+				        _PorInicio
+				        , "@Causa", [@Causa]
+				        , "@Inicio", [@Inicio]
+				        , "@Hasta", _MinutoCorte
+				        , "@Equipos", [@Equipos]
+				        , "@Codigos", [@Codigos]
+				        , "@Abierto", 1
+				        , "@Previsto"
+				        , IF(
+				            NOT ISBLANK( [@FinPrevisto] )
+				            , MIN( 720, DATEDIFF( _InicioTurno, [@FinPrevisto], MINUTE ) )
+				        )
+				        , "@Desde", [@Desde]
+				    )
+				
 				VAR _AlCorte =
-				    FILTER( _Eventos, [@Inicio] < _MinutoCorte )
+				    UNION( _Cerrados, _Abiertos )
 				
 				VAR _Texto =
 				    CONCATENATEX(
 				        _AlCorte
-				        , VAR _Abierto = [@Fin] > _MinutoCorte
-				            RETURN Causa[NombreCausa] & "|" & [@Inicio] & "|" & IF( _Abierto, _MinutoCorte, [@Fin] ) & "|" & [@Equipos]
-				                & "|" & IF( [@Equipos] > 3, [@Equipos] & " equipos", [@Codigos] )
-				                & "|" & IF( _Abierto, 1, 0 ) & "|" & IF( _Abierto && [@FinPrevisto] <> "", [@Fin], "" )
-				                & "|" & FORMAT( Estado[FechaHoraInicio], "hh:nn", [PA Locale] )
+				        , [@Causa] & "|" & [@Inicio] & "|" & [@Hasta] & "|" & [@Equipos]
+				            & "|" & IF( [@Equipos] > 3, [@Equipos] & " equipos", [@Codigos] )
+				            & "|" & [@Abierto] & "|" & [@Previsto] & "|" & FORMAT( [@Desde], "hh:nn", [PA Locale] )
 				        , "~"
 				        , [@Inicio], ASC
-				        , Causa[NombreCausa], ASC
+				        , [@Causa], ASC
 				    )
 				
 				RETURN _Texto
@@ -2720,6 +2781,9 @@ table Medidas
 				VAR _MinutoCorte =
 				    [PA Hora] * 60
 				
+				VAR _InicioTurno =
+				    CALCULATE( MIN( Turno[FechaHoraInicio] ), REMOVEFILTERS( Turno ), Turno[IdTurno] = _Turno )
+				
 				VAR _Paradas =
 				    CALCULATETABLE(
 				        Estado
@@ -2728,33 +2792,93 @@ table Medidas
 				        , KEEPFILTERS( Causa[EsDeEvento] = TRUE() )
 				    )
 				
-				VAR _Eventos =
+				VAR _PorFin =
 				    CALCULATETABLE(
 				        ADDCOLUMNS(
 				            SUMMARIZE( _Paradas, Causa[NombreCausa], Estado[FechaHoraInicio], Estado[FechaHoraFin] )
 				            , "@Equipos", [Equipos en Parada]
 				            , "@Codigos", [LA Equipos de la Parada]
-				            , "@FinPrevisto", [LA Fin Previsto de Parada]
 				            , "@Inicio", [Minuto de Inicio de Parada]
 				            , "@Fin", [Minuto de Fin de Parada]
 				        )
 				        , REMOVEFILTERS( Hora )
 				    )
 				
+				VAR _Cerrados =
+				    SELECTCOLUMNS(
+				        FILTER( _PorFin, [@Inicio] < _MinutoCorte && [@Fin] <= _MinutoCorte )
+				        , "@Causa", Causa[NombreCausa]
+				        , "@Inicio", [@Inicio]
+				        , "@Hasta", [@Fin]
+				        , "@Equipos", [@Equipos]
+				        , "@Codigos", [@Codigos]
+				        , "@Abierto", 0
+				        , "@Previsto", BLANK()
+				        , "@Desde", Estado[FechaHoraInicio]
+				    )
+				
+				// Al corte, lo abierto de una causa que empezó en el mismo minuto es un solo evento: no se sabe cuál termina antes.
+				VAR _ParadasAbiertas =
+				    FILTER(
+				        ADDCOLUMNS(
+				            _Paradas
+				            , "@Causa", RELATED( Causa[NombreCausa] )
+				            , "@Codigo", RELATED( Equipo[CodigoEquipo] )
+				            , "@Inicio", DATEDIFF( _InicioTurno, Estado[FechaHoraInicio], MINUTE )
+				            , "@Fin", DATEDIFF( _InicioTurno, Estado[FechaHoraFin], MINUTE )
+				            , "@FechaInicio", Estado[FechaHoraInicio]
+				            , "@FechaPrevista", Estado[FechaHoraFinPrevisto]
+				        )
+				        , [@Inicio] < _MinutoCorte && [@Fin] > _MinutoCorte
+				    )
+				
+				VAR _PorInicio =
+				    GENERATE(
+				        DISTINCT( SELECTCOLUMNS( _ParadasAbiertas, "@Clave", [@Causa] & "|" & [@Inicio] ) )
+				        , VAR _Clave = [@Clave]
+				            VAR _Grupo = FILTER( _ParadasAbiertas, [@Causa] & "|" & [@Inicio] = _Clave )
+				            RETURN ROW(
+				                "@Causa", MAXX( _Grupo, [@Causa] )
+				                , "@Inicio", MAXX( _Grupo, [@Inicio] )
+				                , "@Equipos", COUNTROWS( _Grupo )
+				                , "@Codigos", CONCATENATEX( _Grupo, [@Codigo], ", ", [@Codigo], ASC )
+				                , "@FinPrevisto", MINX( _Grupo, [@FechaPrevista] )
+				                , "@Desde", MINX( _Grupo, [@FechaInicio] )
+				            )
+				    )
+				
+				// El fin previsto llega como mucho al fin del turno.
+				VAR _Abiertos =
+				    SELECTCOLUMNS(
+				        _PorInicio
+				        , "@Causa", [@Causa]
+				        , "@Inicio", [@Inicio]
+				        , "@Hasta", _MinutoCorte
+				        , "@Equipos", [@Equipos]
+				        , "@Codigos", [@Codigos]
+				        , "@Abierto", 1
+				        , "@Previsto"
+				        , IF(
+				            NOT ISBLANK( [@FinPrevisto] )
+				            , MIN( 720, DATEDIFF( _InicioTurno, [@FinPrevisto], MINUTE ) )
+				        )
+				        , "@Desde", [@Desde]
+				    )
+				
 				VAR _AlCorte =
-				    FILTER( _Eventos, [@Inicio] < _MinutoCorte )
+				    UNION( _Cerrados, _Abiertos )
 				
 				VAR _Generales =
 				    FILTER( _AlCorte, [@Equipos] > 3 )
 				
 				VAR _Primero =
-				    TOPN( 1, _Generales, [@Inicio], ASC, Causa[NombreCausa], ASC )
+				    TOPN( 1, _Generales, [@Inicio], ASC, [@Causa], ASC )
 				
 				VAR _Inicio =
 				    MAXX( _Primero, [@Inicio] )
 				
 				VAR _Hasta =
-				    MIN( MAXX( _Primero, [@Fin] ), _MinutoCorte )
+				    MAXX( _Primero, [@Hasta] )
 				
 				VAR _Bajas =
 				    COUNTROWS(
@@ -2773,7 +2897,7 @@ table Medidas
 				    IF(
 				        ISEMPTY( _Generales )
 				        , "Cada trazo va del plan de la hora a lo que se movió."
-				        , MAXX( _Primero, Causa[NombreCausa] ) & " de las " & MAXX( _Primero, FORMAT( Estado[FechaHoraInicio], "hh:nn", [PA Locale] ) )
+				        , MAXX( _Primero, [@Causa] ) & " de las " & MAXX( _Primero, FORMAT( [@Desde], "hh:nn", [PA Locale] ) )
 				            & ": coincide con " & _Cuantas & " bajo el plan."
 				    )
 				
