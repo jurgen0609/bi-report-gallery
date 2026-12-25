@@ -126,8 +126,11 @@ camiones programados, y no se suma entre camiones ni con el de las palas.
 
 **Toneladas por hora y eventos.** Arriba, un trazo por hora cerrada del plan al real, en cobre si quedó abajo y con su
 brecha en t; la línea punteada es el plan de las 12 horas. Abajo, una fila por causa, en el orden en que empezaron, con
-los eventos hasta el corte; el que sigue abierto llega hasta el corte y dice «en curso», y un programado añade el tramo
-gris hasta su fin previsto. Un evento de más de 3 equipos marca una franja sobre las dos partes. El subtítulo dice «{causa}
+los eventos hasta el corte; el que sigue abierto llega hasta el corte, y un programado añade el tramo gris hasta su fin
+previsto, como mucho hasta el fin del turno. Al corte, lo abierto de una causa que empezó en el mismo minuto es un solo
+evento. Cada fila lleva como mucho un rótulo, con todo lo que sigue abierto en ella: hasta 3 equipos, sus códigos; más de
+3, «{n} equipos»; siempre con «, en curso» (por ejemplo, «C-13, C-14, C-04, en curso»). Un evento cerrado se rotula solo
+si es el único de su fila. Un evento de más de 3 equipos marca una franja sobre las dos partes. El subtítulo dice «{causa}
 de las {hora}: coincide con {n} horas bajo el plan.» o «Cada trazo va del plan de la hora a lo que se movió.». Coincidir no
 prueba que sean la causa. El tooltip de cada hora dice «{inicio} a {fin}: {t} t vs {plan} t de plan», y el de cada evento,
 la causa, el equipo, desde cuándo y cuántos minutos.

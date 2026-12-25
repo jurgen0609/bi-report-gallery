@@ -30,5 +30,9 @@ saber qué pasó en una hora baja, el lector tenía que cruzar los dos. En los 2
 ## Consecuencias
 
 - El spec de Vega reemplaza al de «Toneladas por hora» y a la lista de eventos en HTML Content.
+- **Nota del 2026-12-25: qué es un evento abierto al corte.** Lo abierto de una misma causa que empezó en el mismo minuto
+  es un solo evento, con una barra y un tooltip: a esa hora no se sabe cuál termina antes. Como todo evento abierto
+  termina en la línea del corte, el rótulo va por fila y no por evento: dos con distinto inicio también lo anclaban ahí y
+  se escribían uno sobre otro.
 - El detalle de cada evento queda al pasar el mouse. Lo esencial (qué equipo, qué causa, si sigue en curso) va a la vista.
 - La reconstrucción prueba el spec con el turno de más eventos, no solo con el de referencia.
