@@ -1,7 +1,7 @@
 # Spec V2: Operaciones de carguío y acarreo de Minera Cuprandes
 
-Estado: **firmada por Jurgen** (2026-12-08), con las **enmiendas 1, 2 y 3** firmadas el mismo día y la **enmienda 4**
-aprobada en el pitch de R5 (2026-12-09), secciones 15 a 18. Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos:
+Estado: **firmada por Jurgen** (2026-12-08), con las **enmiendas 1, 2 y 3** firmadas el mismo día, la **enmienda 4**
+aprobada en el pitch de R5 (2026-12-09) y la **enmienda 5** del rediseño (2026-12-24), secciones 15 a 19. Es el paso R1 de la receta de cada reporte de la vitrina; el siguiente es R2 (datos). Los datos son sintéticos:
 salen de una simulación de flota con semilla fija y de los parámetros de la sección 8, sin fuente externa. Las
 definiciones de disponibilidad y uso se citan de la guía pública de GMG (sección 5).
 
@@ -52,7 +52,7 @@ nombre de unidad, estructura de flota, umbral, causa de demora ni KPI viene de u
 | Audiencia | Supervisor de turno de carguío y acarreo, en la sala de control |
 | Nivel | Operativo: una lectura dominante, cifras legibles a 4 m, estado con forma además de color |
 | Ritmo | Cada hora, durante el turno |
-| Interacción | Mínima: turno y hora de corte en un solo selector en panel que abre la cabecera, sin fila de filtros, y una pestaña por página (enmiendas 3 y 4) |
+| Interacción | Mínima: turno y hora de corte en un solo selector en panel, dibujado como dos filtros bajo la cabecera, y la navegación en el riel (enmiendas 3 a 5) |
 | Prueba de los 5 segundos | «¿Vamos al ritmo del plan del turno?» se responde sin hacer un clic |
 
 ## 4. Preguntas de negocio
@@ -101,10 +101,10 @@ para prioridad 1, círculo para prioridad 2 y triángulo para prioridad 3, para 
 | Plan | Plan horario del turno, por pala, tal como se aprobó antes del turno | `hecho_plan_hora` |
 
 - **Turnos.** A de 07:00 a 19:00 y B de 19:00 a 07:00. Un turno B pertenece a la fecha en que empieza.
-- **Hora de corte.** Se elige en la cabecera, de 08:00 a 19:00 en el turno A (de 20:00 a 07:00 en el B), con una
+- **Hora de corte.** Se elige en el filtro Corte, de 08:00 a 19:00 en el turno A (de 20:00 a 07:00 en el B), con una
   tabla desconectada, el mismo patrón del mes de cierre de Finanzas (ADR 0009). Por defecto, 14:00. Todo lo que
   pasa después del corte queda fuera de cada cifra: así el reporte publicado deja repasar un turno hora por hora.
-- **Turno.** Se elige en la cabecera; por defecto, el turno A del 30/09/2026.
+- **Turno.** Se elige en el filtro Turno; por defecto, el turno A del 30/09/2026.
 
 ## 7. Hechos y grano
 
@@ -269,33 +269,31 @@ tolerancia.
 
 ## 10. Páginas
 
-Plantilla de chrome `operativo`, modo oscuro, lienzo de 1920 × 1080 en la grilla de 12 px. Turno y hora de corte en la
-cabecera, sin fila de filtros. La cabecera lleva el monograma de la empresa, el título del reporte y una pestaña por
-página; la navegación de páginas de Power BI va apagada (enmienda 3). Cifras con el estándar del autor: coma de miles
-y punto decimal (`41,320 t`). Pie de cada página: «Fuente: simulación de flota de Minera Cuprandes con semilla fija.
-Datos sintéticos.» y el turno con su hora de corte.
+Plantilla de chrome `operativo`, modo oscuro, lienzo de 1920 × 1080. Riel con las 2 páginas, nombre de página y de
+reporte («Producción de mina, Cuprandes»), titular, «Restablecer filtros», «¿Cómo leer?» y los filtros Turno y Corte; la
+navegación de páginas de Power BI va apagada (enmiendas 3 y 5). Cifras con el estándar del autor: coma de miles y punto
+decimal (`41,320 t`). El pie lleva la página y la fecha de la información. El detalle de cada bloque, con su posición y
+sus textos, está en el [wireframe](diseno/wireframe.md).
 
 **Página 1. Turno en curso (dirección O2, muro de sala).** Pensada para leerse a 4 m.
 
-- Título de hallazgo dinámico, por ejemplo: «2,350 t bajo el plan a las 14:00; hace falta ir a 6,870 t/h para
-  cerrar en plan».
-- Tres cifras grandes: toneladas al corte con su desvío (K1 a K3), ritmo requerido contra la mejor hora cerrada
-  hasta el corte (K4, enmienda 3) y camiones produciendo (K5), con el desglose de detenidos, en cola y en taller.
-- Barra del turno en toneladas, sin eje de horas: real acumulado, marca del plan al corte y plan del turno
-  (enmienda 3).
-- «Qué hacer ahora»: la lista de acción ordenada por prioridad, con equipo, qué pasa y qué hacer.
+- Título de hallazgo dinámico, por ejemplo: «Faltan 2,350 t para ir en plan, y 1,435 son de P-03».
+- Toneladas al corte con su desvío (K1 a K3), barra de avance contra el plan al corte y el plan del turno, y ritmo
+  requerido contra la mejor hora cerrada hasta el corte (K4, enmienda 3).
+- Cascada del plan al real por pala, con su estado y un ícono por camión en su frente (enmienda 5).
+- Avisos por prioridad, con equipo, qué hacer, motivo y toneladas del equipo.
+- Camiones produciendo (K5), con un ícono por camión y el desglose de los demás.
 
-**Página 2. Equipos por desvío (dirección O3, lista de acción primero).**
+**Página 2. Desvío por equipo (dirección O3, lista de acción primero).**
 
 - Cuatro cifras: toneladas al corte, disponibilidad física, uso de la disponibilidad y espera en cola. Disponibilidad
-  y uso van en gris, con los otros turnos de la misma letra al mismo corte como referencia (enmienda 3).
+  y uso van sin color, con los otros turnos de la misma letra al mismo corte como referencia (enmienda 3).
 - Tabla de equipos ordenada por desvío en toneladas contra su plan al corte (el de una pala, de `hecho_plan_hora`;
   el de un camión, la regla de la sección 7), con estado en el minuto del corte, toneladas, barra de desvío, el
   ciclo medio de cada camión (K10, enmienda 3) y una línea de las toneladas por hora. Rojo y ámbar solo en las
-  filas con acción; el resto, en gris.
-- Toneladas por hora contra el plan horario.
-- Eventos del turno: inicio, voladura, detenciones, cambios de frente, mantenimientos y limpiezas, con su hora. Las
-  colas se ven en la regla A2 (enmienda 3).
+  filas con aviso; el resto, en gris.
+- Toneladas por hora contra el plan y los eventos del turno sobre el mismo eje: inicio, voladura, detenciones, cambios
+  de frente, mantenimientos y limpiezas. Las colas se ven en la regla A2 (enmiendas 3 y 5).
 
 **Lista de acción.** Las reglas viven como datos en `dim_regla` y se evalúan en dbt para cada turno y cada hora de
 corte:
@@ -309,9 +307,8 @@ corte:
 
 Los umbrales son parámetros de la vitrina, no de una operación real.
 
-**Overlays.** «¿Cómo leer?» (qué es el corte, cómo se cuenta una tonelada, formas y colores de la prioridad, el
-modelo de tiempos de GMG y tres lecturas que no son errores, enmienda 3) y «Origen y cifras de control» (semilla,
-guion del turno de referencia, C1 a C13 con su estado y la cita de GMG).
+**Overlays.** El selector de turno y hora de corte, y «¿Cómo leer?» con marcadores numerados sobre cada bloque
+(enmienda 5). Las cifras de control (C1 a C13) y su origen van en esta spec, en las pruebas y en el README.
 
 ## 11. Supuestos del generador
 
@@ -503,6 +500,6 @@ cifra de control, regla de acción ni umbral.
 
 El detalle por bloque está en el [wireframe](diseno/wireframe.md), sección «Rediseño R8».
 
-**Por resolver en la reconstrucción.** La enmienda 4 descartó dos segmentadores sobre `Corte` porque Power BI no limpia una
-selección que el otro deja fuera. Los dos filtros de la cabecera se dibujan sobre el selector jerárquico único ya probado, y no
-con dos segmentadores.
+**Resuelto en la reconstrucción.** La enmienda 4 descartó dos segmentadores sobre `Corte` porque Power BI no limpia una
+selección que el otro deja fuera. Los dos filtros de la cabecera se dibujan sobre el selector jerárquico único, con un
+botón transparente que abre su panel.

@@ -13,7 +13,7 @@ Estado: 4 reportes publicados.
 |---|---|---|---|---|
 | [Planeamiento financiero](#planeamiento-financiero) | Finanzas, banca | Estratégico | Gerencia de Finanzas y directorio | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZDkzNzkxMDItNTc1Yi00YThlLTgwNTgtZjE3NjE3ODI5ZWYyIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 | [Seguimiento comercial](#seguimiento-comercial) | Comercial, banca | Táctico | Gerencia comercial, jefes zonales y de agencia | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiY2VkNGE0NGEtYjUwYy00YzQ5LTgwMGMtM2YwZTJmZGZmMmQwIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
-| [Carguío y acarreo](#carguío-y-acarreo) | Operaciones, minería | Operativo | Supervisor de turno de carguío y acarreo | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
+| [Producción de mina](#producción-de-mina) | Operaciones, minería | Operativo | Supervisor de turno de mina | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 | [Deserción estudiantil](#deserción-estudiantil) | Retención, educación superior | Operativo | Tutor o coordinador de bienestar estudiantil | [abrir el reporte](https://app.powerbi.com/view?r=eyJrIjoiMjc0M2JiY2UtZGIyOS00ODgxLWJkZDMtZDhmNjU5ZjU3ZjZlIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9) |
 
 ## Planeamiento financiero
@@ -107,27 +107,28 @@ detalle en la [spec](reportes/comercial-banca/spec.md) y en el [diccionario de d
 two-page Power BI report (ISO week vs. prorated monthly target, zone and branch gap to target, Monday call list,
 application progress and peer comparison) on synthetic data. The model ties out on 37,820 of 37,820 control figures.*
 
-## Carguío y acarreo
+## Producción de mina
 
 **La pregunta de los 5 segundos:** ¿vamos al ritmo del plan del turno? Se responde sin hacer un clic.
 
-Dos páginas de nivel operativo para el supervisor de turno de carguío y acarreo, en la sala de control de Minera
-Cuprandes, una minera ficticia que opera un tajo abierto de cobre con 4 palas y 24 camiones. Se lee cada hora: toneladas
-reales contra el plan al corte, el ritmo que hace falta para cerrar el turno en plan, y qué equipo atender primero. El
-turno y la hora de corte se eligen en un solo selector.
+Dos páginas de nivel operativo para el supervisor de turno, en la sala de control de Minera Cuprandes, una minera
+ficticia que opera un tajo abierto de cobre con 4 palas y 24 camiones. Se lee cada hora: cuánto falta para ir en plan y
+de qué pala es, qué ritmo hace falta para cerrar el turno y qué equipo atender primero. La segunda página ordena los 28
+equipos por desvío y muestra las toneladas de cada hora junto a los eventos del turno. El turno y la hora de corte se
+eligen en un solo selector.
 
-[![Página 1, Turno en curso: titular con el desvío contra el plan, tres cifras grandes, avance del turno y lista de acciones por prioridad](docs/img/operaciones-mineria-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
+[![Página 1, Turno en curso: titular con lo que falta y la pala que más pierde, toneladas vs plan, variación por pala, avisos por prioridad y camiones produciendo](docs/img/operaciones-mineria-p1.png)](https://app.powerbi.com/view?r=eyJrIjoiZTBkYWU3MGEtZGIzOS00NjQ3LWFlZmUtODA0MzNlMzgzNjVhIiwidCI6IjcwMTVkNGQxLTA2YmMtNDg0MS04NmM3LTBhOWQxMmZiYTgyZiIsImMiOjR9)
 
 Cifras del turno 30/09 A con corte a las 14:00, datos sintéticos:
 
 | Cifra | Valor |
 |---|---|
 | Toneladas reales al corte | 42,450 t |
-| Plan al corte, contra un plan del turno de 76,800 t | 44,800 t |
-| Desvío contra el plan | −2,350 t (−5.2 %) |
+| Plan al corte, vs un plan del turno de 76,800 t | 44,800 t |
+| Desvío vs el plan, y lo que pierde la pala P-03 | −2,350 t (−5.2 %) y −1,435 t |
 | Ritmo requerido para cerrar en plan, con 5 horas restantes | 6,870 t/h |
 | Disponibilidad física y uso de la disponibilidad | 95.8 % y 92.9 % |
-| Acciones por atender | 4 |
+| Avisos por prioridad | 4 |
 
 **Decisiones:**
 
@@ -135,6 +136,7 @@ Cifras del turno 30/09 A con corte a las 14:00, datos sintéticos:
 - El turno y la hora de corte son una tabla desconectada ([ADR 0013](docs/adr/0013-turno-y-corte-desconectados.md)).
 - Lo que da el modelo se redondea por el mismo camino que la celda del prototipo ([ADR 0014](docs/adr/0014-redondeo-del-cuadre.md)).
 - El turno y la hora se eligen en un panel propio y la navegación es propia ([ADR 0015](docs/adr/0015-selector-en-panel-y-navegacion-propia.md)).
+- Las toneladas por hora y los eventos comparten un solo eje ([ADR 0030](docs/adr/0030-horas-y-eventos-en-un-eje.md)).
 - Lo que se publica de cada reporte sale de `main` ([ADR 0011](docs/adr/0011-lo-publicado-sale-de-main.md)).
 
 **Cómo se verificó:** el generador, dbt y DAX calculan las cifras de control por separado y el modelo cuadra en
@@ -142,9 +144,9 @@ Cifras del turno 30/09 A con corte a las 14:00, datos sintéticos:
 recorre el repo; y el reporte publicado se probó [en el servicio](reportes/operaciones-mineria/qa/servicio.md). Más
 detalle en la [spec](reportes/operaciones-mineria/spec.md) y en el [diccionario de datos](docs/diccionario/mineria.md).
 
-*Shift-level loading and hauling for a fictional open-pit copper mine: are we on pace with the shift plan? An
-operational, two-page Power BI report (actual vs. plan at the cut-off hour, required rate and a ranked action list) on
-synthetic fleet data. The model ties out on 12,804 of 12,804 control figures.*
+*Shift-level mine production for a fictional open-pit copper mine: are we on pace with the shift plan? An operational,
+two-page Power BI report (actual vs. plan at the cut-off hour, variance by shovel, required rate and alerts by priority)
+on synthetic fleet data. The model ties out on 12,804 of 12,804 control figures.*
 
 ## Deserción estudiantil
 
