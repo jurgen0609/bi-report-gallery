@@ -1,21 +1,17 @@
-// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, turno y hora de corte, «¿Cómo
-//             leer?», origen, pie y los botones sobre las pestañas), dibuja la página pedida en el corte elegido y abre
-//             los overlays.
-// Entradas  : prototipo/datos.json, los tokens del nivel operativo, chrome/salida/zonas.json y los SVG de
-//             chrome/salida/svg/.
-// Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?corte=8 a ?corte=19,
-//             ?ayuda=leer u ?ayuda=origen, y ?captura=1 para el render sin escala ni barra de navegación. Sin barra
-//             también dentro de un marco del mismo origen.
+// Propósito : arma el prototipo: pone sobre el chrome SVG lo que pinta el BI (titular, contexto, turno, hora de corte y
+//             botones), dibuja la página pedida en el corte elegido y abre «¿Cómo leer?».
+// Entradas  : prototipo/datos.json, y tokens.json y el chrome de chrome/.
+// Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?corte=8 a ?corte=19, ?ayuda=leer,
+//             y ?captura=1 para el render sin escala.
 
 import { caja, escapar, leerColores } from "./comun.js";
 import { dibujarEquipos } from "./equipos.js";
-import { dibujarComoLeer, dibujarOrigen } from "./overlays.js";
+import { dibujarAyuda } from "./overlays.js";
 import { dibujarTurno } from "./turno.js";
 
-// Los tokens viven en el nivel, no en el reporte: la ruta sube desde reportes/<reporte>/diseno.
 const ARCHIVOS = {
   datos: "prototipo/datos.json",
-  tokens: "../../../diseno/operativo/tokens.json",
+  tokens: "tokens.json",
   zonas: "chrome/salida/zonas.json",
 };
 const LIENZO = { ancho: 1920, alto: 1080 };
@@ -25,9 +21,11 @@ const PAGINAS = {
 };
 // Hora de corte con que abre el reporte (spec, sección 6).
 const CORTE_POR_DEFECTO = "14:00";
-const ZONA_PIE_DERECHO = { x: 1272, y: 1046, w: 600, h: 26 };
-const ICONO_AYUDA =
-  '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v5M8 4v1.5" stroke="currentColor" stroke-width="1.8"/></svg>';
+const CONTEXTO = "Toneladas métricas secas vs plan al corte";
+const TRAZOS = {
+  restablecer: '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/><path d="M16 15l5 5M21 15l-5 5"/>',
+  leer: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/>',
+};
 const parametros = new URLSearchParams(location.search);
 
 /**
@@ -58,7 +56,7 @@ function corteElegido(datos) {
 
 /**
  * Enlace con el corte de ahora y, si se pide, un overlay; por defecto, a la misma página.
- * @param {string} [ayuda] - overlay a abrir: leer u origen.
+ * @param {string} [ayuda] - overlay a abrir: leer.
  * @param {string} [hash] - página de destino, como #p2.
  * @returns {string} el href.
  */
@@ -74,28 +72,14 @@ function enlace(ayuda, hash = location.hash) {
 }
 
 /**
- * Los botones de navegación sobre las pestañas del SVG: transparentes, porque la pestaña ya está dibujada. Son los
- * que en Power BI llevan la acción de navegar a la página, con la navegación nativa apagada.
- * @param {object[]} pestanas - zonas.json[].navegacion de la página.
- * @returns {string} un enlace por pestaña.
- */
-function armarPestanas(pestanas) {
-  return pestanas
-    .map((pestana) => {
-      const actual = pestana.activa ? ' aria-current="page"' : "";
-      const vinculo = `<a class="pestana" href="${enlace(undefined, `#${pestana.pagina}`)}"${actual}>${escapar(pestana.texto)}</a>`;
-      return caja(pestana, vinculo);
-    })
-    .join("");
-}
-
-/**
- * Turno y hora de corte en el hueco de la cabecera; un selector transparente cambia el corte.
+ * Los filtros sobre sus casillas: el turno, que en este prototipo es uno solo, y la hora de corte, con un selector
+ * transparente encima.
+ * @param {object[]} casillas - zonas.json[].filtros de la página.
  * @param {object} datos - datos.json.
  * @param {object} corte - fila del corte.
- * @returns {string} el marcado del bloque.
+ * @returns {string} el marcado de los filtros.
  */
-function armarCorte(datos, corte) {
+function armarFiltros([turno, hora], datos, corte) {
   const opciones = datos.consultas.cortes
     .map(
       (candidato) =>
@@ -104,39 +88,42 @@ function armarCorte(datos, corte) {
     )
     .join("");
   return (
-    `<div class="corte"><div class="dato-corte"><span class="rotulo-corte">Turno</span>` +
-    `<span class="valor-turno">${escapar(datos.consultas.turno[0].NombreTurno)}</span></div>` +
-    `<label class="dato-corte selector-corte"><span class="rotulo-corte">Corte</span>` +
-    `<span class="valor-corte">${corte.HoraCorte}<span class="flecha" aria-hidden="true">&#9662;</span></span>` +
-    `<select id="selectorCorte" aria-label="Hora de corte">${opciones}</select></label></div>`
+    caja(turno.slicer, `<span>${escapar(datos.consultas.turno[0].NombreTurno)}</span><i class="flecha"></i>`, "campo") +
+    caja(
+      hora.slicer,
+      `<span class="hora-corte">${corte.HoraCorte}</span><i class="flecha"></i>` +
+        `<select id="selectorCorte" aria-label="Hora de corte">${opciones}</select>`,
+      "campo",
+    )
   );
 }
 
 /**
- * El chrome que pinta el BI encima del SVG: titular, turno y corte, botón de ayuda y pie derecho.
+ * El chrome que pinta el BI encima del SVG. La navegación va en enlaces transparentes, porque el riel ya está
+ * dibujado: en Power BI llevan la acción de navegar, con la navegación nativa apagada.
  * @param {object} zonas - la página de zonas.json.
- * @param {string} titular - el titular de hallazgo.
+ * @param {string} titular - el titular.
  * @param {object} datos - datos.json.
  * @param {object} corte - fila del corte.
  * @returns {string} el marcado del chrome.
  */
 function armarChrome(zonas, titular, datos, corte) {
-  const boton = caja(
-    zonas.botonComoLeer,
-    `<a class="boton-ayuda" href="${enlace("leer")}">${ICONO_AYUDA}<span>¿Cómo leer?</span></a>`,
-  );
-  const pie = caja(
-    ZONA_PIE_DERECHO,
-    `<a class="enlace-pie" href="${enlace("origen")}">Origen y cifras de control</a>` +
-      `<span>Turno ${escapar(datos.consultas.turno[0].NombreTurno)}, corte de las ${corte.HoraCorte}</span>`,
-    "pie-derecho",
+  const boton = (clave, destino, texto) =>
+    `<a class="boton" href="${destino}"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAZOS[clave]}</svg>${texto}</a>`;
+  const paginas = zonas.navegacion.map((zona) =>
+    caja(
+      zona,
+      `<a class="pagina" href="${enlace(undefined, `#${zona.pagina}`)}" aria-label="${escapar(zona.texto)}"` +
+        `${zona.activa ? ' aria-current="page"' : ""}></a>`,
+    ),
   );
   return (
-    caja(zonas.titular, `<p>${escapar(titular)}</p>`, "titular") +
-    caja(zonas.corte, armarCorte(datos, corte)) +
-    armarPestanas(zonas.navegacion ?? []) +
-    boton +
-    pie
+    caja(zonas.titular, `<h1 class="titular" data-prosa>${escapar(titular)}</h1>`) +
+    caja(zonas.corte, `<p class="contexto">${escapar(CONTEXTO)}</p>`) +
+    paginas.join("") +
+    caja(zonas.botonRestablecer, boton("restablecer", `?${location.hash}`, "Restablecer filtros")) +
+    caja(zonas.botonComoLeer, boton("leer", enlace("leer"), "¿Cómo leer?")) +
+    armarFiltros(zonas.filtros, datos, corte)
   );
 }
 
@@ -153,17 +140,6 @@ function escalar(lienzo) {
 }
 
 /**
- * Overlay pedido en ?ayuda=, o ninguno.
- * @param {{datos: object, colores: Record<string, string>}} recursos - lo leído al arrancar.
- * @returns {string} el marcado del overlay con su velo, o vacío.
- */
-function armarOverlay(recursos) {
-  const ayuda = parametros.get("ayuda");
-  const dibujos = { leer: dibujarComoLeer, origen: dibujarOrigen };
-  return ayuda in dibujos ? `<div class="velo"></div>${dibujos[ayuda](recursos.datos, recursos.colores)}` : "";
-}
-
-/**
  * Dibuja la página del hash actual en el corte elegido, con su chrome y, si se pidió, su overlay.
  * @param {{datos: object, colores: Record<string, string>, zonas: object}} recursos - lo leído al arrancar.
  */
@@ -172,12 +148,16 @@ function dibujar(recursos) {
   const pagina = PAGINAS[clave];
   const corte = corteElegido(recursos.datos);
   const { titular, contenido } = pagina.dibujar(recursos.datos, recursos.colores, corte);
+  const overlay =
+    parametros.get("ayuda") === "leer"
+      ? `<div class="velo"></div>${dibujarAyuda(clave, recursos.datos, recursos.colores)}`
+      : "";
   const lienzo = document.getElementById("lienzo");
   lienzo.innerHTML =
     `<img class="fondo" src="${pagina.svg}" alt="">` +
     contenido +
     armarChrome(recursos.zonas.paginas[pagina.indice], titular, recursos.datos, corte) +
-    armarOverlay(recursos);
+    overlay;
   for (const cerrar of lienzo.querySelectorAll("[data-cerrar]")) {
     cerrar.setAttribute("href", enlace());
   }
@@ -185,12 +165,6 @@ function dibujar(recursos) {
     parametros.set("corte", evento.target.value);
     location.search = enlace(parametros.get("ayuda"));
   });
-  for (const vinculo of document.querySelectorAll(".navegacion a[data-pagina]")) {
-    vinculo.classList.toggle("activa", vinculo.dataset.pagina === clave);
-  }
-  for (const vinculo of document.querySelectorAll(".navegacion a[data-ayuda]")) {
-    vinculo.setAttribute("href", enlace(vinculo.dataset.ayuda));
-  }
   escalar(lienzo);
 }
 
@@ -199,9 +173,6 @@ function dibujar(recursos) {
  */
 async function iniciar() {
   document.body.classList.toggle("captura", parametros.get("captura") === "1");
-  // Dentro de una página del mismo origen que lo enmarca, la navegación la da esa página y la barra
-  // propia taparía el pie. Con un marco de otro origen, frameElement es null y la barra se queda.
-  document.body.classList.toggle("enmarcado", window.frameElement !== null);
   try {
     const [datos, tokens, zonas] = await Promise.all(Object.values(ARCHIVOS).map(leerJson));
     const recursos = { datos, colores: leerColores(tokens), zonas };

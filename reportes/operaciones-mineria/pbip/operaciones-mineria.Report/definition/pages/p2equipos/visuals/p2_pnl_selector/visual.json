@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_pnl_selector",
   "position": {
-    "x": 1512,
-    "y": 84,
+    "x": 186,
+    "y": 120,
     "z": 42002,
     "height": 612,
     "width": 360,

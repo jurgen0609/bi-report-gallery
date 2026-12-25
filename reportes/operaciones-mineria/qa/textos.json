@@ -1,0 +1,11 @@
+{
+  "ancho": {
+    "TX Titular Turno": 78,
+    "TX Titular Equipos": 78
+  },
+  "titulares": [
+    "TX Titular Turno",
+    "TX Titular Equipos"
+  ],
+  "omitir": []
+}

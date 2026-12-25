@@ -3,11 +3,11 @@
   "name": "p1_kpi_camiones",
   "position": {
     "x": 1280,
-    "y": 156,
-    "z": 1030,
-    "height": 232,
+    "y": 716,
+    "z": 1040,
+    "height": 316,
     "width": 592,
-    "tabOrder": 1030
+    "tabOrder": 1040
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "HTML Tarjeta Camiones"
+                  "Property": "HTML Camiones"
                 }
               },
-              "queryRef": "Medidas.HTML Tarjeta Camiones",
-              "nativeQueryRef": "HTML Tarjeta Camiones"
+              "queryRef": "Medidas.HTML Camiones",
+              "nativeQueryRef": "HTML Camiones"
             }
           ]
         }

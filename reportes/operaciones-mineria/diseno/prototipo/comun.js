@@ -1,18 +1,23 @@
 // Propósito : reúne lo que comparten las páginas del prototipo: lectura de datos.json, formato de cifras con la
 //             convención del reporte, la marca de prioridad de la lista de acción y piezas de posición.
-// Entradas  : las filas de datos.json y los colores del modo oscuro de los tokens del nivel operativo.
+// Entradas  : las filas de datos.json y los colores del modo oscuro de los tokens del reporte.
 // Salidas   : funciones puras que devuelven valores, textos o marcado.
 
 // Las cifras usan coma de miles y punto decimal, como la spec; el signo menos es U+2212.
 const FORMATO = "es-PE";
 const MENOS = "−";
 const MINUTOS_POR_HORA = 60;
+const DESDE_SIN_DECIMALES = 100;
+// Caja en la que se dibuja el ícono de un camión.
+const CAJA_CAMION = { w: 44, h: 28 };
 // Forma de cada prioridad, para no depender del color (spec, sección 5).
 const FORMAS = { 1: "cuadrado", 2: "circulo", 3: "triangulo" };
+// Estados que en pantalla llevan otro nombre: «acarreo» es un término de operaciones que no todo lector conoce.
+const ESTADOS_EN_PANTALLA = { Acarreo: "Viaje cargado" };
 
 /**
  * Lee los colores del modo oscuro de un archivo de tokens DTCG.
- * @param {object} tokens - tokens.json del nivel.
+ * @param {object} tokens - tokens.json del reporte.
  * @returns {Record<string, string>} el color de cada rol.
  */
 export function leerColores(tokens) {
@@ -77,6 +82,33 @@ export function conSigno(valor, decimales) {
 }
 
 /**
+ * Decimales de una cifra con decimal: uno por debajo de 100 y ninguno desde 100, medido después de redondear.
+ * @param {number} valor - la cifra.
+ * @returns {number} los decimales a mostrar.
+ */
+function contarDecimales(valor) {
+  return Math.round(Math.abs(valor) * 10) / 10 < DESDE_SIN_DECIMALES ? 1 : 0;
+}
+
+/**
+ * Formatea un porcentaje o una duración con la regla de decimales del reporte.
+ * @param {number} valor - la cifra.
+ * @returns {string} la cifra formateada.
+ */
+export function formatearCifra(valor) {
+  return formatear(valor, contarDecimales(valor));
+}
+
+/**
+ * Lo mismo que formatearCifra, con el signo a la vista.
+ * @param {number} valor - la diferencia.
+ * @returns {string} la diferencia formateada.
+ */
+export function conSignoCifra(valor) {
+  return conSigno(valor, contarDecimales(valor));
+}
+
+/**
  * Formatea minutos: enteros sin decimales y el resto con uno, como los guarda el gold.
  * @param {number} minutos - los minutos.
  * @returns {string} los minutos formateados, sin la unidad.
@@ -134,7 +166,35 @@ export function marcaPrioridad(prioridad, lado, colores) {
     `<svg width="${lado}" height="${lado}" viewBox="0 0 ${lado} ${lado}" role="img" aria-label="Prioridad ${prioridad}">` +
     `${figuras[FORMAS[prioridad]]}` +
     `<text x="${mitad}" y="${yNumero}" text-anchor="middle" font-size="${Math.round(lado * 0.5)}" font-weight="600" ` +
-    `fill="${colores.lienzo}">${prioridad}</text></svg>`
+    // El fondo no se pinta en un texto SVG: declara el color de la figura, para medir el contraste sobre ella.
+    `fill="${colores.lienzo}" style="background-color:${color}">${prioridad}</text></svg>`
+  );
+}
+
+/**
+ * Nombre con que se muestra el estado de un equipo.
+ * @param {string} estado - estado del modelo.
+ * @returns {string} el nombre en pantalla.
+ */
+export function nombrarEstado(estado) {
+  return ESTADOS_EN_PANTALLA[estado] ?? estado;
+}
+
+/**
+ * Ícono de un camión de acarreo, uno por camión de la flota.
+ * @param {number} ancho - ancho del ícono, en px.
+ * @param {string} color - color del trazo y del relleno.
+ * @param {boolean} [esContorno] - solo el contorno, para el que no produce.
+ * @returns {string} el SVG del ícono.
+ */
+export function iconoCamion(ancho, color, esContorno = false) {
+  const relleno = esContorno ? "none" : color;
+  return (
+    `<svg class="camion" width="${ancho}" height="${(ancho * CAJA_CAMION.h) / CAJA_CAMION.w}" ` +
+    `viewBox="0 0 ${CAJA_CAMION.w} ${CAJA_CAMION.h}" aria-hidden="true">` +
+    `<g fill="${relleno}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round">` +
+    `<path d="M3 4h25l-3 11H8z"/><path d="M30 8h6l4 6v5H8v-2h20z"/>` +
+    `<circle cx="13" cy="22" r="4"/><circle cx="34" cy="22" r="4"/></g></svg>`
   );
 }
 

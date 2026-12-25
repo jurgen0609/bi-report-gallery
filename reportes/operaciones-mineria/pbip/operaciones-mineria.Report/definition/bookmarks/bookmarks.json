@@ -14,10 +14,7 @@
       "name": "ComoLeerCerrarP1"
     },
     {
-      "name": "OrigenAbrirP1"
-    },
-    {
-      "name": "OrigenCerrarP1"
+      "name": "RestablecerP1"
     },
     {
       "name": "SelectorAbrirP2"
@@ -32,10 +29,7 @@
       "name": "ComoLeerCerrarP2"
     },
     {
-      "name": "OrigenAbrirP2"
-    },
-    {
-      "name": "OrigenCerrarP2"
+      "name": "RestablecerP2"
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""Genera el sector minería: carguío y acarreo de Minera Cuprandes en 27 turnos.
+"""Genera el sector minería: producción de mina de Minera Cuprandes en 27 turnos.
 
 Entradas  : ``generadores/mineria/parametros.toml`` y la semilla (``--semilla``).
 Salidas   : ``datos/mineria/*.parquet``, las dimensiones y los hechos del reporte, y

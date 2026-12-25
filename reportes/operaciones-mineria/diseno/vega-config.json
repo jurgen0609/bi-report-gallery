@@ -1,0 +1,48 @@
+{
+  "$comment": "Generado por herramientas/generar_derivados.py desde los tokens: no se edita.",
+  "background": "transparent",
+  "font": "Segoe UI",
+  "view": {
+    "stroke": null
+  },
+  "axis": {
+    "labelColor": "#B9AFA9",
+    "labelFontSize": 18,
+    "titleColor": "#B9AFA9",
+    "domainColor": "#362B26",
+    "tickColor": "#362B26",
+    "gridColor": "#362B26"
+  },
+  "legend": {
+    "labelColor": "#B9AFA9",
+    "titleColor": "#B9AFA9"
+  },
+  "title": {
+    "color": "#F3EDEA",
+    "font": "Segoe UI Semibold",
+    "fontSize": 24
+  },
+  "mark": {
+    "color": "#F5AA80"
+  },
+  "text": {
+    "color": "#F3EDEA",
+    "fontSize": 18
+  },
+  "range": {
+    "category": [
+      "#F5AA80",
+      "#7B736E",
+      "#B9AFA9"
+    ]
+  },
+  "style": {
+    "contexto": {
+      "color": "#7B736E"
+    },
+    "foco": {
+      "stroke": "#F5AA80",
+      "strokeWidth": 2
+    }
+  }
+}

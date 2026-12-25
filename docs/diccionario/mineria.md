@@ -1,6 +1,6 @@
 # Diccionario de datos: gold de minería
 
-Gold de Minera Cuprandes, una minera ficticia: carguío y acarreo de un tajo abierto en 27 turnos de 12 horas, del
+Gold de Minera Cuprandes, una minera ficticia: producción de mina de un tajo abierto en 27 turnos de 12 horas, del
 17/09/2026 al 30/09/2026. Son datos sintéticos de una simulación de flota con semilla fija, sin fuente externa. Lo usa
 el reporte de [Operaciones](../../reportes/operaciones-mineria/spec.md). Son 13 archivos Parquet en `gold/mineria/`,
 que se reproducen con `python -m herramientas.construir_datos`.

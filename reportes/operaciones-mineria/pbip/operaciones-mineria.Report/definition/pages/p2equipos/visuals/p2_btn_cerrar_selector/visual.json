@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p2_btn_cerrar_selector",
   "position": {
-    "x": 1824,
-    "y": 96,
+    "x": 498,
+    "y": 132,
     "z": 42004,
     "height": 36,
     "width": 36,

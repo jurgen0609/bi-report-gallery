@@ -141,8 +141,12 @@ def test_una_tabla_sin_la_columna_se_rechaza(tokens: dict):
         reemplazar_medidas_color("table Medidas\n", armar_medidas_color(tokens, "x"))
 
 
-def test_un_reporte_con_superficie_vigente_no_tiene_derivados_nuevos():
-    assert derivados_reporte(RAIZ / "reportes" / "operaciones-mineria") == {}
+def test_un_reporte_con_superficie_vigente_no_tiene_derivados_nuevos(tmp_path: Path):
+    (tmp_path / "diseno").mkdir()
+    vigente = {"$extensions": {"galeria": {"nombreTema": "Vigente"}}}
+    (tmp_path / "diseno" / "tokens.json").write_text(json.dumps(vigente), encoding="utf-8")
+
+    assert derivados_reporte(tmp_path) == {}
 
 
 def leer_literales(contenedor: dict, nombre: str) -> dict[str, str]:
