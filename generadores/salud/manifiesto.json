@@ -1,0 +1,115 @@
+{
+  "sector": "salud",
+  "semilla": 20261225,
+  "archivos": [
+    {
+      "nombre": "antiguedad.parquet",
+      "filas": 4,
+      "clave": [
+        "IdAntiguedad"
+      ],
+      "sha256": "e23c99b86cd13bfb79692624da46b4756e75115e6df08bc10cd29c49c6a362c5"
+    },
+    {
+      "nombre": "calendario.parquet",
+      "filas": 6574,
+      "clave": [
+        "IdFecha"
+      ],
+      "sha256": "32e83b1559704495cd22a88eb918a74bc3aba20e30b9eb32e675329e7a64c642"
+    },
+    {
+      "nombre": "carga_contrato.parquet",
+      "filas": 68206,
+      "clave": [
+        "FechaCarga",
+        "NumeroFila"
+      ],
+      "sha256": "939e6ae824c24b09c2b7a66c0f501c9ef99eab75a3e44f17c5d943894e15d98e"
+    },
+    {
+      "nombre": "carga_persona.parquet",
+      "filas": 68201,
+      "clave": [
+        "FechaCarga",
+        "NumeroFila"
+      ],
+      "sha256": "100e664c4141e86967e586c5a20104a3daabe8381ed88a7faa52d351fe03e391"
+    },
+    {
+      "nombre": "carga_plaza.parquet",
+      "filas": 21218,
+      "clave": [
+        "FechaCarga",
+        "NumeroFila"
+      ],
+      "sha256": "0cf1e5b54699c02266454a7c0a3ab7a95f7c85598c9b1260c8810eebcb507685"
+    },
+    {
+      "nombre": "contrato.parquet",
+      "filas": 2634,
+      "clave": [
+        "IdContrato",
+        "FechaInicio"
+      ],
+      "sha256": "a6ae9d0a064cd7b44c2759a3df57becee170ab7305c074c3a7c2e32bffe8e346"
+    },
+    {
+      "nombre": "error.parquet",
+      "filas": 81,
+      "clave": [
+        "IdError"
+      ],
+      "sha256": "a430def7594384904c392d4039a5fd1edc5fcc3a15376998b31312fbbf32d482"
+    },
+    {
+      "nombre": "grupo.parquet",
+      "filas": 2,
+      "clave": [
+        "IdGrupo"
+      ],
+      "sha256": "90bf02bc50772eaf73316f5fe4bb01dda3d075188acc01dac86f41cdb1b1c92b"
+    },
+    {
+      "nombre": "motivo.parquet",
+      "filas": 7,
+      "clave": [
+        "IdMotivo"
+      ],
+      "sha256": "3464a9dab83b998569d13bf82a755ac059e767a0564ed7220e88695c773308f0"
+    },
+    {
+      "nombre": "persona.parquet",
+      "filas": 1557,
+      "clave": [
+        "CodigoPersona"
+      ],
+      "sha256": "c943d0f1b47891f59c02d41090da873dfbc4404d116784aa1fe5d7b909103f3b"
+    },
+    {
+      "nombre": "plaza.parquet",
+      "filas": 749,
+      "clave": [
+        "IdPlaza"
+      ],
+      "sha256": "f41350d4de103d01b686a90fdc621a53b0e35129df8da3e9f0c285350587c6cb"
+    },
+    {
+      "nombre": "servicio.parquet",
+      "filas": 10,
+      "clave": [
+        "IdServicio"
+      ],
+      "sha256": "01e5f2fc9581724a2898ba93aad978e42ba4db076554b76a13d21dd1c14a4aa2"
+    },
+    {
+      "nombre": "tipo_contrato.parquet",
+      "filas": 2,
+      "clave": [
+        "IdTipoContrato"
+      ],
+      "sha256": "6d2b3de92058dac7529cc9a1de40c50c5cd18c314237d87673f3c8f247189338"
+    }
+  ],
+  "totales": {}
+}

@@ -1,0 +1,193 @@
+# Parámetros del Hospital Arvenia (spec de retencion-salud, secciones 2, 5, 8, 9 y 10).
+# Son supuestos escritos: ninguno viene de un hospital real.
+# Las probabilidades de salida son lo único que mueve la calibración.
+
+[sector]
+semilla = 20261225
+primer_mes = 2022-01-01
+apertura = 2021-12-31
+corte = 2026-09-30
+# El origen y las reglas de calidad no llevan errores en la carga del corte.
+ultima_carga_con_error = 2026-08-31
+calendario_desde = 2010-01-01
+calendario_hasta = 2027-12-31
+# Desde esta fecha cambian el ritmo de salidas, los motivos y los días para cubrir una plaza.
+inicio_alza = 2025-10-01
+# Quien ingresa desde esta fecha dura menos.
+ingreso_corta_permanencia = 2024-10-01
+
+[hospital]
+dotacion_apertura = 830
+ampliaciones = 75
+plazas_abiertas_apertura = 22
+# Antigüedad máxima de la foto de apertura, en meses: ningún ingreso es anterior a 2010.
+antiguedad_maxima_meses = 143
+
+# En el orden de la sección 2, que también desempata el foco.
+[[servicio]]
+nombre = "Medicina"
+enfermeras = 85
+tecnicos = 65
+
+[[servicio]]
+nombre = "Emergencia"
+enfermeras = 80
+tecnicos = 50
+
+[[servicio]]
+nombre = "Cirugía"
+enfermeras = 70
+tecnicos = 50
+
+[[servicio]]
+nombre = "UCI"
+enfermeras = 56
+tecnicos = 34
+
+[[servicio]]
+nombre = "Maternidad"
+enfermeras = 52
+tecnicos = 38
+
+[[servicio]]
+nombre = "Centro quirúrgico"
+enfermeras = 48
+tecnicos = 32
+
+[[servicio]]
+nombre = "Pediatría"
+enfermeras = 42
+tecnicos = 28
+
+[[servicio]]
+nombre = "Neonatología"
+enfermeras = 38
+tecnicos = 22
+
+[[servicio]]
+nombre = "Oncología"
+enfermeras = 36
+tecnicos = 24
+
+[[servicio]]
+nombre = "Consulta externa"
+enfermeras = 15
+tecnicos = 35
+
+[[grupo]]
+nombre = "Enfermeras"
+sueldo = 4200
+seleccion = 2000
+meses_induccion = 2
+horas_tutor = 40
+
+[[grupo]]
+nombre = "Técnicos"
+sueldo = 2400
+seleccion = 1200
+meses_induccion = 1
+horas_tutor = 24
+
+[costo]
+horas_mes = 150
+horas_dia = 5
+dias_estandar = 45
+recargo_pct = 35
+# La inducción rinde a media capacidad.
+rendimiento_induccion_pct = 50
+
+[contrato]
+meses_primero = 6
+meses_renovacion = 12
+
+# Motivos en el orden de la sección 9. El 4 solo ocurre al vencer un contrato.
+[[motivo]]
+nombre = "Horario y turnos"
+responsable = "Enfermería"
+da_accion = true
+
+[[motivo]]
+nombre = "Otra oferta laboral"
+responsable = "RRHH"
+da_accion = true
+
+[[motivo]]
+nombre = "Sueldo"
+responsable = "RRHH"
+da_accion = true
+
+[[motivo]]
+nombre = "Contrato no renovado"
+responsable = "Las dos"
+da_accion = true
+
+[[motivo]]
+nombre = "Jefatura y equipo"
+responsable = "Enfermería"
+da_accion = true
+
+[[motivo]]
+nombre = "Traslado o familia"
+da_accion = false
+
+[[motivo]]
+nombre = "No declarado"
+da_accion = false
+
+# Peso de cada motivo, en el orden de arriba y en partes de 100; el 4 no entra al reparto.
+[reparto_motivo]
+base = [22, 26, 17, 0, 12, 16, 7]
+
+[reparto_motivo.alza]
+"Medicina" = [52, 16, 10, 0, 8, 8, 6]
+"Emergencia" = [14, 52, 12, 0, 8, 8, 6]
+"UCI" = [24, 22, 17, 0, 18, 13, 6]
+
+# Probabilidad de salir en cada mes de antigüedad, del 1 al 12, en partes por 100.
+# El mes 6 concentra el fin del primer contrato.
+[salida]
+primer_anio = [3.0, 3.1, 3.2, 2.2, 2.2, 4.2, 0.8, 0.8, 0.8, 0.8, 0.8, 0.9]
+primer_anio_corta = [5.0, 5.3, 4.4, 3.5, 2.4, 4.8, 1.2, 1.1, 1.0, 1.0, 1.0, 1.0]
+# Desde el mes 13, por mes: cerca de 12.5 % al año antes del alza y 13.5 % desde el alza.
+resto_base = 1.11
+resto_alza = 1.20
+# Parte de las salidas del mes 6 que son por contrato no renovado, en partes por 100.
+no_renovado_mes_6_pct = 75
+# Salida adicional por contrato no renovado en el mes 18, en partes por 100.
+no_renovado_mes_18 = 1.9
+
+# Multiplicador de la probabilidad por servicio: primer año y resto, antes y durante el alza.
+[multiplicador]
+"Medicina" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Emergencia" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Cirugía" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"UCI" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Maternidad" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Centro quirúrgico" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Pediatría" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Neonatología" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Oncología" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+"Consulta externa" = { primer_base = 1.0, resto_base = 1.0, primer_alza = 1.0, resto_alza = 1.0 }
+
+# Días calendario entre la apertura y la cobertura, según la fecha de apertura.
+[cobertura]
+dias_base = [31, 59]
+dias_alza = [31, 73]
+
+# Filas con error por regla (sección 9) y máximo de filas de R2 a R5 en una misma carga.
+[errores]
+r1 = 40
+r2 = 6
+r3 = 12
+r4 = 8
+r5 = 6
+r7 = 5
+r8 = 4
+maximo_bloqueantes_por_carga = 5
+
+[rotacion]
+tope_pct = 15
+
+[foco]
+minimo_salidas = 10
+servicios = 3
