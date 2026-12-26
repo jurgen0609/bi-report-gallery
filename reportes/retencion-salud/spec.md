@@ -1,8 +1,8 @@
 # Spec V5: Retención del personal de enfermería del Hospital Arvenia
 
 Estado: **firmada por Jurgen** (2026-12-25). Construido: el origen de datos, con sus valores congelados, la
-[marca](../../diseno/marcas/arvenia/marca.json) y el [diseño](diseno/wireframe.md). Lo que sigue en Microsoft Fabric y en Power BI no está
-construido.
+[marca](../../diseno/marcas/arvenia/marca.json), el [diseño](diseno/wireframe.md) y la carga en Microsoft Fabric hasta gold
+([README](README.md)). El modelo, su RLS y el reporte de Power BI no están construidos.
 
 ## 1. Problema y alcance
 
