@@ -1,0 +1,8 @@
+# El origen es T-SQL de Fabric; el resto del repo es SQL de DuckDB. Hereda el estilo de la raíz.
+
+[sqlfluff]
+dialect = tsql
+templater = raw
+# CP02: las columnas van en PascalCase y las tablas como las llama el generador.
+# La regla CV06 sí aplica: en T-SQL toda sentencia termina en punto y coma.
+exclude_rules = CP02
