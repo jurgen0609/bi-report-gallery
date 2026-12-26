@@ -65,7 +65,13 @@ CARPETA_REPORTES = RAIZ / "reportes"
 # Tokens base de cada nivel (estratégico, táctico y operativo), de los que parte cada reporte.
 CARPETA_NIVELES = RAIZ / "diseno"
 RUTA_REPORTE_RELATIVA = "docs/qa/gate.md"
-CARPETAS_SQL = ("transformacion/modelos", "transformacion/macros", "transformacion/pruebas")
+# La carpeta de origen trae su propio .sqlfluff: es T-SQL de Fabric.
+CARPETAS_SQL = (
+    "transformacion/modelos",
+    "transformacion/macros",
+    "transformacion/pruebas",
+    "generadores/salud/origen",
+)
 MODO_LOCAL = "local"
 MODO_CI = "ci"
 ESTADO_OK = "ok"
