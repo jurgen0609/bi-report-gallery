@@ -1,0 +1,10 @@
+{
+  "nivel": "tactico",
+  "marca": "arvenia",
+  "direccion": {
+    "modo": "claro",
+    "superficie": "plana",
+    "radio": "suave",
+    "riel": "iconos"
+  }
+}

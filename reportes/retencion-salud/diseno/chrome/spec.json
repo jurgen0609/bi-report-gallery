@@ -1,0 +1,45 @@
+{
+  "plantilla": "ejecutivo-84",
+  "tema": "reportes/retencion-salud/diseno/chrome/tema.json",
+  "reporte": "Retención de enfermería de Arvenia",
+  "salidaDir": "reportes/retencion-salud/diseno/chrome/salida",
+  "riel": {
+    "nombre": "Arvenia",
+    "monograma": "A"
+  },
+  "botonComoLeer": true,
+  "botonRestablecer": true,
+  "pie": {
+    "derecha": "Información al 30/09/2026"
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "archivo": "p1.svg",
+      "titulo": "Salidas de personal",
+      "nombreNavegacion": "Salidas",
+      "icono": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 4H5v16h8M10 12h11M17 8l4 4-4 4\"/>",
+      "subtitulo": "Retención de enfermería de Arvenia",
+      "filtros": [
+        { "etiqueta": "Año", "ancho": 88 },
+        { "etiqueta": "Mes", "ancho": 128 },
+        { "etiqueta": "Servicio", "ancho": 176 },
+        { "etiqueta": "Grupo", "ancho": 128 }
+      ]
+    },
+    {
+      "id": "p2",
+      "archivo": "p2.svg",
+      "titulo": "Permanencia y reemplazo",
+      "nombreNavegacion": "Reemplazo",
+      "icono": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4v16h17M7.5 6.5c3 .5 3 6 6 7.5 2 1 4 1 6.5 1\"/>",
+      "subtitulo": "Retención de enfermería de Arvenia",
+      "filtros": [
+        { "etiqueta": "Año", "ancho": 88 },
+        { "etiqueta": "Mes", "ancho": 128 },
+        { "etiqueta": "Servicio", "ancho": 176 },
+        { "etiqueta": "Grupo", "ancho": 128 }
+      ]
+    }
+  ]
+}

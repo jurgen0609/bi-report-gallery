@@ -108,6 +108,24 @@
           "uso": "Marca sobre su fondo suave"
         },
         {
+          "frente": "sobreAccion",
+          "fondo": "marcaTinta",
+          "tipo": "texto",
+          "uso": "Cifra sobre la columna de resumen"
+        },
+        {
+          "frente": "accionSuave",
+          "fondo": "marcaTinta",
+          "tipo": "texto",
+          "uso": "Etiqueta sobre la columna de resumen"
+        },
+        {
+          "frente": "contexto",
+          "fondo": "marcaTinta",
+          "tipo": "grafico",
+          "uso": "Línea del tope sobre la columna de resumen"
+        },
+        {
           "frente": "bien",
           "fondo": "bienSuave",
           "tipo": "texto",
