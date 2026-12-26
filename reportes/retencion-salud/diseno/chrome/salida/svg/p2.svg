@@ -1,0 +1,27 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<rect width="1920" height="1080" fill="#FAF4F6"/>
+<text x="1004" y="1064" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="400" fill="#66555D">Página 2 de 2</text>
+<text x="1896" y="1064" text-anchor="end" font-family="Segoe UI" font-size="12" font-weight="400" fill="#66555D">Información al 30/09/2026</text>
+<rect width="88" height="1080" fill="#FAF4F6"/>
+<rect x="87" width="1" height="1080" fill="#E6DDE1"/>
+<rect x="24" y="24" width="40" height="40" rx="12" fill="#853F63"/>
+<text x="44" y="51" text-anchor="middle" font-family="Segoe UI" font-size="20" font-weight="700" fill="#FFFFFF">A</text>
+<text x="44" y="84" text-anchor="middle" font-family="Segoe UI Semibold" font-size="12" font-weight="600" fill="#291A21">Arvenia</text>
+<g transform="translate(31 137) scale(1.0833333333333333)"><path fill="none" stroke="#66555D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 4H5v16h8M10 12h11M17 8l4 4-4 4"/></g>
+<text x="44" y="180" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="400" fill="#66555D">Salidas</text>
+<rect x="8" y="206" width="72" height="62" rx="12" fill="#853F63"/>
+<rect x="0" y="206" width="4" height="62" fill="#291A21"/>
+<g transform="translate(31 215) scale(1.0833333333333333)"><path fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4v16h17M7.5 6.5c3 .5 3 6 6 7.5 2 1 4 1 6.5 1"/></g>
+<text x="44" y="258" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#FFFFFF">Reemplazo</text>
+<text x="112" y="40" text-anchor="start" font-family="Segoe UI Semibold" font-size="24" font-weight="600" fill="#291A21">Permanencia y reemplazo</text>
+<text x="112" y="61" text-anchor="start" font-family="Segoe UI" font-size="13" font-weight="400" fill="#66555D">Retención de enfermería de Arvenia</text>
+<rect x="432.5" y="18" width="1" height="46" fill="#A58794"/>
+<text x="112" y="100.9" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#66555D">Año</text>
+<rect x="150.6" y="111" width="88" height="1" fill="#A58794"/>
+<text x="270.6" y="100.9" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#66555D">Mes</text>
+<rect x="309.9" y="111" width="128" height="1" fill="#A58794"/>
+<text x="469.9" y="100.9" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#66555D">Servicio</text>
+<rect x="531.8" y="111" width="176" height="1" fill="#A58794"/>
+<text x="739.8" y="100.9" text-anchor="start" font-family="Segoe UI" font-size="14" font-weight="400" fill="#66555D">Grupo</text>
+<rect x="792.5" y="111" width="128" height="1" fill="#A58794"/>
+</svg>

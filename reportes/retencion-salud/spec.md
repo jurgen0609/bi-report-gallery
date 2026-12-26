@@ -1,7 +1,8 @@
 # Spec V5: Retención del personal de enfermería del Hospital Arvenia
 
-Estado: **firmada por Jurgen** (2026-12-25). Es el bloque 1 de 9. El siguiente es el origen de datos, que congela los valores que aquí van
-con rango. Nada de lo que sigue está construido, salvo la [marca](../../diseno/marcas/arvenia/marca.json).
+Estado: **firmada por Jurgen** (2026-12-25). Construido: el origen de datos, con sus valores congelados, la
+[marca](../../diseno/marcas/arvenia/marca.json) y el [diseño](diseno/wireframe.md). Lo que sigue en Microsoft Fabric y en Power BI no está
+construido.
 
 ## 1. Problema y alcance
 
@@ -124,14 +125,14 @@ eso como un cambio.
 
 | Grupo mayor | Acción | Responsable |
 |---|---|---|
-| Horario y turnos | Revisar la rotación de noches | Enfermería |
+| Horario y turnos | Revisar el rol de turnos | Enfermería |
 | Otra oferta laboral | Comparar el sueldo con el mercado | RRHH |
 | Sueldo | Revisar la escala salarial | RRHH |
-| Contrato no renovado | Decidir las renovaciones con más anticipación | Las dos |
+| Contrato no renovado | Decidir antes las renovaciones | Las dos |
 | Jefatura y equipo | Conversar con el equipo y su jefatura | Enfermería |
-| Salidas del primer año | Asignar un tutor a cada ingreso | Enfermería |
+| Salidas del primer año | Alargar la tutoría de cada ingreso | Enfermería |
 
-La redacción final se firma en el bloque 3; la regla y el responsable quedan aquí.
+«Las dos» se lee en pantalla «RRHH y enfermería». La redacción es la de D16.
 
 ## 6. Tiempo
 
@@ -337,20 +338,23 @@ pueden cumplirse juntos con las curvas de C17 y C18. Unas 170 plazas al año que
 
 ## 11. Páginas
 
-El contenido está aprobado con el pitch. La composición y los textos se firman en el bloque 3, sobre los datos ya generados.
+El contenido se aprobó con el pitch; la composición, los textos y las cifras de cada bloque están en el
+[wireframe](diseno/wireframe.md) y se ven en el [prototipo](diseno/prototipo.html).
 
 **Página 1, «Salidas de personal».** Titular con el cambio vs el año anterior y el servicio en foco. Cuatro cifras: salidas (K1), rotación
 con su tope (K2), salidas en el primer año (K6) y costo estimado (K10). Salidas por servicio, actual y año anterior, con su diferencia y
-su rotación (K3). Motivos con su responsable (K4). Acciones del mes.
+su rotación (K3); los servicios en foco llevan su acción en la misma fila. Motivos con su responsable (K4).
 
-**Página 2, «Permanencia y reemplazo».** Curva de permanencia, actual y año anterior (K5): es la pieza que distingue al reporte. Salidas
-por servicio y antigüedad (K6). Plazas por cubrir y días para cubrirlas vs el estándar (K7, K8). Contratos por vencer (K9).
+**Página 2, «Permanencia y reemplazo».** Curva de permanencia, actual y año anterior (K5): es la pieza que distingue al reporte. Plazas
+por cubrir y días para cubrirlas vs el estándar (K7, K8). Contratos por vencer (K9). Una tabla por servicio con antigüedad (K6), plazas,
+días y contratos.
 
 **En las 2.** Cabecera con página, reporte y titular, riel con ícono por página, «Restablecer filtros» y «¿Cómo leer?». Nada esencial
 depende del mouse (ADR 0029).
 
-**Uso interno.** Paginado de contratos por vencer: una fila por contrato, agrupada por servicio, con código de persona, grupo, tipo y
-vencimiento. Aviso mensual: contratos por vencer por servicio. Los dos leen K9 del mismo modelo.
+**Uso interno.** [Paginado](diseno/paginado.html) de contratos por vencer: una fila por contrato, agrupada por servicio, con
+vencimiento, días que faltan, código de persona, grupo, etapa y decisión. Aviso mensual: contratos por vencer por servicio. Los dos leen
+K9 del mismo modelo.
 
 ## 12. Decisiones
 
@@ -371,6 +375,14 @@ vencimiento. Aviso mensual: contratos por vencer por servicio. Los dos leen K9 d
 | D13 | De 18 a 32 plazas por cubrir | Las 34 de la maqueta | 34 plazas abiertas no cuadran con 52 días para cubrirlas |
 | D14 | Transformación en PySpark y T-SQL de Fabric | dbt con DuckDB, como el resto de la vitrina | Serían 2 versiones de la misma lógica. El ADR se escribe con lo construido, en el bloque 4 |
 | D15 | Copia pública sin RLS y copia interna con ella | Una sola copia | Publish to Web no admite RLS |
+| D16 | Acciones cortas: «Revisar el rol de turnos», «Decidir antes las renovaciones» y «Alargar la tutoría de cada ingreso» | «Revisar la rotación de noches», «Decidir las renovaciones con más anticipación» y «Asignar un tutor a cada ingreso» | «Rotación» ya nombra al KPI y no hay dato de noches (D9). El costo ya incluye 40 horas de tutor: el tutor existe, y lo que se decide es su duración |
+| D17 | La acción va en la fila de su servicio, junto a su cifra | Un panel de acciones aparte | Se lee de izquierda a derecha: cuánto subió, por qué y quién hace qué |
+| D18 | Primero los servicios en foco y después el resto por su cambio | Un solo orden por personas de más | Un servicio con menos de 10 salidas puede subir más que uno en foco, y las acciones quedarían salteadas |
+| D19 | Un superlativo solo se dice si es cierto entre todos y sin empate; si no, la frase cambia | Nombrar al primero de la lista | Con grupos chicos los empates son frecuentes: 57 de los 284 estados que muestran motivos |
+| D20 | Contratos en bandas de 1 a 30, 31 a 60 y 61 a 90 días | Por mes calendario | 90 días pueden tocar 4 meses, y el primero o el último quedaría cortado |
+| D21 | Con menos de 20 ingresos, una marca por persona a los 3, 6 y 12 meses | La curva con un aviso | Con un servicio elegido es lo habitual: 179 de 210 combinaciones de mes y servicio |
+| D22 | El paginado muestra la etapa del contrato y la decisión que le toca | El tipo de contrato | Todo contrato que vence es a plazo fijo: la columna diría 60 veces lo mismo |
+| D23 | Sin fotos por servicio | Fotos que filtran, como en otros reportes | Serían rostros junto a cifras de renuncias |
 
 ## 13. Fuentes leídas el 2026-12-25
 

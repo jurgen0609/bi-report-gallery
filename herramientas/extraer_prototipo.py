@@ -4,7 +4,9 @@ Entradas  : las vistas de dbt en ``datos/galeria.duckdb``, las consultas
             ``reportes/<reporte>/diseno/prototipo/consultas/*.sql`` y ``prototipo/cuadre.json``,
             que nombra el manifiesto del generador, las secciones de cifras que se cuadran
             (``secciones``; por defecto, ``totales``), otros manifiestos con sus secciones
-            (``adicionales``, opcional) y dónde se lee cada cifra de control.
+            (``adicionales``, opcional) y dónde se lee cada cifra de control. Con ``parquet``
+            (opcional), las consultas leen los Parquet de esa carpeta, uno por vista, en lugar
+            de las vistas de dbt: es el caso de un reporte que se transforma fuera de dbt.
 Salidas   : ``reportes/<reporte>/diseno/prototipo/datos.json``, con las filas de cada consulta y el
             cuadre de cada cifra; código de salida 1 si alguna cifra no cuadra. Con
             ``--por-turno``, solo el archivo que declara ``porTurno``: una fila por turno que no
@@ -328,6 +330,28 @@ def abrir_base(raiz: Path) -> duckdb.DuckDBPyConnection:
     return duckdb.connect(str(ruta_base), read_only=True)
 
 
+def abrir_parquet(raiz: Path, carpeta: str) -> duckdb.DuckDBPyConnection:
+    """Abre una base en memoria con una vista por cada Parquet de una carpeta.
+
+    Args:
+        raiz: raíz del repo.
+        carpeta: ruta desde la raíz, como ``datos/salud``.
+
+    Returns:
+        La conexión abierta; cada vista se llama como su archivo.
+
+    Raises:
+        FileNotFoundError: si la carpeta no tiene ningún Parquet.
+    """
+    rutas = sorted((raiz / carpeta).glob("*.parquet"))
+    if not rutas:
+        raise FileNotFoundError(f"No hay Parquet en {carpeta}: correr construir_datos")
+    conexion = duckdb.connect()
+    for ruta in rutas:
+        conexion.read_parquet(str(ruta)).create_view(ruta.stem)
+    return conexion
+
+
 def extraer(raiz: Path, reporte: str) -> dict[str, Any]:
     """Arma el contenido de datos.json de un reporte.
 
@@ -340,13 +364,14 @@ def extraer(raiz: Path, reporte: str) -> dict[str, Any]:
         del manifiesto y el valor de cada cifra de control, para el overlay de origen.
 
     Raises:
-        FileNotFoundError: si falta la base de dbt, las consultas o cuadre.json.
+        FileNotFoundError: si falta la base de dbt, los Parquet, las consultas o cuadre.json.
         PunteroInvalidoError: si un puntero o una sección de cuadre.json no es válido.
     """
     carpeta = raiz / CARPETA_REPORTES / reporte / CARPETA_PROTOTIPO
-    # La base se abre primero: sin ella, el aviso es construir los datos.
-    with abrir_base(raiz) as conexion:
-        cuadre = json.loads((carpeta / "cuadre.json").read_text(encoding="utf-8"))
+    cuadre = json.loads((carpeta / "cuadre.json").read_text(encoding="utf-8"))
+    # La base se abre antes de leer el manifiesto: sin ella, el aviso es construir los datos.
+    fuente = abrir_parquet(raiz, cuadre["parquet"]) if "parquet" in cuadre else abrir_base(raiz)
+    with fuente as conexion:
         manifiesto = json.loads((raiz / cuadre["manifiesto"]).read_text(encoding="utf-8"))
         consultas = correr_consultas(conexion, carpeta / "consultas")
     totales = juntar_totales(manifiesto, cuadre.get("secciones", list(SECCIONES_POR_DEFECTO)))
