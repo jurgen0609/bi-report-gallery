@@ -1,0 +1,12 @@
+/// Servidor SQL del Warehouse que tiene el esquema gold.
+expression ServidorGold = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2a1c7e54-8d0b-4f57-9a53-5c0e1d8b4f21
+
+	annotation PBI_ResultType = Text
+
+/// Nombre del Warehouse que tiene el esquema gold.
+expression BaseGold = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9b7d3f10-2c64-4e0e-8f2a-7a4c6e9d1b32
+
+	annotation PBI_ResultType = Text
+

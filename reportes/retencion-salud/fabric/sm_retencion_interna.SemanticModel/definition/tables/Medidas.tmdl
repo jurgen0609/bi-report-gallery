@@ -1,0 +1,899 @@
+/// Propósito : aloja las medidas del modelo.
+table Medidas
+	lineageTag: 6fd28032-b1b7-4983-96dd-d701be6a6d66
+
+	/// Propósito : último día de la ventana: el cierre elegido o el de hace 12 meses.
+	measure 'PA Fin Ventana' =
+			VAR _Elegido =
+			    MAX( Cierre[Fecha] )
+			
+			// Un año y un mes sin cierre común, como diciembre de 2026, caen en el último.
+			VAR _Ultimo =
+			    CALCULATE( MAX( Cierre[Fecha] ), ALL( Cierre ) )
+			
+			VAR _MesesAtras =
+			    SELECTEDVALUE( Comparacion[MesesAtras], 0 )
+			
+			VAR _Fin =
+			    EOMONTH( COALESCE( _Elegido, _Ultimo ), -_MesesAtras )
+			
+			RETURN _Fin
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Soporte
+		lineageTag: b950b534-fe07-4ae1-b579-5701a3eecdc8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : personas que salieron en los 12 meses que terminan en el cierre.
+	measure Salidas =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Movimiento )
+			        , Movimiento[TipoMovimiento] = "Salida"
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Fin, -12 ) + 1, _Fin )
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 7fac3c4a-515f-4167-ab3c-5eb87f72f642
+
+	/// Propósito : costo estimado de reemplazar las salidas de la ventana, en soles.
+	measure 'Costo Reemplazo' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        SUMX( Movimiento, Movimiento[CostoSeleccion] + Movimiento[CostoSobretiempo] + Movimiento[CostoInduccion] )
+			        , Movimiento[TipoMovimiento] = "Salida"
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Fin, -12 ) + 1, _Fin )
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 07ec083d-807c-4745-911d-ab402831987c
+
+	/// Propósito : salidas de la ventana con 12 meses o menos en el hospital.
+	measure 'Salidas Primer Año' = CALCULATE( [Salidas], KEEPFILTERS( Antiguedad[IdAntiguedad] <= 2 ) ) + 0
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 6c974d7a-6adc-4495-b134-dfa6aac5e1bb
+
+	/// Propósito : personas vigentes al cierre.
+	measure Dotación =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Dotacion )
+			        , DATESBETWEEN( Fecha[Fecha], _Fin, _Fin )
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: faed0439-8f03-4145-9722-8cc8be4e2587
+
+	/// Propósito : promedio de las 12 dotaciones de fin de mes de la ventana.
+	measure 'Dotación Promedio' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        DIVIDE( COUNTROWS( Dotacion ), 12 )
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Fin, -12 ) + 1, _Fin )
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Base
+		lineageTag: 906c41c0-11cc-4f2b-aead-91c6df2171a5
+
+	/// Propósito : salidas de la ventana sobre la dotación promedio.
+	measure Rotación = DIVIDE( [Salidas], [Dotación Promedio] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Base
+		lineageTag: c2a8f4c8-a361-45d0-8e46-de5a44950210
+
+	/// Propósito : ingresos de la ventana que terminó 12 meses antes del cierre.
+	measure 'Ingresos Del Grupo' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Movimiento )
+			        , Movimiento[TipoMovimiento] = "Ingreso"
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Fin, -24 ) + 1, EOMONTH( _Fin, -12 ) )
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 0749bece-ee79-4058-87fc-1b03ad6afc58
+
+	/// Propósito : ingresos del grupo que seguían 3 meses después.
+	measure 'Siguen Mes 3' = CALCULATE( [Ingresos Del Grupo], KEEPFILTERS( Movimiento[MesesCumplidos] >= 3 ) )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 50a8cb42-ecdb-4026-8afa-bc95a5da0335
+
+	/// Propósito : ingresos del grupo que seguían 12 meses después.
+	measure 'Siguen Mes 12' = CALCULATE( [Ingresos Del Grupo], KEEPFILTERS( Movimiento[MesesCumplidos] >= 12 ) )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: d0b7c7d7-3550-4d87-a2b1-c6c2d39b3349
+
+	/// Propósito : de cada 100 ingresos del grupo, los que seguían al mes 3.
+	measure 'Permanencia Mes 3' = DIVIDE( [Siguen Mes 3], [Ingresos Del Grupo] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Base
+		lineageTag: c90db782-7100-436b-b519-7e2ef0b23397
+
+	/// Propósito : de cada 100 ingresos del grupo, los que seguían al mes 12.
+	measure 'Permanencia Mes 12' = DIVIDE( [Siguen Mes 12], [Ingresos Del Grupo] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Base
+		lineageTag: e106525e-eccb-494a-acab-b8ce9806d4cb
+
+	/// Propósito : lista de los ingresos del grupo que seguían a los 0 a 12 meses.
+	measure 'LA Siguen Por Mes' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Ingresos =
+			    CALCULATETABLE(
+			        SELECTCOLUMNS( Movimiento, "@Meses", Movimiento[MesesCumplidos] )
+			        , Movimiento[TipoMovimiento] = "Ingreso"
+			        , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Fin, -24 ) + 1, EOMONTH( _Fin, -12 ) )
+			    )
+			
+			VAR _Lista =
+			    CONCATENATEX(
+			        GENERATESERIES( 0, 12 )
+			        , VAR _Mes = [Value] RETURN COUNTROWS( FILTER( _Ingresos, [@Meses] >= _Mes ) ) + 0
+			        , ","
+			        , [Value], ASC
+			    )
+			
+			RETURN _Lista
+		displayFolder: Base
+		lineageTag: 2d2c0418-2fd8-40ae-a80d-22a1135fee68
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : plazas abiertas hasta el cierre y sin cubrir a esa fecha.
+	measure 'Plazas Abiertas' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Plaza )
+			        , Plaza[FechaApertura] <= _Fin
+			        , ISBLANK( Plaza[FechaCobertura] ) || Plaza[FechaCobertura] > _Fin
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: c3cbfcf6-6512-44bf-b061-a23a196c0ab6
+
+	/// Propósito : plazas cubiertas en los 12 meses de la ventana.
+	measure 'Plazas Cubiertas' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Plaza )
+			        , Plaza[FechaCobertura] > EOMONTH( _Fin, -12 )
+			        , Plaza[FechaCobertura] <= _Fin
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: db856b5d-9fcf-4a25-b1f2-0d00beb85531
+
+	/// Propósito : promedio de días entre apertura y cobertura de las plazas cubiertas en la ventana.
+	measure 'Días Para Cubrir' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        AVERAGE( Plaza[DiasParaCubrir] )
+			        , Plaza[FechaCobertura] > EOMONTH( _Fin, -12 )
+			        , Plaza[FechaCobertura] <= _Fin
+			    )
+			
+			RETURN _Valor
+		formatString: #,0.0
+		displayFolder: Base
+		lineageTag: 6a3099f0-2248-4506-9f05-b250616cdd23
+
+	/// Propósito : contratos vigentes que vencen de 1 a 30 días después del cierre.
+	measure 'Contratos Vencen 1 A 30' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Contrato )
+			        , Contrato[FechaInicio] <= _Fin
+			        , Contrato[FechaFinEfectivo] > _Fin
+			        , Contrato[FechaVencimiento] > _Fin
+			        , Contrato[FechaVencimiento] <= _Fin + 30
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: e1d94602-fc90-4452-a5ef-f2dadd9f31e8
+
+	/// Propósito : contratos vigentes que vencen de 31 a 60 días después del cierre.
+	measure 'Contratos Vencen 31 A 60' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Contrato )
+			        , Contrato[FechaInicio] <= _Fin
+			        , Contrato[FechaFinEfectivo] > _Fin
+			        , Contrato[FechaVencimiento] > _Fin + 30
+			        , Contrato[FechaVencimiento] <= _Fin + 60
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 51370c7c-1cdc-451a-a27b-f5b0b2fe2c98
+
+	/// Propósito : contratos vigentes que vencen de 61 a 90 días después del cierre.
+	measure 'Contratos Vencen 61 A 90' =
+			VAR _Fin =
+			    [PA Fin Ventana]
+			
+			VAR _Valor =
+			    CALCULATE(
+			        COUNTROWS( Contrato )
+			        , Contrato[FechaInicio] <= _Fin
+			        , Contrato[FechaFinEfectivo] > _Fin
+			        , Contrato[FechaVencimiento] > _Fin + 60
+			        , Contrato[FechaVencimiento] <= _Fin + 90
+			    ) + 0
+			
+			RETURN _Valor
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 42d89a66-e335-48fe-8dec-58e447ab40fc
+
+	/// Propósito : contratos vigentes que vencen en los 90 días que siguen al cierre.
+	measure 'Contratos Por Vencer' = [Contratos Vencen 1 A 30] + [Contratos Vencen 31 A 60] + [Contratos Vencen 61 A 90]
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: c242c007-6f81-4527-8d40-1625f3c2afa2
+
+	/// Propósito : «Salidas» de la ventana corrida 12 meses.
+	measure 'Salidas Año Anterior' = CALCULATE( [Salidas], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 9bfb1229-5fe0-41e9-8c23-c063f08f9584
+
+	/// Propósito : «Costo Reemplazo» de la ventana corrida 12 meses.
+	measure 'Costo Reemplazo Año Anterior' = CALCULATE( [Costo Reemplazo], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 2d0c9c8c-0f92-4503-982e-6c4578f4accc
+
+	/// Propósito : «Salidas Primer Año» de la ventana corrida 12 meses.
+	measure 'Salidas Primer Año Año Anterior' = CALCULATE( [Salidas Primer Año], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 04adc5c7-f697-4d51-9524-fff2273084d0
+
+	/// Propósito : «Dotación» de la ventana corrida 12 meses.
+	measure 'Dotación Año Anterior' = CALCULATE( [Dotación], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 1205a02c-8e5d-431e-8f06-cd39d1800cd7
+
+	/// Propósito : «Dotación Promedio» de la ventana corrida 12 meses.
+	measure 'Dotación Promedio Año Anterior' = CALCULATE( [Dotación Promedio], Comparacion[MesesAtras] = 12 )
+		formatString: #,0.0
+		displayFolder: Año anterior
+		lineageTag: 5ace36e0-887b-4c19-92e0-4d7be47afc53
+
+	/// Propósito : «Rotación» de la ventana corrida 12 meses.
+	measure 'Rotación Año Anterior' = CALCULATE( [Rotación], Comparacion[MesesAtras] = 12 )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Año anterior
+		lineageTag: 2b3dd92c-2c20-4276-a306-2779263876dd
+
+	/// Propósito : «Ingresos Del Grupo» de la ventana corrida 12 meses.
+	measure 'Ingresos Del Grupo Año Anterior' = CALCULATE( [Ingresos Del Grupo], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 364dcfba-a244-4605-a94f-a1a8568f9a24
+
+	/// Propósito : «Permanencia Mes 3» de la ventana corrida 12 meses.
+	measure 'Permanencia Mes 3 Año Anterior' = CALCULATE( [Permanencia Mes 3], Comparacion[MesesAtras] = 12 )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Año anterior
+		lineageTag: e180a0b5-5334-4607-935f-f60bd41db94f
+
+	/// Propósito : «Permanencia Mes 12» de la ventana corrida 12 meses.
+	measure 'Permanencia Mes 12 Año Anterior' = CALCULATE( [Permanencia Mes 12], Comparacion[MesesAtras] = 12 )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Año anterior
+		lineageTag: a6435212-0da7-4806-8980-d8c0b4b7d133
+
+	/// Propósito : «LA Siguen Por Mes» de la ventana corrida 12 meses.
+	measure 'LA Siguen Por Mes Año Anterior' = CALCULATE( [LA Siguen Por Mes], Comparacion[MesesAtras] = 12 )
+		displayFolder: Año anterior
+		lineageTag: b6985168-3c62-4d5f-9cce-56ad86b6b5d8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : «Plazas Abiertas» de la ventana corrida 12 meses.
+	measure 'Plazas Abiertas Año Anterior' = CALCULATE( [Plazas Abiertas], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 7279e6e4-bac4-4fbf-92f0-064a6f98796c
+
+	/// Propósito : «Plazas Cubiertas» de la ventana corrida 12 meses.
+	measure 'Plazas Cubiertas Año Anterior' = CALCULATE( [Plazas Cubiertas], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 3178d6d3-1820-4d7a-b3ab-2276d01e37e4
+
+	/// Propósito : «Días Para Cubrir» de la ventana corrida 12 meses.
+	measure 'Días Para Cubrir Año Anterior' = CALCULATE( [Días Para Cubrir], Comparacion[MesesAtras] = 12 )
+		formatString: #,0.0
+		displayFolder: Año anterior
+		lineageTag: b5c525ce-7bdf-4394-949a-5a706c29b20f
+
+	/// Propósito : «Contratos Vencen 1 A 30» de la ventana corrida 12 meses.
+	measure 'Contratos Vencen 1 A 30 Año Anterior' = CALCULATE( [Contratos Vencen 1 A 30], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 4b7867fb-296b-44f8-b6fd-08718ac85abc
+
+	/// Propósito : «Contratos Vencen 31 A 60» de la ventana corrida 12 meses.
+	measure 'Contratos Vencen 31 A 60 Año Anterior' = CALCULATE( [Contratos Vencen 31 A 60], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 1725fc90-bda9-4faf-8b06-8c72fc3ce914
+
+	/// Propósito : «Contratos Vencen 61 A 90» de la ventana corrida 12 meses.
+	measure 'Contratos Vencen 61 A 90 Año Anterior' = CALCULATE( [Contratos Vencen 61 A 90], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 507f72f8-f75a-4ff7-9254-04ce6d5b948f
+
+	/// Propósito : «Contratos Por Vencer» de la ventana corrida 12 meses.
+	measure 'Contratos Por Vencer Año Anterior' = CALCULATE( [Contratos Por Vencer], Comparacion[MesesAtras] = 12 )
+		formatString: #,0
+		displayFolder: Año anterior
+		lineageTag: 03eb2d8f-4c2a-4f5f-8f8d-527cde38db1b
+
+	/// Propósito : salidas de la ventana menos las del año anterior, en personas.
+	measure 'Salidas De Más' = [Salidas] - [Salidas Año Anterior]
+		formatString: +#,0;-#,0;0
+		displayFolder: Base
+		lineageTag: 00e32311-516a-4122-a130-d004cead7c0b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
+	/// Propósito : grupo elegido, 1 o 2; 0 es el personal completo.
+	measure 'PA Grupo' = IF( COUNTROWS( VALUES( Grupo[IdGrupo] ) ) = 1, MIN( Grupo[IdGrupo] ), 0 )
+		formatString: #,0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 194b0798-bd23-4be8-8745-60eaa157c762
+
+	/// Propósito : verdadero con un solo servicio visible, por filtro o por acceso.
+	measure 'PA Es Un Servicio' = COUNTROWS( VALUES( Servicio[IdServicio] ) ) = 1
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 3367f4b0-fa38-4fdb-9286-89334530c34f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : puesto del servicio entre los que llevan acción, de 1 a 3; vacío en el resto.
+	measure 'Foco Puesto' =
+			VAR _Servicio =
+			    SELECTEDVALUE( Servicio[IdServicio] )
+			
+			// Llevan acción los que suben y tienen 10 salidas o más; en un empate manda el orden de la spec.
+			VAR _PorServicio =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES( Servicio[IdServicio] )
+			            , "@DeMas", [Salidas De Más]
+			            , "@Salidas", [Salidas]
+			            , "@Dotacion", [Dotación Promedio]
+			            , "@Rotacion", [Rotación]
+			        )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Foco =
+			    TOPN( 3, FILTER( _PorServicio, [@DeMas] > 0 && [@Salidas] >= 10 ), [@DeMas], DESC, Servicio[IdServicio], ASC )
+			
+			VAR _Propio =
+			    FILTER( _Foco, Servicio[IdServicio] = _Servicio )
+			
+			VAR _DeMas =
+			    MAXX( _Propio, [@DeMas] )
+			
+			// El puesto es 1 más los que van antes en el orden del foco.
+			VAR _Puesto =
+			    IF(
+			        NOT ISEMPTY( _Propio )
+			        , 1 + COUNTROWS( FILTER( _Foco, [@DeMas] > _DeMas || ( [@DeMas] = _DeMas && Servicio[IdServicio] < _Servicio ) ) )
+			    )
+			
+			RETURN _Puesto
+		formatString: #,0
+		displayFolder: Foco
+		lineageTag: ebe5df1f-7b30-4607-9f0c-fffddf9cd915
+
+	/// Propósito : causa mayor de las salidas del servicio: motivo 1 a 5, o 6 por el primer año.
+	measure 'PA Causa' =
+			VAR _PorCausa =
+			    UNION(
+			        ADDCOLUMNS(
+			            CALCULATETABLE( VALUES( Motivo[IdMotivo] ), REMOVEFILTERS( Motivo ), Motivo[DaAccion] )
+			            , "@Salidas", [Salidas]
+			        )
+			        // La causa 6 son las salidas del primer año.
+			        , ROW( "IdMotivo", 6, "@Salidas", [Salidas Primer Año] )
+			    )
+			
+			VAR _Mayor =
+			    MAXX( _PorCausa, [@Salidas] )
+			
+			// En un empate manda el orden de la spec.
+			VAR _Causa =
+			    MINX( FILTER( _PorCausa, [@Salidas] = _Mayor ), [IdMotivo] )
+			
+			RETURN _Causa
+		formatString: #,0
+		displayFolder: Foco
+		lineageTag: 635aea58-df75-4e11-a798-dcebf58e9b7e
+
+	/// Propósito : salidas que explica la causa mayor.
+	measure 'Salidas De La Causa' =
+			VAR _PorCausa =
+			    UNION(
+			        ADDCOLUMNS(
+			            FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] >= 1 && Motivo[IdMotivo] <= 5 )
+			            , "@Salidas", [Salidas]
+			        )
+			        // La causa 6 son las salidas del primer año.
+			        , ROW( "IdMotivo", 6, "@Salidas", [Salidas Primer Año] )
+			    )
+			
+			VAR _Salidas =
+			    MAXX( _PorCausa, [@Salidas] )
+			
+			RETURN _Salidas
+		formatString: #,0
+		displayFolder: Foco
+		lineageTag: 93281d74-a384-4e48-ab3f-139a705328a3
+
+	/// Propósito : parte de las salidas que explica la causa mayor.
+	measure 'Parte De La Causa' = DIVIDE( [Salidas De La Causa], [Salidas] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Foco
+		lineageTag: 727c54b0-427c-41ae-ab91-7811f249028b
+
+	/// Propósito : acción que sale de la causa mayor.
+	measure 'LA Acción' =
+			SWITCH(
+			    [PA Causa]
+			    , 1, "Revisar el rol de turnos"
+			    , 2, "Comparar el sueldo con el mercado"
+			    , 3, "Revisar la escala salarial"
+			    , 4, "Decidir antes las renovaciones"
+			    , 5, "Conversar con el equipo y su jefatura"
+			    , 6, "Alargar la tutoría de cada ingreso"
+			)
+		displayFolder: Foco
+		lineageTag: d416541a-f879-4d0b-90c4-b6bd943b006e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : quien responde por la acción.
+	measure 'LA Responsable' = SWITCH( [PA Causa], 1, "Enfermería", 2, "RRHH", 3, "RRHH", 4, "RRHH y enfermería", "Enfermería" )
+		displayFolder: Foco
+		lineageTag: 6d26a7ba-54ea-4aea-b37d-5a33c40a327a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : causa mayor con sus salidas sobre el total.
+	measure 'LA Evidencia' =
+			VAR _Causa =
+			    [PA Causa]
+			
+			VAR _Nombre =
+			    IF( _Causa = 6, "Primer año", LOOKUPVALUE( Motivo[NombreMotivo], Motivo[IdMotivo], _Causa ) )
+			
+			VAR _Texto =
+			    _Nombre & ": " & [Salidas De La Causa] & " de " & [Salidas] & " salidas"
+			
+			RETURN _Texto
+		displayFolder: Foco
+		lineageTag: 44f4247f-2621-4674-a6ad-8a99c83948c7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de la página de salidas.
+	measure 'LA Titular Salidas' =
+			VAR _Grupo =
+			    [PA Grupo]
+			
+			VAR _Singular =
+			    SWITCH( _Grupo, 1, "enfermera", 2, "técnico", "persona" )
+			
+			VAR _Plural =
+			    SWITCH( _Grupo, 1, "enfermeras", 2, "técnicos", "personas" )
+			
+			VAR _Cambio =
+			    [Salidas De Más]
+			
+			VAR _Frase =
+			    IF(
+			        _Cambio = 0
+			        , "salieron " & IF( _Grupo = 2, "tantos ", "tantas " ) & _Plural & " como el año pasado"
+			        , IF(
+			            ABS( _Cambio ) = 1
+			            , "salió 1 " & _Singular
+			            , "salieron " & ABS( _Cambio ) & " " & _Plural
+			        ) & IF( _Cambio > 0, " más", " menos" ) & " que el año pasado"
+			    )
+			
+			VAR _FraseInicial =
+			    UPPER( LEFT( _Frase ) ) & MID( _Frase, 2, LEN( _Frase ) )
+			
+			// Titular de un servicio: sin salidas en las 2 ventanas, o su cambio con la rotación si no es un grupo chico.
+			VAR _Lugar =
+			    "En " & SELECTEDVALUE( Servicio[NombreServicio] )
+			
+			VAR _Rotacion =
+			    100 * [Rotación]
+			
+			VAR _ConRotacion =
+			    IF(
+			        [Dotación Promedio] >= 30
+			        , ", con " & FORMAT( _Rotacion, IF( ROUND( _Rotacion, 1 ) < 100, "#,0.0", "#,0" ), "en-US" ) & " % de rotación"
+			    )
+			
+			VAR _DeServicio =
+			    IF(
+			        [Salidas] + [Salidas Año Anterior] = 0
+			        , _Lugar & " no salió nadie, igual que el año pasado"
+			        , _Lugar & " " & _Frase & _ConRotacion
+			    )
+			
+			VAR _PorServicio =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES( Servicio[IdServicio] )
+			            , "@DeMas", [Salidas De Más]
+			            , "@Salidas", [Salidas]
+			            , "@Dotacion", [Dotación Promedio]
+			            , "@Rotacion", [Rotación]
+			        )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Primero =
+			    TOPN( 1, FILTER( _PorServicio, [@DeMas] > 0 && [@Salidas] >= 10 ), [@DeMas], DESC, Servicio[IdServicio], ASC )
+			
+			VAR _Nombre =
+			    LOOKUPVALUE( Servicio[NombreServicio], Servicio[IdServicio], MAXX( _Primero, Servicio[IdServicio] ) )
+			
+			VAR _DeMas =
+			    MAXX( _Primero, [@DeMas] )
+			
+			// «Donde más sube» solo se dice si nadie sube tanto como él (D19).
+			VAR _EsElQueMasSube =
+			    _DeMas = MAXX( _PorServicio, [@DeMas] )
+			        && COUNTROWS( FILTER( _PorServicio, [@DeMas] = _DeMas ) ) = 1
+			
+			VAR _DeHospital =
+			    SWITCH(
+			        TRUE()
+			        , ISEMPTY( _Primero ), _FraseInicial
+			        , _Cambio > 0 && _EsElQueMasSube, _FraseInicial & ", y donde más sube es " & _Nombre & ", con " & _DeMas
+			        , _FraseInicial & IF( _Cambio > 0, ", y en ", ", aunque en " ) & _Nombre
+			            & IF( _DeMas = 1, " salió ", " salieron " ) & _DeMas & " más"
+			    )
+			
+			VAR _Titular =
+			    IF( [PA Es Un Servicio], _DeServicio, _DeHospital )
+			
+			RETURN _Titular
+		displayFolder: Titulares
+		lineageTag: 606007c5-9328-4e93-a0b8-852348c3f668
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : servicio con la rotación más alta.
+	measure 'LA Subtítulo Servicios' =
+			VAR _PorServicio =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES( Servicio[IdServicio] )
+			            , "@DeMas", [Salidas De Más]
+			            , "@Salidas", [Salidas]
+			            , "@Dotacion", [Dotación Promedio]
+			            , "@Rotacion", [Rotación]
+			        )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Alta =
+			    TOPN( 1, FILTER( _PorServicio, [@Dotacion] >= 30 ), [@Rotacion], DESC, Servicio[IdServicio], ASC )
+			
+			VAR _IdAlta =
+			    MAXX( _Alta, Servicio[IdServicio] )
+			
+			VAR _Nombre =
+			    LOOKUPVALUE( Servicio[NombreServicio], Servicio[IdServicio], _IdAlta )
+			
+			VAR _Mayor =
+			    MAXX( _PorServicio, [@DeMas] )
+			
+			VAR _EsElQueMasSube =
+			    MAXX( _Alta, [@DeMas] ) = _Mayor
+			        && MAXX( _Alta, [@Salidas] ) >= 10
+			        && _Mayor > 0
+			        && COUNTROWS( FILTER( _PorServicio, [@DeMas] = _Mayor ) ) = 1
+			
+			VAR _Texto =
+			    IF(
+			        _EsElQueMasSube
+			        , _Nombre & " también tiene la rotación más alta."
+			        , "La rotación más alta es la de " & _Nombre & "."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 461826d8-11a2-4fee-8833-34fbad7daf04
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : motivo más declarado y el que más sube.
+	measure 'LA Subtítulo Motivos' =
+			// Los motivos declarados son del 1 al 6: el 7 es «No declarado».
+			VAR _PorMotivo =
+			    ADDCOLUMNS(
+			        FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] >= 1 && Motivo[IdMotivo] <= 6 )
+			        , "@Actual", [Salidas]
+			        , "@Cambio", [Salidas] - [Salidas Año Anterior]
+			    )
+			
+			VAR _Maximo =
+			    MAXX( _PorMotivo, [@Actual] )
+			
+			VAR _Mayores =
+			    FILTER( _PorMotivo, [@Actual] = _Maximo )
+			
+			VAR _Nombre =
+			    LOOKUPVALUE( Motivo[NombreMotivo], Motivo[IdMotivo], MINX( _Mayores, Motivo[IdMotivo] ) )
+			
+			VAR _EsEmpate =
+			    COUNTROWS( _Mayores ) > 1
+			
+			VAR _Inicio =
+			    IF(
+			        _EsEmpate
+			        , "Hay " & COUNTROWS( _Mayores ) & " motivos empatados como los más declarados."
+			        , _Nombre & " es el motivo más declarado."
+			    )
+			
+			VAR _MayorCambio =
+			    MAXX( _PorMotivo, [@Cambio] )
+			
+			VAR _Alzas =
+			    FILTER( _PorMotivo, [@Cambio] = _MayorCambio )
+			
+			VAR _QueSube =
+			    LOOKUPVALUE( Motivo[NombreMotivo], Motivo[IdMotivo], MINX( _Alzas, Motivo[IdMotivo] ) )
+			
+			VAR _Texto =
+			    SWITCH(
+			        TRUE()
+			        , [Salidas] < 10, "Con menos de 10 salidas no se muestran los motivos."
+			        , [Salidas Año Anterior] < 10, _Inicio & " El año pasado hubo menos de 10 salidas."
+			        , _MayorCambio <= 0 || COUNTROWS( _Alzas ) > 1, _Inicio
+			        , _EsEmpate, _Inicio & " El que más sube es " & _QueSube & "."
+			        , _QueSube = _Nombre, _Nombre & " es el más declarado y también el que más sube."
+			        , _Nombre & " es el más declarado y " & _QueSube & ", el que más sube."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 5ada2ad8-7048-4c50-9449-3c475ca15244
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : titular de la página de permanencia.
+	measure 'LA Titular Permanencia' =
+			VAR _Grupo =
+			    [PA Grupo]
+			
+			VAR _Singular =
+			    SWITCH( _Grupo, 1, "enfermera", 2, "técnico", "persona" )
+			
+			VAR _Plural =
+			    SWITCH( _Grupo, 1, "enfermeras", 2, "técnicos", "personas" )
+			
+			VAR _Ingresos =
+			    [Ingresos Del Grupo]
+			
+			VAR _IngresosPrevios =
+			    [Ingresos Del Grupo Año Anterior]
+			
+			VAR _Siguen =
+			    [Siguen Mes 12] + 0
+			
+			VAR _Lugar =
+			    "en " & SELECTEDVALUE( Servicio[NombreServicio] )
+			
+			// Con un solo ingreso se habla de esa persona.
+			VAR _Unico =
+			    IF( _Siguen > 0, "Sigue", "No llegó" ) & " a los 12 meses " & IF( _Grupo = 2, "el único ", "la única " )
+			        & _Singular & " que ingresó " & _Lugar
+			
+			VAR _Quienes =
+			    IF( _Grupo = 1, "las ", "los " ) & _Ingresos & IF( _Grupo > 0, " " & _Plural ) & " que ingresaron " & _Lugar
+			
+			VAR _Comparacion =
+			    IF(
+			        MIN( _Ingresos, _IngresosPrevios ) >= 20
+			        , ", vs " & CALCULATE( [Siguen Mes 12], Comparacion[MesesAtras] = 12 ) & " de " & _IngresosPrevios & " antes"
+			    )
+			
+			VAR _DeServicio =
+			    SWITCH(
+			        TRUE()
+			        , _Ingresos = 1, _Unico
+			        , _Siguen = 0, IF( _Grupo = 1, "Ninguna", "Ninguno" ) & " de " & _Quienes & " llegó a los 12 meses"
+			        , IF( _Siguen = 1, "Sigue", "Siguen" ) & " a los 12 meses " & _Siguen & " de " & _Quienes & _Comparacion
+			    )
+			
+			VAR _Hoy =
+			    ROUND( 100 * [Permanencia Mes 12], 0 )
+			
+			VAR _Antes =
+			    ROUND( 100 * [Permanencia Mes 12 Año Anterior], 0 )
+			
+			VAR _DeHospital =
+			    "De cada 100" & IF( _Grupo > 0, " " & _Plural ) & " que ingresan, " & _Hoy & " siguen a los 12 meses, "
+			        & IF( _Hoy = _Antes, "igual que el", "vs " & _Antes & " del" ) & " grupo anterior"
+			
+			VAR _Titular =
+			    IF( [PA Es Un Servicio], _DeServicio, _DeHospital )
+			
+			RETURN _Titular
+		displayFolder: Titulares
+		lineageTag: 220c74bd-a242-4220-8e9b-fe471142f338
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : grupo de ingreso de la curva y si alcanza para concluir.
+	measure 'LA Subtítulo Permanencia' =
+			VAR _Fin =
+			    CALCULATE( [PA Fin Ventana], Comparacion[MesesAtras] = 12 )
+			
+			VAR _Inicio =
+			    EOMONTH( _Fin, -11 )
+			
+			VAR _Ventana =
+			    LOWER( LOOKUPVALUE( Fecha[NombreMes], Fecha[Fecha], _Inicio ) ) & " de " & YEAR( _Inicio ) & " a "
+			        & LOWER( LOOKUPVALUE( Fecha[NombreMes], Fecha[Fecha], _Fin ) ) & " de " & YEAR( _Fin )
+			
+			VAR _Ingresos =
+			    [Ingresos Del Grupo]
+			
+			VAR _IngresosPrevios =
+			    [Ingresos Del Grupo Año Anterior]
+			
+			VAR _Texto =
+			    IF(
+			        _Ingresos < 20
+			        , "Grupo chico: no se concluye. Ingresos de " & _Ventana & "."
+			        , _Ingresos & " ingresos de " & _Ventana & ". El grupo anterior tuvo " & _IngresosPrevios
+			            & IF( _IngresosPrevios < 20, " y no se compara" ) & "."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 4bfe7830-6af7-420b-9ea1-83e14c5fdd97
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// Propósito : tramo de antigüedad que más sube en el hospital.
+	measure 'LA Subtítulo Tabla' =
+			// La tabla por servicio sigue completa: el servicio elegido no cambia su subtítulo.
+			VAR _PorTramo =
+			    CALCULATETABLE(
+			        ADDCOLUMNS( ALL( Antiguedad[IdAntiguedad] ), "@Cambio", [Salidas] - [Salidas Año Anterior] )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Maximo =
+			    MAXX( _PorTramo, [@Cambio] )
+			
+			VAR _Mayores =
+			    FILTER( _PorTramo, [@Cambio] = _Maximo )
+			
+			VAR _Tramo =
+			    SWITCH(
+			        MINX( _Mayores, Antiguedad[IdAntiguedad] )
+			        , 1, "con hasta 3 meses"
+			        , 2, "de 3 a 12 meses"
+			        , 3, "de 1 a 3 años"
+			        , "con más de 3 años"
+			    )
+			
+			VAR _Cuantas =
+			    _Maximo & IF( _Maximo = 1, " salida", " salidas" )
+			
+			VAR _Texto =
+			    SWITCH(
+			        TRUE()
+			        , _Maximo <= 0, "Ningún tramo de antigüedad sube vs el año pasado."
+			        , COUNTROWS( _Mayores ) > 1
+			            , "El mayor aumento se reparte entre " & COUNTROWS( _Mayores ) & " tramos, con " & _Cuantas & " más en cada uno."
+			        , "El mayor aumento está en el personal " & _Tramo & ", con " & _Cuantas & " más."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 8ce49954-aaad-40f1-9c49-909b286dc9e7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	column Columna1
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 61306843-821f-467d-96de-f38c89e75cd2
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition Medidas = m
+		mode: import
+		source =
+				// Propósito : aloja las medidas del modelo; no trae datos.
+				// Entradas  : ninguna.
+				// Salidas   : una tabla vacía con la columna oculta Columna1.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Table.FromRows({}, type table [Columna1 = text])
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

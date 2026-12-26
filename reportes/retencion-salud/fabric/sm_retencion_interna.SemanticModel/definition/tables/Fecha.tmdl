@@ -1,0 +1,73 @@
+/// Propósito : calendario, una fila por día
+table Fecha
+	lineageTag: 7e240c24-bda0-46bd-8069-4a217d9a9c7e
+	dataCategory: Time
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 5e7cd719-af82-4317-b786-7f2660fc10e6
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Día calendario.
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: cfc53583-be4b-4d14-b43b-b01c1e672742
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año del día.
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: cd9c5d63-3626-4944-a759-c26daad95c73
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c024058d-4365-4872-8f19-7dc156ae2f64
+		summarizeBy: none
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mes, en orden de calendario.
+	column NombreMes
+		dataType: string
+		lineageTag: b197946f-def4-491d-93d0-11c711424437
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fecha = m
+		mode: import
+		source =
+				// Propósito : importa dim_fecha a la tabla Fecha del modelo.
+				// Entradas  : gold.dim_fecha, en el Warehouse de los parámetros ServidorGold y BaseGold.
+				// Salidas   : la tabla Fecha del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Origen = Sql.Database(ServidorGold, BaseGold),
+				    Fuente = Origen{[Schema = "gold", Item = "dim_fecha"]}[Data],
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"NumeroDiaSemana", "NombreDia", "PrimerDiaMes"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+
