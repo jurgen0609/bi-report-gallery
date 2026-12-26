@@ -1,9 +1,10 @@
 -- Propósito : reconstruye gold desde silver y frena la publicación si no concilia (R9 y R10).
--- Entradas  : lh_retencion.silver.*, @FechaApertura (foto inicial) y @FechaCorte (último cierre).
+-- Entradas  : lh_retencion.silver.*, @FechaApertura (foto inicial) y @FechaCorte (último cierre;
+--             sin él, el último cargado en lh_retencion.bronze.persona).
 -- Salidas   : las tablas gold.*, con el grano de la sección 7 de la spec, y gold.aviso_calidad.
--- Ejecución : EXEC gold.CargarGold @FechaCorte = '20260930'; reejecutable, en una transacción.
+-- Ejecución : EXEC gold.CargarGold; reejecutable, en una transacción.
 CREATE OR ALTER PROCEDURE gold.CargarGold
-    @FechaCorte DATE
+    @FechaCorte DATE = NULL
     , @FechaApertura DATE = '20211231'
 AS
 BEGIN
@@ -11,6 +12,10 @@ BEGIN
     SET NOCOUNT ON;
 
     DECLARE @Mensaje VARCHAR(400);
+
+    -- Recargar un mes anterior no recorta lo publicado: el corte sigue siendo el último cierre.
+    IF @FechaCorte IS NULL
+        SELECT @FechaCorte = MAX(per.FechaCarga) FROM lh_retencion.bronze.persona AS per;
 
     BEGIN TRY
         BEGIN TRANSACTION;

@@ -1,0 +1,179 @@
+{
+  "properties": {
+    "description": "Carga mensual: trae el mes pedido a bronze, recalcula silver y gold y registra la corrida.",
+    "activities": [
+      {
+        "name": "Elegir mes",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "typeProperties": {
+          "variableName": "FechaCarga",
+          "value": {
+            "value": "@if(empty(pipeline().parameters.fecha_carga), formatDateTime(addDays(startOfMonth(utcNow()), -1), 'yyyy-MM-dd'), pipeline().parameters.fecha_carga)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "Cargar bronze",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          { "activity": "Elegir mes", "dependencyConditions": ["Succeeded"] }
+        ],
+        "policy": { "timeout": "0.00:30:00", "retry": 0 },
+        "typeProperties": {
+          "notebookId": "ebe488b4-e40d-5941-b08e-02dc649894b4",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "servidor_origen": {
+              "value": { "value": "@pipeline().parameters.servidor_origen", "type": "Expression" },
+              "type": "string"
+            },
+            "base_origen": {
+              "value": { "value": "@pipeline().parameters.base_origen", "type": "Expression" },
+              "type": "string"
+            },
+            "fecha_desde": {
+              "value": { "value": "@variables('FechaCarga')", "type": "Expression" },
+              "type": "string"
+            },
+            "fecha_hasta": {
+              "value": { "value": "@variables('FechaCarga')", "type": "Expression" },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Calcular silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          { "activity": "Cargar bronze", "dependencyConditions": ["Succeeded"] }
+        ],
+        "policy": { "timeout": "0.00:30:00", "retry": 0 },
+        "typeProperties": {
+          "notebookId": "2b38bfab-7ef2-5b09-90a2-01f08357b8f4",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        }
+      },
+      {
+        "name": "Cargar gold",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          { "activity": "Calcular silver", "dependencyConditions": ["Succeeded"] }
+        ],
+        "policy": { "timeout": "0.00:10:00", "retry": 0 },
+        "typeProperties": { "storedProcedureName": "gold.CargarGold" },
+        "linkedService": {
+          "name": "wh_retencion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "",
+              "artifactId": "00000000-0000-0000-0000-000000000000",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            }
+          }
+        }
+      },
+      {
+        "name": "Registrar correcta",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          { "activity": "Cargar gold", "dependencyConditions": ["Succeeded"] }
+        ],
+        "policy": { "timeout": "0.00:10:00", "retry": 0 },
+        "typeProperties": {
+          "storedProcedureName": "control.RegistrarCorrida",
+          "storedProcedureParameters": {
+            "IdCorrida": {
+              "value": { "value": "@pipeline().RunId", "type": "Expression" },
+              "type": "String"
+            },
+            "FechaCarga": {
+              "value": { "value": "@variables('FechaCarga')", "type": "Expression" },
+              "type": "String"
+            },
+            "FechaHoraInicio": {
+              "value": {
+                "value": "@formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd HH:mm:ss')",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "Estado": { "value": "correcta", "type": "String" }
+          }
+        },
+        "linkedService": {
+          "name": "wh_retencion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "",
+              "artifactId": "00000000-0000-0000-0000-000000000000",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            }
+          }
+        }
+      },
+      {
+        "name": "Registrar fallida",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          { "activity": "Cargar gold", "dependencyConditions": ["Failed", "Skipped"] }
+        ],
+        "policy": { "timeout": "0.00:10:00", "retry": 0 },
+        "typeProperties": {
+          "storedProcedureName": "control.RegistrarCorrida",
+          "storedProcedureParameters": {
+            "IdCorrida": {
+              "value": { "value": "@pipeline().RunId", "type": "Expression" },
+              "type": "String"
+            },
+            "FechaCarga": {
+              "value": { "value": "@variables('FechaCarga')", "type": "Expression" },
+              "type": "String"
+            },
+            "FechaHoraInicio": {
+              "value": {
+                "value": "@formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd HH:mm:ss')",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "Estado": { "value": "fallida", "type": "String" },
+            "Detalle": {
+              "value": {
+                "value": "@take(coalesce(activity('Cargar bronze')?.error?.message, activity('Calcular silver')?.error?.message, activity('Cargar gold')?.error?.message, 'Sin detalle'), 1000)",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_retencion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "",
+              "artifactId": "00000000-0000-0000-0000-000000000000",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "fecha_carga": { "type": "string", "defaultValue": "" },
+      "servidor_origen": { "type": "string", "defaultValue": "" },
+      "base_origen": { "type": "string", "defaultValue": "" }
+    },
+    "variables": {
+      "FechaCarga": { "type": "String" }
+    }
+  }
+}

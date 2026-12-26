@@ -36,3 +36,4 @@ agrega un ADR que la reemplaza.
 | [0028](0028-la-accion-lleva-tamano-y-responsable.md) | La acción lleva tamaño y responsable, y el foco se elige por tamaño | V1 Finanzas, R8 | 2026-12-21 | aceptada |
 | [0029](0029-la-explicacion-sigue-al-medio.md) | La explicación sigue al medio, y el reverso es un detalle para el mouse | V1 Finanzas, R8 | 2026-12-21 | aceptada |
 | [0030](0030-horas-y-eventos-en-un-eje.md) | Las toneladas por hora y los eventos comparten un eje | V2 Operaciones, R8 | 2026-12-24 | aceptada |
+| [0031](0031-fabric-pyspark-y-tsql.md) | Retención transforma en Fabric, con PySpark hasta silver y T-SQL en gold | V5 Retención, bloque 4 | 2026-12-26 | aceptada |

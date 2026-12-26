@@ -135,7 +135,13 @@ def servidor(tablas: dict) -> Iterator[Servidor]:
             if tabla != "hallazgo":
                 filas = tablas[tabla].to_pylist()
                 instancia.correr(armar_inserts(tabla, filas), "lh_retencion")
-        for archivo in ("01_esquema_gold.sql", "02_cargar_gold.sql"):
+        # De bronze, la carga solo lee la fecha de cada cierre.
+        instancia.correr(
+            "EXEC ('CREATE SCHEMA bronze;');\nCREATE TABLE bronze.persona (FechaCarga DATE);\n"
+            f"INSERT INTO bronze.persona VALUES ('20260831'), ('{CORTE:%Y%m%d}');",
+            "lh_retencion",
+        )
+        for archivo in ("01_esquema_gold.sql", "02_cargar_gold.sql", "03_registro_corridas.sql"):
             instancia.correr((CARPETA_SQL / archivo).read_text(encoding="utf-8"))
         instancia.correr(CARGAR)
         yield instancia
@@ -206,6 +212,37 @@ def test_recargar_no_cambia_los_totales(servidor: Servidor):
     antes = servidor.correr(consulta)
     servidor.correr(CARGAR)
     assert servidor.correr(consulta) == antes
+
+
+def test_sin_corte_carga_hasta_el_ultimo_cierre_de_bronze(servidor: Servidor):
+    servidor.correr("EXEC gold.CargarGold;")
+    ultimo = servidor.correr(
+        "SELECT CONVERT(CHAR(8), MAX(FechaCierre), 112) FROM gold.hecho_dotacion_mes;"
+    )
+    assert ultimo == [[f"{CORTE:%Y%m%d}"]]
+
+
+def test_cada_corrida_queda_registrada_con_lo_publicado(servidor: Servidor, datos: Datos):
+    for corrida, estado, detalle in (("uno", "correcta", ""), ("dos", "fallida", "R2")):
+        servidor.correr(
+            f"EXEC control.RegistrarCorrida '{corrida}', '{CORTE:%Y%m%d}', '20261001 05:00:00', "
+            f"'{estado}', '{detalle}';"
+        )
+    filas = servidor.correr(
+        "SELECT IdCorrida, Estado, CantidadMovimientos, Dotacion, CantidadHallazgos, "
+        "COALESCE(Detalle, 'sin detalle') FROM control.corrida ORDER BY IdCorrida DESC;"
+    )
+    movimientos = str(contar(servidor, "SELECT COUNT(*) FROM gold.hecho_movimiento;"))
+    dotacion = str(
+        sum(
+            p["FechaIngreso"] <= CORTE and (p["FechaSalida"] is None or p["FechaSalida"] > CORTE)
+            for p in datos.personas
+        )
+    )
+    assert filas == [
+        ["uno", "correcta", movimientos, dotacion, "0", "sin detalle"],
+        ["dos", "fallida", movimientos, dotacion, "0", "R2"],
+    ]
 
 
 def apartar_un_ingreso(servidor: Servidor) -> list[str]:
