@@ -4,13 +4,16 @@ Entradas  : ``generadores.salud`` y una carpeta temporal.
 Salidas   : una prueba por garantía.
 """
 
+import json
 from collections import Counter, defaultdict
+from decimal import Decimal
 from pathlib import Path
 
 import pyarrow.parquet as pq
 import pytest
 
-from generadores.salud.__main__ import generar
+from generadores.salud.__main__ import RUTA_MANIFIESTO, generar
+from generadores.salud.calidad import COLUMNAS_TECNICAS, revisar_cargas
 from generadores.salud.parametros import cargar_parametros
 from generadores.salud.reglas import esta_vigente
 
@@ -29,6 +32,52 @@ def corrida(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 def leer(carpeta: Path, tabla: str) -> list[dict]:
     return pq.read_table(carpeta / f"{tabla}.parquet").to_pylist()
+
+
+@pytest.fixture(scope="module")
+def cifras(corrida: Path) -> dict[str, Decimal]:
+    manifiesto = json.loads((corrida / "manifiesto.json").read_text(encoding="utf-8"))
+    return {codigo: Decimal(c["valor"]) for codigo, c in manifiesto["totales"].items()}
+
+
+def test_las_cifras_de_igualdad_no_tienen_descuadres(cifras: dict):
+    descuadres = {codigo: valor for codigo, valor in cifras.items() if "descuadres" in codigo}
+    assert descuadres == {
+        "c01_dotacion_descuadres": 0,
+        "c02_motivos_tramos_descuadres": 0,
+        "c04_permanencia_descuadres": 0,
+        "c05_plazas_descuadres": 0,
+        "c06_contratos_descuadres": 0,
+    }
+    assert sum(codigo.startswith("c03_rotacion") for codigo in cifras) == 21
+
+
+def test_el_costo_por_salida_es_el_de_la_spec(cifras: dict):
+    assert cifras["c07_costo_salida_enfermera"] == 9_525
+    assert cifras["c07_costo_salida_tecnico"] == 4_044
+
+
+def test_las_reglas_detectan_los_errores_y_reconstruyen_los_datos_limpios(corrida: Path):
+    revision = revisar_cargas(
+        PARAMETROS,
+        leer(corrida, "carga_persona"),
+        leer(corrida, "carga_contrato"),
+        leer(corrida, "carga_plaza"),
+    )
+    assert revision.detectados == {
+        f"R{n}": PARAMETROS["errores"][f"r{n}"] for n in (1, 2, 3, 4, 5, 7, 8)
+    }
+    assert revision.cuarentena[CORTE] == 0
+
+    def sin_tecnicas(filas: dict) -> list[dict]:
+        return [
+            {k: v for k, v in filas[clave].items() if k not in COLUMNAS_TECNICAS}
+            for clave in sorted(filas)
+        ]
+
+    assert sin_tecnicas(revision.personas) == leer(corrida, "persona")
+    assert sin_tecnicas(revision.contratos) == leer(corrida, "contrato")
+    assert sin_tecnicas(revision.plazas) == leer(corrida, "plaza")
 
 
 def test_la_apertura_tiene_la_dotacion_y_las_plazas_de_los_parametros(corrida: Path):
@@ -105,3 +154,8 @@ def test_la_misma_semilla_da_los_mismos_bytes(corrida: Path, tmp_path: Path):
     generar(SEMILLA, tmp_path, tmp_path / "manifiesto.json")
     nuevo = (tmp_path / "manifiesto.json").read_bytes()
     assert nuevo == (corrida / "manifiesto.json").read_bytes()
+
+
+def test_el_manifiesto_versionado_esta_al_dia(corrida: Path):
+    nuevo = (corrida / "manifiesto.json").read_bytes()
+    assert nuevo == RUTA_MANIFIESTO.read_bytes().replace(b"\r\n", b"\n")

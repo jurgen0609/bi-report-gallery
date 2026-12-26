@@ -13,6 +13,7 @@ from pathlib import Path
 import pyarrow as pa
 
 from generadores.comun.salida import Tabla, escribir_sector
+from generadores.salud.cifras import calcular_cifras, calcular_rangos
 from generadores.salud.contratos import construir_contratos
 from generadores.salud.dimensiones import construir_dimensiones
 from generadores.salud.errores import armar_cargas, sembrar_errores
@@ -38,6 +39,9 @@ CLAVES = {
     "carga_plaza": ["FechaCarga", "NumeroFila"],
     "error": ["IdError"],
 }
+
+# Secciones de los parámetros que el manifiesto congela junto con las cifras.
+CALIBRACION = ("salida", "multiplicador", "reparto_motivo", "cobertura")
 
 logger = logging.getLogger(__name__)
 
@@ -81,9 +85,13 @@ def generar(semilla: int, carpeta: Path, ruta_manifiesto: Path) -> dict:
         "salud",
         semilla,
         [Tabla(nombre, datos, CLAVES[nombre]) for nombre, datos in tablas.items()],
-        {},
+        calcular_cifras(parametros, tablas),
         carpeta,
         ruta_manifiesto,
+        extras={
+            "rangos": calcular_rangos(parametros),
+            "calibracion": {clave: parametros[clave] for clave in CALIBRACION},
+        },
     )
 
 

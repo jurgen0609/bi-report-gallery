@@ -188,6 +188,29 @@ maximo_bloqueantes_por_carga = 5
 [rotacion]
 tope_pct = 15
 
+# Servicio y grupo de la acción (C24): 1 a 5 son los motivos y 6 las salidas del primer año.
 [foco]
 minimo_salidas = 10
 servicios = 3
+esperado = [["Medicina", 1], ["Emergencia", 2], ["UCI", 6]]
+
+# Rangos firmados de la sección 10, a setiembre de 2026.
+[rangos]
+c11_dotacion_corte = [880, 920]
+c12_salidas = [140, 160]
+c12_salidas_anterior = [125, 139]
+c13_rotacion_pct = [15.6, 17.8]
+c13_rotacion_anterior_pct = [14.2, 15.8]
+c14_salidas_de_mas_medicina = [9, 15]
+c16_salidas_primer_anio = [42, 54]
+c16_salidas_primer_anio_anterior = [32, 44]
+c17_permanencia_mes_3 = [83, 89]
+c17_permanencia_mes_3_anterior = [88, 94]
+c18_permanencia_mes_12 = [69, 75]
+c18_permanencia_mes_12_anterior = [76, 82]
+c19_dias_cobertura = [48, 56]
+c19_dias_cobertura_anterior = [42, 48]
+c20_plazas_abiertas = [18, 32]
+c21_contratos_por_vencer = [50, 80]
+c22_costo_estimado = [900000, 1400000]
+c23_no_declarado_pct = [4, 8]
