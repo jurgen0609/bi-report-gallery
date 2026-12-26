@@ -16,46 +16,19 @@ BEGIN
         BEGIN TRANSACTION;
 
         DELETE FROM gold.dim_fecha;
-        WITH Digitos AS (
-            SELECT dig.Numero
-            FROM (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS dig(Numero)
-        )
-
-        , Dias AS (
-            SELECT
-                DATEADD(
-                    DAY
-                    , mil.Numero * 1000 + cen.Numero * 100 + dec.Numero * 10 + uni.Numero
-                    , CAST('20100101' AS DATE)
-                ) AS Fecha
-            FROM Digitos AS mil
-            CROSS JOIN Digitos AS cen
-            CROSS JOIN Digitos AS dec
-            CROSS JOIN Digitos AS uni
-        )
-
         INSERT INTO gold.dim_fecha (
             IdFecha, Fecha, Anio, NumeroMes, NombreMes, NumeroDiaSemana, NombreDia, PrimerDiaMes
         )
         SELECT
-            YEAR(dia.Fecha) * 10000 + MONTH(dia.Fecha) * 100 + DAY(dia.Fecha) AS IdFecha
-            , dia.Fecha
-            , YEAR(dia.Fecha) AS Anio
-            , MONTH(dia.Fecha) AS NumeroMes
-            , CHOOSE(
-                MONTH(dia.Fecha)
-                , 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'
-                , 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'
-            ) AS NombreMes
-            -- El 1 de enero de 1900 fue lunes: el resto da el día ISO sin depender del idioma.
-            , DATEDIFF(DAY, '19000101', dia.Fecha) % 7 + 1 AS NumeroDiaSemana
-            , CHOOSE(
-                DATEDIFF(DAY, '19000101', dia.Fecha) % 7 + 1
-                , 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'
-            ) AS NombreDia
-            , DATEFROMPARTS(YEAR(dia.Fecha), MONTH(dia.Fecha), 1) AS PrimerDiaMes
-        FROM Dias AS dia
-        WHERE dia.Fecha <= '20271231';
+            cal.IdFecha
+            , cal.Fecha
+            , cal.Anio
+            , cal.NumeroMes
+            , cal.NombreMes
+            , cal.NumeroDiaSemana
+            , cal.NombreDia
+            , cal.PrimerDiaMes
+        FROM lh_retencion.silver.calendario AS cal;
 
         DELETE FROM gold.dim_servicio;
         INSERT INTO gold.dim_servicio (IdServicio, NombreServicio)
@@ -91,7 +64,10 @@ BEGIN
 
         DELETE FROM gold.dim_antiguedad;
         INSERT INTO gold.dim_antiguedad (IdAntiguedad, NombreAntiguedad)
-        VALUES (1, 'Hasta 3 meses'), (2, '3 a 12 meses'), (3, '1 a 3 años'), (4, 'Más de 3 años');
+        SELECT
+            ant.IdAntiguedad
+            , ant.NombreAntiguedad
+        FROM lh_retencion.silver.antiguedad AS ant;
 
         DELETE FROM gold.dim_motivo;
         INSERT INTO gold.dim_motivo (IdMotivo, NombreMotivo, Responsable, DaAccion)
@@ -275,8 +251,8 @@ BEGIN
         IF @Mensaje IS NOT NULL
             THROW 50009, @Mensaje, 1;
 
-        -- R10: las plazas cubiertas del mes son sus ingresos. Una diferencia solo pasa si la explica
-        -- una persona nueva en cuarentena del mismo mes y servicio.
+        -- R10: las plazas cubiertas del mes son sus ingresos, por servicio y grupo. Una diferencia
+        -- solo pasa si la explica una persona nueva en cuarentena del mismo mes y servicio.
         WITH Altas AS (
             SELECT
                 EOMONTH(pla.FechaCobertura) AS FechaCierre
@@ -299,50 +275,43 @@ BEGIN
             SELECT
                 alt.FechaCierre
                 , alt.IdServicio
-                , SUM(alt.Plazas) AS Diferencia
+                , ABS(SUM(alt.Plazas)) AS Diferencia
             FROM Altas AS alt
             GROUP BY alt.FechaCierre, alt.IdServicio, alt.IdGrupo
             HAVING SUM(alt.Plazas) <> 0
         )
 
-        , Diferencias AS (
-            SELECT
-                cel.FechaCierre
-                , cel.IdServicio
-                , SUM(cel.Diferencia) AS Diferencia
-            FROM Celdas AS cel
-            GROUP BY cel.FechaCierre, cel.IdServicio
-        )
-
         , Apartadas AS (
-            SELECT DISTINCT
+            SELECT
                 CAST(JSON_VALUE(hal.Fila, '$.IdServicio') AS SMALLINT) AS IdServicio
-                , JSON_VALUE(hal.Fila, '$.CodigoPersona') AS CodigoPersona
                 , EOMONTH(CAST(JSON_VALUE(hal.Fila, '$.FechaIngreso') AS DATE)) AS FechaCierre
+                , COUNT(DISTINCT JSON_VALUE(hal.Fila, '$.CodigoPersona')) AS Personas
             FROM lh_retencion.silver.hallazgo AS hal
-            WHERE hal.Tabla = 'persona' AND hal.Accion = 'cuarentena'
+            LEFT JOIN gold.dim_persona AS per
+                ON JSON_VALUE(hal.Fila, '$.CodigoPersona') = per.CodigoPersona
+            WHERE
+                hal.Tabla = 'persona'
+                AND hal.Accion = 'cuarentena'
+                AND per.CodigoPersona IS NULL
+            GROUP BY
+                CAST(JSON_VALUE(hal.Fila, '$.IdServicio') AS SMALLINT)
+                , EOMONTH(CAST(JSON_VALUE(hal.Fila, '$.FechaIngreso') AS DATE))
         )
 
-        , Explicadas AS (
-            SELECT
-                apa.FechaCierre
-                , apa.IdServicio
-                , COUNT(*) AS Personas
-            FROM Apartadas AS apa
-            LEFT JOIN gold.dim_persona AS per
-                ON apa.CodigoPersona = per.CodigoPersona
-            WHERE per.CodigoPersona IS NULL
-            GROUP BY apa.FechaCierre, apa.IdServicio
+        , SinExplicar AS (
+            SELECT cel.FechaCierre
+            FROM Celdas AS cel
+            LEFT JOIN Apartadas AS apa
+                ON cel.FechaCierre = apa.FechaCierre AND cel.IdServicio = apa.IdServicio
+            GROUP BY cel.FechaCierre, cel.IdServicio
+            HAVING SUM(cel.Diferencia) <> COALESCE(MAX(apa.Personas), 0)
         )
 
         SELECT
             @Mensaje = CONCAT(
-                'R10: ', COUNT(*), ' meses y servicios no concilian, desde ', MIN(dif.FechaCierre)
+                'R10: ', COUNT(*), ' meses y servicios no concilian, desde ', MIN(sex.FechaCierre)
             )
-        FROM Diferencias AS dif
-        LEFT JOIN Explicadas AS exl
-            ON dif.FechaCierre = exl.FechaCierre AND dif.IdServicio = exl.IdServicio
-        WHERE dif.Diferencia <> COALESCE(exl.Personas, 0)
+        FROM SinExplicar AS sex
         HAVING COUNT(*) > 0;
 
         IF @Mensaje IS NOT NULL

@@ -45,6 +45,9 @@ SILVER = {
     "servicio": "IdServicio SMALLINT, NombreServicio VARCHAR(40)",
     "grupo": "IdGrupo SMALLINT, NombreGrupo VARCHAR(20)",
     "motivo": "IdMotivo SMALLINT, NombreMotivo VARCHAR(40), Responsable VARCHAR(20), DaAccion BIT",
+    "calendario": "IdFecha INT, Fecha DATE, Anio SMALLINT, NumeroMes SMALLINT, "
+    "NombreMes VARCHAR(10), NumeroDiaSemana SMALLINT, NombreDia VARCHAR(10), PrimerDiaMes DATE",
+    "antiguedad": "IdAntiguedad SMALLINT, NombreAntiguedad VARCHAR(20)",
     "hallazgo": "Tabla VARCHAR(10), Regla VARCHAR(3), Accion VARCHAR(12), FechaCarga DATE, "
     "Fila VARCHAR(8000)",
 }

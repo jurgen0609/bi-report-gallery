@@ -77,6 +77,10 @@ for catalogo in CATALOGOS:
         f"bronze.{catalogo}"
     )
 
+for referencia in REFERENCIAS:
+    filas = spark.read.parquet(f"{archivos}/{referencia}.parquet")
+    filas.write.format("delta").mode("overwrite").saveAsTable(f"bronze.{referencia}")
+
 cargas = {tabla: spark.read.parquet(f"{archivos}/carga_{tabla}.parquet") for tabla in MOVIMIENTOS}
 for tabla in MOVIMIENTOS:
     cargas[tabla].cache()

@@ -41,7 +41,7 @@ def silver(spark: SparkSession, datos: Path) -> dict[str, list]:
     spark.sql("CREATE SCHEMA IF NOT EXISTS bronze")
     for tabla, filas in leer_cargas(spark, datos).items():
         filas.write.format("delta").mode("overwrite").saveAsTable(f"bronze.{tabla}")
-    for catalogo in origen.CATALOGOS:
+    for catalogo in (*origen.CATALOGOS, *origen.REFERENCIAS):
         filas = spark.read.parquet(str(datos / f"{catalogo}.parquet"))
         filas.write.format("delta").mode("overwrite").saveAsTable(f"bronze.{catalogo}")
     espacio = {"spark": spark, "display": lambda _filas: None}

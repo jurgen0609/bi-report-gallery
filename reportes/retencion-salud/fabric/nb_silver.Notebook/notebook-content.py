@@ -58,7 +58,7 @@ if bloqueos:
 
 for tabla, filas in revision.items():
     filas.write.format("delta").mode("overwrite").saveAsTable(f"silver.{tabla}")
-for catalogo in ("servicio", "grupo", "motivo", "tipo_contrato"):
+for catalogo in ("servicio", "grupo", "motivo", "tipo_contrato", "calendario", "antiguedad"):
     spark.table(f"bronze.{catalogo}").write.format("delta").mode("overwrite").saveAsTable(
         f"silver.{catalogo}"
     )
