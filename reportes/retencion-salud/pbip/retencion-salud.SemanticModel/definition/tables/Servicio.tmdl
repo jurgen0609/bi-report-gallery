@@ -1,0 +1,39 @@
+/// Propósito : servicios del hospital, una fila por servicio
+table Servicio
+	lineageTag: 15e6a2b3-bbb0-4e0a-b307-3b76f998ee94
+
+	/// Servicio del hospital, en el orden de la spec.
+	column NombreServicio
+		dataType: string
+		lineageTag: d148978b-552a-4d8a-926c-8f29d2fa1284
+		summarizeBy: none
+		sourceColumn: NombreServicio
+		sortByColumn: IdServicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdServicio
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 002d58ed-dce9-4dbf-ac3f-a2263d043b1a
+		summarizeBy: none
+		sourceColumn: IdServicio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Servicio = m
+		mode: import
+		source =
+				// Propósito : importa dim_servicio a la tabla Servicio del modelo.
+				// Entradas  : dim_servicio.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Servicio del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_servicio.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

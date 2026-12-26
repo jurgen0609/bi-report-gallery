@@ -1,0 +1,53 @@
+// Propósito : devuelve las filas y las cifras que ve la cuenta de la conexión.
+// Entradas  : las tablas y las medidas del modelo, con la seguridad de la conexión.
+// Salidas   : 2 resultados: filas por tabla y servicio; cifras sin filtro (EsTotal) y por servicio.
+EVALUATE
+UNION(
+    SELECTCOLUMNS(
+        SUMMARIZECOLUMNS( Servicio[IdServicio], "@Filas", COUNTROWS( Servicio ) )
+        , "Tabla", "Servicio", "IdServicio", Servicio[IdServicio], "Cuenta", "", "Filas", [@Filas]
+    )
+    , SELECTCOLUMNS(
+        SUMMARIZECOLUMNS( Movimiento[IdServicio], "@Filas", COUNTROWS( Movimiento ) )
+        , "Tabla", "Movimiento", "IdServicio", Movimiento[IdServicio], "Cuenta", "", "Filas", [@Filas]
+    )
+    , SELECTCOLUMNS(
+        SUMMARIZECOLUMNS( Dotacion[IdServicio], "@Filas", COUNTROWS( Dotacion ) )
+        , "Tabla", "Dotacion", "IdServicio", Dotacion[IdServicio], "Cuenta", "", "Filas", [@Filas]
+    )
+    , SELECTCOLUMNS(
+        SUMMARIZECOLUMNS( Plaza[IdServicio], "@Filas", COUNTROWS( Plaza ) )
+        , "Tabla", "Plaza", "IdServicio", Plaza[IdServicio], "Cuenta", "", "Filas", [@Filas]
+    )
+    , SELECTCOLUMNS(
+        SUMMARIZECOLUMNS( Contrato[IdServicio], "@Filas", COUNTROWS( Contrato ) )
+        , "Tabla", "Contrato", "IdServicio", Contrato[IdServicio], "Cuenta", "", "Filas", [@Filas]
+    )
+    , SELECTCOLUMNS(
+        SUMMARIZECOLUMNS( Acceso[Cuenta], Acceso[IdServicio], "@Filas", COUNTROWS( Acceso ) )
+        , "Tabla", "Acceso", "IdServicio", Acceso[IdServicio], "Cuenta", Acceso[Cuenta], "Filas", [@Filas]
+    )
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    ROLLUPADDISSUBTOTAL( Servicio[IdServicio], "EsTotal" )
+    , "Salidas", [Salidas]
+    , "SalidasDeMas", [Salidas De Más]
+    , "Rotacion", [Rotación]
+    , "Dotacion", [Dotación]
+    , "PermanenciaMes12", [Permanencia Mes 12]
+    , "DiasParaCubrir", [Días Para Cubrir]
+    , "PlazasAbiertas", [Plazas Abiertas]
+    , "ContratosPorVencer", [Contratos Por Vencer]
+    , "Costo", [Costo Reemplazo]
+    , "Accion", [LA Acción]
+    , "Responsable", [LA Responsable]
+    , "Evidencia", [LA Evidencia]
+    , "TitularSalidas", [LA Titular Salidas]
+    , "SubtituloServicios", [LA Subtítulo Servicios]
+    , "SubtituloMotivos", [LA Subtítulo Motivos]
+    , "TitularPermanencia", [LA Titular Permanencia]
+    , "SubtituloPermanencia", [LA Subtítulo Permanencia]
+    , "SubtituloTabla", [LA Subtítulo Tabla]
+)

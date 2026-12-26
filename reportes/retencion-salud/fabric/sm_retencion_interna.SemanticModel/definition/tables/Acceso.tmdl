@@ -1,0 +1,76 @@
+/// Propósito : servicios que lee cada cuenta, una fila por cuenta y servicio
+table Acceso
+	isHidden
+	lineageTag: 4c8e2a91-5f3d-4b17-a6c0-d29b7e14f853
+
+	column Cuenta
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 7d15b0c6-9a42-4e8f-b3d1-58f2c4a7e960
+		summarizeBy: none
+		sourceColumn: Cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdServicio
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: e3a96d28-1b7c-4d05-9f84-6c2e0b5a3d47
+		summarizeBy: none
+		sourceColumn: IdServicio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Acceso = m
+		mode: import
+		source =
+				// Propósito : da las cuentas de ejemplo y los servicios que lee cada una.
+				// Entradas  : ninguna; las filas están aquí.
+				// Salidas   : la tabla Acceso del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = #table(
+				        type table [Cuenta = text, IdServicio = Int64.Type],
+				        {
+				            {"jefatura.medicina@example.com", 1},
+				            {"jefatura.emergencia@example.com", 2},
+				            {"jefatura.cirugia@example.com", 3},
+				            {"jefatura.uci@example.com", 4},
+				            {"jefatura.maternidad@example.com", 5},
+				            {"jefatura.centro.quirurgico@example.com", 6},
+				            {"jefatura.pediatria@example.com", 7},
+				            {"jefatura.neonatologia@example.com", 8},
+				            {"jefatura.oncologia@example.com", 9},
+				            {"jefatura.consulta.externa@example.com", 10},
+				            {"rrhh@example.com", 1},
+				            {"rrhh@example.com", 2},
+				            {"rrhh@example.com", 3},
+				            {"rrhh@example.com", 4},
+				            {"rrhh@example.com", 5},
+				            {"rrhh@example.com", 6},
+				            {"rrhh@example.com", 7},
+				            {"rrhh@example.com", 8},
+				            {"rrhh@example.com", 9},
+				            {"rrhh@example.com", 10},
+				            {"direccion.enfermeria@example.com", 1},
+				            {"direccion.enfermeria@example.com", 2},
+				            {"direccion.enfermeria@example.com", 3},
+				            {"direccion.enfermeria@example.com", 4},
+				            {"direccion.enfermeria@example.com", 5},
+				            {"direccion.enfermeria@example.com", 6},
+				            {"direccion.enfermeria@example.com", 7},
+				            {"direccion.enfermeria@example.com", 8},
+				            {"direccion.enfermeria@example.com", 9},
+				            {"direccion.enfermeria@example.com", 10}
+				        }
+				    )
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

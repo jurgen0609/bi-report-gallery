@@ -1,0 +1,81 @@
+/// Propósito : cierres de mes que se pueden elegir, una fila por mes, sin relaciones
+table Cierre
+	lineageTag: 371cd82b-1b0c-468f-abef-83660e5f676f
+
+	/// Último día del mes de cierre.
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: d4ed3547-4c7e-45c1-bf78-c51b4698ed32
+		summarizeBy: none
+		sourceColumn: [Fecha]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año del cierre, para el segmentador Año.
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: a160aa0d-9ddb-4955-8ef3-5a059cdc6197
+		summarizeBy: none
+		sourceColumn: [Anio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1057015-da39-4fb5-8502-02e3f7294a4e
+		summarizeBy: none
+		sourceColumn: [NumeroMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mes del cierre, en orden de calendario, para el segmentador Mes.
+	column NombreMes
+		dataType: string
+		lineageTag: d8cba5dd-72d8-4b2f-a0fd-7ba044ead797
+		summarizeBy: none
+		sourceColumn: [NombreMes]
+		sortByColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cierre = calculated
+		mode: import
+		source =
+				// Propósito : lista los cierres de mes, de enero de 2025 al último con dotación.
+				// Entradas  : Fecha y Dotacion.
+				// Salidas   : una fila por cierre; tabla desconectada que alimenta los segmentadores Año y Mes.
+				// Ejecución : en cada actualización del modelo.
+				
+				// Enero de 2025 es el primer cierre con su año anterior completo (spec, sección 6).
+				VAR _PrimerCierre =
+				    DATE( 2025, 1, 31 )
+				
+				VAR _UltimoCierre =
+				    MAXX( Dotacion, RELATED( Fecha[Fecha] ) )
+				
+				VAR _Cierres =
+				    FILTER(
+				        Fecha
+				        , Fecha[Fecha] = EOMONTH( Fecha[Fecha], 0 )
+				            && Fecha[Fecha] >= _PrimerCierre
+				            && Fecha[Fecha] <= _UltimoCierre
+				    )
+				
+				VAR _Tabla =
+				    SELECTCOLUMNS(
+				        _Cierres
+				        , "Fecha", Fecha[Fecha]
+				        , "Anio", Fecha[Anio]
+				        , "NumeroMes", Fecha[NumeroMes]
+				        , "NombreMes", Fecha[NombreMes]
+				    )
+				
+				RETURN _Tabla
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS","REDUCE_USAGE_OF_CALCULATED_TABLES"]}
+

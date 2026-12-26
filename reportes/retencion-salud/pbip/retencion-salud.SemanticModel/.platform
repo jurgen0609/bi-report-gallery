@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "retencion-salud"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dd5a9f17-471b-44ea-81a1-4d4583dfa907"
+  }
+}

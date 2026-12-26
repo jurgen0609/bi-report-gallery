@@ -1,0 +1,56 @@
+relationship cce49acc-9290-4075-b7b6-ea6c25e137dc
+	fromColumn: Movimiento.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 5e6378e7-2fae-4362-a6e0-0114307de95c
+	fromColumn: Movimiento.IdServicio
+	toColumn: Servicio.IdServicio
+
+relationship 7aa5c25c-0a68-47db-b3e9-8f7a880a6cf1
+	fromColumn: Movimiento.IdGrupo
+	toColumn: Grupo.IdGrupo
+
+relationship e2bffac0-2f3b-42b1-a6fc-7d8f931033fa
+	fromColumn: Movimiento.IdAntiguedad
+	toColumn: Antiguedad.IdAntiguedad
+
+relationship 53c9f238-537d-4076-8a50-4dcc449fe37d
+	fromColumn: Movimiento.IdMotivo
+	toColumn: Motivo.IdMotivo
+
+relationship 3868f240-2ae1-46d2-a276-7fa2dd7cb9ca
+	fromColumn: Dotacion.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship d95ccd39-9f43-42e4-9511-07682c4e989e
+	fromColumn: Dotacion.IdServicio
+	toColumn: Servicio.IdServicio
+
+relationship 1d4259d0-2691-4acf-a10c-01cb950f6887
+	fromColumn: Dotacion.IdGrupo
+	toColumn: Grupo.IdGrupo
+
+relationship 1f81d4f0-af20-40de-84c1-a9c4b89c1e10
+	fromColumn: Plaza.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 6641522b-76b9-47cf-a4b7-3ae7c5050c24
+	fromColumn: Plaza.IdServicio
+	toColumn: Servicio.IdServicio
+
+relationship 9c287c4e-f07f-4ae7-ab81-d78431937932
+	fromColumn: Plaza.IdGrupo
+	toColumn: Grupo.IdGrupo
+
+relationship 1266a914-8ce3-4fba-b4ec-872f0be09854
+	fromColumn: Contrato.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship 7ae0c73e-11a2-4de7-af8a-3913414178e7
+	fromColumn: Contrato.IdServicio
+	toColumn: Servicio.IdServicio
+
+relationship faca16b5-ba8d-406f-8833-0ad1899dcb79
+	fromColumn: Contrato.IdGrupo
+	toColumn: Grupo.IdGrupo
+

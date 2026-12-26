@@ -1,0 +1,41 @@
+/// Propósito : grupos de personal, una fila por grupo
+table Grupo
+	lineageTag: 563daf1f-4944-425f-8b4f-4ceea2f05652
+
+	/// Enfermeras o Técnicos.
+	column NombreGrupo
+		dataType: string
+		lineageTag: 210925dd-501f-4e92-a724-53c4b954ec24
+		summarizeBy: none
+		sourceColumn: NombreGrupo
+		sortByColumn: IdGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGrupo
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 355593b9-e6a1-45fe-9f45-d05f4840000d
+		summarizeBy: none
+		sourceColumn: IdGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Grupo = m
+		mode: import
+		source =
+				// Propósito : importa dim_grupo a la tabla Grupo del modelo.
+				// Entradas  : gold.dim_grupo, en el Warehouse de los parámetros ServidorGold y BaseGold.
+				// Salidas   : la tabla Grupo del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Origen = Sql.Database(ServidorGold, BaseGold),
+				    Fuente = Origen{[Schema = "gold", Item = "dim_grupo"]}[Data],
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"CostoSeleccion", "CostoSobretiempo", "CostoInduccion"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

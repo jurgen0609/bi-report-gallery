@@ -1,0 +1,14 @@
+/// Propósito : limita cada cuenta a sus servicios, según la tabla Acceso
+role 'Lector por servicio'
+	modelPermission: read
+
+	tablePermission Servicio = Servicio[IdServicio] IN CALCULATETABLE( VALUES( Acceso[IdServicio] ), Acceso[Cuenta] = USERPRINCIPALNAME() )
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["CHECK_IF_DYNAMIC_ROW_LEVEL_SECURITY_(RLS)_IS_NECESSARY"]}
+
+	tablePermission Acceso = Acceso[Cuenta] = USERPRINCIPALNAME()
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["CHECK_IF_DYNAMIC_ROW_LEVEL_SECURITY_(RLS)_IS_NECESSARY"]}
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_ROLES_WITH_NO_MEMBERS"]}
+

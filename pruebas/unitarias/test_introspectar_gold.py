@@ -67,3 +67,10 @@ def test_el_json_queda_en_lf_con_una_tabla_por_archivo(tmp_path: Path):
     assert main(["--carpeta", str(tmp_path), "--salida", str(salida)]) == 0
     assert b"\r" not in salida.read_bytes()
     assert list(json.loads(salida.read_text(encoding="utf-8"))["tablas"]) == ["dim_a", "dim_b"]
+
+
+def test_la_tabla_omitida_no_entra_ni_se_lee(tmp_path: Path):
+    # Fabric exporta una tabla vacía sin tipos: se omite antes de leerla.
+    escribir_parquet(tmp_path / "aviso.parquet", {"Regla": pa.nulls(0)})
+    escribir_parquet(tmp_path / "dim_a.parquet", {"Id": pa.array([1], pa.int64())})
+    assert list(introspectar(tmp_path, ["aviso"])["tablas"]) == ["dim_a"]

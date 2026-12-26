@@ -1,0 +1,59 @@
+// Propósito : devuelve las celdas del prototipo de 2024, con las medidas del año anterior.
+// Entradas  : las medidas del modelo, con Cierre, Servicio y Grupo como filtros.
+// Salidas   : una fila por celda, con Codigo, Obtenido y Texto.
+DEFINE
+    VAR _Base =
+        SUMMARIZECOLUMNS(
+            Cierre[Fecha]
+            , ROLLUPADDISSUBTOTAL( Servicio[IdServicio], "@TotalServicio" )
+            , ROLLUPADDISSUBTOTAL( Grupo[IdGrupo], "@TotalGrupo" )
+            , TREATAS( { 12 }, Comparacion[MesesAtras] )
+            , FILTER( ALL( Cierre ), YEAR( Cierre[Fecha] ) = 2025 )
+            , "@Salidas", [Salidas]
+            , "@Costo", [Costo Reemplazo]
+            , "@SalidasPrimerAnio", [Salidas Primer Año]
+            , "@Dotacion", [Dotación]
+            , "@DotacionPromedio", [Dotación Promedio]
+            , "@Rotacion", 100 * [Rotación]
+            , "@Ingresos", [Ingresos Del Grupo]
+            , "@PermanenciaMes3", 100 * [Permanencia Mes 3]
+            , "@PermanenciaMes12", 100 * [Permanencia Mes 12]
+            , "@PlazasAbiertas", [Plazas Abiertas]
+            , "@PlazasCubiertas", [Plazas Cubiertas]
+            , "@DiasPromedio", [Días Para Cubrir]
+            , "@ContratosPorVencer", [Contratos Por Vencer]
+            , "@Motivos", CONCATENATEX( FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] > 0 ), [Salidas], ",", Motivo[IdMotivo], ASC )
+            , "@Tramos", CONCATENATEX( ALL( Antiguedad[IdAntiguedad] ), [Salidas], ",", Antiguedad[IdAntiguedad], ASC )
+            , "@Siguen", [LA Siguen Por Mes]
+            , "@Vencen", [Contratos Vencen 1 A 30] & "," & [Contratos Vencen 31 A 60] & "," & [Contratos Vencen 61 A 90]
+        )
+
+    VAR _Celdas =
+        ADDCOLUMNS(
+            _Base
+            , "@Clave",
+                "celdas/" & FORMAT( EOMONTH( Cierre[Fecha], -12 ), "yyyyMM" )
+                    & "|" & IF( [@TotalServicio], "*", Servicio[IdServicio] )
+                    & "|" & IF( [@TotalGrupo], "*", Grupo[IdGrupo] ) & "/"
+        )
+
+EVALUATE
+UNION(
+    SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Salidas", "Obtenido", [@Salidas], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Costo", "Obtenido", [@Costo], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "SalidasPrimerAnio", "Obtenido", [@SalidasPrimerAnio], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Dotacion", "Obtenido", [@Dotacion], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "DotacionPromedio", "Obtenido", [@DotacionPromedio], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Rotacion", "Obtenido", [@Rotacion], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Ingresos", "Obtenido", [@Ingresos], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "PermanenciaMes3", "Obtenido", [@PermanenciaMes3], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "PermanenciaMes12", "Obtenido", [@PermanenciaMes12], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "PlazasAbiertas", "Obtenido", [@PlazasAbiertas], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "PlazasCubiertas", "Obtenido", [@PlazasCubiertas], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "DiasPromedio", "Obtenido", [@DiasPromedio], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "ContratosPorVencer", "Obtenido", [@ContratosPorVencer], "Texto", "" )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Motivos", "Obtenido", BLANK(), "Texto", [@Motivos] )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Tramos", "Obtenido", BLANK(), "Texto", [@Tramos] )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Siguen", "Obtenido", BLANK(), "Texto", [@Siguen] )
+    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Vencen", "Obtenido", BLANK(), "Texto", [@Vencen] )
+)

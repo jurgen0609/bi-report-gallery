@@ -1,0 +1,199 @@
+{
+  "reporte": "retencion-salud",
+  "salidaDir": "reportes/retencion-salud/pbip",
+  "columnasDe": "reportes/retencion-salud/modelo/columnas.json",
+  "layoutDe": "reportes/retencion-salud/diseno/chrome/salida",
+  "temaBase": {
+    "nombre": "vitrina-tactico",
+    "archivo": "reportes/retencion-salud/diseno/tema-claro.json"
+  },
+  "cultura": "es-PE",
+  "lienzo": {
+    "w": 1920,
+    "h": 1080
+  },
+  "origen": {
+    "tipo": "parquet",
+    "carpeta": "CarpetaGold"
+  },
+  "parametros": {
+    "CarpetaGold": "C:\\Projects\\portafolio\\vitrina-reportes\\reportes\\retencion-salud\\gold"
+  },
+  "tablas": [
+    {
+      "nombre": "Fecha",
+      "archivo": "dim_fecha.parquet",
+      "tablaDeFechas": true,
+      "columnaClave": "Fecha",
+      "descripcion": "calendario, una fila por día",
+      "quitar": ["NumeroDiaSemana", "NombreDia", "PrimerDiaMes"],
+      "ocultar": ["IdFecha", "NumeroMes"],
+      "ordenarPor": {
+        "NombreMes": "NumeroMes"
+      },
+      "formatos": {
+        "Fecha": "dd/mm/yyyy"
+      },
+      "descripciones": {
+        "Fecha": "Día calendario.",
+        "Anio": "Año del día.",
+        "NombreMes": "Nombre del mes, en orden de calendario."
+      }
+    },
+    {
+      "nombre": "Servicio",
+      "archivo": "dim_servicio.parquet",
+      "clavePrimaria": "IdServicio",
+      "descripcion": "servicios del hospital, una fila por servicio",
+      "ocultar": ["IdServicio"],
+      "ordenarPor": {
+        "NombreServicio": "IdServicio"
+      },
+      "descripciones": {
+        "NombreServicio": "Servicio del hospital, en el orden de la spec."
+      }
+    },
+    {
+      "nombre": "Grupo",
+      "archivo": "dim_grupo.parquet",
+      "clavePrimaria": "IdGrupo",
+      "descripcion": "grupos de personal, una fila por grupo",
+      "quitar": ["CostoSeleccion", "CostoSobretiempo", "CostoInduccion"],
+      "ocultar": ["IdGrupo"],
+      "ordenarPor": {
+        "NombreGrupo": "IdGrupo"
+      },
+      "descripciones": {
+        "NombreGrupo": "Enfermeras o Técnicos."
+      }
+    },
+    {
+      "nombre": "Antiguedad",
+      "archivo": "dim_antiguedad.parquet",
+      "clavePrimaria": "IdAntiguedad",
+      "descripcion": "tramos de antigüedad al salir, una fila por tramo",
+      "ocultar": ["IdAntiguedad"],
+      "ordenarPor": {
+        "NombreAntiguedad": "IdAntiguedad"
+      },
+      "descripciones": {
+        "NombreAntiguedad": "Tramo entre el ingreso y la salida."
+      }
+    },
+    {
+      "nombre": "Motivo",
+      "archivo": "dim_motivo.parquet",
+      "clavePrimaria": "IdMotivo",
+      "descripcion": "motivos de salida declarados, una fila por motivo; «No corresponde» es el de los ingresos",
+      "ocultar": ["IdMotivo", "DaAccion"],
+      "ordenarPor": {
+        "NombreMotivo": "IdMotivo"
+      },
+      "descripciones": {
+        "NombreMotivo": "Motivo que la persona declara al irse.",
+        "Responsable": "Quién responde por el motivo; vacío si no da acción."
+      }
+    },
+    {
+      "nombre": "Movimiento",
+      "archivo": "hecho_movimiento.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "ingresos y salidas, una fila por movimiento",
+      "ocultar": [
+        "IdFecha",
+        "Fecha",
+        "TipoMovimiento",
+        "CodigoPersona",
+        "IdServicio",
+        "IdGrupo",
+        "IdAntiguedad",
+        "IdMotivo",
+        "CostoSeleccion",
+        "CostoSobretiempo",
+        "CostoInduccion"
+      ],
+      "formatos": {
+        "Fecha": "dd/mm/yyyy"
+      }
+    },
+    {
+      "nombre": "Dotacion",
+      "archivo": "hecho_dotacion_mes.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "dotación de fin de mes, una fila por persona vigente y cierre",
+      "quitar": ["FechaCierre", "IdAntiguedad"],
+      "ocultar": ["IdFecha", "IdServicio", "IdGrupo", "CodigoPersona"]
+    },
+    {
+      "nombre": "Plaza",
+      "archivo": "hecho_plaza.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "plazas por cubrir, una fila por plaza",
+      "quitar": ["IdPlaza"],
+      "ocultar": [
+        "IdFecha",
+        "IdServicio",
+        "IdGrupo",
+        "FechaApertura",
+        "FechaCobertura",
+        "DiasParaCubrir"
+      ],
+      "formatos": {
+        "FechaApertura": "dd/mm/yyyy",
+        "FechaCobertura": "dd/mm/yyyy"
+      }
+    },
+    {
+      "nombre": "Contrato",
+      "archivo": "hecho_contrato.parquet",
+      "sumarizarNinguno": true,
+      "descripcion": "contratos, una fila por contrato con su fin efectivo",
+      "quitar": ["IdContrato", "IdTipoContrato"],
+      "ocultar": [
+        "IdFecha",
+        "IdServicio",
+        "IdGrupo",
+        "CodigoPersona",
+        "FechaInicio",
+        "FechaVencimiento",
+        "FechaFinEfectivo"
+      ],
+      "formatos": {
+        "FechaInicio": "dd/mm/yyyy",
+        "FechaVencimiento": "dd/mm/yyyy",
+        "FechaFinEfectivo": "dd/mm/yyyy"
+      }
+    }
+  ],
+  "relaciones": [
+    { "desde": "Movimiento.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Movimiento.IdServicio", "hasta": "Servicio.IdServicio" },
+    { "desde": "Movimiento.IdGrupo", "hasta": "Grupo.IdGrupo" },
+    { "desde": "Movimiento.IdAntiguedad", "hasta": "Antiguedad.IdAntiguedad" },
+    { "desde": "Movimiento.IdMotivo", "hasta": "Motivo.IdMotivo" },
+    { "desde": "Dotacion.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Dotacion.IdServicio", "hasta": "Servicio.IdServicio" },
+    { "desde": "Dotacion.IdGrupo", "hasta": "Grupo.IdGrupo" },
+    { "desde": "Plaza.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Plaza.IdServicio", "hasta": "Servicio.IdServicio" },
+    { "desde": "Plaza.IdGrupo", "hasta": "Grupo.IdGrupo" },
+    { "desde": "Contrato.IdFecha", "hasta": "Fecha.IdFecha" },
+    { "desde": "Contrato.IdServicio", "hasta": "Servicio.IdServicio" },
+    { "desde": "Contrato.IdGrupo", "hasta": "Grupo.IdGrupo" }
+  ],
+  "medidas": [],
+  "paginas": [
+    {
+      "id": "p1salidas",
+      "displayName": "01 Salidas de personal",
+      "fondo": "p1.svg",
+      "slicers": []
+    },
+    {
+      "id": "p2reemplazo",
+      "displayName": "02 Permanencia y reemplazo",
+      "fondo": "p2.svg",
+      "slicers": []
+    }
+  ]
+}

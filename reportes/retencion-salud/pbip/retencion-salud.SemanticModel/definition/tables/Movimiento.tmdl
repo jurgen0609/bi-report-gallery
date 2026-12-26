@@ -1,0 +1,178 @@
+/// Propósito : ingresos y salidas, una fila por movimiento
+table Movimiento
+	lineageTag: 4b06ec9e-eef3-4789-a976-473c16198041
+
+	column CostoSobretiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: f3e7f10c-47e9-4d64-bf4d-9d377d00f111
+		summarizeBy: none
+		sourceColumn: CostoSobretiempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: f421fd32-f736-442d-b85f-34d9c7936d77
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostoSeleccion
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 94a29f22-6045-468a-b5a9-abd438062461
+		summarizeBy: none
+		sourceColumn: CostoSeleccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdMotivo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: c8d350c4-121b-4ad2-8260-6534c0f1e1f8
+		summarizeBy: none
+		sourceColumn: IdMotivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGrupo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 834d3d15-4946-4385-b54b-56b95f876821
+		summarizeBy: none
+		sourceColumn: IdGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: 7df899a8-7da7-4474-9ec0-bf5ca5c2ffb9
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	column CodigoPersona
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: e51c8030-8951-4e6e-b1e1-f348423a7c85
+		summarizeBy: none
+		sourceColumn: CodigoPersona
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostoInduccion
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: c2b083c4-f728-4883-8d5e-de9be0ef0efb
+		summarizeBy: none
+		sourceColumn: CostoInduccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoMovimiento
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 9e9be5a3-afad-41d3-b046-30e0eba0c2a1
+		summarizeBy: none
+		sourceColumn: TipoMovimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdAntiguedad
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 9fa61324-d1c5-4ad2-a5e2-3c4a2a3105ff
+		summarizeBy: none
+		sourceColumn: IdAntiguedad
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdServicio
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 8e66dd3a-1814-4275-a42f-9f65bc69ce60
+		summarizeBy: none
+		sourceColumn: IdServicio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Propósito : meses que el ingreso siguió, de 0 a 12; vacío en las salidas.
+	column MesesCumplidos =
+			VAR _Ingreso =
+			    Movimiento[Fecha]
+			
+			VAR _Persona =
+			    Movimiento[CodigoPersona]
+			
+			VAR _Salida =
+			    LOOKUPVALUE(
+			        Movimiento[Fecha]
+			        , Movimiento[CodigoPersona], _Persona
+			        , Movimiento[TipoMovimiento], "Salida"
+			    )
+			
+			// Sigue al mes k quien no tiene salida o sale después del ingreso más k meses (spec, sección 5).
+			VAR _Cumplidos =
+			    IF(
+			        ISBLANK( _Salida )
+			        , 12
+			        , COALESCE(
+			            MAXX( FILTER( GENERATESERIES( 0, 12 ), _Salida > EDATE( _Ingreso, [Value] ) ), [Value] )
+			            , -1
+			        )
+			    )
+			
+			VAR _Resultado =
+			    IF( Movimiento[TipoMovimiento] = "Ingreso", _Cumplidos )
+			
+			RETURN _Resultado
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 247ba613-6619-4ce9-98b3-f4a86d9b52b4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Movimiento = m
+		mode: import
+		source =
+				// Propósito : importa hecho_movimiento a la tabla Movimiento del modelo.
+				// Entradas  : hecho_movimiento.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Movimiento del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_movimiento.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

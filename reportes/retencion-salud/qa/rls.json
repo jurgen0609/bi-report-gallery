@@ -1,0 +1,210 @@
+{
+  "medido": "2026-12-26 13:53",
+  "desktop": "2.161.851.0 (26.12)+a953e383b77bfa581432e44c878bbea7c77959e9",
+  "huella": "974dd5fb1fa8b0edbcdb8e737a5904d483218e1050e0fe8ea0d2c67f0430995e",
+  "cuentas": [
+    {
+      "cuenta": "sin.acceso@example.com",
+      "servicios": [],
+      "filas": {
+        "Servicio": 0,
+        "Movimiento": 0,
+        "Dotacion": 0,
+        "Plaza": 0,
+        "Contrato": 0
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.medicina@example.com",
+      "servicios": [
+        1
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 213,
+        "Dotacion": 8290,
+        "Plaza": 117,
+        "Contrato": 405
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.emergencia@example.com",
+      "servicios": [
+        2
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 194,
+        "Dotacion": 7355,
+        "Plaza": 106,
+        "Contrato": 363
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.cirugia@example.com",
+      "servicios": [
+        3
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 158,
+        "Dotacion": 6784,
+        "Plaza": 86,
+        "Contrato": 344
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.uci@example.com",
+      "servicios": [
+        4
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 152,
+        "Dotacion": 5138,
+        "Plaza": 82,
+        "Contrato": 273
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.maternidad@example.com",
+      "servicios": [
+        5
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 114,
+        "Dotacion": 5041,
+        "Plaza": 62,
+        "Contrato": 244
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.centro.quirurgico@example.com",
+      "servicios": [
+        6
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 104,
+        "Dotacion": 4467,
+        "Plaza": 58,
+        "Contrato": 208
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.pediatria@example.com",
+      "servicios": [
+        7
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 88,
+        "Dotacion": 3933,
+        "Plaza": 49,
+        "Contrato": 183
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.neonatologia@example.com",
+      "servicios": [
+        8
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 77,
+        "Dotacion": 3309,
+        "Plaza": 42,
+        "Contrato": 157
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.oncologia@example.com",
+      "servicios": [
+        9
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 79,
+        "Dotacion": 3442,
+        "Plaza": 43,
+        "Contrato": 161
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "jefatura.consulta.externa@example.com",
+      "servicios": [
+        10
+      ],
+      "filas": {
+        "Servicio": 1,
+        "Movimiento": 60,
+        "Dotacion": 2798,
+        "Plaza": 33,
+        "Contrato": 132
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "rrhh@example.com",
+      "servicios": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "filas": {
+        "Servicio": 10,
+        "Movimiento": 1239,
+        "Dotacion": 50557,
+        "Plaza": 678,
+        "Contrato": 2470
+      },
+      "diferencias": []
+    },
+    {
+      "cuenta": "direccion.enfermeria@example.com",
+      "servicios": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "filas": {
+        "Servicio": 10,
+        "Movimiento": 1239,
+        "Dotacion": 50557,
+        "Plaza": 678,
+        "Contrato": 2470
+      },
+      "diferencias": []
+    }
+  ],
+  "copias": {
+    "cuenta": "rrhh@example.com",
+    "comparadas": 18605,
+    "distintas": []
+  }
+}

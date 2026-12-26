@@ -193,7 +193,8 @@ WITH Cierre AS (
         , SUM(Ingresos) AS Ingresos
         , SUM(Siguen) AS Siguen
     FROM IngresoPorCelda
-    GROUP BY Fin, MesCumplido, CUBE(IdServicio, IdGrupo)
+    -- sqlfluff 4.5.0 pide un espacio entre CUBE y el paréntesis, y 4.4.0 lo rechaza.
+    GROUP BY Fin, MesCumplido, CUBE(IdServicio, IdGrupo)  -- noqa: LT01
 )
 
 , Permanencia AS (
@@ -247,7 +248,8 @@ WITH Cierre AS (
             sal.Fin = con.Fin
             AND sal.IdServicio = con.IdServicio
             AND sal.IdGrupo = con.IdGrupo
-    GROUP BY sal.Fin, CUBE(sal.IdServicio, sal.IdGrupo)
+    -- sqlfluff 4.5.0 pide un espacio entre CUBE y el paréntesis, y 4.4.0 lo rechaza.
+    GROUP BY sal.Fin, CUBE(sal.IdServicio, sal.IdGrupo)  -- noqa: LT01
 )
 
 SELECT

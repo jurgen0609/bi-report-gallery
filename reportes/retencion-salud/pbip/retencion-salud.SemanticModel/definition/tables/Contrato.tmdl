@@ -1,0 +1,119 @@
+/// Propósito : contratos, una fila por contrato con su fin efectivo
+table Contrato
+	lineageTag: 41793a5f-2c33-4429-b42f-f84679a6151e
+
+	column FechaVencimiento
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: a9daf3d5-6e07-458a-94e0-6f7a64328943
+		summarizeBy: none
+		sourceColumn: FechaVencimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 2ff76047-dec2-4cf1-978d-61899ff59a47
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaFinEfectivo
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: 07bf68fe-df09-46c6-90dc-72700a05cfa9
+		summarizeBy: none
+		sourceColumn: FechaFinEfectivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaInicio
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		isAvailableInMdx: false
+		lineageTag: 972c79ad-31bd-4751-a071-728aa5ad3400
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGrupo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: f1184b09-44e9-4d5c-8706-6d89c298d9ea
+		summarizeBy: none
+		sourceColumn: IdGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoPersona
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: bd73368e-17cf-4933-8e6e-79fc7d761bb2
+		summarizeBy: none
+		sourceColumn: CodigoPersona
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	column IdServicio
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 51a9e003-9eef-4f4f-9268-7b7ae1155f2e
+		summarizeBy: none
+		sourceColumn: IdServicio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Propósito : etapa del contrato a plazo fijo según su duración; vacía en el indeterminado.
+	column Etapa =
+			VAR _Inicio =
+			    Contrato[FechaInicio]
+			
+			VAR _Vencimiento =
+			    Contrato[FechaVencimiento]
+			
+			// El primer contrato dura 6 meses y su renovación, 12 (spec, sección 9).
+			VAR _Etapa =
+			    IF(
+			        NOT ISBLANK( _Vencimiento )
+			        , IF( _Vencimiento <= EDATE( _Inicio, 6 ), "Primer contrato", "Renovación" )
+			    )
+			
+			RETURN _Etapa
+		dataType: string
+		lineageTag: 6e515d0c-10f9-4fa4-b1ad-34ea8b14cf21
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contrato = m
+		mode: import
+		source =
+				// Propósito : importa hecho_contrato a la tabla Contrato del modelo.
+				// Entradas  : hecho_contrato.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Contrato del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_contrato.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdContrato", "IdTipoContrato"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

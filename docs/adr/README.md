@@ -37,3 +37,4 @@ agrega un ADR que la reemplaza.
 | [0029](0029-la-explicacion-sigue-al-medio.md) | La explicación sigue al medio, y el reverso es un detalle para el mouse | V1 Finanzas, R8 | 2026-12-21 | aceptada |
 | [0030](0030-horas-y-eventos-en-un-eje.md) | Las toneladas por hora y los eventos comparten un eje | V2 Operaciones, R8 | 2026-12-24 | aceptada |
 | [0031](0031-fabric-pyspark-y-tsql.md) | Retención transforma en Fabric, con PySpark hasta silver y T-SQL en gold | V5 Retención, bloque 4 | 2026-12-26 | aceptada |
+| [0032](0032-dos-copias-y-seguridad-por-servicio.md) | Retención tiene dos copias del modelo y la seguridad vive en la interna | V5 Retención, bloque 5 | 2026-12-26 | aceptada |

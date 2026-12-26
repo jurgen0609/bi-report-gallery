@@ -1,0 +1,39 @@
+/// Propósito : tramos de antigüedad al salir, una fila por tramo
+table Antiguedad
+	lineageTag: 2536409c-4489-40d6-8bcc-2eabb066e8c9
+
+	/// Tramo entre el ingreso y la salida.
+	column NombreAntiguedad
+		dataType: string
+		lineageTag: 734f6b03-b69a-41e2-98db-9ae35c8d62b2
+		summarizeBy: none
+		sourceColumn: NombreAntiguedad
+		sortByColumn: IdAntiguedad
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdAntiguedad
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 2214450e-8ecb-4a89-ab2f-6feef15510b2
+		summarizeBy: none
+		sourceColumn: IdAntiguedad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Antiguedad = m
+		mode: import
+		source =
+				// Propósito : importa dim_antiguedad a la tabla Antiguedad del modelo.
+				// Entradas  : dim_antiguedad.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Antiguedad del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_antiguedad.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+
