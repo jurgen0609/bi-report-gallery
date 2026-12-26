@@ -1,6 +1,6 @@
 # Wireframe del reporte: retención de enfermería del Hospital Arvenia
 
-Estado: **pendiente de firma**. Cada página responde preguntas de la [spec](../spec.md) y cada KPI de su sección 5 tiene una casa. Las
+Estado: **firmado por Jurgen** (2026-12-25). Cada página responde preguntas de la [spec](../spec.md) y cada KPI de su sección 5 tiene una casa. Las
 cifras de referencia son las del [prototipo](prototipo.html), que las lee de los Parquet del generador con
 `herramientas/extraer_prototipo.py` y las cuadra sin tolerancia con su manifiesto (39 de 39). Las decisiones de diseño son D16 a
 D23 de la spec.
