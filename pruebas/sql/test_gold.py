@@ -26,7 +26,7 @@ from generadores.salud.parametros import cargar_parametros
 if os.environ.get("PRUEBA_SQL") != "1":
     pytest.skip("Sin PRUEBA_SQL=1: la prueba necesita Docker", allow_module_level=True)
 
-IMAGEN = "mcr.microsoft.com/mssql/server:2022-CU28-ubuntu-22.04"
+IMAGEN = "mcr.microsoft.com/mssql/server:2022-CU27-GDR2-ubuntu-22.04"
 INTERCALACION = "Latin1_General_100_BIN2_UTF8"
 CARPETA_SQL = Path(__file__).resolve().parents[2] / "reportes" / "retencion-salud" / "sql"
 FILAS_POR_INSERT = 1000
