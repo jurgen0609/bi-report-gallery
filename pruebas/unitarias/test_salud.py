@@ -14,6 +14,7 @@ import pytest
 
 from generadores.salud.__main__ import RUTA_MANIFIESTO, generar
 from generadores.salud.calidad import COLUMNAS_TECNICAS, revisar_cargas
+from generadores.salud.cifras import evaluar_rangos
 from generadores.salud.parametros import cargar_parametros
 from generadores.salud.reglas import esta_vigente
 
@@ -55,6 +56,10 @@ def test_las_cifras_de_igualdad_no_tienen_descuadres(cifras: dict):
 def test_el_costo_por_salida_es_el_de_la_spec(cifras: dict):
     assert cifras["c07_costo_salida_enfermera"] == 9_525
     assert cifras["c07_costo_salida_tecnico"] == 4_044
+
+
+def test_las_cifras_de_rango_caen_en_su_rango(cifras: dict):
+    assert evaluar_rangos(cifras, PARAMETROS) == []
 
 
 def test_las_reglas_detectan_los_errores_y_reconstruyen_los_datos_limpios(corrida: Path):
