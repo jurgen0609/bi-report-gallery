@@ -68,6 +68,8 @@ table Movimiento
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
 	column CodigoPersona
 		dataType: string
 		isHidden

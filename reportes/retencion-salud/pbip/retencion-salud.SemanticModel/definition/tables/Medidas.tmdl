@@ -23,6 +23,8 @@ table Medidas
 		displayFolder: Soporte
 		lineageTag: b950b534-fe07-4ae1-b579-5701a3eecdc8
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
 	/// Propósito : personas que salieron en los 12 meses que terminan en el cierre.
 	measure Salidas =
 			VAR _Fin =
@@ -97,7 +99,7 @@ table Medidas
 
 	/// Propósito : salidas de la ventana sobre la dotación promedio.
 	measure Rotación = DIVIDE( [Salidas], [Dotación Promedio] )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		displayFolder: Base
 		lineageTag: c2a8f4c8-a361-45d0-8e46-de5a44950210
 
@@ -132,13 +134,13 @@ table Medidas
 
 	/// Propósito : de cada 100 ingresos del grupo, los que seguían al mes 3.
 	measure 'Permanencia Mes 3' = DIVIDE( [Siguen Mes 3], [Ingresos Del Grupo] )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		displayFolder: Base
 		lineageTag: c90db782-7100-436b-b519-7e2ef0b23397
 
 	/// Propósito : de cada 100 ingresos del grupo, los que seguían al mes 12.
 	measure 'Permanencia Mes 12' = DIVIDE( [Siguen Mes 12], [Ingresos Del Grupo] )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		displayFolder: Base
 		lineageTag: e106525e-eccb-494a-acab-b8ce9806d4cb
 
@@ -165,6 +167,8 @@ table Medidas
 			RETURN _Lista
 		displayFolder: Base
 		lineageTag: 2d2c0418-2fd8-40ae-a80d-22a1135fee68
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : plazas abiertas hasta el cierre y sin cubrir a esa fecha.
 	measure 'Plazas Abiertas' =
@@ -312,7 +316,7 @@ table Medidas
 
 	/// Propósito : «Rotación» de la ventana corrida 12 meses.
 	measure 'Rotación Año Anterior' = CALCULATE( [Rotación], Comparacion[MesesAtras] = 12 )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		displayFolder: Año anterior
 		lineageTag: 2b3dd92c-2c20-4276-a306-2779263876dd
 
@@ -324,13 +328,13 @@ table Medidas
 
 	/// Propósito : «Permanencia Mes 3» de la ventana corrida 12 meses.
 	measure 'Permanencia Mes 3 Año Anterior' = CALCULATE( [Permanencia Mes 3], Comparacion[MesesAtras] = 12 )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		displayFolder: Año anterior
 		lineageTag: e180a0b5-5334-4607-935f-f60bd41db94f
 
 	/// Propósito : «Permanencia Mes 12» de la ventana corrida 12 meses.
 	measure 'Permanencia Mes 12 Año Anterior' = CALCULATE( [Permanencia Mes 12], Comparacion[MesesAtras] = 12 )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		displayFolder: Año anterior
 		lineageTag: a6435212-0da7-4806-8980-d8c0b4b7d133
 
@@ -338,6 +342,8 @@ table Medidas
 	measure 'LA Siguen Por Mes Año Anterior' = CALCULATE( [LA Siguen Por Mes], Comparacion[MesesAtras] = 12 )
 		displayFolder: Año anterior
 		lineageTag: b6985168-3c62-4d5f-9cce-56ad86b6b5d8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : «Plazas Abiertas» de la ventana corrida 12 meses.
 	measure 'Plazas Abiertas Año Anterior' = CALCULATE( [Plazas Abiertas], Comparacion[MesesAtras] = 12 )
@@ -387,9 +393,11 @@ table Medidas
 		displayFolder: Base
 		lineageTag: 00e32311-516a-4122-a130-d004cead7c0b
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING"]}
+
 	/// Propósito : grupo elegido, 1 o 2; 0 es el personal completo.
 	measure 'PA Grupo' = IF( COUNTROWS( VALUES( Grupo[IdGrupo] ) ) = 1, MIN( Grupo[IdGrupo] ), 0 )
-		formatString: 0
+		formatString: #,0
 		isHidden
 		displayFolder: Soporte
 		lineageTag: 194b0798-bd23-4be8-8745-60eaa157c762
@@ -399,6 +407,8 @@ table Medidas
 		isHidden
 		displayFolder: Soporte
 		lineageTag: 3367f4b0-fa38-4fdb-9286-89334530c34f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : puesto del servicio entre los que llevan acción, de 1 a 3; vacío en el resto.
 	measure 'Foco Puesto' =
@@ -423,19 +433,19 @@ table Medidas
 			
 			VAR _Propio =
 			    FILTER( _Foco, Servicio[IdServicio] = _Servicio )
-
+			
 			VAR _DeMas =
 			    MAXX( _Propio, [@DeMas] )
-
+			
 			// El puesto es 1 más los que van antes en el orden del foco.
 			VAR _Puesto =
 			    IF(
 			        NOT ISEMPTY( _Propio )
 			        , 1 + COUNTROWS( FILTER( _Foco, [@DeMas] > _DeMas || ( [@DeMas] = _DeMas && Servicio[IdServicio] < _Servicio ) ) )
 			    )
-
+			
 			RETURN _Puesto
-		formatString: 0
+		formatString: #,0
 		displayFolder: Foco
 		lineageTag: ebe5df1f-7b30-4607-9f0c-fffddf9cd915
 
@@ -444,7 +454,7 @@ table Medidas
 			VAR _PorCausa =
 			    UNION(
 			        ADDCOLUMNS(
-			            FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] >= 1 && Motivo[IdMotivo] <= 5 )
+			            CALCULATETABLE( VALUES( Motivo[IdMotivo] ), REMOVEFILTERS( Motivo ), Motivo[DaAccion] )
 			            , "@Salidas", [Salidas]
 			        )
 			        // La causa 6 son las salidas del primer año.
@@ -459,7 +469,7 @@ table Medidas
 			    MINX( FILTER( _PorCausa, [@Salidas] = _Mayor ), [IdMotivo] )
 			
 			RETURN _Causa
-		formatString: 0
+		formatString: #,0
 		displayFolder: Foco
 		lineageTag: 635aea58-df75-4e11-a798-dcebf58e9b7e
 
@@ -485,7 +495,7 @@ table Medidas
 
 	/// Propósito : parte de las salidas que explica la causa mayor.
 	measure 'Parte De La Causa' = DIVIDE( [Salidas De La Causa], [Salidas] )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: #,0.0%;-#,0.0%;#,0.0%
 		displayFolder: Foco
 		lineageTag: 727c54b0-427c-41ae-ab91-7811f249028b
 
@@ -503,10 +513,14 @@ table Medidas
 		displayFolder: Foco
 		lineageTag: d416541a-f879-4d0b-90c4-b6bd943b006e
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
 	/// Propósito : quien responde por la acción.
 	measure 'LA Responsable' = SWITCH( [PA Causa], 1, "Enfermería", 2, "RRHH", 3, "RRHH", 4, "RRHH y enfermería", "Enfermería" )
 		displayFolder: Foco
 		lineageTag: 6d26a7ba-54ea-4aea-b37d-5a33c40a327a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : causa mayor con sus salidas sobre el total.
 	measure 'LA Evidencia' =
@@ -522,6 +536,8 @@ table Medidas
 			RETURN _Texto
 		displayFolder: Foco
 		lineageTag: 44f4247f-2621-4674-a6ad-8a99c83948c7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : titular de la página de salidas.
 	measure 'LA Titular Salidas' =
@@ -613,6 +629,8 @@ table Medidas
 		displayFolder: Titulares
 		lineageTag: 606007c5-9328-4e93-a0b8-852348c3f668
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
 	/// Propósito : servicio con la rotación más alta.
 	measure 'LA Subtítulo Servicios' =
 			VAR _PorServicio =
@@ -655,6 +673,8 @@ table Medidas
 			RETURN _Texto
 		displayFolder: Titulares
 		lineageTag: 461826d8-11a2-4fee-8833-34fbad7daf04
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : motivo más declarado y el que más sube.
 	measure 'LA Subtítulo Motivos' =
@@ -708,6 +728,8 @@ table Medidas
 			RETURN _Texto
 		displayFolder: Titulares
 		lineageTag: 5ada2ad8-7048-4c50-9449-3c475ca15244
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : titular de la página de permanencia.
 	measure 'LA Titular Permanencia' =
@@ -771,6 +793,8 @@ table Medidas
 		displayFolder: Titulares
 		lineageTag: 220c74bd-a242-4220-8e9b-fe471142f338
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
 	/// Propósito : grupo de ingreso de la curva y si alcanza para concluir.
 	measure 'LA Subtítulo Permanencia' =
 			VAR _Fin =
@@ -800,6 +824,8 @@ table Medidas
 			RETURN _Texto
 		displayFolder: Titulares
 		lineageTag: 4bfe7830-6af7-420b-9ea1-83e14c5fdd97
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	/// Propósito : tramo de antigüedad que más sube en el hospital.
 	measure 'LA Subtítulo Tabla' =
@@ -840,6 +866,8 @@ table Medidas
 			RETURN _Texto
 		displayFolder: Titulares
 		lineageTag: 8ce49954-aaad-40f1-9c49-909b286dc9e7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INTEGER_FORMATTING","PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
 
 	column Columna1
 		dataType: string

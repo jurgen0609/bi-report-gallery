@@ -38,10 +38,7 @@ DEFINE
 
 EVALUATE
 UNION(
-    ROW( "Codigo", "c11_dotacion_corte", "Obtenido", [Dotación], "Texto", "" )
-    , ROW( "Codigo", "c12_salidas", "Obtenido", [Salidas], "Texto", "" )
-    , ROW( "Codigo", "c12_salidas_anterior", "Obtenido", [Salidas Año Anterior], "Texto", "" )
-    , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Salidas", "Obtenido", [@Salidas], "Texto", "" )
+    SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Salidas", "Obtenido", [@Salidas], "Texto", "" )
     , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Costo", "Obtenido", [@Costo], "Texto", "" )
     , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "SalidasPrimerAnio", "Obtenido", [@SalidasPrimerAnio], "Texto", "" )
     , SELECTCOLUMNS( _Celdas, "Codigo", [@Clave] & "Dotacion", "Obtenido", [@Dotacion], "Texto", "" )

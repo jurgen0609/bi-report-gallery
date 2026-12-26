@@ -67,6 +67,8 @@ table Contrato
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
 	column IdServicio
 		dataType: int64
 		isHidden

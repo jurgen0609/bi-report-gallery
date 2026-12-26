@@ -1,0 +1,160 @@
+// Propósito : cuenta los descuadres de C1, C2, C4, C5 y C6 y trae el costo por salida de C7.
+// Entradas  : las tablas del modelo, desde la foto de apertura (31/12/2021) hasta el corte.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto.
+DEFINE
+    VAR _FinesDeMes =
+        CALCULATETABLE(
+            SELECTCOLUMNS(
+                FILTER(
+                    Fecha
+                    , Fecha[Fecha] = EOMONTH( Fecha[Fecha], 0 )
+                        && Fecha[Fecha] >= DATE( 2021, 12, 31 )
+                        && Fecha[Fecha] <= DATE( 2026, 9, 30 )
+                )
+                // Sumar 0 corta el linaje: si no, cada fin de mes filtraría las tablas a ese día.
+                , "@F", Fecha[Fecha] + 0
+            )
+        )
+
+    // Las celdas de C1 y C5 son servicio por grupo, mes a mes desde enero de 2022.
+    VAR _Meses =
+        FILTER( _FinesDeMes, [@F] > DATE( 2021, 12, 31 ) )
+
+    VAR _Celdas =
+        CROSSJOIN( _Meses, VALUES( Servicio[IdServicio] ), VALUES( Grupo[IdGrupo] ) )
+
+    VAR _C01 =
+        COUNTROWS(
+            FILTER(
+                _Celdas
+                , VAR _F = [@F]
+                  VAR _Anterior = EOMONTH( _F, -1 )
+                  VAR _Actual = CALCULATE( COUNTROWS( Dotacion ), Fecha[Fecha] = _F ) + 0
+                  VAR _Previa = CALCULATE( COUNTROWS( Dotacion ), Fecha[Fecha] = _Anterior ) + 0
+                  VAR _Entran =
+                      CALCULATE( COUNTROWS( Movimiento ), Movimiento[TipoMovimiento] = "Ingreso"
+                          , DATESBETWEEN( Fecha[Fecha], _Anterior + 1, _F ) ) + 0
+                  VAR _Salen =
+                      CALCULATE( COUNTROWS( Movimiento ), Movimiento[TipoMovimiento] = "Salida"
+                          , DATESBETWEEN( Fecha[Fecha], _Anterior + 1, _F ) ) + 0
+                  RETURN
+                      _Actual <> _Previa + _Entran - _Salen
+            )
+        ) + 0
+
+    // Las ventanas de C2 empiezan en diciembre de 2022, la primera con 12 meses de movimientos.
+    VAR _C02 =
+        SUMX(
+            FILTER( _FinesDeMes, [@F] >= DATE( 2022, 12, 31 ) )
+            , VAR _F = [@F]
+              VAR _Inicio = EOMONTH( _F, -12 ) + 1
+              VAR _Salidas =
+                  CALCULATE( COUNTROWS( Movimiento ), Movimiento[TipoMovimiento] = "Salida"
+                      , DATESBETWEEN( Fecha[Fecha], _Inicio, _F ) ) + 0
+              VAR _PorMotivo =
+                  SUMX( FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] > 0 )
+                      , CALCULATE( COUNTROWS( Movimiento ), Movimiento[TipoMovimiento] = "Salida"
+                          , DATESBETWEEN( Fecha[Fecha], _Inicio, _F ) ) + 0 )
+              VAR _PorTramo =
+                  SUMX( ALL( Antiguedad[IdAntiguedad] )
+                      , CALCULATE( COUNTROWS( Movimiento ), Movimiento[TipoMovimiento] = "Salida"
+                          , DATESBETWEEN( Fecha[Fecha], _Inicio, _F ) ) + 0 )
+              RETURN
+                  ( _PorMotivo <> _Salidas ) + ( _PorTramo <> _Salidas )
+        )
+
+    // Grupos de ingreso de los 21 cierres elegibles, con 1 y 2 años de antigüedad.
+    VAR _C04 =
+        SUMX(
+            CROSSJOIN( FILTER( _FinesDeMes, [@F] >= DATE( 2025, 1, 31 ) ), { 1, 2 } )
+            , VAR _Fin = EOMONTH( [@F], -12 * [Value] )
+              VAR _Grupo =
+                  CALCULATETABLE(
+                      SELECTCOLUMNS( Movimiento, "@Codigo", Movimiento[CodigoPersona], "@Meses", Movimiento[MesesCumplidos] )
+                      , Movimiento[TipoMovimiento] = "Ingreso"
+                      , DATESBETWEEN( Fecha[Fecha], EOMONTH( _Fin, -12 ) + 1, _Fin )
+                  )
+              VAR _Sube =
+                  SUMX(
+                      GENERATESERIES( 0, 11 )
+                      , VAR _K = [Value]
+                        RETURN
+                            INT( COUNTROWS( FILTER( _Grupo, [@Meses] >= _K ) ) + 0 < COUNTROWS( FILTER( _Grupo, [@Meses] >= _K + 1 ) ) + 0 )
+                  )
+              VAR _Codigos =
+                  SELECTCOLUMNS( _Grupo, "@Codigo", [@Codigo] )
+              VAR _PrimerAnio =
+                  CALCULATE(
+                      COUNTROWS( Movimiento )
+                      , REMOVEFILTERS( Fecha )
+                      , Movimiento[TipoMovimiento] = "Salida"
+                      , Movimiento[IdAntiguedad] <= 2
+                      , TREATAS( _Codigos, Movimiento[CodigoPersona] )
+                  ) + 0
+              VAR _Falta =
+                  COUNTROWS( _Grupo ) - ( COUNTROWS( FILTER( _Grupo, [@Meses] >= 12 ) ) + 0 )
+              RETURN
+                  _Sube + INT( _Falta <> _PrimerAnio )
+        )
+
+    VAR _C05 =
+        SUMX(
+            _Celdas
+            , VAR _F = [@F]
+              VAR _Anterior = EOMONTH( _F, -1 )
+              VAR _Plazas = CALCULATETABLE( Plaza )
+              VAR _Abiertas =
+                  COUNTROWS( FILTER( _Plazas, Plaza[FechaApertura] <= _F && ( ISBLANK( Plaza[FechaCobertura] ) || Plaza[FechaCobertura] > _F ) ) ) + 0
+              VAR _AbiertasAntes =
+                  COUNTROWS( FILTER( _Plazas, Plaza[FechaApertura] <= _Anterior && ( ISBLANK( Plaza[FechaCobertura] ) || Plaza[FechaCobertura] > _Anterior ) ) ) + 0
+              VAR _Nuevas =
+                  COUNTROWS( FILTER( _Plazas, Plaza[FechaApertura] > _Anterior && Plaza[FechaApertura] <= _F ) ) + 0
+              VAR _Cubiertas =
+                  COUNTROWS( FILTER( _Plazas, Plaza[FechaCobertura] > _Anterior && Plaza[FechaCobertura] <= _F ) ) + 0
+              VAR _Entran =
+                  CALCULATE( COUNTROWS( Movimiento ), Movimiento[TipoMovimiento] = "Ingreso"
+                      , DATESBETWEEN( Fecha[Fecha], _Anterior + 1, _F ) ) + 0
+              RETURN
+                  INT( _Abiertas <> _AbiertasAntes + _Nuevas - _Cubiertas ) + INT( _Cubiertas <> _Entran )
+        )
+
+    VAR _C06 =
+        SUMX(
+            _FinesDeMes
+            , VAR _F = [@F]
+              VAR _Validos =
+                  FILTER( ALL( Contrato ), Contrato[FechaInicio] <= _F && ( ISBLANK( Contrato[FechaFinEfectivo] ) || _F <= Contrato[FechaFinEfectivo] ) )
+              VAR _PorPersona =
+                  GROUPBY( _Validos, Contrato[CodigoPersona], "@N", SUMX( CURRENTGROUP(), 1 ) )
+              VAR _ConUno =
+                  SELECTCOLUMNS( FILTER( _PorPersona, [@N] = 1 ), "@Codigo", Contrato[CodigoPersona] )
+              VAR _Vigentes =
+                  CALCULATETABLE( VALUES( Dotacion[CodigoPersona] ), Fecha[Fecha] = _F )
+              RETURN
+                  COUNTROWS( EXCEPT( _Vigentes, _ConUno ) ) + 0
+        )
+
+    // El costo de una salida es el mismo para todo el grupo; si varía, queda en blanco.
+    VAR _Costo =
+        ADDCOLUMNS(
+            VALUES( Grupo[IdGrupo] )
+            , "@Costo",
+                VAR _Salidas =
+                    CALCULATETABLE(
+                        SELECTCOLUMNS( Movimiento, "@C", Movimiento[CostoSeleccion] + Movimiento[CostoSobretiempo] + Movimiento[CostoInduccion] )
+                        , Movimiento[TipoMovimiento] = "Salida"
+                    )
+                RETURN
+                    IF( MINX( _Salidas, [@C] ) = MAXX( _Salidas, [@C] ), MAXX( _Salidas, [@C] ) )
+        )
+
+EVALUATE
+UNION(
+    ROW( "Codigo", "c01_dotacion_descuadres", "Obtenido", _C01, "Texto", "" )
+    , ROW( "Codigo", "c02_motivos_tramos_descuadres", "Obtenido", _C02, "Texto", "" )
+    , ROW( "Codigo", "c04_permanencia_descuadres", "Obtenido", _C04, "Texto", "" )
+    , ROW( "Codigo", "c05_plazas_descuadres", "Obtenido", _C05, "Texto", "" )
+    , ROW( "Codigo", "c06_contratos_descuadres", "Obtenido", _C06, "Texto", "" )
+    , ROW( "Codigo", "c07_costo_salida_enfermera", "Obtenido", MAXX( FILTER( _Costo, Grupo[IdGrupo] = 1 ), [@Costo] ), "Texto", "" )
+    , ROW( "Codigo", "c07_costo_salida_tecnico", "Obtenido", MAXX( FILTER( _Costo, Grupo[IdGrupo] = 2 ), [@Costo] ), "Texto", "" )
+)

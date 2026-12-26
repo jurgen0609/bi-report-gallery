@@ -7,6 +7,7 @@ table Comparacion
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 5d426add-30af-47d0-bc35-552295935490
 		summarizeBy: none
 		sourceColumn: [MesesAtras]

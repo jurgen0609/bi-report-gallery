@@ -58,8 +58,9 @@ table Plaza
 		annotation SummarizationSetBy = Automatic
 
 	column DiasParaCubrir
-		dataType: double
+		dataType: int64
 		isHidden
+		formatString: #,0
 		isAvailableInMdx: false
 		lineageTag: 96044e32-5696-4385-8ff1-b830b367cff9
 		summarizeBy: none
@@ -76,9 +77,10 @@ table Plaza
 				// Ejecución : en cada actualización del modelo.
 				let
 				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_plaza.parquet")),
-				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdPlaza"})
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"IdPlaza"}),
+				    DiasEnteros = Table.TransformColumnTypes(ColumnasQuitadas, {{"DiasParaCubrir", Int64.Type}})
 				in
-				    ColumnasQuitadas
+				    DiasEnteros
 
 	annotation PBI_ResultType = Table
 

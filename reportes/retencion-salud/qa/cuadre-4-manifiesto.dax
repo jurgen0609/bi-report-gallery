@@ -1,0 +1,68 @@
+// Propósito : calcula con las medidas las cifras C3 y C11 a C24 del manifiesto.
+// Entradas  : las medidas del modelo; sin selección de Cierre valen las del corte.
+// Salidas   : una fila por cifra, con Codigo, Obtenido y Texto.
+DEFINE
+    VAR _Servicio1 =
+        MINX( FILTER( ALL( Servicio[IdServicio] ), [Foco Puesto] = 1 ), Servicio[IdServicio] ) + 0
+
+    VAR _Servicio2 =
+        MINX( FILTER( ALL( Servicio[IdServicio] ), [Foco Puesto] = 2 ), Servicio[IdServicio] ) + 0
+
+    VAR _Servicio3 =
+        MINX( FILTER( ALL( Servicio[IdServicio] ), [Foco Puesto] = 3 ), Servicio[IdServicio] ) + 0
+
+EVALUATE
+UNION(
+    ROW( "Codigo", "c03_rotacion_2025_01_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 1, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_02_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 2, 28 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_03_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 3, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_04_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 4, 30 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_05_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 5, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_06_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 6, 30 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_07_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 7, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_08_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 8, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_09_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 9, 30 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_10_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 10, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_11_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 11, 30 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2025_12_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2025, 12, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_01_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 1, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_02_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 2, 28 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_03_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 3, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_04_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 4, 30 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_05_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 5, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_06_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 6, 30 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_07_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 7, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_08_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 8, 31 ) ), "Texto", "" )
+    , ROW( "Codigo", "c03_rotacion_2026_09_pct", "Obtenido", CALCULATE( 100 * [Rotación], Cierre[Fecha] = DATE( 2026, 9, 30 ) ), "Texto", "" )
+    , ROW( "Codigo", "c11_dotacion_corte", "Obtenido", [Dotación], "Texto", "" )
+    , ROW( "Codigo", "c12_salidas", "Obtenido", [Salidas], "Texto", "" )
+    , ROW( "Codigo", "c12_salidas_anterior", "Obtenido", [Salidas Año Anterior], "Texto", "" )
+    , ROW( "Codigo", "c13_rotacion_pct", "Obtenido", 100 * [Rotación], "Texto", "" )
+    , ROW( "Codigo", "c13_rotacion_anterior_pct", "Obtenido", 100 * [Rotación Año Anterior], "Texto", "" )
+    , ROW( "Codigo", "c14_salidas_de_mas_hospital", "Obtenido", [Salidas De Más], "Texto", "" )
+    , ROW( "Codigo", "c14_salidas_de_mas_medicina", "Obtenido", CALCULATE( [Salidas De Más], Servicio[IdServicio] = 1 ), "Texto", "" )
+    , ROW( "Codigo", "c14_salidas_de_mas_mayor_de_otros", "Obtenido", MAXX( FILTER( ALL( Servicio[IdServicio] ), Servicio[IdServicio] <> 1 ), [Salidas De Más] ), "Texto", "" )
+    , ROW( "Codigo", "c15_rotacion_uci_pct", "Obtenido", CALCULATE( 100 * [Rotación], Servicio[IdServicio] = 4 ), "Texto", "" )
+    , ROW( "Codigo", "c15_rotacion_mayor_de_otros_pct", "Obtenido", MAXX( FILTER( ALL( Servicio[IdServicio] ), Servicio[IdServicio] <> 4 ), 100 * [Rotación] ), "Texto", "" )
+    , ROW( "Codigo", "c15_salidas_de_mas_uci", "Obtenido", CALCULATE( [Salidas De Más], Servicio[IdServicio] = 4 ), "Texto", "" )
+    , ROW( "Codigo", "c16_salidas_primer_anio", "Obtenido", [Salidas Primer Año], "Texto", "" )
+    , ROW( "Codigo", "c17_permanencia_mes_3", "Obtenido", 100 * [Permanencia Mes 3], "Texto", "" )
+    , ROW( "Codigo", "c18_permanencia_mes_12", "Obtenido", 100 * [Permanencia Mes 12], "Texto", "" )
+    , ROW( "Codigo", "c19_dias_cobertura", "Obtenido", [Días Para Cubrir], "Texto", "" )
+    , ROW( "Codigo", "c16_salidas_primer_anio_anterior", "Obtenido", [Salidas Primer Año Año Anterior], "Texto", "" )
+    , ROW( "Codigo", "c17_permanencia_mes_3_anterior", "Obtenido", 100 * [Permanencia Mes 3 Año Anterior], "Texto", "" )
+    , ROW( "Codigo", "c18_permanencia_mes_12_anterior", "Obtenido", 100 * [Permanencia Mes 12 Año Anterior], "Texto", "" )
+    , ROW( "Codigo", "c19_dias_cobertura_anterior", "Obtenido", [Días Para Cubrir Año Anterior], "Texto", "" )
+    , ROW( "Codigo", "c20_plazas_abiertas", "Obtenido", [Plazas Abiertas], "Texto", "" )
+    , ROW( "Codigo", "c20_plazas_abiertas_medicina", "Obtenido", CALCULATE( [Plazas Abiertas], Servicio[IdServicio] = 1 ), "Texto", "" )
+    , ROW( "Codigo", "c20_plazas_abiertas_mayor_de_otros", "Obtenido", MAXX( FILTER( ALL( Servicio[IdServicio] ), Servicio[IdServicio] <> 1 ), [Plazas Abiertas] ), "Texto", "" )
+    , ROW( "Codigo", "c21_contratos_por_vencer", "Obtenido", [Contratos Por Vencer], "Texto", "" )
+    , ROW( "Codigo", "c22_costo_estimado", "Obtenido", [Costo Reemplazo], "Texto", "" )
+    , ROW( "Codigo", "c23_no_declarado_pct", "Obtenido", 100 * DIVIDE( CALCULATE( [Salidas], Motivo[IdMotivo] = 7 ), [Salidas] ), "Texto", "" )
+    , ROW( "Codigo", "c24_foco_1_servicio", "Obtenido", _Servicio1, "Texto", "" )
+    , ROW( "Codigo", "c24_foco_1_grupo", "Obtenido", IF( _Servicio1 = 0, 0, CALCULATE( [PA Causa], Servicio[IdServicio] = _Servicio1 ) ), "Texto", "" )
+    , ROW( "Codigo", "c24_foco_2_servicio", "Obtenido", _Servicio2, "Texto", "" )
+    , ROW( "Codigo", "c24_foco_2_grupo", "Obtenido", IF( _Servicio2 = 0, 0, CALCULATE( [PA Causa], Servicio[IdServicio] = _Servicio2 ) ), "Texto", "" )
+    , ROW( "Codigo", "c24_foco_3_servicio", "Obtenido", _Servicio3, "Texto", "" )
+    , ROW( "Codigo", "c24_foco_3_grupo", "Obtenido", IF( _Servicio3 = 0, 0, CALCULATE( [PA Causa], Servicio[IdServicio] = _Servicio3 ) ), "Texto", "" )
+)
