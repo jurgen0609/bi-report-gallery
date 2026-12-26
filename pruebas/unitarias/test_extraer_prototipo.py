@@ -2,8 +2,8 @@
 
 Entradas  : ``herramientas.extraer_prototipo`` y una raíz temporal con una base DuckDB mínima.
 Salidas   : una prueba por el archivo escrito, la corrida por turno, el cuadre que falla, las
-            secciones del manifiesto, los manifiestos adicionales, cada puntero inválido y el
-            redondeo.
+            secciones del manifiesto, los manifiestos adicionales, la lectura desde Parquet, cada
+            puntero inválido y el redondeo.
 """
 
 import json
@@ -143,6 +143,8 @@ def test_una_cifra_distinta_sale_con_codigo_1(tmp_path: Path):
 
 
 def test_sin_base_de_dbt_falla_con_la_ruta(tmp_path: Path):
+    armar_raiz(tmp_path, "10.13")
+    (tmp_path / "datos" / "galeria.duckdb").unlink()
     with pytest.raises(FileNotFoundError, match="galeria.duckdb"):
         main(["--reporte", "demo", "--raiz", str(tmp_path)])
 
@@ -160,6 +162,31 @@ def test_un_puntero_invalido_falla(puntero: dict, mensaje: str):
     consultas = {"montos": [{"Clave": "a", "Monto": 1.0}, {"Clave": "b", "Monto": 2.0}]}
     with pytest.raises(PunteroInvalidoError, match=mensaje):
         leer_puntero(consultas, puntero)
+
+
+def leer_de_parquet(raiz: Path, prototipo: Path) -> None:
+    ruta = prototipo / "cuadre.json"
+    cuadre = json.loads(ruta.read_text(encoding="utf-8")) | {"parquet": "datos/demo"}
+    ruta.write_text(json.dumps(cuadre), encoding="utf-8")
+    (raiz / "datos" / "galeria.duckdb").unlink()
+
+
+def test_con_parquet_no_usa_la_base_de_dbt(tmp_path: Path):
+    prototipo = armar_raiz(tmp_path, "7.25")
+    leer_de_parquet(tmp_path, prototipo)
+    (tmp_path / "datos" / "demo").mkdir()
+    duckdb.sql("SELECT 'a' AS Clave, 7.25::DECIMAL(18,4) AS Monto").write_parquet(
+        str(tmp_path / "datos" / "demo" / "hecho.parquet")
+    )
+    assert main(["--reporte", "demo", "--raiz", str(tmp_path)]) == 0
+    datos = json.loads((prototipo / "datos.json").read_text(encoding="utf-8"))
+    assert datos["consultas"]["montos"] == [{"Clave": "a", "Monto": 7.25}]
+
+
+def test_sin_parquet_falla_con_la_carpeta(tmp_path: Path):
+    leer_de_parquet(tmp_path, armar_raiz(tmp_path, "10.13"))
+    with pytest.raises(FileNotFoundError, match="datos/demo"):
+        main(["--reporte", "demo", "--raiz", str(tmp_path)])
 
 
 def test_una_cifra_fuera_del_manifiesto_falla():

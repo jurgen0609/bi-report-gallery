@@ -1,0 +1,397 @@
+{
+  "$comment": "Dónde lee el prototipo cada cifra de control que muestra; extraer_prototipo la compara con el manifiesto. Las consultas leen los Parquet del generador: este reporte no pasa por dbt (D14 de la spec).",
+  "manifiesto": "generadores/salud/manifiesto.json",
+  "parquet": "datos/salud",
+  "cifras": [
+    {
+      "cifra": "c03_rotacion_2025_01_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202501,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_02_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202502,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_03_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202503,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_04_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202504,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_05_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202505,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_06_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202506,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_07_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202507,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_08_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202508,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_09_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202509,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_10_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202510,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_11_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202511,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2025_12_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202512,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_01_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202601,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_02_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202602,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_03_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202603,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_04_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202604,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_05_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202605,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_06_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202606,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_07_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202607,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_08_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202608,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c03_rotacion_2026_09_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c11_dotacion_corte",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Dotacion"
+    },
+    {
+      "cifra": "c12_salidas",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Salidas"
+    },
+    {
+      "cifra": "c12_salidas_anterior",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202509,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Salidas"
+    },
+    {
+      "cifra": "c13_rotacion_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c13_rotacion_anterior_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202509,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c16_salidas_primer_anio",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "SalidasPrimerAnio"
+    },
+    {
+      "cifra": "c16_salidas_primer_anio_anterior",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202509,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "SalidasPrimerAnio"
+    },
+    {
+      "cifra": "c17_permanencia_mes_3",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "PermanenciaMes3"
+    },
+    {
+      "cifra": "c17_permanencia_mes_3_anterior",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202509,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "PermanenciaMes3"
+    },
+    {
+      "cifra": "c18_permanencia_mes_12",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "PermanenciaMes12"
+    },
+    {
+      "cifra": "c18_permanencia_mes_12_anterior",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202509,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "PermanenciaMes12"
+    },
+    {
+      "cifra": "c19_dias_cobertura",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "DiasPromedio"
+    },
+    {
+      "cifra": "c19_dias_cobertura_anterior",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202509,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "DiasPromedio"
+    },
+    {
+      "cifra": "c15_rotacion_uci_pct",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": 4,
+        "IdGrupo": null
+      },
+      "columna": "Rotacion"
+    },
+    {
+      "cifra": "c20_plazas_abiertas",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "PlazasAbiertas"
+    },
+    {
+      "cifra": "c20_plazas_abiertas_medicina",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": 1,
+        "IdGrupo": null
+      },
+      "columna": "PlazasAbiertas"
+    },
+    {
+      "cifra": "c21_contratos_por_vencer",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "ContratosPorVencer"
+    },
+    {
+      "cifra": "c22_costo_estimado",
+      "consulta": "celdas",
+      "donde": {
+        "Cierre": 202609,
+        "IdServicio": null,
+        "IdGrupo": null
+      },
+      "columna": "Costo"
+    }
+  ]
+}
