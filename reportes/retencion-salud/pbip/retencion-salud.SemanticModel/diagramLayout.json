@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 929.51562618604271
+          },
+          "nodeIndex": "Antiguedad",
+          "nodeLineageTag": "2536409c-4489-40d6-8bcc-2eabb066e8c9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1361.7709513943346,
+            "y": 465.75781309302135
+          },
+          "nodeIndex": "Cierre",
+          "nodeLineageTag": "371cd82b-1b0c-468f-abef-83660e5f676f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1008.6010482183802,
+            "y": 604.94585205929923
+          },
+          "nodeIndex": "Contrato",
+          "nodeLineageTag": "41793a5f-2c33-4429-b42f-f84679a6151e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 793.34600633144521,
+            "y": -50
+          },
+          "nodeIndex": "Dotacion",
+          "nodeLineageTag": "689dcf7c-6f6b-4c81-9479-3be4b66a25ea",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 507.00929726332697,
+            "y": 352.04139639861205
+          },
+          "nodeIndex": "Fecha",
+          "nodeLineageTag": "7e240c24-bda0-46bd-8069-4a217d9a9c7e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 704.82879285301351,
+            "y": 603.85328103906465
+          },
+          "nodeIndex": "Grupo",
+          "nodeLineageTag": "563daf1f-4944-425f-8b4f-4ceea2f05652",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1645.7709513943346,
+            "y": 501.75781309302135
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "6fd28032-b1b7-4983-96dd-d701be6a6d66",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 506.02239382671951,
+            "y": 124.97077506549294
+          },
+          "nodeIndex": "Motivo",
+          "nodeLineageTag": "17a04b85-66ae-4afc-aab6-2ce3b5476458",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 220.00335115871655,
+            "y": 576.64484509371914
+          },
+          "nodeIndex": "Movimiento",
+          "nodeLineageTag": "4b06ec9e-eef3-4789-a976-473c16198041",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1127.7709513943346,
+            "y": 246.95382323196441
+          },
+          "nodeIndex": "Plaza",
+          "nodeLineageTag": "e6825bf0-ccb3-4310-a3a1-06cac20c937d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 840.81126267512673,
+            "y": 424.2949459568764
+          },
+          "nodeIndex": "Servicio",
+          "nodeLineageTag": "15e6a2b3-bbb0-4e0a-b307-3b76f998ee94",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

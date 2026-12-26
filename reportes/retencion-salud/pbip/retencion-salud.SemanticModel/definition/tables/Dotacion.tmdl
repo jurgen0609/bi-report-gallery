@@ -1,0 +1,62 @@
+/// Propósito : dotación de fin de mes, una fila por persona vigente y cierre
+table Dotacion
+	lineageTag: 689dcf7c-6f6b-4c81-9479-3be4b66a25ea
+
+	column IdFecha
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 3d08d57b-6103-4794-a424-ffd428ca5875
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGrupo
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: d7d78f72-0f1a-409e-92e5-a48aa97ee2b0
+		summarizeBy: none
+		sourceColumn: IdGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoPersona
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c3ac945f-e015-48f7-a3e2-142d76826b2f
+		summarizeBy: none
+		sourceColumn: CodigoPersona
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdServicio
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 83f57bcd-7a1f-4dab-bb3f-03138292d111
+		summarizeBy: none
+		sourceColumn: IdServicio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dotacion = m
+		mode: import
+		source =
+				// Propósito : importa hecho_dotacion_mes a la tabla Dotacion del modelo.
+				// Entradas  : hecho_dotacion_mes.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Dotacion del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\hecho_dotacion_mes.parquet")),
+				    ColumnasQuitadas = Table.RemoveColumns(Fuente, {"FechaCierre", "IdAntiguedad"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_ResultType = Table
+

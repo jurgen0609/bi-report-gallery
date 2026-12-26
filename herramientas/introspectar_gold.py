@@ -1,6 +1,7 @@
 """Lee el esquema de los Parquet de una carpeta de gold para generar un modelo semántico.
 
-Entradas  : los ``.parquet`` de la carpeta indicada, como ``gold/muestra``.
+Entradas  : los ``.parquet`` de la carpeta indicada, como ``gold/muestra``; ``--omitir`` deja fuera
+            los que no entran al modelo.
 Salidas   : el JSON de columnas que consume el generador de PBIP en ``columnasDe``:
             ``tablas.<archivo sin extensión>``, con ``nombre`` y ``dataType`` de TMDL por columna.
 Ejecución : ``.venv/Scripts/python -m herramientas.introspectar_gold --carpeta gold/muestra
@@ -10,6 +11,7 @@ Ejecución : ``.venv/Scripts/python -m herramientas.introspectar_gold --carpeta 
 import argparse
 import json
 import logging
+from collections.abc import Collection
 from pathlib import Path
 
 import duckdb
@@ -81,11 +83,14 @@ def leer_columnas(ruta: Path) -> list[dict[str, str]]:
     return columnas
 
 
-def introspectar(carpeta: Path) -> dict[str, dict[str, list[dict[str, str]]]]:
+def introspectar(
+    carpeta: Path, omitir: Collection[str] = ()
+) -> dict[str, dict[str, list[dict[str, str]]]]:
     """Arma el esquema de todos los Parquet de una carpeta.
 
     Args:
         carpeta: carpeta del gold de un reporte.
+        omitir: archivos, sin extensión, que no entran al modelo.
 
     Returns:
         ``{"tablas": {<archivo sin extensión>: columnas}}``, en orden de nombre.
@@ -94,7 +99,7 @@ def introspectar(carpeta: Path) -> dict[str, dict[str, list[dict[str, str]]]]:
         FileNotFoundError: si la carpeta no tiene ningún ``.parquet``.
         TipoSinMapaError: si una columna tiene un tipo sin mapa.
     """
-    archivos = sorted(carpeta.glob("*.parquet"))
+    archivos = sorted(ruta for ruta in carpeta.glob("*.parquet") if ruta.stem not in omitir)
     if not archivos:
         raise FileNotFoundError(f"No hay archivos .parquet en {carpeta.as_posix()}")
     return {"tablas": {ruta.stem: leer_columnas(ruta) for ruta in archivos}}
@@ -112,9 +117,12 @@ def main(argumentos: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--carpeta", type=Path, required=True, help="carpeta con los .parquet")
     parser.add_argument("--salida", type=Path, required=True, help="JSON de columnas a escribir")
+    parser.add_argument(
+        "--omitir", action="append", default=[], help="tabla que no entra al modelo (repetible)"
+    )
     opciones = parser.parse_args(argumentos)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    esquema = introspectar(opciones.carpeta)
+    esquema = introspectar(opciones.carpeta, opciones.omitir)
     opciones.salida.parent.mkdir(parents=True, exist_ok=True)
     texto = json.dumps(esquema, ensure_ascii=False, indent=2) + "\n"
     # newline vacío no traduce los saltos: el archivo versionado queda en LF también en Windows.

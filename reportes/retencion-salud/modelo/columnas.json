@@ -1,0 +1,238 @@
+{
+  "tablas": {
+    "dim_antiguedad": [
+      {
+        "nombre": "NombreAntiguedad",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdAntiguedad",
+        "dataType": "int64"
+      }
+    ],
+    "dim_fecha": [
+      {
+        "nombre": "NumeroDiaSemana",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreDia",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "PrimerDiaMes",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "Fecha",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "Anio",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NumeroMes",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreMes",
+        "dataType": "string"
+      }
+    ],
+    "dim_grupo": [
+      {
+        "nombre": "CostoSobretiempo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CostoInduccion",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "NombreGrupo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "CostoSeleccion",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdGrupo",
+        "dataType": "int64"
+      }
+    ],
+    "dim_motivo": [
+      {
+        "nombre": "Responsable",
+        "dataType": "string"
+      },
+      {
+        "nombre": "NombreMotivo",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdMotivo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "DaAccion",
+        "dataType": "boolean"
+      }
+    ],
+    "dim_servicio": [
+      {
+        "nombre": "NombreServicio",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdServicio",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_contrato": [
+      {
+        "nombre": "FechaVencimiento",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "IdContrato",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "FechaFinEfectivo",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "FechaInicio",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "IdGrupo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdTipoContrato",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoPersona",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdServicio",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_dotacion_mes": [
+      {
+        "nombre": "FechaCierre",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdGrupo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CodigoPersona",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdAntiguedad",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdServicio",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_movimiento": [
+      {
+        "nombre": "CostoSobretiempo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "CostoSeleccion",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdMotivo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdGrupo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "Fecha",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "CodigoPersona",
+        "dataType": "string"
+      },
+      {
+        "nombre": "CostoInduccion",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "TipoMovimiento",
+        "dataType": "string"
+      },
+      {
+        "nombre": "IdAntiguedad",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdServicio",
+        "dataType": "int64"
+      }
+    ],
+    "hecho_plaza": [
+      {
+        "nombre": "FechaApertura",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "IdFecha",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdGrupo",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "FechaCobertura",
+        "dataType": "dateTime"
+      },
+      {
+        "nombre": "IdServicio",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "IdPlaza",
+        "dataType": "int64"
+      },
+      {
+        "nombre": "DiasParaCubrir",
+        "dataType": "double"
+      }
+    ]
+  }
+}

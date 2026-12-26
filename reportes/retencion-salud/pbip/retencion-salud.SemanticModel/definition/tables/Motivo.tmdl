@@ -1,0 +1,58 @@
+/// Propósito : motivos de salida declarados, una fila por motivo; «No corresponde» es el de los ingresos
+table Motivo
+	lineageTag: 17a04b85-66ae-4afc-aab6-2ce3b5476458
+
+	/// Quién responde por el motivo; vacío si no da acción.
+	column Responsable
+		dataType: string
+		lineageTag: 2b0eddfb-f023-4fb6-bf9c-f66d43d437a1
+		summarizeBy: none
+		sourceColumn: Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Motivo que la persona declara al irse.
+	column NombreMotivo
+		dataType: string
+		lineageTag: dcdd5504-effe-4f7b-83dc-576f9d99df78
+		summarizeBy: none
+		sourceColumn: NombreMotivo
+		sortByColumn: IdMotivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdMotivo
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 249e24d0-5240-4d97-9517-79835ef1b931
+		summarizeBy: none
+		sourceColumn: IdMotivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaAccion
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c67c0f8d-c6fa-4e48-9632-c3166d5d7168
+		summarizeBy: none
+		sourceColumn: DaAccion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Motivo = m
+		mode: import
+		source =
+				// Propósito : importa dim_motivo a la tabla Motivo del modelo.
+				// Entradas  : dim_motivo.parquet, en la carpeta del parámetro CarpetaGold.
+				// Salidas   : la tabla Motivo del modelo.
+				// Ejecución : en cada actualización del modelo.
+				let
+				    Fuente = Parquet.Document(File.Contents(CarpetaGold & "\dim_motivo.parquet"))
+				in
+				    Fuente
+
+	annotation PBI_ResultType = Table
+

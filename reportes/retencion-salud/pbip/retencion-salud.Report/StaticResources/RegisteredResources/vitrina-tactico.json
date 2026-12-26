@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.160.json",
+  "name": "Arvenia (claro)",
+  "dataColors": [
+    "#853F63",
+    "#A58794",
+    "#66555D"
+  ],
+  "foreground": "#291A21",
+  "foregroundNeutralSecondary": "#66555D",
+  "background": "#FFFFFF",
+  "backgroundLight": "#FAF4F6",
+  "backgroundNeutral": "#E6DDE1",
+  "tableAccent": "#853F63",
+  "good": "#1C7355",
+  "neutral": "#946000",
+  "bad": "#B83A28",
+  "maximum": "#853F63",
+  "center": "#A58794",
+  "minimum": "#FFFFFF",
+  "hyperlink": "#853F63",
+  "visitedHyperlink": "#853F63",
+  "textClasses": {
+    "callout": {
+      "fontSize": 30.0,
+      "fontFace": "Segoe UI",
+      "color": "#291A21"
+    },
+    "title": {
+      "fontSize": 10.5,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#291A21"
+    },
+    "header": {
+      "fontSize": 10.5,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#291A21"
+    },
+    "label": {
+      "fontSize": 10.0,
+      "fontFace": "Segoe UI",
+      "color": "#66555D"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 10.5,
+            "fontColor": {
+              "solid": {
+                "color": "#291A21"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "transparency": 100
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF4F6"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
