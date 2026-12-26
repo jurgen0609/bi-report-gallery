@@ -4,6 +4,8 @@
 *.parquet
 *.duckdb
 *.duckdb.wal
+# El gold de Retención sale de Fabric y se versiona: no se puede reproducir al vencer la prueba.
+!/reportes/retencion-salud/gold/*.parquet
 
 # Entorno y secretos
 .env

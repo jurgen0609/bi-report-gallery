@@ -1,0 +1,15 @@
+# Entorno de pruebas de los notebooks de Fabric, con las versiones de su Runtime 2.0.
+# Va aparte de restricciones.txt: delta-spark exige un importlib-metadata anterior al de dbt.
+# Toda versión tiene al menos dos semanas en PyPI. Lo usan herramientas/spark/Dockerfile y el CI.
+delta-spark==4.2.0
+importlib-metadata==8.7.1
+numpy==2.5.5
+py4j==0.10.9.9
+pyarrow==26.0.1
+pyspark==4.1.1
+pytest==9.2.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+zipp==4.1.2

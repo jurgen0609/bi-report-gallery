@@ -37,3 +37,7 @@ convention = "google"
 # Las pruebas se documentan con su nombre.
 "test_*.py" = ["D", "ANN"]
 "*_test.py" = ["D", "ANN"]
+# Notebooks de Fabric: spark y display los define el entorno, y %run trae las funciones.
+"**/*.Notebook/notebook-content.py" = ["F821", "N812"]
+# La prueba arma T-SQL con los datos sintéticos que ella misma genera.
+"pruebas/sql/test_gold.py" = ["S608"]

@@ -1,7 +1,7 @@
 -- Propósito : crea el sistema de RRHH de origen del Hospital Arvenia, que guarda el estado actual.
 -- Entradas  : ninguna; las filas las escribe cada carga mensual del generador de salud.
 -- Salidas   : el esquema rrhh, con los catálogos y las tablas persona, contrato y plaza.
--- Ejecución : en una base SQL de Fabric, antes de la primera carga; reejecutable. Sin ejecutar.
+-- Ejecución : en una base SQL de Fabric, antes de la primera carga; reejecutable.
 IF SCHEMA_ID(N'rrhh') IS NULL
     EXEC (N'CREATE SCHEMA rrhh;');
 
