@@ -219,6 +219,8 @@ pasa.
   (`USERPRINCIPALNAME()`), y la tabla de accesos por esa misma cuenta: nadie ve los accesos de otro.
 - **RRHH y la dirección de enfermería** usan el mismo rol con los 10 servicios. No hay un rol sin filtro.
 - **El total de una jefatura es el de sus servicios.** No ve el del hospital, ni siquiera como referencia.
+- **Con un solo servicio visible no hay comparación entre servicios.** El subtítulo del gráfico por servicio queda
+  vacío: diría que el suyo es el de rotación más alta.
 
 | Cuenta de prueba | Servicios | Se espera |
 |---|---|---|

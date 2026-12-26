@@ -663,11 +663,15 @@ table Medidas
 			        && _Mayor > 0
 			        && COUNTROWS( FILTER( _PorServicio, [@DeMas] = _Mayor ) ) = 1
 			
+			// Con un solo servicio visible por la seguridad no hay con qué comparar. ALL no la quita.
 			VAR _Texto =
 			    IF(
-			        _EsElQueMasSube
-			        , _Nombre & " también tiene la rotación más alta."
-			        , "La rotación más alta es la de " & _Nombre & "."
+			        COUNTROWS( ALL( Servicio ) ) > 1
+			        , IF(
+			            _EsElQueMasSube
+			            , _Nombre & " también tiene la rotación más alta."
+			            , "La rotación más alta es la de " & _Nombre & "."
+			        )
 			    )
 			
 			RETURN _Texto
