@@ -7,8 +7,8 @@ CREATE OR ALTER PROCEDURE gold.CargarGold
     , @FechaApertura DATE = '20211231'
 AS
 BEGIN
+    -- El Warehouse no admite SET XACT_ABORT: quien deshace la transacción es el CATCH.
     SET NOCOUNT ON;
-    SET XACT_ABORT ON;
 
     DECLARE @Mensaje VARCHAR(400);
 
