@@ -387,6 +387,460 @@ table Medidas
 		displayFolder: Base
 		lineageTag: 00e32311-516a-4122-a130-d004cead7c0b
 
+	/// Propósito : grupo elegido, 1 o 2; 0 es el personal completo.
+	measure 'PA Grupo' = IF( COUNTROWS( VALUES( Grupo[IdGrupo] ) ) = 1, MIN( Grupo[IdGrupo] ), 0 )
+		formatString: 0
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 194b0798-bd23-4be8-8745-60eaa157c762
+
+	/// Propósito : verdadero con un solo servicio visible, por filtro o por acceso.
+	measure 'PA Es Un Servicio' = COUNTROWS( VALUES( Servicio[IdServicio] ) ) = 1
+		isHidden
+		displayFolder: Soporte
+		lineageTag: 3367f4b0-fa38-4fdb-9286-89334530c34f
+
+	/// Propósito : puesto del servicio entre los que llevan acción, de 1 a 3; vacío en el resto.
+	measure 'Foco Puesto' =
+			VAR _Servicio =
+			    SELECTEDVALUE( Servicio[IdServicio] )
+			
+			// Llevan acción los que suben y tienen 10 salidas o más; en un empate manda el orden de la spec.
+			VAR _PorServicio =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES( Servicio[IdServicio] )
+			            , "@DeMas", [Salidas De Más]
+			            , "@Salidas", [Salidas]
+			            , "@Dotacion", [Dotación Promedio]
+			            , "@Rotacion", [Rotación]
+			        )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Foco =
+			    TOPN( 3, FILTER( _PorServicio, [@DeMas] > 0 && [@Salidas] >= 10 ), [@DeMas], DESC, Servicio[IdServicio], ASC )
+			
+			VAR _Propio =
+			    FILTER( _Foco, Servicio[IdServicio] = _Servicio )
+
+			VAR _DeMas =
+			    MAXX( _Propio, [@DeMas] )
+
+			// El puesto es 1 más los que van antes en el orden del foco.
+			VAR _Puesto =
+			    IF(
+			        NOT ISEMPTY( _Propio )
+			        , 1 + COUNTROWS( FILTER( _Foco, [@DeMas] > _DeMas || ( [@DeMas] = _DeMas && Servicio[IdServicio] < _Servicio ) ) )
+			    )
+
+			RETURN _Puesto
+		formatString: 0
+		displayFolder: Foco
+		lineageTag: ebe5df1f-7b30-4607-9f0c-fffddf9cd915
+
+	/// Propósito : causa mayor de las salidas del servicio: motivo 1 a 5, o 6 por el primer año.
+	measure 'PA Causa' =
+			VAR _PorCausa =
+			    UNION(
+			        ADDCOLUMNS(
+			            FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] >= 1 && Motivo[IdMotivo] <= 5 )
+			            , "@Salidas", [Salidas]
+			        )
+			        // La causa 6 son las salidas del primer año.
+			        , ROW( "IdMotivo", 6, "@Salidas", [Salidas Primer Año] )
+			    )
+			
+			VAR _Mayor =
+			    MAXX( _PorCausa, [@Salidas] )
+			
+			// En un empate manda el orden de la spec.
+			VAR _Causa =
+			    MINX( FILTER( _PorCausa, [@Salidas] = _Mayor ), [IdMotivo] )
+			
+			RETURN _Causa
+		formatString: 0
+		displayFolder: Foco
+		lineageTag: 635aea58-df75-4e11-a798-dcebf58e9b7e
+
+	/// Propósito : salidas que explica la causa mayor.
+	measure 'Salidas De La Causa' =
+			VAR _PorCausa =
+			    UNION(
+			        ADDCOLUMNS(
+			            FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] >= 1 && Motivo[IdMotivo] <= 5 )
+			            , "@Salidas", [Salidas]
+			        )
+			        // La causa 6 son las salidas del primer año.
+			        , ROW( "IdMotivo", 6, "@Salidas", [Salidas Primer Año] )
+			    )
+			
+			VAR _Salidas =
+			    MAXX( _PorCausa, [@Salidas] )
+			
+			RETURN _Salidas
+		formatString: #,0
+		displayFolder: Foco
+		lineageTag: 93281d74-a384-4e48-ab3f-139a705328a3
+
+	/// Propósito : parte de las salidas que explica la causa mayor.
+	measure 'Parte De La Causa' = DIVIDE( [Salidas De La Causa], [Salidas] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Foco
+		lineageTag: 727c54b0-427c-41ae-ab91-7811f249028b
+
+	/// Propósito : acción que sale de la causa mayor.
+	measure 'LA Acción' =
+			SWITCH(
+			    [PA Causa]
+			    , 1, "Revisar el rol de turnos"
+			    , 2, "Comparar el sueldo con el mercado"
+			    , 3, "Revisar la escala salarial"
+			    , 4, "Decidir antes las renovaciones"
+			    , 5, "Conversar con el equipo y su jefatura"
+			    , 6, "Alargar la tutoría de cada ingreso"
+			)
+		displayFolder: Foco
+		lineageTag: d416541a-f879-4d0b-90c4-b6bd943b006e
+
+	/// Propósito : quien responde por la acción.
+	measure 'LA Responsable' = SWITCH( [PA Causa], 1, "Enfermería", 2, "RRHH", 3, "RRHH", 4, "RRHH y enfermería", "Enfermería" )
+		displayFolder: Foco
+		lineageTag: 6d26a7ba-54ea-4aea-b37d-5a33c40a327a
+
+	/// Propósito : causa mayor con sus salidas sobre el total.
+	measure 'LA Evidencia' =
+			VAR _Causa =
+			    [PA Causa]
+			
+			VAR _Nombre =
+			    IF( _Causa = 6, "Primer año", LOOKUPVALUE( Motivo[NombreMotivo], Motivo[IdMotivo], _Causa ) )
+			
+			VAR _Texto =
+			    _Nombre & ": " & [Salidas De La Causa] & " de " & [Salidas] & " salidas"
+			
+			RETURN _Texto
+		displayFolder: Foco
+		lineageTag: 44f4247f-2621-4674-a6ad-8a99c83948c7
+
+	/// Propósito : titular de la página de salidas.
+	measure 'LA Titular Salidas' =
+			VAR _Grupo =
+			    [PA Grupo]
+			
+			VAR _Singular =
+			    SWITCH( _Grupo, 1, "enfermera", 2, "técnico", "persona" )
+			
+			VAR _Plural =
+			    SWITCH( _Grupo, 1, "enfermeras", 2, "técnicos", "personas" )
+			
+			VAR _Cambio =
+			    [Salidas De Más]
+			
+			VAR _Frase =
+			    IF(
+			        _Cambio = 0
+			        , "salieron " & IF( _Grupo = 2, "tantos ", "tantas " ) & _Plural & " como el año pasado"
+			        , IF(
+			            ABS( _Cambio ) = 1
+			            , "salió 1 " & _Singular
+			            , "salieron " & ABS( _Cambio ) & " " & _Plural
+			        ) & IF( _Cambio > 0, " más", " menos" ) & " que el año pasado"
+			    )
+			
+			VAR _FraseInicial =
+			    UPPER( LEFT( _Frase ) ) & MID( _Frase, 2, LEN( _Frase ) )
+			
+			// Titular de un servicio: sin salidas en las 2 ventanas, o su cambio con la rotación si no es un grupo chico.
+			VAR _Lugar =
+			    "En " & SELECTEDVALUE( Servicio[NombreServicio] )
+			
+			VAR _Rotacion =
+			    100 * [Rotación]
+			
+			VAR _ConRotacion =
+			    IF(
+			        [Dotación Promedio] >= 30
+			        , ", con " & FORMAT( _Rotacion, IF( ROUND( _Rotacion, 1 ) < 100, "#,0.0", "#,0" ), "en-US" ) & " % de rotación"
+			    )
+			
+			VAR _DeServicio =
+			    IF(
+			        [Salidas] + [Salidas Año Anterior] = 0
+			        , _Lugar & " no salió nadie, igual que el año pasado"
+			        , _Lugar & " " & _Frase & _ConRotacion
+			    )
+			
+			VAR _PorServicio =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES( Servicio[IdServicio] )
+			            , "@DeMas", [Salidas De Más]
+			            , "@Salidas", [Salidas]
+			            , "@Dotacion", [Dotación Promedio]
+			            , "@Rotacion", [Rotación]
+			        )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Primero =
+			    TOPN( 1, FILTER( _PorServicio, [@DeMas] > 0 && [@Salidas] >= 10 ), [@DeMas], DESC, Servicio[IdServicio], ASC )
+			
+			VAR _Nombre =
+			    LOOKUPVALUE( Servicio[NombreServicio], Servicio[IdServicio], MAXX( _Primero, Servicio[IdServicio] ) )
+			
+			VAR _DeMas =
+			    MAXX( _Primero, [@DeMas] )
+			
+			// «Donde más sube» solo se dice si nadie sube tanto como él (D19).
+			VAR _EsElQueMasSube =
+			    _DeMas = MAXX( _PorServicio, [@DeMas] )
+			        && COUNTROWS( FILTER( _PorServicio, [@DeMas] = _DeMas ) ) = 1
+			
+			VAR _DeHospital =
+			    SWITCH(
+			        TRUE()
+			        , ISEMPTY( _Primero ), _FraseInicial
+			        , _Cambio > 0 && _EsElQueMasSube, _FraseInicial & ", y donde más sube es " & _Nombre & ", con " & _DeMas
+			        , _FraseInicial & IF( _Cambio > 0, ", y en ", ", aunque en " ) & _Nombre
+			            & IF( _DeMas = 1, " salió ", " salieron " ) & _DeMas & " más"
+			    )
+			
+			VAR _Titular =
+			    IF( [PA Es Un Servicio], _DeServicio, _DeHospital )
+			
+			RETURN _Titular
+		displayFolder: Titulares
+		lineageTag: 606007c5-9328-4e93-a0b8-852348c3f668
+
+	/// Propósito : servicio con la rotación más alta.
+	measure 'LA Subtítulo Servicios' =
+			VAR _PorServicio =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES( Servicio[IdServicio] )
+			            , "@DeMas", [Salidas De Más]
+			            , "@Salidas", [Salidas]
+			            , "@Dotacion", [Dotación Promedio]
+			            , "@Rotacion", [Rotación]
+			        )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Alta =
+			    TOPN( 1, FILTER( _PorServicio, [@Dotacion] >= 30 ), [@Rotacion], DESC, Servicio[IdServicio], ASC )
+			
+			VAR _IdAlta =
+			    MAXX( _Alta, Servicio[IdServicio] )
+			
+			VAR _Nombre =
+			    LOOKUPVALUE( Servicio[NombreServicio], Servicio[IdServicio], _IdAlta )
+			
+			VAR _Mayor =
+			    MAXX( _PorServicio, [@DeMas] )
+			
+			VAR _EsElQueMasSube =
+			    MAXX( _Alta, [@DeMas] ) = _Mayor
+			        && MAXX( _Alta, [@Salidas] ) >= 10
+			        && _Mayor > 0
+			        && COUNTROWS( FILTER( _PorServicio, [@DeMas] = _Mayor ) ) = 1
+			
+			VAR _Texto =
+			    IF(
+			        _EsElQueMasSube
+			        , _Nombre & " también tiene la rotación más alta."
+			        , "La rotación más alta es la de " & _Nombre & "."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 461826d8-11a2-4fee-8833-34fbad7daf04
+
+	/// Propósito : motivo más declarado y el que más sube.
+	measure 'LA Subtítulo Motivos' =
+			// Los motivos declarados son del 1 al 6: el 7 es «No declarado».
+			VAR _PorMotivo =
+			    ADDCOLUMNS(
+			        FILTER( ALL( Motivo[IdMotivo] ), Motivo[IdMotivo] >= 1 && Motivo[IdMotivo] <= 6 )
+			        , "@Actual", [Salidas]
+			        , "@Cambio", [Salidas] - [Salidas Año Anterior]
+			    )
+			
+			VAR _Maximo =
+			    MAXX( _PorMotivo, [@Actual] )
+			
+			VAR _Mayores =
+			    FILTER( _PorMotivo, [@Actual] = _Maximo )
+			
+			VAR _Nombre =
+			    LOOKUPVALUE( Motivo[NombreMotivo], Motivo[IdMotivo], MINX( _Mayores, Motivo[IdMotivo] ) )
+			
+			VAR _EsEmpate =
+			    COUNTROWS( _Mayores ) > 1
+			
+			VAR _Inicio =
+			    IF(
+			        _EsEmpate
+			        , "Hay " & COUNTROWS( _Mayores ) & " motivos empatados como los más declarados."
+			        , _Nombre & " es el motivo más declarado."
+			    )
+			
+			VAR _MayorCambio =
+			    MAXX( _PorMotivo, [@Cambio] )
+			
+			VAR _Alzas =
+			    FILTER( _PorMotivo, [@Cambio] = _MayorCambio )
+			
+			VAR _QueSube =
+			    LOOKUPVALUE( Motivo[NombreMotivo], Motivo[IdMotivo], MINX( _Alzas, Motivo[IdMotivo] ) )
+			
+			VAR _Texto =
+			    SWITCH(
+			        TRUE()
+			        , [Salidas] < 10, "Con menos de 10 salidas no se muestran los motivos."
+			        , [Salidas Año Anterior] < 10, _Inicio & " El año pasado hubo menos de 10 salidas."
+			        , _MayorCambio <= 0 || COUNTROWS( _Alzas ) > 1, _Inicio
+			        , _EsEmpate, _Inicio & " El que más sube es " & _QueSube & "."
+			        , _QueSube = _Nombre, _Nombre & " es el más declarado y también el que más sube."
+			        , _Nombre & " es el más declarado y " & _QueSube & ", el que más sube."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 5ada2ad8-7048-4c50-9449-3c475ca15244
+
+	/// Propósito : titular de la página de permanencia.
+	measure 'LA Titular Permanencia' =
+			VAR _Grupo =
+			    [PA Grupo]
+			
+			VAR _Singular =
+			    SWITCH( _Grupo, 1, "enfermera", 2, "técnico", "persona" )
+			
+			VAR _Plural =
+			    SWITCH( _Grupo, 1, "enfermeras", 2, "técnicos", "personas" )
+			
+			VAR _Ingresos =
+			    [Ingresos Del Grupo]
+			
+			VAR _IngresosPrevios =
+			    [Ingresos Del Grupo Año Anterior]
+			
+			VAR _Siguen =
+			    [Siguen Mes 12] + 0
+			
+			VAR _Lugar =
+			    "en " & SELECTEDVALUE( Servicio[NombreServicio] )
+			
+			// Con un solo ingreso se habla de esa persona.
+			VAR _Unico =
+			    IF( _Siguen > 0, "Sigue", "No llegó" ) & " a los 12 meses " & IF( _Grupo = 2, "el único ", "la única " )
+			        & _Singular & " que ingresó " & _Lugar
+			
+			VAR _Quienes =
+			    IF( _Grupo = 1, "las ", "los " ) & _Ingresos & IF( _Grupo > 0, " " & _Plural ) & " que ingresaron " & _Lugar
+			
+			VAR _Comparacion =
+			    IF(
+			        MIN( _Ingresos, _IngresosPrevios ) >= 20
+			        , ", vs " & CALCULATE( [Siguen Mes 12], Comparacion[MesesAtras] = 12 ) & " de " & _IngresosPrevios & " antes"
+			    )
+			
+			VAR _DeServicio =
+			    SWITCH(
+			        TRUE()
+			        , _Ingresos = 1, _Unico
+			        , _Siguen = 0, IF( _Grupo = 1, "Ninguna", "Ninguno" ) & " de " & _Quienes & " llegó a los 12 meses"
+			        , IF( _Siguen = 1, "Sigue", "Siguen" ) & " a los 12 meses " & _Siguen & " de " & _Quienes & _Comparacion
+			    )
+			
+			VAR _Hoy =
+			    ROUND( 100 * [Permanencia Mes 12], 0 )
+			
+			VAR _Antes =
+			    ROUND( 100 * [Permanencia Mes 12 Año Anterior], 0 )
+			
+			VAR _DeHospital =
+			    "De cada 100" & IF( _Grupo > 0, " " & _Plural ) & " que ingresan, " & _Hoy & " siguen a los 12 meses, "
+			        & IF( _Hoy = _Antes, "igual que el", "vs " & _Antes & " del" ) & " grupo anterior"
+			
+			VAR _Titular =
+			    IF( [PA Es Un Servicio], _DeServicio, _DeHospital )
+			
+			RETURN _Titular
+		displayFolder: Titulares
+		lineageTag: 220c74bd-a242-4220-8e9b-fe471142f338
+
+	/// Propósito : grupo de ingreso de la curva y si alcanza para concluir.
+	measure 'LA Subtítulo Permanencia' =
+			VAR _Fin =
+			    CALCULATE( [PA Fin Ventana], Comparacion[MesesAtras] = 12 )
+			
+			VAR _Inicio =
+			    EOMONTH( _Fin, -11 )
+			
+			VAR _Ventana =
+			    LOWER( LOOKUPVALUE( Fecha[NombreMes], Fecha[Fecha], _Inicio ) ) & " de " & YEAR( _Inicio ) & " a "
+			        & LOWER( LOOKUPVALUE( Fecha[NombreMes], Fecha[Fecha], _Fin ) ) & " de " & YEAR( _Fin )
+			
+			VAR _Ingresos =
+			    [Ingresos Del Grupo]
+			
+			VAR _IngresosPrevios =
+			    [Ingresos Del Grupo Año Anterior]
+			
+			VAR _Texto =
+			    IF(
+			        _Ingresos < 20
+			        , "Grupo chico: no se concluye. Ingresos de " & _Ventana & "."
+			        , _Ingresos & " ingresos de " & _Ventana & ". El grupo anterior tuvo " & _IngresosPrevios
+			            & IF( _IngresosPrevios < 20, " y no se compara" ) & "."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 4bfe7830-6af7-420b-9ea1-83e14c5fdd97
+
+	/// Propósito : tramo de antigüedad que más sube en el hospital.
+	measure 'LA Subtítulo Tabla' =
+			// La tabla por servicio sigue completa: el servicio elegido no cambia su subtítulo.
+			VAR _PorTramo =
+			    CALCULATETABLE(
+			        ADDCOLUMNS( ALL( Antiguedad[IdAntiguedad] ), "@Cambio", [Salidas] - [Salidas Año Anterior] )
+			        , REMOVEFILTERS( Servicio )
+			    )
+			
+			VAR _Maximo =
+			    MAXX( _PorTramo, [@Cambio] )
+			
+			VAR _Mayores =
+			    FILTER( _PorTramo, [@Cambio] = _Maximo )
+			
+			VAR _Tramo =
+			    SWITCH(
+			        MINX( _Mayores, Antiguedad[IdAntiguedad] )
+			        , 1, "con hasta 3 meses"
+			        , 2, "de 3 a 12 meses"
+			        , 3, "de 1 a 3 años"
+			        , "con más de 3 años"
+			    )
+			
+			VAR _Cuantas =
+			    _Maximo & IF( _Maximo = 1, " salida", " salidas" )
+			
+			VAR _Texto =
+			    SWITCH(
+			        TRUE()
+			        , _Maximo <= 0, "Ningún tramo de antigüedad sube vs el año pasado."
+			        , COUNTROWS( _Mayores ) > 1
+			            , "El mayor aumento se reparte entre " & COUNTROWS( _Mayores ) & " tramos, con " & _Cuantas & " más en cada uno."
+			        , "El mayor aumento está en el personal " & _Tramo & ", con " & _Cuantas & " más."
+			    )
+			
+			RETURN _Texto
+		displayFolder: Titulares
+		lineageTag: 8ce49954-aaad-40f1-9c49-909b286dc9e7
+
 	column Columna1
 		dataType: string
 		isHidden

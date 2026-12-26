@@ -88,5 +88,172 @@
       "motivos",
       "servicios"
     ]
-  }
+  },
+  "referencias": [
+    {
+      "codigo": "referencias/LA Titular Salidas/servicio_rotacion",
+      "valor": "En Medicina salieron 3 personas más que el año pasado, con 14.7 % de rotación",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Salidas/servicio_sin_rotacion",
+      "valor": "En Pediatría salieron 2 técnicos más que el año pasado",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Salidas/sin_foco",
+      "valor": "Salieron 4 técnicos más que el año pasado",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Salidas/donde_mas_sube",
+      "valor": "Salieron 10 personas más que el año pasado, y donde más sube es Centro quirúrgico, con 4",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Salidas/en_otro",
+      "valor": "Salieron 4 enfermeras más que el año pasado, y en Emergencia salieron 2 más",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Salidas/aunque",
+      "valor": "Salieron tantas enfermeras como el año pasado, aunque en Medicina salieron 2 más",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Servicios/tambien",
+      "valor": "Centro quirúrgico también tiene la rotación más alta.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Servicios/otro",
+      "valor": "La rotación más alta es la de Centro quirúrgico.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Motivos/pocas",
+      "valor": "Con menos de 10 salidas no se muestran los motivos.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Motivos/empate",
+      "valor": "Hay 2 motivos empatados como los más declarados.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Motivos/previa_chica",
+      "valor": "Traslado o familia es el motivo más declarado. El año pasado hubo menos de 10 salidas.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Motivos/solo",
+      "valor": "Otra oferta laboral es el motivo más declarado.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Motivos/empate_sube",
+      "valor": "Hay 2 motivos empatados como los más declarados. El que más sube es Sueldo.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Motivos/tambien",
+      "valor": "Sueldo es el más declarado y también el que más sube.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Motivos/distinto",
+      "valor": "Otra oferta laboral es el más declarado y Jefatura y equipo, el que más sube.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Permanencia/hospital_vs",
+      "valor": "De cada 100 que ingresan, 80 siguen a los 12 meses, vs 81 del grupo anterior",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Permanencia/hospital_igual",
+      "valor": "De cada 100 técnicos que ingresan, 80 siguen a los 12 meses, igual que el grupo anterior",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Permanencia/unico_sigue",
+      "valor": "Sigue a los 12 meses la única enfermera que ingresó en Consulta externa",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Permanencia/con_comparacion",
+      "valor": "Siguen a los 12 meses 17 de los 20 que ingresaron en Emergencia, vs 15 de 20 antes",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Titular Permanencia/sin_comparacion",
+      "valor": "Siguen a los 12 meses 15 de los 19 que ingresaron en Medicina",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Permanencia/chico",
+      "valor": "Grupo chico: no se concluye. Ingresos de febrero de 2023 a enero de 2024.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Permanencia/compara",
+      "valor": "127 ingresos de febrero de 2023 a enero de 2024. El grupo anterior tuvo 118.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Permanencia/no_compara",
+      "valor": "20 ingresos de marzo de 2023 a febrero de 2024. El grupo anterior tuvo 15 y no se compara.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Tabla/empate",
+      "valor": "El mayor aumento se reparte entre 2 tramos, con 3 salidas más en cada uno.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Subtítulo Tabla/uno",
+      "valor": "El mayor aumento está en el personal de 1 a 3 años, con 6 salidas más.",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/Foco Puesto/primero",
+      "valor": 1,
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/Foco Puesto/segundo",
+      "valor": 2,
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/Foco Puesto/tercero",
+      "valor": 3,
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Evidencia/horario",
+      "valor": "Horario y turnos: 3 de 11 salidas",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Evidencia/otra_oferta",
+      "valor": "Otra oferta laboral: 5 de 21 salidas",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Evidencia/sueldo",
+      "valor": "Sueldo: 3 de 10 salidas",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Evidencia/jefatura",
+      "valor": "Jefatura y equipo: 2 de 7 salidas",
+      "decimales": 0
+    },
+    {
+      "codigo": "referencias/LA Evidencia/primer_anio",
+      "valor": "Primer año: 3 de 10 salidas",
+      "decimales": 0
+    }
+  ]
 }
