@@ -1,0 +1,26 @@
+/// Propósito : lecturas de la ventana, actual y año anterior, sin relaciones
+table Comparacion
+	isHidden
+	lineageTag: 44bce75d-0ebf-4ff9-a8cc-7804641d79a1
+
+	column MesesAtras
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d426add-30af-47d0-bc35-552295935490
+		summarizeBy: none
+		sourceColumn: [MesesAtras]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Comparacion = calculated
+		mode: import
+		source =
+				// Propósito : da los meses que se corre la ventana para leer el año anterior.
+				// Entradas  : ninguna.
+				// Salidas   : una fila por lectura, 0 la actual y 12 la del año anterior.
+				// Ejecución : en cada actualización del modelo.
+				SELECTCOLUMNS( { 0, 12 }, "MesesAtras", [Value] )
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS","REDUCE_USAGE_OF_CALCULATED_TABLES"]}
+

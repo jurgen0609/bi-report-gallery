@@ -23,4 +23,5 @@ ref table Plaza
 ref table Contrato
 ref table Cierre
 ref table Medidas
+ref table Comparacion
 
