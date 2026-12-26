@@ -1,7 +1,7 @@
 {
-  "medido": "2026-12-26 12:05",
+  "medido": "2026-12-26 13:52",
   "desktop": "2.161.851.0 (26.12)+a953e383b77bfa581432e44c878bbea7c77959e9",
-  "huella": "e46c7f018c9014758bef4e108dadb53ad2363574849781477feac904d813536e",
+  "huella": "a9b34f7d5f38379614b766fdbe122e0f2ad7a014a331a9c1a870adc16cfb7ce2",
   "cifras": [
     {"codigo": "c01_dotacion_descuadres", "esperado": "0", "obtenido": 0, "cuadra": true},
     {"codigo": "c02_motivos_tramos_descuadres", "esperado": "0", "obtenido": 0, "cuadra": true},

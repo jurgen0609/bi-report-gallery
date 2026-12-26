@@ -28,7 +28,7 @@ Resultado: **cumple**.
 
 ## Cobertura
 
-El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 0 colores
+El PBIP (`.tmdl`, `.json` y `.svg`, sin `.pbi/`) usa 14 colores
 distintos. Todo color que no es token tiene que estar en la lista de colores sin rol:
 
 | Color | Por qué no es token |
