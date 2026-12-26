@@ -1,0 +1,606 @@
+{
+  "sector": "salud",
+  "semilla": 20261225,
+  "archivos": [
+    {
+      "nombre": "antiguedad.parquet",
+      "filas": 4,
+      "clave": [
+        "IdAntiguedad"
+      ],
+      "sha256": "e23c99b86cd13bfb79692624da46b4756e75115e6df08bc10cd29c49c6a362c5"
+    },
+    {
+      "nombre": "calendario.parquet",
+      "filas": 6574,
+      "clave": [
+        "IdFecha"
+      ],
+      "sha256": "32e83b1559704495cd22a88eb918a74bc3aba20e30b9eb32e675329e7a64c642"
+    },
+    {
+      "nombre": "carga_contrato.parquet",
+      "filas": 65992,
+      "clave": [
+        "FechaCarga",
+        "NumeroFila"
+      ],
+      "sha256": "f154c56155491f96eeea19b1a5d62fe7d34b08148c372ab86aad96b63d468efa"
+    },
+    {
+      "nombre": "carga_persona.parquet",
+      "filas": 65987,
+      "clave": [
+        "FechaCarga",
+        "NumeroFila"
+      ],
+      "sha256": "3dc0f7b2684c2d53e99344fd87202d7acde2ebc9256f28ce8cfc496e7354ec9b"
+    },
+    {
+      "nombre": "carga_plaza.parquet",
+      "filas": 18906,
+      "clave": [
+        "FechaCarga",
+        "NumeroFila"
+      ],
+      "sha256": "65289bec66c21244df8ae693e3de8a61871ddaaac5637911e9be5bd1efb6473b"
+    },
+    {
+      "nombre": "contrato.parquet",
+      "filas": 2470,
+      "clave": [
+        "IdContrato",
+        "FechaInicio"
+      ],
+      "sha256": "04a7285aa23908a6e9c9cc96af27d15c0f6840254af1d3342a97f6ca1ebb7367"
+    },
+    {
+      "nombre": "error.parquet",
+      "filas": 81,
+      "clave": [
+        "IdError"
+      ],
+      "sha256": "2da6bfdace393a12cebbdc9b1b0e3a77635afbc617dd05cf2566ecc767fb9c58"
+    },
+    {
+      "nombre": "grupo.parquet",
+      "filas": 2,
+      "clave": [
+        "IdGrupo"
+      ],
+      "sha256": "90bf02bc50772eaf73316f5fe4bb01dda3d075188acc01dac86f41cdb1b1c92b"
+    },
+    {
+      "nombre": "motivo.parquet",
+      "filas": 7,
+      "clave": [
+        "IdMotivo"
+      ],
+      "sha256": "3464a9dab83b998569d13bf82a755ac059e767a0564ed7220e88695c773308f0"
+    },
+    {
+      "nombre": "persona.parquet",
+      "filas": 1488,
+      "clave": [
+        "CodigoPersona"
+      ],
+      "sha256": "cb727e6e11a1d3f2e03c8f75edb984de97b0065172168dfdbc675169fa2fc93a"
+    },
+    {
+      "nombre": "plaza.parquet",
+      "filas": 678,
+      "clave": [
+        "IdPlaza"
+      ],
+      "sha256": "3bc1b51932b6f5c705011b9c3c596153a856fdaa0408c1e90708b7089c0c88e0"
+    },
+    {
+      "nombre": "servicio.parquet",
+      "filas": 10,
+      "clave": [
+        "IdServicio"
+      ],
+      "sha256": "01e5f2fc9581724a2898ba93aad978e42ba4db076554b76a13d21dd1c14a4aa2"
+    },
+    {
+      "nombre": "tipo_contrato.parquet",
+      "filas": 2,
+      "clave": [
+        "IdTipoContrato"
+      ],
+      "sha256": "6d2b3de92058dac7529cc9a1de40c50c5cd18c314237d87673f3c8f247189338"
+    }
+  ],
+  "totales": {
+    "c01_dotacion_descuadres": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c02_motivos_tramos_descuadres": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c03_rotacion_2025_01_pct": {
+      "valor": "13.92",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_02_pct": {
+      "valor": "13.78",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_03_pct": {
+      "valor": "13.53",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_04_pct": {
+      "valor": "14.20",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_05_pct": {
+      "valor": "14.07",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_06_pct": {
+      "valor": "13.83",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_07_pct": {
+      "valor": "13.46",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_08_pct": {
+      "valor": "14.69",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_09_pct": {
+      "valor": "14.57",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_10_pct": {
+      "valor": "14.78",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_11_pct": {
+      "valor": "14.42",
+      "decimales": 2
+    },
+    "c03_rotacion_2025_12_pct": {
+      "valor": "15.76",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_01_pct": {
+      "valor": "14.85",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_02_pct": {
+      "valor": "15.17",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_03_pct": {
+      "valor": "15.84",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_04_pct": {
+      "valor": "15.59",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_05_pct": {
+      "valor": "16.25",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_06_pct": {
+      "valor": "16.91",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_07_pct": {
+      "valor": "17.69",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_08_pct": {
+      "valor": "17.22",
+      "decimales": 2
+    },
+    "c03_rotacion_2026_09_pct": {
+      "valor": "17.20",
+      "decimales": 2
+    },
+    "c04_permanencia_descuadres": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c05_plazas_descuadres": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c06_contratos_descuadres": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c07_costo_salida_enfermera": {
+      "valor": "9525",
+      "decimales": 0
+    },
+    "c07_costo_salida_tecnico": {
+      "valor": "4044",
+      "decimales": 0
+    },
+    "c08_cuarentena_ultima_carga": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c08_errores_r1": {
+      "valor": "40",
+      "decimales": 0
+    },
+    "c08_errores_r2": {
+      "valor": "6",
+      "decimales": 0
+    },
+    "c08_errores_r3": {
+      "valor": "12",
+      "decimales": 0
+    },
+    "c08_errores_r4": {
+      "valor": "8",
+      "decimales": 0
+    },
+    "c08_errores_r5": {
+      "valor": "6",
+      "decimales": 0
+    },
+    "c08_errores_r7": {
+      "valor": "5",
+      "decimales": 0
+    },
+    "c08_errores_r8": {
+      "valor": "4",
+      "decimales": 0
+    },
+    "c11_dotacion_corte": {
+      "valor": "907",
+      "decimales": 0
+    },
+    "c12_salidas": {
+      "valor": "154",
+      "decimales": 0
+    },
+    "c12_salidas_anterior": {
+      "valor": "129",
+      "decimales": 0
+    },
+    "c13_rotacion_anterior_pct": {
+      "valor": "14.57",
+      "decimales": 2
+    },
+    "c13_rotacion_pct": {
+      "valor": "17.20",
+      "decimales": 2
+    },
+    "c14_salidas_de_mas_hospital": {
+      "valor": "25",
+      "decimales": 0
+    },
+    "c14_salidas_de_mas_mayor_de_otros": {
+      "valor": "10",
+      "decimales": 0
+    },
+    "c14_salidas_de_mas_medicina": {
+      "valor": "15",
+      "decimales": 0
+    },
+    "c15_rotacion_mayor_de_otros_pct": {
+      "valor": "22.63",
+      "decimales": 2
+    },
+    "c15_rotacion_uci_pct": {
+      "valor": "25.70",
+      "decimales": 2
+    },
+    "c15_salidas_de_mas_uci": {
+      "valor": "7",
+      "decimales": 0
+    },
+    "c16_salidas_primer_anio": {
+      "valor": "46",
+      "decimales": 0
+    },
+    "c16_salidas_primer_anio_anterior": {
+      "valor": "41",
+      "decimales": 0
+    },
+    "c17_permanencia_mes_3": {
+      "valor": "87.9",
+      "decimales": 1
+    },
+    "c17_permanencia_mes_3_anterior": {
+      "valor": "91.6",
+      "decimales": 1
+    },
+    "c18_permanencia_mes_12": {
+      "valor": "71.6",
+      "decimales": 1
+    },
+    "c18_permanencia_mes_12_anterior": {
+      "valor": "77.9",
+      "decimales": 1
+    },
+    "c19_dias_cobertura": {
+      "valor": "52.1",
+      "decimales": 1
+    },
+    "c19_dias_cobertura_anterior": {
+      "valor": "45.4",
+      "decimales": 1
+    },
+    "c20_plazas_abiertas": {
+      "valor": "20",
+      "decimales": 0
+    },
+    "c20_plazas_abiertas_mayor_de_otros": {
+      "valor": "4",
+      "decimales": 0
+    },
+    "c20_plazas_abiertas_medicina": {
+      "valor": "5",
+      "decimales": 0
+    },
+    "c21_contratos_por_vencer": {
+      "valor": "60",
+      "decimales": 0
+    },
+    "c22_costo_estimado": {
+      "valor": "1127028",
+      "decimales": 0
+    },
+    "c23_no_declarado_pct": {
+      "valor": "7.1",
+      "decimales": 1
+    },
+    "c24_foco_1_grupo": {
+      "valor": "1",
+      "decimales": 0
+    },
+    "c24_foco_1_servicio": {
+      "valor": "1",
+      "decimales": 0
+    },
+    "c24_foco_2_grupo": {
+      "valor": "2",
+      "decimales": 0
+    },
+    "c24_foco_2_servicio": {
+      "valor": "2",
+      "decimales": 0
+    },
+    "c24_foco_3_grupo": {
+      "valor": "6",
+      "decimales": 0
+    },
+    "c24_foco_3_servicio": {
+      "valor": "4",
+      "decimales": 0
+    }
+  },
+  "rangos": {
+    "c11_dotacion_corte": {
+      "minimo": "880",
+      "maximo": "920"
+    },
+    "c12_salidas": {
+      "minimo": "140",
+      "maximo": "160"
+    },
+    "c12_salidas_anterior": {
+      "minimo": "125",
+      "maximo": "139"
+    },
+    "c13_rotacion_pct": {
+      "minimo": "15.6",
+      "maximo": "17.8"
+    },
+    "c13_rotacion_anterior_pct": {
+      "minimo": "14.2",
+      "maximo": "15.8"
+    },
+    "c14_salidas_de_mas_medicina": {
+      "minimo": "9",
+      "maximo": "15"
+    },
+    "c16_salidas_primer_anio": {
+      "minimo": "42",
+      "maximo": "54"
+    },
+    "c16_salidas_primer_anio_anterior": {
+      "minimo": "32",
+      "maximo": "44"
+    },
+    "c17_permanencia_mes_3": {
+      "minimo": "83",
+      "maximo": "89"
+    },
+    "c17_permanencia_mes_3_anterior": {
+      "minimo": "88",
+      "maximo": "94"
+    },
+    "c18_permanencia_mes_12": {
+      "minimo": "69",
+      "maximo": "75"
+    },
+    "c18_permanencia_mes_12_anterior": {
+      "minimo": "76",
+      "maximo": "82"
+    },
+    "c19_dias_cobertura": {
+      "minimo": "48",
+      "maximo": "56"
+    },
+    "c19_dias_cobertura_anterior": {
+      "minimo": "42",
+      "maximo": "48"
+    },
+    "c20_plazas_abiertas": {
+      "minimo": "18",
+      "maximo": "32"
+    },
+    "c21_contratos_por_vencer": {
+      "minimo": "50",
+      "maximo": "80"
+    },
+    "c22_costo_estimado": {
+      "minimo": "900000",
+      "maximo": "1400000"
+    },
+    "c23_no_declarado_pct": {
+      "minimo": "4",
+      "maximo": "8"
+    }
+  },
+  "calibracion": {
+    "salida": {
+      "primer_anio": [
+        3.0,
+        3.1,
+        3.2,
+        2.2,
+        2.2,
+        4.2,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.9
+      ],
+      "primer_anio_corta": [
+        5.0,
+        5.3,
+        4.4,
+        3.5,
+        2.4,
+        4.8,
+        1.2,
+        1.1,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "resto_base": 0.92,
+      "resto_alza": 1.02,
+      "no_renovado_mes_6_pct": 75,
+      "no_renovado_mes_18": 1.9
+    },
+    "multiplicador": {
+      "Medicina": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 1.2,
+        "resto_alza": 1.4
+      },
+      "Emergencia": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 1.15,
+        "resto_alza": 1.65
+      },
+      "Cirugía": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 1.0,
+        "resto_alza": 1.0
+      },
+      "UCI": {
+        "primer_base": 1.1,
+        "resto_base": 1.1,
+        "primer_alza": 2.2,
+        "resto_alza": 1.45
+      },
+      "Maternidad": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 0.8,
+        "resto_alza": 0.8
+      },
+      "Centro quirúrgico": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 1.0,
+        "resto_alza": 1.0
+      },
+      "Pediatría": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 0.8,
+        "resto_alza": 0.8
+      },
+      "Neonatología": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 1.0,
+        "resto_alza": 1.0
+      },
+      "Oncología": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 0.95,
+        "resto_alza": 0.95
+      },
+      "Consulta externa": {
+        "primer_base": 1.0,
+        "resto_base": 1.0,
+        "primer_alza": 0.6,
+        "resto_alza": 0.6
+      }
+    },
+    "reparto_motivo": {
+      "base": [
+        22,
+        26,
+        17,
+        0,
+        12,
+        16,
+        7
+      ],
+      "alza": {
+        "Medicina": [
+          52,
+          16,
+          10,
+          0,
+          8,
+          8,
+          6
+        ],
+        "Emergencia": [
+          14,
+          52,
+          12,
+          0,
+          8,
+          8,
+          6
+        ],
+        "UCI": [
+          24,
+          22,
+          17,
+          0,
+          18,
+          13,
+          6
+        ]
+      }
+    },
+    "cobertura": {
+      "dias_base": [
+        31,
+        59
+      ],
+      "dias_alza": [
+        31,
+        73
+      ]
+    }
+  }
+}

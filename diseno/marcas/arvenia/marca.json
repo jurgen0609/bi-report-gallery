@@ -1,0 +1,155 @@
+{
+  "$description": "Marca de la empresa ficticia Hospital Arvenia (salud: retención del personal de enfermería), en formato DTCG.",
+  "color": {
+    "$type": "color",
+    "claro": {
+      "lienzo": {
+        "$value": "#FAF4F6"
+      },
+      "borde": {
+        "$value": "#E6DDE1"
+      },
+      "tinta": {
+        "$value": "#291A21"
+      },
+      "tintaSuave": {
+        "$value": "#66555D"
+      },
+      "accion": {
+        "$value": "#853F63"
+      },
+      "accionSuave": {
+        "$value": "#FCE3EE"
+      },
+      "marcaTinta": {
+        "$value": "#4E2138"
+      },
+      "contexto": {
+        "$value": "#A58794"
+      },
+      "panel": {
+        "$value": "#FFFFFF"
+      },
+      "sobreAccion": {
+        "$value": "#FFFFFF"
+      },
+      "principal": {
+        "$value": "{color.claro.accion}"
+      },
+      "serieSecundaria": {
+        "$value": "{color.claro.contexto}"
+      },
+      "bordePanel": {
+        "$value": "{color.claro.borde}"
+      },
+      "foco": {
+        "$value": "{color.claro.accion}"
+      }
+    }
+  },
+  "$extensions": {
+    "marca": {
+      "nombre": "Hospital Arvenia",
+      "monograma": "A",
+      "semilla": {
+        "matiz": 350,
+        "modo": "claro"
+      },
+      "estados": "base"
+    },
+    "galeria": {
+      "nombreTema": "Arvenia",
+      "series": [
+        "principal",
+        "serieSecundaria",
+        "tintaSuave"
+      ],
+      "pares": [
+        {
+          "frente": "tinta",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Texto sobre panel"
+        },
+        {
+          "frente": "tinta",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Titular sobre el lienzo"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Etiquetas sobre panel"
+        },
+        {
+          "frente": "tintaSuave",
+          "fondo": "lienzo",
+          "tipo": "texto",
+          "uso": "Pie sobre el lienzo"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Enlace y cifra en foco"
+        },
+        {
+          "frente": "sobreAccion",
+          "fondo": "accion",
+          "tipo": "texto",
+          "uso": "Letra del monograma y botón lleno"
+        },
+        {
+          "frente": "marcaTinta",
+          "fondo": "accionSuave",
+          "tipo": "texto",
+          "uso": "Marca sobre su fondo suave"
+        },
+        {
+          "frente": "bien",
+          "fondo": "bienSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación favorable"
+        },
+        {
+          "frente": "falla",
+          "fondo": "fallaSuave",
+          "tipo": "texto",
+          "uso": "Chip de variación desfavorable"
+        },
+        {
+          "frente": "aviso",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "Valor cerca de la meta"
+        },
+        {
+          "frente": "accion",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra en foco"
+        },
+        {
+          "frente": "contexto",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Barra de contexto"
+        },
+        {
+          "frente": "foco",
+          "fondo": "panel",
+          "tipo": "grafico",
+          "uso": "Anillo de lo elegido sobre panel"
+        },
+        {
+          "frente": "foco",
+          "fondo": "lienzo",
+          "tipo": "grafico",
+          "uso": "Anillo de lo elegido sobre el lienzo"
+        }
+      ]
+    }
+  }
+}
