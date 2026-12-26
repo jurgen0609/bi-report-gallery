@@ -1,10 +1,10 @@
 # Retención de enfermería, Hospital Arvenia
 
 Carga mensual en Microsoft Fabric de la rotación del personal de enfermería de un hospital ficticio, con datos
-sintéticos. El reporte de Power BI todavía no está construido: aquí está la ingeniería de datos que lo alimenta.
+sintéticos, y su modelo de Power BI con seguridad por servicio. Las páginas del reporte todavía no están construidas.
 
-*Monthly Microsoft Fabric load for nursing staff retention at a fictional hospital, on synthetic data. The Power BI
-report is not built yet.*
+*Monthly Microsoft Fabric load for nursing staff retention at a fictional hospital, on synthetic data, and its Power BI
+model with row-level security by ward. The report pages are not built yet.*
 
 ## Flujo
 
@@ -12,7 +12,9 @@ report is not built yet.*
 
 | Carpeta | Contenido |
 |---|---|
-| `fabric/` | Los cuadernos y el pipeline `pl_carga_mensual` |
+| `fabric/` | Lo que sincroniza el área de producción: los cuadernos y la copia interna del modelo |
+| `pipeline/` | El pipeline `pl_carga_mensual`, que se arma en cada área porque apunta a su Warehouse |
+| `pbip/` | La copia pública: el modelo sobre los Parquet de `gold/`, sin seguridad |
 | `sql/` | Gold, su carga con las conciliaciones R9 y R10, y el registro de corridas |
 | `gold/` | Las 11 tablas exportadas, que quedan cuando vence la capacidad de prueba |
 | `diseno/` | El diseño firmado y su prototipo |
@@ -27,11 +29,28 @@ calidad y las cifras de control, en la [spec](spec.md).
    `servidor_origen` (sin `,1433`) y `base_origen`, de las cadenas de conexión de la base SQL.
 3. Revisar `control.corrida`: una fila por corrida, `correcta` o `fallida`, con lo que quedó publicado.
 
-El pipeline no tiene programación: los datos terminan en setiembre de 2026. Los archivos de `fabric/` van sin los ids
-del área de trabajo, que se completan al importarlos.
+El pipeline no tiene programación: los datos terminan en setiembre de 2026. Los archivos de `fabric/` y `pipeline/`
+van sin los ids del área de trabajo, que se completan al importarlos.
 
 Si una corrida falla, sigue publicado lo anterior. Se corrige el origen y se vuelve a correr el mes dañado: recargarlo
 lo reemplaza, y gold se publica siempre hasta el último cierre cargado.
+
+## Modelo y seguridad por servicio
+
+Hay 2 copias del mismo modelo ([ADR 0032](../../docs/adr/0032-dos-copias-y-seguridad-por-servicio.md)). La pública,
+`pbip/`, se edita. La interna, `fabric/sm_retencion_interna.SemanticModel`, se genera desde ella y no se toca:
+
+```bash
+python -m herramientas.armar_copia_interna
+```
+
+La interna lee el Warehouse (parámetros `ServidorGold` y `BaseGold`) y tiene el rol «Lector por servicio»: cada cuenta
+lee los servicios que le da la tabla `Acceso`. Las cuentas son de ejemplo, del dominio `example.com`. La prueba de las
+13 cuentas corre en Desktop, con los Parquet, y deja su evidencia en `qa/rls.json`:
+
+```powershell
+.\herramientas\probar_rls.ps1 -RutaPbipEstado <ruta de pbip-estado.ps1 de pbi-toolkit>
+```
 
 ## Probado en Fabric el 2026-12-26
 
