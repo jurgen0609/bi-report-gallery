@@ -57,6 +57,20 @@ export function leerColores(tokens) {
 // Lectura de datos.json
 
 /**
+ * Lee un archivo JSON relativo a la página.
+ * @param {string} ruta - ruta relativa.
+ * @returns {Promise<object>} el contenido.
+ * @throws {Error} si la respuesta no es correcta.
+ */
+export async function leerJson(ruta) {
+  const respuesta = await fetch(ruta);
+  if (!respuesta.ok) {
+    throw new Error(`No se pudo leer ${ruta}: código ${respuesta.status}`);
+  }
+  return respuesta.json();
+}
+
+/**
  * La clave de una celda; un servicio o un grupo en 0 es el total.
  * @param {number} cierre - AAAAMM.
  * @param {number} servicio - clave del servicio.

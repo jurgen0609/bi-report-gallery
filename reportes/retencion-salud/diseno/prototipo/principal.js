@@ -5,7 +5,7 @@
 // Salidas   : la página en un lienzo de 1920x1080 escalado a la ventana; #p1 y #p2, ?cierre=&servicio=&grupo=, ?panel=
 //             con la lista de un filtro abierta, ?ayuda=leer y ?captura=1 para el render sin escala.
 
-import { caja, enlace, escapar, indexarDatos, leerColores, leerEstado } from "./comun.js";
+import { caja, enlace, escapar, indexarDatos, leerColores, leerEstado, leerJson } from "./comun.js";
 import { armarFiltros } from "./filtros.js";
 import { dibujarComoLeer } from "./overlays.js";
 import { dibujarPermanencia } from "./permanencia.js";
@@ -26,20 +26,6 @@ const ICONO_AYUDA =
 const ICONO_RESTABLECER =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
 const parametros = new URLSearchParams(location.search);
-
-/**
- * Lee un archivo JSON relativo a la página.
- * @param {string} ruta - ruta relativa.
- * @returns {Promise<object>} el contenido.
- * @throws {Error} si la respuesta no es correcta.
- */
-async function leerJson(ruta) {
-  const respuesta = await fetch(ruta);
-  if (!respuesta.ok) {
-    throw new Error(`No se pudo leer ${ruta}: código ${respuesta.status}`);
-  }
-  return respuesta.json();
-}
 
 /**
  * Un enlace transparente sobre cada página del riel: en Power BI, el botón que navega con la nativa apagada.

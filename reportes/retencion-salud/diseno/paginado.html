@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+Propósito : maqueta del paginado «Contratos por vencer» del Hospital Arvenia, para firmar sus columnas, su orden y su
+            corte de hoja antes de construirlo.
+Entradas  : prototipo/datos.json, tokens.json y prototipo/paginado.js.
+Salidas   : el documento en A4 horizontal, con el encabezado de la tabla repetido y el número de página.
+Ejecución : python -m http.server 8765 desde la raíz del repo y abrir
+            http://localhost:8765/reportes/retencion-salud/diseno/paginado.html.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contratos por vencer: retención de enfermería de Arvenia</title>
+<style>
+/* Todo color sale de una variable que paginado.js toma de los tokens. */
+@page {
+  size: A4 landscape;
+  margin: 14mm 14mm 16mm;
+  @bottom-left { content: "Uso interno"; font: 9pt "Segoe UI", system-ui, sans-serif; }
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 9pt "Segoe UI", system-ui, sans-serif; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; print-color-adjust: exact; }
+body { font: 10pt/1.35 "Segoe UI", system-ui, sans-serif; color: var(--tinta); background: var(--panel); }
+#documento { max-width: 269mm; margin: 0 auto; }
+@media screen { #documento { padding: 12mm 0; } }
+header { display: flex; align-items: center; gap: 7mm; }
+header > div { flex: none; padding-right: 7mm; border-right: 1px solid var(--contexto); }
+h1 { font-size: 17pt; font-weight: 600; line-height: 1.2; }
+header p { color: var(--tintaSuave); }
+header .titular { font-size: 13pt; font-weight: 600; color: var(--tinta); }
+.contexto { margin: 4mm 0; color: var(--tintaSuave); }
+.contexto b { color: var(--tinta); font-weight: 600; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; font-weight: 400; height: 6.4mm; padding: 0 3mm; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+th:nth-child(1) { width: 38mm; }
+th:nth-child(2) { width: 36mm; }
+th:nth-child(3) { width: 40mm; }
+th:nth-child(4) { width: 46mm; }
+th:nth-child(5) { width: 45mm; }
+thead th { background: var(--marcaTinta); color: var(--sobreAccion); font-weight: 600; height: 8mm; }
+.num { text-align: right; padding-right: 12mm; }
+tr { break-inside: avoid; }
+tbody { break-inside: avoid; }
+.servicio th { font-weight: 600; font-size: 11pt; padding-top: 2.5mm; height: 10mm; }
+.servicio td { font-weight: 600; text-align: right; padding-top: 2.5mm; }
+.servicio th, .servicio td { border-bottom: 1.5px solid var(--marcaTinta); }
+.proximo td:first-child { box-shadow: inset 1.2mm 0 var(--accion); font-weight: 600; }
+.proximo .num { font-weight: 600; }
+.total th, .total td { font-weight: 600; height: 10mm; border: 0; border-top: 2px solid var(--marcaTinta); }
+.total td { text-align: right; }
+.error-carga { padding: 12mm; }
+</style>
+</head>
+<body>
+<main id="documento"></main>
+<script type="module" src="prototipo/paginado.js"></script>
+</body>
+</html>
