@@ -1,0 +1,105 @@
+# Despliega la carga de Producción de mina en Databricks: un pipeline de Lakeflow y un job que lo
+# corre, concilia y exporta gold. Desarrollo y producción se separan por catálogo.
+# Antes del primer despliegue se crean los catálogos mina_dev y mina_prod con CREATE CATALOG en un
+# SQL warehouse: en Free Edition la API de catálogos, que usa el bundle, no los puede crear.
+# La dirección del workspace no va aquí: sale del perfil local del CLI (--profile).
+bundle:
+  name: mina
+
+sync:
+  paths:
+    - .
+    # El pipeline toma del diccionario las descripciones y los tipos de gold.
+    - ../../../docs/diccionario
+
+variables:
+  catalogo:
+    description: Catálogo del ambiente
+
+resources:
+  schemas:
+    mineria:
+      name: mineria
+      catalog_name: ${var.catalogo}
+      comment: Producción de mina de Minera Cuprandes, con datos sintéticos
+
+  volumes:
+    origen:
+      name: origen
+      catalog_name: ${var.catalogo}
+      schema_name: ${resources.schemas.mineria.name}
+      comment: Archivos como los envía la mina
+    salida:
+      name: salida
+      catalog_name: ${var.catalogo}
+      schema_name: ${resources.schemas.mineria.name}
+      comment: Gold en Parquet, el que lee el reporte
+
+  pipelines:
+    transformacion:
+      name: mina_${bundle.target}
+      serverless: true
+      catalog: ${var.catalogo}
+      schema: ${resources.schemas.mineria.name}
+      root_path: fuente
+      libraries:
+        - file:
+            path: fuente/pipeline.py
+      configuration:
+        mina.origen: /Volumes/${var.catalogo}/mineria/origen
+        mina.esquema: ${var.catalogo}.mineria
+        mina.fuente: ${workspace.file_path}/reportes/operaciones-mineria/databricks/fuente
+        mina.diccionario: ${workspace.file_path}/docs/diccionario/mineria.md
+
+  jobs:
+    carga:
+      name: mina_carga_${bundle.target}
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: transformar
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.transformacion.id}
+          max_retries: 0
+        - task_key: conciliar
+          depends_on:
+            - task_key: transformar
+          environment_key: python
+          spark_python_task:
+            python_file: fuente/conciliacion.py
+            parameters: ["${var.catalogo}.mineria"]
+          # Un control que no cuadra no cambia al reintentar, y cada reintento gasta cuota.
+          max_retries: 0
+          disable_auto_optimization: true
+        - task_key: exportar
+          depends_on:
+            - task_key: conciliar
+          environment_key: python
+          spark_python_task:
+            python_file: fuente/exportacion.py
+            parameters:
+              - "${var.catalogo}.mineria"
+              - /Volumes/${var.catalogo}/mineria/salida/gold
+          max_retries: 0
+          disable_auto_optimization: true
+      environments:
+        - environment_key: python
+          spec:
+            environment_version: "4"
+
+targets:
+  dev:
+    default: true
+    variables:
+      catalogo: mina_dev
+    # Sin mode: development, que obliga a poner el usuario en los nombres: aquí separa el catálogo.
+    presets:
+      pipelines_development: true
+      trigger_pause_status: PAUSED
+  prod:
+    mode: production
+    git:
+      branch: main
+    variables:
+      catalogo: mina_prod
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod

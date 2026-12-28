@@ -1,0 +1,19 @@
+{
+  "ancho": {
+    "LA Titular Resultados": 90,
+    "LA Titular Estado": 90
+  },
+  "titulares": [
+    "LA Titular Resultados",
+    "LA Titular Estado"
+  ],
+  "omitir": [
+    "^LA Producto Elegido$",
+    "Marcador",
+    "Rotulos",
+    "Filas$",
+    "Piso",
+    "^Anio$",
+    "^Mes$"
+  ]
+}

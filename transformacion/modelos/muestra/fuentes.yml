@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: muestra
+    description: Parquet del generador de muestra.
+    config:
+      meta:
+        external_location: "read_parquet('{{ var('ruta_datos') }}/muestra/{name}.parquet')"
+    tables:
+      - name: calendario
+      - name: venta

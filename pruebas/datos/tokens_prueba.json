@@ -1,0 +1,113 @@
+{
+  "color": {
+    "$type": "color",
+    "claro": {
+      "lienzo": {
+        "$value": "#F4F4F5"
+      },
+      "panel": {
+        "$value": "#FFFFFF"
+      },
+      "borde": {
+        "$value": "#D4D4D8"
+      },
+      "bordePanel": {
+        "$value": "#D4D4D800"
+      },
+      "tinta": {
+        "$value": "#18181B"
+      },
+      "tintaSuave": {
+        "$value": "#52525B"
+      },
+      "principal": {
+        "$value": "#1D4ED8"
+      },
+      "serieSecundaria": {
+        "$value": "#64748B"
+      },
+      "bien": {
+        "$value": "#166534"
+      },
+      "aviso": {
+        "$value": "#854D0E"
+      },
+      "falla": {
+        "$value": "#B91C1C"
+      },
+      "tenue": {
+        "$value": "#1D4ED81A"
+      }
+    }
+  },
+  "dimension": {
+    "$type": "dimension",
+    "radio": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    }
+  },
+  "tipo": {
+    "familia": {
+      "$type": "fontFamily",
+      "$value": [
+        "Segoe UI"
+      ]
+    },
+    "familiaSemibold": {
+      "$type": "fontFamily",
+      "$value": [
+        "Segoe UI Semibold"
+      ]
+    },
+    "tamano": {
+      "$type": "dimension",
+      "etiqueta": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "cuerpo": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "kpi": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "galeria": {
+      "nombreTema": "Tema de prueba",
+      "series": [
+        "principal",
+        "serieSecundaria"
+      ],
+      "pares": [
+        {
+          "frente": "tinta",
+          "fondo": "panel",
+          "tipo": "texto",
+          "uso": "texto"
+        },
+        {
+          "frente": "principal",
+          "fondo": [
+            "tenue",
+            "panel"
+          ],
+          "tipo": "grafico",
+          "uso": "marca sobre un tenue"
+        }
+      ]
+    }
+  }
+}

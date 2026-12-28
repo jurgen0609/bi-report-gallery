@@ -1,0 +1,5 @@
+# Gold de Producción de mina en Databricks: cada archivo es una consulta de Spark SQL que el
+# pipeline publica como vista materializada. Hereda el estilo de la raíz.
+
+[sqlfluff]
+dialect = sparksql

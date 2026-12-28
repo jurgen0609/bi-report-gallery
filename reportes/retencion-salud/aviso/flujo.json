@@ -1,0 +1,185 @@
+{
+  "nombre": "Aviso de contratos por vencer",
+  "descripcion": "Definición del flujo de Power Automate, sin ids de área o modelo, conexiones ni correos. Se deja apagado.",
+  "triggers": {
+    "Recurrence": {
+      "type": "Recurrence",
+      "recurrence": {
+        "frequency": "Month",
+        "interval": 1,
+        "startTime": "2027-01-05T08:00:00",
+        "timeZone": "SA Pacific Standard Time"
+      }
+    }
+  },
+  "actions": {
+    "CorteEsperado": {
+      "type": "InitializeVariable",
+      "description": "Vacío es el fin del mes anterior; una fecha aaaa-mm-dd sirve para probar.",
+      "inputs": {
+        "variables": [
+          {
+            "name": "CorteEsperado",
+            "type": "string"
+          }
+        ]
+      },
+      "runAfter": {}
+    },
+    "Consultar": {
+      "type": "OpenApiConnection",
+      "description": "Power BI, Run a query against a dataset: área, modelo sm_retencion_interna y aviso.dax.",
+      "inputs": {
+        "host": {
+          "apiId": "shared_powerbi",
+          "operationId": "ExecuteDatasetQuery"
+        },
+        "parameters": {
+          "body/query": "// Propósito : cuenta para el aviso mensual los contratos por vencer de cada servicio y del hospital.\n// Entradas  : la tabla Servicio y las medidas de contratos del modelo interno.\n// Salidas   : una fila por servicio y, al final, la del hospital, con Corte, De1A30, De31A60, De61A90 y Total. Sin\n//             códigos de persona.\nDEFINE\n    VAR _Corte =\n        [PA Fin Ventana]\n\n    VAR _PorServicio =\n        SELECTCOLUMNS(\n            SUMMARIZE( Servicio, Servicio[IdServicio], Servicio[NombreServicio] )\n            , \"Orden\", Servicio[IdServicio]\n            , \"Servicio\", Servicio[NombreServicio]\n            , \"Corte\", _Corte\n            , \"De1A30\", [Contratos Vencen 1 A 30]\n            , \"De31A60\", [Contratos Vencen 31 A 60]\n            , \"De61A90\", [Contratos Vencen 61 A 90]\n            , \"Total\", [Contratos Por Vencer]\n        )\n\n    // El orden 999 deja la fila del hospital después de cualquier servicio.\n    VAR _Hospital =\n        ROW(\n            \"Orden\", 999\n            , \"Servicio\", \"Hospital\"\n            , \"Corte\", _Corte\n            , \"De1A30\", [Contratos Vencen 1 A 30]\n            , \"De31A60\", [Contratos Vencen 31 A 60]\n            , \"De61A90\", [Contratos Vencen 61 A 90]\n            , \"Total\", [Contratos Por Vencer]\n        )\n\nEVALUATE\nUNION( _PorServicio, _Hospital )\nORDER BY\n    [Orden]\n"
+        }
+      },
+      "runAfter": {
+        "CorteEsperado": [
+          "Succeeded"
+        ]
+      }
+    },
+    "Hospital": {
+      "type": "Compose",
+      "inputs": "@last(body('Consultar')?['firstTableRows'])",
+      "runAfter": {
+        "Consultar": [
+          "Succeeded"
+        ]
+      }
+    },
+    "Cargado": {
+      "type": "Compose",
+      "inputs": "@formatDateTime(outputs('Hospital')?['[Corte]'], 'yyyy-MM-dd')",
+      "runAfter": {
+        "Hospital": [
+          "Succeeded"
+        ]
+      }
+    },
+    "Esperado": {
+      "type": "Compose",
+      "inputs": "@if(empty(variables('CorteEsperado')), formatDateTime(addDays(startOfMonth(convertFromUtc(utcNow(), 'SA Pacific Standard Time')), -1), 'yyyy-MM-dd'), variables('CorteEsperado'))",
+      "runAfter": {
+        "Cargado": [
+          "Succeeded"
+        ]
+      }
+    },
+    "CierreAtrasado": {
+      "type": "If",
+      "description": "Con un cierre que no es el esperado no se envía: un aviso con cifras viejas es peor que ninguno.",
+      "expression": {
+        "and": [
+          {
+            "not": {
+              "equals": [
+                "@outputs('Cargado')",
+                "@outputs('Esperado')"
+              ]
+            }
+          }
+        ]
+      },
+      "actions": {
+        "Fallar": {
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "message": "@concat('El último cierre cargado es el ', formatDateTime(outputs('Cargado'), 'dd/MM/yyyy'))"
+            }
+          }
+        }
+      },
+      "runAfter": {
+        "Esperado": [
+          "Succeeded"
+        ]
+      }
+    },
+    "SinContratos": {
+      "type": "If",
+      "expression": {
+        "and": [
+          {
+            "equals": [
+              "@outputs('Hospital')?['[Total]']",
+              "@int('0')"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "Terminar": {
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Succeeded"
+          }
+        }
+      },
+      "runAfter": {
+        "CierreAtrasado": [
+          "Succeeded"
+        ]
+      }
+    },
+    "Columnas": {
+      "type": "Select",
+      "inputs": {
+        "from": "@body('Consultar')?['firstTableRows']",
+        "select": {
+          "Servicio": "@item()?['[Servicio]']",
+          "1 a 30 días": "@item()?['[De1A30]']",
+          "31 a 60": "@item()?['[De31A60]']",
+          "61 a 90": "@item()?['[De61A90]']",
+          "Total": "@item()?['[Total]']"
+        }
+      },
+      "runAfter": {
+        "SinContratos": [
+          "Succeeded"
+        ]
+      }
+    },
+    "Tabla": {
+      "type": "Table",
+      "inputs": {
+        "from": "@body('Columnas')",
+        "format": "HTML"
+      },
+      "runAfter": {
+        "Columnas": [
+          "Succeeded"
+        ]
+      }
+    },
+    "Enviar": {
+      "type": "OpenApiConnection",
+      "description": "Outlook.com, Send an email (V2), sin reintentos: un 504 reintentado puede duplicar el correo.",
+      "inputs": {
+        "host": {
+          "apiId": "shared_outlook",
+          "operationId": "SendEmailV2"
+        },
+        "parameters": {
+          "emailMessage/Subject": "@concat('Contratos por vencer al ', formatDateTime(outputs('Cargado'), 'dd/MM/yyyy'), ': ', outputs('Hospital')?['[Total]'], ' en los próximos 90 días')",
+          "emailMessage/Body": "<p>@{outputs('Hospital')?['[De1A30]']} vencen en los primeros 30 días. Conviene decidir primero esas renovaciones.</p>@{body('Tabla')}<p>El detalle por contrato está en el reporte «Contratos por vencer», de uso interno.</p>"
+        },
+        "retryPolicy": {
+          "type": "none"
+        }
+      },
+      "runAfter": {
+        "Tabla": [
+          "Succeeded"
+        ]
+      }
+    }
+  }
+}

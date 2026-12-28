@@ -1,0 +1,15 @@
+{
+  "carpeta": "muestra",
+  "archivos": [
+    {
+      "nombre": "dim_fecha.parquet",
+      "filas": 90,
+      "sha256": "25bcf3c5a5b032b2fe523d86f568e0e19580fdc2ae5d284823e0da7096762cf3"
+    },
+    {
+      "nombre": "hecho_venta.parquet",
+      "filas": 1000,
+      "sha256": "9dcaafc593d1c31da8834cd6b6b3c4a5a31075d2d4c24aeb10b9f39da1e51b94"
+    }
+  ]
+}

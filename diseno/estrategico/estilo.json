@@ -1,0 +1,8 @@
+{
+  "nivel": "estrategico",
+  "marca": "transicion-estrategico",
+  "direccion": {
+    "modo": "claro",
+    "superficie": "vigente"
+  }
+}

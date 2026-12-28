@@ -1,0 +1,292 @@
+{
+  "sector": "mineria",
+  "semilla": 20260917,
+  "archivos": [
+    {
+      "nombre": "categoria.parquet",
+      "filas": 13,
+      "clave": [
+        "IdCategoria"
+      ],
+      "sha256": "3b692e3f149dc119bf906be0f0a15f40fe5345d7e8a03e0ccad200bd8deb7053"
+    },
+    {
+      "nombre": "causa.parquet",
+      "filas": 17,
+      "clave": [
+        "IdCausa"
+      ],
+      "sha256": "24f78d3cbbe131bf1637ec00a475d405bfc2bb7b80f309271e671495facf18b5"
+    },
+    {
+      "nombre": "ciclo.parquet",
+      "filas": 9641,
+      "clave": [
+        "IdTurno",
+        "IdEquipo",
+        "FechaHoraInicioCarga"
+      ],
+      "sha256": "8749a2d2a67dc7882a06bd2e125a04525daa8475e60cd62d18f052b18821b20e"
+    },
+    {
+      "nombre": "destino.parquet",
+      "filas": 3,
+      "clave": [
+        "IdDestino"
+      ],
+      "sha256": "eb1a859ecfee4cdfd1e284f30b8c5b9719bf706eb3962a388686fe4f6bcbb55e"
+    },
+    {
+      "nombre": "equipo.parquet",
+      "filas": 28,
+      "clave": [
+        "IdEquipo"
+      ],
+      "sha256": "098edc708982f83077fab880ff98a76d6c19b52e23f4e18ab9572afd3372622b"
+    },
+    {
+      "nombre": "estado.parquet",
+      "filas": 58429,
+      "clave": [
+        "IdTurno",
+        "IdEquipo",
+        "FechaHoraInicio"
+      ],
+      "sha256": "f37833d3dfab8c8c19180b0feca7e205ab54476b9eda9130fc4a753109cadaf3"
+    },
+    {
+      "nombre": "hora.parquet",
+      "filas": 12,
+      "clave": [
+        "IdHora"
+      ],
+      "sha256": "4260bf33fe94bd57234d4aa0798c072946397d711d1cc9f72227a1499a5e4629"
+    },
+    {
+      "nombre": "plan_hora.parquet",
+      "filas": 1296,
+      "clave": [
+        "IdTurno",
+        "IdHora",
+        "IdPala"
+      ],
+      "sha256": "505d338073872acb34fffee29069dceb14ee4af00a0e6fb84def5d27c01543b8"
+    },
+    {
+      "nombre": "regla.parquet",
+      "filas": 4,
+      "clave": [
+        "IdRegla"
+      ],
+      "sha256": "91867946c91a54d195e7086e33d479cf41e6420d34ca8889657960f743a60d05"
+    },
+    {
+      "nombre": "turno.parquet",
+      "filas": 27,
+      "clave": [
+        "IdTurno"
+      ],
+      "sha256": "bf26b5da943aea1192b8553edbb3713abd69aa58943c1ec4e17ff2f7119315d9"
+    }
+  ],
+  "totales": {
+    "c01_plan_turno_p01_t": {
+      "valor": "19200",
+      "decimales": 0
+    },
+    "c01_plan_turno_p02_t": {
+      "valor": "19200",
+      "decimales": 0
+    },
+    "c01_plan_turno_p03_t": {
+      "valor": "19200",
+      "decimales": 0
+    },
+    "c01_plan_turno_p04_t": {
+      "valor": "19200",
+      "decimales": 0
+    },
+    "c01_plan_turno_t": {
+      "valor": "76800",
+      "decimales": 0
+    },
+    "c02_plan_corte_p01_t": {
+      "valor": "11200",
+      "decimales": 0
+    },
+    "c02_plan_corte_p02_t": {
+      "valor": "11200",
+      "decimales": 0
+    },
+    "c02_plan_corte_p03_t": {
+      "valor": "11200",
+      "decimales": 0
+    },
+    "c02_plan_corte_p04_t": {
+      "valor": "11200",
+      "decimales": 0
+    },
+    "c02_plan_corte_t": {
+      "valor": "44800",
+      "decimales": 0
+    },
+    "c03_calendario_mayor_min": {
+      "valor": "720.0",
+      "decimales": 1
+    },
+    "c03_calendario_menor_min": {
+      "valor": "720.0",
+      "decimales": 1
+    },
+    "c03_calendario_periodo_min": {
+      "valor": "544320.0",
+      "decimales": 1
+    },
+    "c04_plan_periodo_t": {
+      "valor": "2073600",
+      "decimales": 0
+    },
+    "c05_toneladas_periodo_t": {
+      "valor": "2124165",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_destino1_t": {
+      "valor": "44373",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_destino2_t": {
+      "valor": "21200",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_destino3_t": {
+      "valor": "17755",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_p01_t": {
+      "valor": "22545",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_p02_t": {
+      "valor": "21828",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_p03_t": {
+      "valor": "21200",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_p04_t": {
+      "valor": "17755",
+      "decimales": 0
+    },
+    "c05_toneladas_turno_t": {
+      "valor": "83328",
+      "decimales": 0
+    },
+    "c06_equipos_turno_incompletos": {
+      "valor": "0",
+      "decimales": 0
+    },
+    "c07_cambio_frente_corte_min": {
+      "valor": "30.0",
+      "decimales": 1
+    },
+    "c07_detencion_corte_min": {
+      "valor": "48.0",
+      "decimales": 1
+    },
+    "c07_limpieza_min": {
+      "valor": "20.0",
+      "decimales": 1
+    },
+    "c07_mantenimiento_min": {
+      "valor": "720.0",
+      "decimales": 1
+    },
+    "c07_refrigerio_min": {
+      "valor": "690.0",
+      "decimales": 1
+    },
+    "c07_voladura_min": {
+      "valor": "1080.0",
+      "decimales": 1
+    },
+    "c08_disponibilidad_corte_pct": {
+      "valor": "95.83",
+      "decimales": 2
+    },
+    "c09_uso_corte_pct": {
+      "valor": "92.86",
+      "decimales": 2
+    },
+    "c10_a1_id_equipo": {
+      "valor": "18",
+      "decimales": 0
+    },
+    "c10_a2_camiones_en_cola": {
+      "valor": "7",
+      "decimales": 0
+    },
+    "c10_a2_espera_mayor_min": {
+      "valor": "21.4",
+      "decimales": 1
+    },
+    "c10_a2_id_equipo": {
+      "valor": "3",
+      "decimales": 0
+    },
+    "c10_a3_desvio_pct": {
+      "valor": "30.0",
+      "decimales": 1
+    },
+    "c10_a3_id_equipo": {
+      "valor": "11",
+      "decimales": 0
+    },
+    "c10_a4_id_equipo": {
+      "valor": "4",
+      "decimales": 0
+    },
+    "c10_filas": {
+      "valor": "4",
+      "decimales": 0
+    },
+    "c11_toneladas_corte_t": {
+      "valor": "42450",
+      "decimales": 0
+    },
+    "c12_cumplimiento_pct": {
+      "valor": "102.21",
+      "decimales": 2
+    },
+    "c12_disponibilidad_pct": {
+      "valor": "89.31",
+      "decimales": 2
+    },
+    "c12_uso_pct": {
+      "valor": "91.63",
+      "decimales": 2
+    },
+    "c13_ritmo_requerido_tph": {
+      "valor": "6870.00",
+      "decimales": 2
+    }
+  },
+  "rangos": {
+    "c11_toneladas_corte_t": {
+      "minimo": "39424",
+      "maximo": "43008"
+    },
+    "c12_cumplimiento_pct": {
+      "minimo": "90",
+      "maximo": "105"
+    },
+    "c12_disponibilidad_pct": {
+      "minimo": "85",
+      "maximo": "97"
+    },
+    "c12_uso_pct": {
+      "minimo": "80",
+      "maximo": "95"
+    }
+  }
+}

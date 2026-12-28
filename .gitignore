@@ -1,0 +1,49 @@
+# Datos generados y gold: se reproducen con herramientas/construir_datos.py.
+/datos/
+/gold/
+*.parquet
+*.duckdb
+*.duckdb.wal
+# El gold de Retención sale de Fabric y se versiona: no se puede reproducir al vencer la prueba.
+!/reportes/retencion-salud/gold/*.parquet
+# El de Producción de mina sale de Databricks y se versiona: el reporte no depende de la cuenta.
+!/reportes/operaciones-mineria/gold/*.parquet
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Python: entorno virtual y caches
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# dbt
+transformacion/target/
+transformacion/dbt_packages/
+logs/
+.user.yml
+
+# Power BI: caché local y binarios
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+
+*.log
+
+# Sistema y editor
+Thumbs.db
+.DS_Store
+.vscode/
+
+# Salida de las muestras de chrome por nivel: se regenera con chrome.mjs.
+diseno/*/chrome/muestra/
+
+# Chrome de cada reporte: se versionan svg/ y zonas.json; el mockup HTML y CSS se regenera.
+reportes/*/diseno/chrome/salida/chrome.*
+
+# Tabla de fotos en base64: se regenera con herramientas/fotos.py preparar.
+reportes/*/diseno/fotos/fotos.csv

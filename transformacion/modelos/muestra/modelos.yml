@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: muestra_dim_fecha
+    columns:
+      - name: IdFecha
+        data_tests: [unique, not_null]
+  - name: muestra_hecho_venta
+    columns:
+      - name: IdVenta
+        data_tests: [unique, not_null]
+      - name: IdFecha
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('muestra_dim_fecha')
+                field: IdFecha
+      - name: MontoVenta
+        data_tests: [not_null]
+  - name: muestra_cifras
+    data_tests:
+      - cifras_igual_al_manifiesto:
+          arguments:
+            sector: muestra
+
+exposures:
+  - name: reporte_muestra
+    type: dashboard
+    owner:
+      name: Jurgen Maldonado
+    description: Reporte de muestra que ejercita la base común.
+    depends_on:
+      - ref('muestra_dim_fecha')
+      - ref('muestra_hecho_venta')

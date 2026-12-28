@@ -1,0 +1,14 @@
+{
+  "ancho": {
+    "LA Titular Salidas": 90,
+    "LA Titular Permanencia": 90
+  },
+  "titulares": [
+    "LA Titular Salidas",
+    "LA Titular Permanencia"
+  ],
+  "omitir": [
+    "^LA Marcador",
+    "^LA Siguen"
+  ]
+}

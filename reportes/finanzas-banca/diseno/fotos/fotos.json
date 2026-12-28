@@ -1,0 +1,48 @@
+{
+  "formato": {
+    "ancho": 560,
+    "alto": 192
+  },
+  "fotos": [
+    {
+      "id": "empresas",
+      "categoria": "Empresas",
+      "credito": "«Office Buildings», de oatsy40",
+      "archivo": "empresas.jpg",
+      "licencia": "by 2.0",
+      "atribucion": "\"Office Buildings\" by oatsy40 is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+      "origen": "https://www.flickr.com/photos/68089229@N06/9569863543",
+      "centro": [0.5, 0.45]
+    },
+    {
+      "id": "mype",
+      "categoria": "MYPE",
+      "credito": "«Taj food store, Brighton», de Denna Jones",
+      "archivo": "mype.jpg",
+      "licencia": "by 2.0",
+      "atribucion": "\"Taj food store, Brighton\" by Denna Jones is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+      "origen": "https://www.flickr.com/photos/95267793@N00/250742877",
+      "centro": [0.5, 1.0]
+    },
+    {
+      "id": "consumo",
+      "categoria": "Consumo",
+      "credito": "«Credit card payment, shopping», de rawpixel, dominio público",
+      "archivo": "consumo.jpg",
+      "licencia": "cc0 1.0",
+      "atribucion": "\"Credit card payment, shopping\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "origen": "https://www.rawpixel.com/image/8809237/credit-card-payment-shopping",
+      "centro": [0.6, 0.4]
+    },
+    {
+      "id": "hipotecario",
+      "categoria": "Hipotecario",
+      "credito": "«Snout House Street Clackamas 5 PDX», de Brett VA",
+      "archivo": "hipotecario.jpg",
+      "licencia": "by 2.0",
+      "atribucion": "\"Snout House Street Clackamas 5 PDX\" by Brett VA is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+      "origen": "https://www.flickr.com/photos/23351990@N03/3881765344",
+      "centro": [0.5, 0.55]
+    }
+  ]
+}

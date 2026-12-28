@@ -1,0 +1,8 @@
+{
+  "nivel": "tactico",
+  "marca": "transicion-tactico",
+  "direccion": {
+    "modo": "claro",
+    "superficie": "vigente"
+  }
+}

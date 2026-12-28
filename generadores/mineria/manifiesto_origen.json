@@ -1,0 +1,35 @@
+{
+  "semilla": 20260917,
+  "carpetas": {
+    "catalogos": {
+      "archivos": 9,
+      "sha256": "23317bdf939935f2578ecdeaff2f9082841dd7f3501bbec04df3b348379b4e10"
+    },
+    "control": {
+      "archivos": 324,
+      "sha256": "3193df61ec2debf9268c010d99c7113db505440f8278c8a9668b8bcce636a49c"
+    },
+    "lecturas": {
+      "archivos": 351,
+      "sha256": "84d36f930b6e39769bfa0e74203a4dc748b5c882eabbfa9f55614c8bfb1d1d86"
+    },
+    "paradas": {
+      "archivos": 307,
+      "sha256": "c00f624ba8c02d7fb5e3dd0cc51394ee50bb2ab46327de3ce66c73504e23459e"
+    }
+  },
+  "cuentas": {
+    "aperturas_atrasadas": 12,
+    "carga_imposible": 480,
+    "desorden": 2876,
+    "equipo_desconocido": 720,
+    "ilegible": 250,
+    "lecturas": 6535690,
+    "mensajes_parada": 3960,
+    "paradas": 1968,
+    "paradas_corregidas": 24,
+    "reloj": 600,
+    "repetida": 1800,
+    "tardia": 8640
+  }
+}

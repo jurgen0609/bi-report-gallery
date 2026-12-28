@@ -1,0 +1,199 @@
+version: 2
+
+models:
+  # C2: las 37 columnas de UCI llegan sin celdas vacías.
+  - name: stg_alumno
+    columns:
+      - name: id_alumno
+        data_tests: [unique, not_null]
+      - name: estado_civil
+        data_tests: [not_null]
+      - name: modo_postulacion
+        data_tests: [not_null]
+      - name: orden_postulacion
+        data_tests: [not_null]
+      - name: codigo_carrera
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_carrera'), field: CodigoCarrera}}
+      - name: turno_diurno
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [0, 1], quote: false}}
+      - name: calificacion_previa
+        data_tests: [not_null]
+      - name: nota_calificacion_previa
+        data_tests: [not_null]
+      - name: nacionalidad
+        data_tests: [not_null]
+      - name: escolaridad_madre
+        data_tests: [not_null]
+      - name: escolaridad_padre
+        data_tests: [not_null]
+      - name: ocupacion_madre
+        data_tests: [not_null]
+      - name: ocupacion_padre
+        data_tests: [not_null]
+      - name: nota_admision
+        data_tests: [not_null]
+      - name: desplazado
+        data_tests: [not_null]
+      - name: necesidades_especiales
+        data_tests: [not_null]
+      - name: deudor
+        data_tests: [not_null]
+      - name: pension_al_dia
+        data_tests: [not_null]
+      - name: genero
+        data_tests: [not_null]
+      - name: becario
+        data_tests: [not_null]
+      - name: edad_ingreso
+        data_tests: [not_null]
+      - name: internacional
+        data_tests: [not_null]
+      - name: unidades_acreditadas_s1
+        data_tests: [not_null]
+      - name: unidades_inscritas_s1
+        data_tests: [not_null]
+      - name: evaluaciones_s1
+        data_tests: [not_null]
+      - name: unidades_aprobadas_s1
+        data_tests: [not_null]
+      - name: nota_s1
+        data_tests: [not_null]
+      - name: unidades_sin_evaluacion_s1
+        data_tests: [not_null]
+      - name: unidades_acreditadas_s2
+        data_tests: [not_null]
+      - name: unidades_inscritas_s2
+        data_tests: [not_null]
+      - name: evaluaciones_s2
+        data_tests: [not_null]
+      - name: unidades_aprobadas_s2
+        data_tests: [not_null]
+      - name: nota_s2
+        data_tests: [not_null]
+      - name: unidades_sin_evaluacion_s2
+        data_tests: [not_null]
+      - name: tasa_desempleo
+        data_tests: [not_null]
+      - name: tasa_inflacion
+        data_tests: [not_null]
+      - name: variacion_pib
+        data_tests: [not_null]
+      - name: situacion_final
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [Dropout, Enrolled, Graduate]}}
+  - name: educacion_dim_carrera
+    columns:
+      - name: CodigoCarrera
+        data_tests: [unique, not_null]
+      - name: Turno
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [diurno, nocturno]}}
+  - name: educacion_cifras
+    data_tests:
+      - cifras_igual_al_manifiesto:
+          arguments:
+            sector: educacion
+  # C13 y C15: el gold cuadra con lo que congeló el modelo.
+  - name: educacion_cifras_modelo
+    data_tests:
+      - cifras_igual_al_manifiesto:
+          arguments:
+            ruta: ml/desercion/manifiesto.json
+  - name: educacion_dim_alumno
+    columns:
+      - name: IdAlumno
+        data_tests: [unique, not_null]
+      - name: CodigoCarrera
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_carrera'), field: CodigoCarrera}}
+      # D53: cada alumno está en uno de los 4 temas de la llamada.
+      - name: Tema
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_tema'), field: Tema}}
+  # D53: los 4 temas de la llamada, con su nombre y detalle.
+  - name: educacion_dim_tema
+    columns:
+      - name: Tema
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values: {arguments: {values: [ambos, estudios, pagos, otro]}}
+      - name: Orden
+        data_tests: [unique, not_null]
+  # D38: las 26 variables del modelo; los hechos que las nombran se relacionan por Variable.
+  - name: educacion_dim_variable
+    columns:
+      - name: Variable
+        data_tests: [unique, not_null]
+      - name: Etiqueta
+        data_tests: [not_null]
+      - name: Frase
+        data_tests: [not_null]
+      - name: Atendible
+        data_tests: [not_null]
+      - name: Familia
+        data_tests: [not_null]
+  - name: educacion_hecho_prediccion
+    columns:
+      - name: IdAlumno
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_alumno'), field: IdAlumno}}
+      - name: Probabilidad
+        data_tests: [not_null]
+      - name: MetodoLista
+        data_tests:
+          - accepted_values: {arguments: {values: [modelo, regla]}}
+  - name: educacion_hecho_razon
+    columns:
+      - name: IdAlumno
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_alumno'), field: IdAlumno}}
+      - name: Orden
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3], quote: false}}
+      - name: Variable
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_variable'), field: Variable}}
+      - name: Texto
+        data_tests: [not_null]
+      - name: Atendible
+        data_tests: [not_null]
+  - name: educacion_hecho_captura
+    columns:
+      - name: Metodo
+        data_tests:
+          - accepted_values: {arguments: {values: [modelo, regla, azar]}}
+  - name: educacion_hecho_calibracion
+    columns:
+      - name: Decil
+        data_tests: [unique, not_null]
+  - name: educacion_hecho_grupo
+    columns:
+      - name: Rasgo
+        data_tests: [not_null]
+      - name: Grupo
+        data_tests: [not_null]
+  - name: educacion_hecho_metrica
+    columns:
+      - name: Valor
+        data_tests: [not_null]
+  - name: educacion_hecho_peso
+    columns:
+      - name: Variable
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('educacion_dim_variable'), field: Variable}}
+      - name: Peso
+        data_tests: [not_null]
